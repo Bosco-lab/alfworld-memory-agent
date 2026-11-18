@@ -1,0 +1,25 @@
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+
+# Python & uv virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Experiment logs, API cache & ALFWorld game data (large / generated)
+logs/
+cache/
+alfworld_data/
+*.tmp
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
