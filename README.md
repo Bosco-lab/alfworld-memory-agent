@@ -99,7 +99,7 @@ echo "$ALFWORLD_DATA"
 # 3. 运行 agent/env.py 单元测试与实机集成测试
 python -m unittest discover -s tests -v
 
-# 3b. 运行 B 的离线测试（llm_client / prompts / generator，共 101 项，不联网不花钱）
+# 3b. 运行 pytest 测试（B 的 llm_client / prompts / generator 101 项，连同 A 的 test_env 共 108 项；不联网不花钱）
 #     这些测试用 pytest 写成，上面的 unittest 命令不会运行它们；pytest 与 python-dotenv 暂未写进 requirements.lock，需另装
 uv pip install pytest python-dotenv
 python -m pytest tests -q
