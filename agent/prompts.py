@@ -32,6 +32,9 @@ from typing import Any, Optional, Sequence
 # ① 系统提示（各组逐字相同，只有输出格式说明随 K 和 thought 消融变化）
 # ---------------------------------------------------------------------------
 
+# 提示词版本：写进试跑汇总和日志，便于区分不同版本的结果。改动提示词文本时加一。
+PROMPT_VERSION = "p1"
+
 SYSTEM_RULES = """\
 You are an agent acting in a text-based household environment (ALFWorld). \
 You complete the task by issuing one text command per step. \

@@ -18,6 +18,16 @@ def test_system_prompt_mentions_json_and_move():
     assert "help" not in s.lower().split()
 
 
+def test_prompt_version_is_p1():
+    # 组内决定：先用最初版本（p1），不加 B07 试跑后提出的额外规则
+    r = P.SYSTEM_RULES
+    assert P.PROMPT_VERSION == "p1"
+    assert "Do not put the object inside first" not in r
+    assert "exactly the type named in the task" not in r
+    assert "the task is not finished yet" not in r
+    assert "Never return an empty candidates list" not in P.output_format(1)
+
+
 def test_rules_identical_across_variants():
     variants = [P.system_prompt(k, t) for k in (1, 3) for t in (True, False)]
     assert all(v.startswith(P.SYSTEM_RULES) for v in variants)

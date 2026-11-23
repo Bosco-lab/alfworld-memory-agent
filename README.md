@@ -31,13 +31,24 @@ DASE7506 Advanced Machine Learning Methods 期末项目代码仓库：**结构�
 alfworld-memory-agent/
 ├── README.md                                  # 项目说明、目录索引与组员提交规范（每次变更须同步更新）
 ├── .gitignore                                 # Git 忽略规则（屏蔽 .env、.venv、logs/、cache/、alfworld_data/ 等）
+├── .env.example                               # [B] 环境变量模板（DASHSCOPE_API_KEY、LLM_KEY_ALIAS 等，不含真实密钥；复制为 .env 后填写）
 ├── requirements.lock                          # 全组统一的 Python 3.11 + ALFWorld 0.4.2 依赖锁文件
 ├── agent/                                     # Agent 核心模块
 │   ├── __init__.py                            # 导出环境接口公共符号
-│   └── env.py                                 # [A] 单槽位复用环境接口（textworld.start + load/reset、命令规范化、屏蔽 help）
+│   ├── env.py                                 # [A] 单槽位复用环境接口（textworld.start + load/reset、命令规范化、屏蔽 help）
+│   ├── llm_client.py                          # [B] 百炼 API 客户端（快照锁定、关闭思考、确定性 seed、磁盘缓存、令牌桶限速、错误分类）
+│   ├── prompts.py                             # [B] 系统提示与 M1/M2 提示词拼接（提示词版本 p1；①–⑤ 拼接之后迁入 context.py）
+│   └── generator.py                           # [B] 候选生成、格式修复重试、重新生成、M4-SC 采样、M3 摘要器
 ├── configs/                                   # 实验配置与任务校验清单
 │   └── tasks/
-│       └── data_sha256.txt                    # [A] ALFWorld json_2.1.1 逐文件 sha256 校验清单（确保全组数据一致）
+│       ├── README.md                          # [B] 本目录各局列表的来源、用途、复现方法与闸门子集排除说明
+│       ├── data_sha256.txt                    # [A] ALFWorld json_2.1.1 逐文件 sha256 校验清单（确保全组数据一致）
+│       ├── trial5_train.txt                   # [B] B07 端到端试跑用过的 5 局（训练集）
+│       └── tuning20_train.txt                 # [B] B09 验收用过的 20 局（训练集），建议作调参固定评估集；闸门子集须排除
+├── docs/                                      # 使用说明
+│   ├── API_Key测试说明.md                     # [B] 组员测试个人 API Key 是否可用的步骤
+│   ├── B04_提示词使用说明.md                  # [B] prompts.py 用法与单局循环示例
+│   └── B09_生成器使用说明.md                  # [B] generator.py 用法，以及 A/C/D/E 各自需要做的事
 ├── logs/                                      # 实验日志目录（默认被 .gitignore 忽略，仅以下少量接口样例强制入库）
 │   └── samples/
 │       ├── real_obs_sample.json               # [A] 真实环境初始观测与前几步交互样例（供接口对齐）
@@ -45,26 +56,27 @@ alfworld-memory-agent/
 │       ├── handcoded_sample.jsonl             # [A] 手写专家策略跑通 1 局的完整 JSONL 样例（11 步通关）
 │       └── random_sample.jsonl                # [A] 随机策略（seed=42）跑通 1 局的完整 JSONL 样例（50 步）
 ├── scripts/                                   # 工具与冒烟测试脚本
-│   └── smoke_env.py                           # [A] 单槽位运行 handcoded / random 策略并原子写出 JSONL 的脚本（可供 C 批量导出 20 局轨迹）
+│   ├── smoke_env.py                           # [A] 单槽位运行 handcoded / random 策略并原子写出 JSONL 的脚本（可供 C 批量导出 20 局轨迹）
+│   └── trial_m1m2.py                          # [B] M1/M2 端到端试跑脚本（B07、B09 用；真实调用 API，不进入实验结果）
 └── tests/                                     # 单元测试与集成测试
-    └── test_env.py                            # [A] agent/env.py 单元测试与 ALFWorld 实机集成测试（7 项）
+    ├── test_env.py                            # [A] agent/env.py 单元测试与 ALFWorld 实机集成测试（7 项，unittest）
+    ├── test_llm_client.py                     # [B] llm_client 离线测试（37 项，pytest，假 API 不联网）
+    ├── test_prompts.py                        # [B] prompts 离线测试（35 项，pytest）
+    └── test_generator.py                      # [B] generator 离线测试（29 项，pytest，假 API 不联网）
 ```
 
 ### 2.2 规划中模块（待各负责人提交后移入 2.1 节）
 
 | 路径                          | 负责人    | 说明                                                               | 状态   |
 |:----------------------------- |:--------- |:------------------------------------------------------------------ |:------ |
-| `.env.example`                | B         | API Key 与运行环境变量模板（不含真实密钥）                         | 待提交 |
 | `CHANGELOG.md`                | A         | 实验冻结后变更记录                                                 | 待提交 |
 | `agent/loop.py`               | A         | 单局 Agent 运行循环                                                | 待提交 |
-| `agent/llm_client.py`         | B         | 百炼 API 客户端（确定性 seed、缓存、限速、错误分类）               | 待提交 |
 | `agent/context.py`            | B         | 上下文①–⑤拼接与 token 预算截断                                     | 待提交 |
-| `agent/generator.py`          | B         | 候选生成、格式修复重试、M3 自然语言摘要                            | 待提交 |
 | `agent/plan.py`               | C         | 六类任务识别与 Plan 模板生成                                       | 待提交 |
 | `agent/memory.py`             | C         | 结构化记忆维护（规则更新 M5 / LLM 更新 M4 / NL 渲染）              | 待提交 |
 | `agent/verifier.py`           | D         | 可执行过滤、R1–R5 软约束打分、兜底规则、M4-SC 与 SC+V              | 待提交 |
 | `agent/replay.py`             | D         | 基于日志命令序列离线重放并提取 TextWorld `facts`                   | 待提交 |
-| `configs/`（YAML 与任务清单） | D / B / E | 实验组配置、预算档位、3,553 / 140 / 134 局任务清单与 60 局闸门子集 | 待提交 |
+| `configs/`（YAML 与任务清单） | D / B / E | 实验组配置、预算档位、3,553 / 140 / 134 局任务清单与 60 局闸门子集 | 待提交（`configs/tasks/` 下已有校验清单和 B 的局列表，见 2.1） |
 | `runner/run.py`               | A         | 多槽位并发、交错调度、断点续跑、熔断与费用上限控制                 | 待提交 |
 | `eval/`                       | E         | 指标计算、统计检验、作图与 `make_tables`                           | 待提交 |
 | `analysis/`                   | C / D / E | 记忆准确率、验证器指标、反事实分析、失败自动标注                   | 待提交 |
@@ -87,6 +99,14 @@ echo "$ALFWORLD_DATA"
 # 3. 运行 agent/env.py 单元测试与实机集成测试
 python -m unittest discover -s tests -v
 
+# 3b. 运行 pytest 测试（B 的 llm_client / prompts / generator 101 项，连同 A 的 test_env 共 108 项；不联网不花钱）
+#     这些测试用 pytest 写成，上面的 unittest 命令不会运行它们；pytest 与 python-dotenv 暂未写进 requirements.lock，需另装
+uv pip install pytest python-dotenv
+python -m pytest tests -q
+
+# 3c. API 配置：复制模板后填写自己的 Key（.env 已被 .gitignore 屏蔽），步骤见 docs/API_Key测试说明.md
+cp .env.example .env
+
 # 4. 导出专家与随机策略轨迹（示例：各 20 局，供记忆更新器与评测脚本测试）
 python scripts/smoke_env.py --policy handcoded --episodes 20 --output-dir logs/export
 python scripts/smoke_env.py --policy random --episodes 20 --seed 42 --output-dir logs/export
@@ -97,5 +117,5 @@ python scripts/smoke_env.py --policy random --episodes 20 --seed 42 --output-dir
 ## 四、提交检查清单（每次 `git push` 前自查）
 
 - [ ] 本次新增/修改/删除的文件与文件夹是否已同步更新到本 `README.md`？
-- [ ] 是否已运行对应模块的单元测试（`python -m unittest discover -s tests -v`）并通过？
+- [ ] 是否已运行对应模块的单元测试（`python -m unittest discover -s tests -v`；B 的模块用 `python -m pytest tests -q`）并通过？
 - [ ] `git status` 中是否确认不含 `.env`、真实 API Key、`.venv/` 或批量实验日志？

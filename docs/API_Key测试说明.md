@@ -8,10 +8,11 @@
 
 ## 0. 先看这里：Key 的使用规矩
 
-- Key 由 B 通过**私聊**单独发给你。**不要转发**，不要发到群里。
-- **不要把 Key 写进代码文件**，也不要提交到 Git 仓库。本说明全程用环境变量读取 Key。
+- 你的个人开发 Key **B 已经私聊发给你了**，没收到的话请私聊 B。每人一把，**不要转发**，不要发到群里。
+- **不要把 Key 写进代码文件**，也不要提交到 Git 仓库。本说明把 Key 存在 `.env` 文件里，代码从这个文件读取。
 - **不要把 Key 粘贴进 ChatGPT、Claude、Copilot 等任何 AI 工具**。截图时记得给 Key 打码。
 - 怀疑 Key 泄露时，马上告诉 B，B 会删除旧 Key 并重新发给你。
+- 每把 Key 的费用都能在控制台单独查到，请只把它用于本项目。
 
 ---
 
@@ -78,7 +79,7 @@ source ~/.bashrc
 ### 1.4 建测试文件夹和 Python 3.11 虚拟环境
 
 ```bash
-mkdir -p ~/api-test && cd ~/api-test && uv venv --python 3.11 && source .venv/bin/activate && uv pip install openai
+mkdir -p ~/api-test && cd ~/api-test && uv venv --python 3.11 && source .venv/bin/activate && uv pip install openai python-dotenv
 ```
 
 成功后，命令行开头会出现 `(api-test)`，表示已经进入虚拟环境。
@@ -92,7 +93,10 @@ mkdir -p ~/api-test && cd ~/api-test && uv venv --python 3.11 && source .venv/bi
 ```bash
 cat > test_api.py << 'EOF'
 import os
+from dotenv import load_dotenv
 from openai import OpenAI
+
+load_dotenv()  # 从当前文件夹的 .env 读取 Key
 
 client = OpenAI(
     api_key=os.environ["DASHSCOPE_API_KEY"],
@@ -124,23 +128,29 @@ cat test_api.py
 
 ---
 
-## 3. 设置 Key（环境变量）
+## 3. 把 Key 存进 `.env`
+
+确认当前在 `~/api-test` 文件夹里，然后运行下面这一行：
 
 ```bash
-read -s DASHSCOPE_API_KEY && export DASHSCOPE_API_KEY
+read -s -p "粘贴 Key 后按回车: " K && printf 'DASHSCOPE_API_KEY=%s\n' "$K" > .env && chmod 600 .env && unset K && echo && echo "已保存"
 ```
 
-运行后终端会停住等你输入。**粘贴 B 私聊发给你的 Key，按回车**。屏幕上不会显示任何字符，这是正常的。这样设置 Key 不会留在命令历史里。
+运行后终端会提示"粘贴 Key 后按回车"。**右键粘贴 B 私聊发给你的完整 Key**，按回车。屏幕上不会显示 Key，这是正常的。
 
-检查是否设置成功（只显示前 6 位）：
+- 这样 Key 只存在 `.env` 文件里，不会出现在屏幕上，也不会留在命令历史里。
+- `chmod 600` 让只有你自己能读这个文件。
+- 粘贴时要**粘贴完整的 Key**（以 `sk-ws-` 开头），不要自己先打 `sk-ws-` 再粘贴，否则会变成 `sk-ws-sk-ws-...`。
+
+检查是否保存正确（只显示前 6 位和长度）：
 
 ```bash
-echo ${DASHSCOPE_API_KEY:0:6}
+awk -F= '/^DASHSCOPE_API_KEY/{print substr($2,1,6), "长度", length($2)}' .env
 ```
 
-应该显示 `sk-ws-`。
+应该显示 `sk-ws- 长度 xx`，长度和 B 发给你的 Key 一样。如果明显偏长，多半是重复粘贴了，重新运行一遍上面那行命令即可（会覆盖旧内容）。
 
-> 这种方式只在**当前终端窗口**有效，关掉窗口就失效。正式开发时，项目会改用 `.env` 文件存放 Key（已写入 `.gitignore`，不会提交到仓库），到时另行说明。
+> 正式开发时，项目仓库里也用同样的 `.env` 文件，它已经写进 `.gitignore`，不会被提交。到时把这个文件复制过去就行。
 
 ---
 
@@ -178,9 +188,9 @@ python test_api.py
 
 | 报错 | 原因 | 怎么办 |
 |---|---|---|
-| `KeyError: 'DASHSCOPE_API_KEY'` | Key 没设好，或换了一个终端窗口 | 重新做第 3 步 |
-| `ModuleNotFoundError: No module named 'openai'` | 没进虚拟环境 | 运行 `cd ~/api-test && source .venv/bin/activate` |
-| `401` / `Invalid API-key` | Key 粘错了，或者多粘了空格、换行 | 重新做第 3 步；还不行就联系 B |
+| `KeyError: 'DASHSCOPE_API_KEY'` | 当前文件夹里没有 `.env`，或者 `.env` 里没有这一行 | 运行 `cd ~/api-test`，再做一遍第 3 步 |
+| `ModuleNotFoundError: No module named 'openai'` 或 `'dotenv'` | 没进虚拟环境，或少装了包 | 运行 `cd ~/api-test && source .venv/bin/activate && uv pip install openai python-dotenv` |
+| `401` / `Invalid API-key` | Key 粘错了，或者重复粘贴、多了空格 | 用第 3 步的检查命令看长度，再重新保存一遍；还不行就联系 B |
 | `404` / `model not found` | 模型名被改错 | 检查代码里的 `model=` 那一行 |
 | `429` / `Throttling` | 短时间内请求太多 | 等一分钟再试 |
 | "思考内容"打印出一大段文字 | 思考模式没关掉 | 检查 `extra_body` 那一行，**立即告诉 B** |
@@ -193,18 +203,10 @@ python test_api.py
 
 ## 6. 下次再测试
 
-重新打开终端后，依次运行：
+Key 已经存在 `.env` 里，不用再输入。重新打开终端后运行：
 
 ```bash
-cd ~/api-test && source .venv/bin/activate
-```
-
-```bash
-read -s DASHSCOPE_API_KEY && export DASHSCOPE_API_KEY
-```
-
-```bash
-python test_api.py
+cd ~/api-test && source .venv/bin/activate && python test_api.py
 ```
 
 ---
@@ -214,3 +216,5 @@ python test_api.py
 在群里回复一句"**API 测试通过**"就行，**不用发截图**（避免不小心把 Key 露出来）。
 
 `~/api-test` 文件夹只用来做这次测试，可以保留，以后随时用来检查 Key 还能不能用。正式代码会放在组里的 Git 仓库中。
+
+> **关于模型名**：现在到 11/28 冻结前，开发、调参和冒烟都用快照 `qwen3.5-flash-2026-02-23`。冻结后（正式运行期间），个人开发调试请改用自动更新版 `qwen3.5-flash`，不要占用快照的限流额度。
