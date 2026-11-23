@@ -1,0 +1,52 @@
+# configs/tasks：任务清单
+
+这里放实验用到的局列表。每个文件每行一个 `task_id`，格式与 `agent/env.py` 的 `parse_game_metadata` 一致（`任务文件夹/trial文件夹`，相对于 `$ALFWORLD_DATA/json_2.1.1/<split>/`）。
+
+> D 的三份正式任务清单（train 3553、valid_seen 140、valid_unseen 134，附任务类型和 sha256）、A 的数据包校验清单 `data_sha256.txt`、E 的闸门 60 局子集，之后也放在这里。
+
+## 已有文件
+
+| 文件 | 局数 | 数据集 | 用途 | 负责人 |
+|---|---|---|---|---|
+| `trial5_train.txt` | 5 | train | B07 端到端试跑（M1、M2）用过的局 | B |
+| `tuning20_train.txt` | 20 | train | B09 验收用过的局；**建议作为 B11 调参的固定 20 局** | B |
+
+### `trial5_train.txt`
+
+- 生成方式：`scripts/trial_m1m2.py` 的 `pick_games(n=5, seed=0)`，按任务类型轮流各抽 1 局。
+- 覆盖 5 种类型：放置、灯下查看、清洗、加热、冷却（没有"拿两个"）。
+- B 曾经根据这 5 局的失败试改过提示词（已撤回），所以**这 5 局不适合再用来评估提示词**。
+
+### `tuning20_train.txt`
+
+- 生成方式：`pick_games(n=20, seed=1)`，按任务类型轮流抽取，排除 `trial5_train.txt` 里的 5 局。
+- 覆盖 6 种类型：放置 4、灯下查看 4、清洗 3、加热 3、冷却 3、拿两个 3。
+- 已在上面跑过 M2（提示词 p1）：成功 15/20，JSON 解析 488/488。
+- 方案 5.7 节要求调参用"训练集中不在闸门子集里的同一组 20 局"，这 20 局可以直接当作这组局。
+
+复现：
+
+```bash
+python -c "
+import os
+from scripts.trial_m1m2 import pick_games
+from agent.env import parse_game_metadata
+d = os.environ['ALFWORLD_DATA']
+t5 = [parse_game_metadata(g, d)['task_id'] for g in pick_games(d, 5, 0)]
+t20 = [parse_game_metadata(g, d)['task_id'] for g in pick_games(d, 20, 1, frozenset(t5))]
+print(t5 == open('configs/tasks/trial5_train.txt').read().split(), t20 == open('configs/tasks/tuning20_train.txt').read().split())
+"
+```
+
+## 给 E：抽闸门子集时请排除
+
+方案要求调参局和闸门局分开（5.7 节）。E 从训练集抽闸门的 60 局分层子集时，请排除下面两个文件里的全部 25 局：
+
+- `trial5_train.txt`（5 局）
+- `tuning20_train.txt`（20 局）
+
+```python
+exclude = set(open("configs/tasks/trial5_train.txt").read().split()) | set(open("configs/tasks/tuning20_train.txt").read().split())
+```
+
+两个文件之间没有重叠。以后如果再有人在训练集上用局调过东西，请把局列表也放到这里，并在上表登记。
