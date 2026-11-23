@@ -2,6 +2,8 @@
 
 DASE7506 Advanced Machine Learning Methods 期末项目代码仓库：**结构化记忆何时有用？家庭任务 Agent 的记忆与验证器引导规划**。
 
+> 第一次使用本仓库，先看 [`docs/仓库使用指南.md`](docs/仓库使用指南.md)：每个文件在哪里、怎么用、怎么看效果、出问题怎么查。
+
 > [!IMPORTANT]
 > **全组协作硬性规定：每次提交必须同步更新本 `README.md`！**
 >
@@ -46,6 +48,7 @@ alfworld-memory-agent/
 │       ├── trial5_train.txt                   # [B] B07 端到端试跑用过的 5 局（训练集）
 │       └── tuning20_train.txt                 # [B] B09 验收用过的 20 局（训练集），建议作调参固定评估集；闸门子集须排除
 ├── docs/                                      # 使用说明
+│   ├── 仓库使用指南.md                        # [B] 全员总览：文件位置、用法、看效果、排查问题（引用下面各份说明）
 │   ├── API_Key测试说明.md                     # [B] 组员测试个人 API Key 是否可用的步骤
 │   ├── B04_提示词使用说明.md                  # [B] prompts.py 用法与单局循环示例
 │   └── B09_生成器使用说明.md                  # [B] generator.py 用法，以及 A/C/D/E 各自需要做的事
