@@ -36,6 +36,7 @@ alfworld-memory-agent/
 ├── agent/                                     # Agent 核心模块
 │   ├── __init__.py                            # 导出环境接口公共符号
 │   ├── env.py                                 # [A] 单槽位复用环境接口（textworld.start + load/reset、命令规范化、屏蔽 help）
+│   ├── loop.py                                # [A] 单局 Agent 运行循环与 M1/M2 批量试跑 CLI（含格式修复兜底、原子 JSONL 落盘与费用/token 汇总）
 │   ├── llm_client.py                          # [B] 百炼 API 客户端（快照锁定、关闭思考、确定性 seed、磁盘缓存、令牌桶限速、错误分类）
 │   ├── prompts.py                             # [B] 系统提示与 M1/M2 提示词拼接（提示词版本 p1；①–⑤ 拼接之后迁入 context.py）
 │   └── generator.py                           # [B] 候选生成、格式修复重试、重新生成、M4-SC 采样、M3 摘要器
@@ -60,6 +61,7 @@ alfworld-memory-agent/
 │   └── trial_m1m2.py                          # [B] M1/M2 端到端试跑脚本（B07、B09 用；真实调用 API，不进入实验结果）
 └── tests/                                     # 单元测试与集成测试
     ├── test_env.py                            # [A] agent/env.py 单元测试与 ALFWorld 实机集成测试（7 项，unittest）
+    ├── test_loop.py                           # [A] agent/loop.py 离线单测与 ALFWorld 假 LLM 集成测试（10 项，pytest，不联网不花钱）
     ├── test_llm_client.py                     # [B] llm_client 离线测试（37 项，pytest，假 API 不联网）
     ├── test_prompts.py                        # [B] prompts 离线测试（35 项，pytest）
     └── test_generator.py                      # [B] generator 离线测试（29 项，pytest，假 API 不联网）
@@ -70,7 +72,6 @@ alfworld-memory-agent/
 | 路径                          | 负责人    | 说明                                                               | 状态   |
 |:----------------------------- |:--------- |:------------------------------------------------------------------ |:------ |
 | `CHANGELOG.md`                | A         | 实验冻结后变更记录                                                 | 待提交 |
-| `agent/loop.py`               | A         | 单局 Agent 运行循环                                                | 待提交 |
 | `agent/context.py`            | B         | 上下文①–⑤拼接与 token 预算截断                                     | 待提交 |
 | `agent/plan.py`               | C         | 六类任务识别与 Plan 模板生成                                       | 待提交 |
 | `agent/memory.py`             | C         | 结构化记忆维护（规则更新 M5 / LLM 更新 M4 / NL 渲染）              | 待提交 |
@@ -99,7 +100,7 @@ echo "$ALFWORLD_DATA"
 # 3. 运行 agent/env.py 单元测试与实机集成测试
 python -m unittest discover -s tests -v
 
-# 3b. 运行 pytest 测试（B 的 llm_client / prompts / generator 101 项，连同 A 的 test_env 共 108 项；不联网不花钱）
+# 3b. 运行 pytest 测试（A 的 test_env / test_loop 17 项 + B 的 llm_client / prompts / generator 101 项，共 118 项；不联网不花钱）
 #     这些测试用 pytest 写成，上面的 unittest 命令不会运行它们；pytest 与 python-dotenv 暂未写进 requirements.lock，需另装
 uv pip install pytest python-dotenv
 python -m pytest tests -q
@@ -110,6 +111,9 @@ cp .env.example .env
 # 4. 导出专家与随机策略轨迹（示例：各 20 局，供记忆更新器与评测脚本测试）
 python scripts/smoke_env.py --policy handcoded --episodes 20 --output-dir logs/export
 python scripts/smoke_env.py --policy random --episodes 20 --seed 42 --output-dir logs/export
+
+# 5. 使用 agent/loop.py 运行 M1、M2 端到端试跑（真实调用 API，输出到 logs/loop_m1m2）
+python -m agent.loop --groups M1 M2 --tasks configs/tasks/trial5_train.txt --output-dir logs/loop_m1m2
 ```
 
 ---
@@ -117,5 +121,5 @@ python scripts/smoke_env.py --policy random --episodes 20 --seed 42 --output-dir
 ## 四、提交检查清单（每次 `git push` 前自查）
 
 - [ ] 本次新增/修改/删除的文件与文件夹是否已同步更新到本 `README.md`？
-- [ ] 是否已运行对应模块的单元测试（`python -m unittest discover -s tests -v`；B 的模块用 `python -m pytest tests -q`）并通过？
+- [ ] 是否已运行全部单元测试与集成测试（`python -m pytest tests -q` 覆盖 `test_env.py`、`test_loop.py` 及 B 的模块；也可另跑 `python -m unittest discover -s tests -v`）并通过？
 - [ ] `git status` 中是否确认不含 `.env`、真实 API Key、`.venv/` 或批量实验日志？
