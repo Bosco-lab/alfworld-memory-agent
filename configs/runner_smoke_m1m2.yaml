@@ -1,0 +1,39 @@
+# Smoke test manifest for runner/run.py (M1 & M2 on 5 training tasks).
+# Usage:
+#   ALFWORLD_DATA="$HOME/alfworld_data" python -m runner.run --config configs/runner_smoke_m1m2.yaml
+# Interrupt with Ctrl+C and re-run the exact same command to verify resume + LLM cache hit.
+
+output_dir: logs/runner_smoke_m1m2
+batch_size: 2
+workers: 2
+retry_infra: true
+
+guardrails:
+  total_budget_yuan: 5.0
+  phase_budget_yuan:
+    must: 5.0
+  format_error_window: 200
+  format_error_rate_limit: 0.02
+  input_token_p999: {}
+  input_token_multiplier: 1.5
+
+jobs:
+  - config_id: M1
+    group: M1
+    task_file: configs/tasks/trial5_train.txt
+    phase: must
+    split: train
+    repeats: 1
+    k: 1
+    thought: false
+    max_steps: 50
+
+  - config_id: M2
+    group: M2
+    task_file: configs/tasks/trial5_train.txt
+    phase: must
+    split: train
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 50

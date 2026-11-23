@@ -15,7 +15,7 @@ DASE7506 Advanced Machine Learning Methods 期末项目代码仓库：**结构�
 
 | 编号  | 成员   | 负责方向         | 核心目录 / 文件                                                                          |
 |:----- |:------ |:---------------- |:---------------------------------------------------------------------------------------- |
-| **A** | 赵景春 | 环境与实验运行   | `agent/env.py`、`agent/loop.py`、`runner/run.py`、`scripts/smoke_env.py`、`CHANGELOG.md` |
+| **A** | 赵景春 | 环境与实验运行   | `agent/env.py`、`agent/loop.py`、`runner/run.py`、`scripts/smoke_env.py`、`scripts/mem_test_300.py`、`CHANGELOG.md` |
 | **B** | 孟伟韬 | API 接口与提示词 | `agent/llm_client.py`、`agent/context.py`、`agent/generator.py`、`.env.example`          |
 | **C** | 何家绍 | 记忆管理         | `agent/plan.py`、`agent/memory.py`、记忆准确率分析脚本                                   |
 | **D** | 吴浩楠 | 验证器与推理扩展 | `agent/verifier.py`、`agent/replay.py`、`configs/tasks/` 任务清单                        |
@@ -41,6 +41,7 @@ alfworld-memory-agent/
 │   ├── prompts.py                             # [B] 系统提示与 M1/M2 提示词拼接（提示词版本 p1；①–⑤ 拼接之后迁入 context.py）
 │   └── generator.py                           # [B] 候选生成、格式修复重试、重新生成、M4-SC 采样、M3 摘要器
 ├── configs/                                   # 实验配置与任务校验清单
+│   ├── runner_smoke_m1m2.yaml                 # [A] runner/run.py 冒烟配置（M1、M2 各跑 trial5_train 5 局，2 并发、batch_size=2）
 │   └── tasks/
 │       ├── README.md                          # [B] 本目录各局列表的来源、用途、复现方法与闸门子集排除说明
 │       ├── data_sha256.txt                    # [A] ALFWorld json_2.1.1 逐文件 sha256 校验清单（确保全组数据一致）
@@ -56,12 +57,17 @@ alfworld-memory-agent/
 │       ├── sample_trajectory.jsonl            # [A/E] 接口对齐用 JSONL 日志样例（schema: ae-sample-v2-draft）
 │       ├── handcoded_sample.jsonl             # [A] 手写专家策略跑通 1 局的完整 JSONL 样例（11 步通关）
 │       └── random_sample.jsonl                # [A] 随机策略（seed=42）跑通 1 局的完整 JSONL 样例（50 步）
+├── runner/                                    # [A] 实验批调度与运行器
+│   ├── __init__.py                            # 延迟导出 runner 公共接口（避免 python -m runner.run 触发模块预加载警告）
+│   └── run.py                                 # [A] 多槽位并发运行器（must/should 每批 20 局交错调度、summary.jsonl 断点续跑、四类 API 错误与四条熔断规则）
 ├── scripts/                                   # 工具与冒烟测试脚本
+│   ├── mem_test_300.py                        # [A] 单进程复用 1 个 AlfworldSlotEnv 连续跑 300 局随机策略，验证 RSS 增长 ≤ 200 MB（0 API 费用）
 │   ├── smoke_env.py                           # [A] 单槽位运行 handcoded / random 策略并原子写出 JSONL 的脚本（可供 C 批量导出 20 局轨迹）
 │   └── trial_m1m2.py                          # [B] M1/M2 端到端试跑脚本（B07、B09 用；真实调用 API，不进入实验结果）
 └── tests/                                     # 单元测试与集成测试
     ├── test_env.py                            # [A] agent/env.py 单元测试与 ALFWorld 实机集成测试（7 项，unittest）
     ├── test_loop.py                           # [A] agent/loop.py 离线单测与 ALFWorld 假 LLM 集成测试（10 项，pytest，不联网不花钱）
+    ├── test_runner.py                         # [A] runner/run.py 并发、断点续跑、四类错误/四条熔断、YAML 加载与双槽实机测试（15 项，pytest，不联网不花钱）
     ├── test_llm_client.py                     # [B] llm_client 离线测试（37 项，pytest，假 API 不联网）
     ├── test_prompts.py                        # [B] prompts 离线测试（35 项，pytest）
     └── test_generator.py                      # [B] generator 离线测试（29 项，pytest，假 API 不联网）
@@ -77,8 +83,7 @@ alfworld-memory-agent/
 | `agent/memory.py`             | C         | 结构化记忆维护（规则更新 M5 / LLM 更新 M4 / NL 渲染）              | 待提交 |
 | `agent/verifier.py`           | D         | 可执行过滤、R1–R5 软约束打分、兜底规则、M4-SC 与 SC+V              | 待提交 |
 | `agent/replay.py`             | D         | 基于日志命令序列离线重放并提取 TextWorld `facts`                   | 待提交 |
-| `configs/`（YAML 与任务清单） | D / B / E | 实验组配置、预算档位、3,553 / 140 / 134 局任务清单与 60 局闸门子集 | 待提交（`configs/tasks/` 下已有校验清单和 B 的局列表，见 2.1） |
-| `runner/run.py`               | A         | 多槽位并发、交错调度、断点续跑、熔断与费用上限控制                 | 待提交 |
+| `configs/`（YAML 与任务清单） | D / B / E | 实验组配置、预算档位、3,553 / 140 / 134 局任务清单与 60 局闸门子集 | 待提交（`configs/` 已有冒烟 YAML，`tasks/` 下已有校验清单和 B 的局列表，见 2.1） |
 | `eval/`                       | E         | 指标计算、统计检验、作图与 `make_tables`                           | 待提交 |
 | `analysis/`                   | C / D / E | 记忆准确率、验证器指标、反事实分析、失败自动标注                   | 待提交 |
 | `report/`                     | E         | 课程论文源文件与 `figs/`                                           | 待提交 |
@@ -100,9 +105,9 @@ echo "$ALFWORLD_DATA"
 # 3. 运行 agent/env.py 单元测试与实机集成测试
 python -m unittest discover -s tests -v
 
-# 3b. 运行 pytest 测试（A 的 test_env / test_loop 17 项 + B 的 llm_client / prompts / generator 101 项，共 118 项；不联网不花钱）
-#     这些测试用 pytest 写成，上面的 unittest 命令不会运行它们；pytest 与 python-dotenv 暂未写进 requirements.lock，需另装
-uv pip install pytest python-dotenv
+# 3b. 运行 pytest 测试（A 的 test_env / test_loop / test_runner 32 项 + B 的 llm_client / prompts / generator 101 项，共 133 项；不联网不花钱）
+#     这些测试用 pytest 写成，上面的 unittest 命令不会运行它们；pytest、python-dotenv、pyyaml、psutil 暂未写进 requirements.lock，需另装
+uv pip install pytest python-dotenv pyyaml psutil
 python -m pytest tests -q
 
 # 3c. API 配置：复制模板后填写自己的 Key（.env 已被 .gitignore 屏蔽），步骤见 docs/API_Key测试说明.md
@@ -114,6 +119,13 @@ python scripts/smoke_env.py --policy random --episodes 20 --seed 42 --output-dir
 
 # 5. 使用 agent/loop.py 运行 M1、M2 端到端试跑（真实调用 API，输出到 logs/loop_m1m2）
 python -m agent.loop --groups M1 M2 --tasks configs/tasks/trial5_train.txt --output-dir logs/loop_m1m2
+
+# 6. 使用 runner/run.py 跑 M1/M2 冒烟与断点续跑验证（真实调用 API，输出到 logs/runner_smoke_m1m2）
+#    中途按 Ctrl+C 终止后重跑同一命令，可验证自动清理 .tmp 与未确认日志并从断点续跑
+python -m runner.run --config configs/runner_smoke_m1m2.yaml
+
+# 7. 单进程 300 局内存泄漏测试（随机策略，0 API 费用，验证 RSS 增长 ≤ 200 MB）
+python scripts/mem_test_300.py
 ```
 
 ---
@@ -121,5 +133,5 @@ python -m agent.loop --groups M1 M2 --tasks configs/tasks/trial5_train.txt --out
 ## 四、提交检查清单（每次 `git push` 前自查）
 
 - [ ] 本次新增/修改/删除的文件与文件夹是否已同步更新到本 `README.md`？
-- [ ] 是否已运行全部单元测试与集成测试（`python -m pytest tests -q` 覆盖 `test_env.py`、`test_loop.py` 及 B 的模块；也可另跑 `python -m unittest discover -s tests -v`）并通过？
+- [ ] 是否已运行全部单元测试与集成测试（`python -m pytest tests -q` 覆盖 `test_env.py`、`test_loop.py`、`test_runner.py` 及 B 的模块；也可另跑 `python -m unittest discover -s tests -v`）并通过？
 - [ ] `git status` 中是否确认不含 `.env`、真实 API Key、`.venv/` 或批量实验日志？
