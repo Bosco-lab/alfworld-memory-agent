@@ -38,7 +38,8 @@ alfworld-memory-agent/
 │   ├── env.py                                 # [A] 单槽位复用环境接口（textworld.start + load/reset、命令规范化、屏蔽 help）
 │   ├── loop.py                                # [A] 单局 Agent 运行循环与 M1/M2 批量试跑 CLI（含格式修复兜底、原子 JSONL 落盘与费用/token 汇总）
 │   ├── llm_client.py                          # [B] 百炼 API 客户端（快照锁定、关闭思考、确定性 seed、磁盘缓存、令牌桶限速、错误分类）
-│   ├── prompts.py                             # [B] 系统提示与 M1/M2 提示词拼接（提示词版本 p1；①–⑤ 拼接之后迁入 context.py）
+│   ├── prompts.py                             # [B] 系统提示文本（版本 p1）与 M1/M2 提示词拼接；assemble_user_message 供 context.py 复用
+│   ├── context.py                             # [B] 上下文构造器：各组第③部分、锁定版本的 Qwen3.5 本地分词器计数、按 token 预算截断、闸门档位计算
 │   └── generator.py                           # [B] 候选生成、格式修复重试、重新生成、M4-SC 采样、M3 摘要器
 ├── configs/                                   # 实验配置与任务校验清单
 │   ├── runner_smoke_m1m2.yaml                 # [A] runner/run.py 冒烟配置（M1、M2 各跑 trial5_train 5 局，2 并发、batch_size=2）
@@ -50,6 +51,7 @@ alfworld-memory-agent/
 ├── docs/                                      # 使用说明
 │   ├── API_Key测试说明.md                     # [B] 组员测试个人 API Key 是否可用的步骤
 │   ├── B04_提示词使用说明.md                  # [B] prompts.py 用法与单局循环示例
+│   ├── B05_上下文构造器使用说明.md            # [B] context.py 用法、分词器下载与校验、给 C 的 render_memory 接口约定
 │   └── B09_生成器使用说明.md                  # [B] generator.py 用法，以及 A/C/D/E 各自需要做的事
 ├── logs/                                      # 实验日志目录（默认被 .gitignore 忽略，仅以下少量接口样例强制入库）
 │   └── samples/
@@ -70,6 +72,7 @@ alfworld-memory-agent/
     ├── test_runner.py                         # [A] runner/run.py 并发、断点续跑、四类错误/四条熔断、YAML 加载与双槽实机测试（15 项，pytest，不联网不花钱）
     ├── test_llm_client.py                     # [B] llm_client 离线测试（37 项，pytest，假 API 不联网）
     ├── test_prompts.py                        # [B] prompts 离线测试（35 项，pytest）
+    ├── test_context.py                        # [B] context 离线测试（98 项，pytest；其中 4 项用真实分词器，本机未缓存时跳过）
     └── test_generator.py                      # [B] generator 离线测试（29 项，pytest，假 API 不联网）
 ```
 
@@ -78,7 +81,6 @@ alfworld-memory-agent/
 | 路径                          | 负责人    | 说明                                                               | 状态   |
 |:----------------------------- |:--------- |:------------------------------------------------------------------ |:------ |
 | `CHANGELOG.md`                | A         | 实验冻结后变更记录                                                 | 待提交 |
-| `agent/context.py`            | B         | 上下文①–⑤拼接与 token 预算截断                                     | 待提交 |
 | `agent/plan.py`               | C         | 六类任务识别与 Plan 模板生成                                       | 待提交 |
 | `agent/memory.py`             | C         | 结构化记忆维护（规则更新 M5 / LLM 更新 M4 / NL 渲染）              | 待提交 |
 | `agent/verifier.py`           | D         | 可执行过滤、R1–R5 软约束打分、兜底规则、M4-SC 与 SC+V              | 待提交 |
@@ -105,7 +107,8 @@ echo "$ALFWORLD_DATA"
 # 3. 运行 agent/env.py 单元测试与实机集成测试
 python -m unittest discover -s tests -v
 
-# 3b. 运行 pytest 测试（A 的 test_env / test_loop / test_runner 32 项 + B 的 llm_client / prompts / generator 101 项，共 133 项；不联网不花钱）
+# 3b. 运行 pytest 测试（A 的 test_env / test_loop / test_runner 32 项 + B 的 llm_client / prompts / context / generator 199 项，共 231 项；不联网不花钱）
+#     context 的 4 项真实分词器测试需先运行一次 python -m agent.context 下载分词器，否则显示 skipped
 #     这些测试用 pytest 写成，上面的 unittest 命令不会运行它们；pytest、python-dotenv、pyyaml、psutil 暂未写进 requirements.lock，需另装
 uv pip install pytest python-dotenv pyyaml psutil
 python -m pytest tests -q
