@@ -1,0 +1,69 @@
+{
+  "source": "synthetic_fixture",
+  "task": {
+    "task_type": "pick_two_obj_and_place",
+    "object_type": "toiletpaper",
+    "receptacle_type": "cabinet",
+    "lamp_type": null
+  },
+  "memory": {
+    "schema_version": "memory-v1",
+    "at": "cabinet 1",
+    "holding": null,
+    "objects": {
+      "toiletpaper 1": {
+        "location": "cabinet 1",
+        "states": [],
+        "last_seen": 8,
+        "source": "feedback"
+      }
+    },
+    "searched": [
+      {
+        "location": "cabinet 1",
+        "step": 7,
+        "observed_inside": true,
+        "opened": true,
+        "found": [
+          "toiletpaper 1"
+        ],
+        "last_placed_step": 8
+      }
+    ],
+    "subgoals": [
+      {
+        "id": "find1",
+        "kind": "find",
+        "name": "find the first toiletpaper",
+        "status": "done",
+        "object": "toiletpaper 1",
+        "instance": null
+      },
+      {
+        "id": "place1",
+        "kind": "place",
+        "name": "put the first toiletpaper in a cabinet",
+        "status": "done",
+        "object": "toiletpaper 1",
+        "instance": "cabinet 1"
+      },
+      {
+        "id": "find2",
+        "kind": "find",
+        "name": "find the second toiletpaper",
+        "status": "todo",
+        "object": null,
+        "instance": null
+      },
+      {
+        "id": "place2",
+        "kind": "place",
+        "name": "put the second toiletpaper in the same cabinet",
+        "status": "todo",
+        "object": null,
+        "instance": "cabinet 1"
+      }
+    ],
+    "failures": []
+  }
+}

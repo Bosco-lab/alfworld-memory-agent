@@ -1,0 +1,65 @@
+{
+  "schema_version": "task-manifests-v1",
+  "task_id_format": "task_folder/trial_folder (agent.env.parse_game_metadata)",
+  "gamefile_format": "path relative to ALFWORLD_DATA, including game.tw-pddl",
+  "sha256_target": "game.tw-pddl raw bytes",
+  "checksum_scope": "game.tw-pddl and traj_data.json for every selected task",
+  "baseline_checksums_sha256": "3dc664b4161e7b841e6aea7caa1853807f45aed39444e0e3951810011fb0338c",
+  "metadata_parser_source_sha256": "0c0e8556d43b708833c61d8a56a30ad9768f20df961e145dd9f1df260fee67de",
+  "package_versions": {
+    "alfworld": "0.4.2",
+    "textworld": "1.7.0"
+  },
+  "total_tasks": 3827,
+  "verified_files": 7654,
+  "splits": {
+    "train": {
+      "count": 3553,
+      "task_types": {
+        "look_at_obj_in_light": 308,
+        "pick_and_place_simple": 790,
+        "pick_clean_then_place_in_recep": 650,
+        "pick_cool_then_place_in_recep": 533,
+        "pick_heat_then_place_in_recep": 459,
+        "pick_two_obj_and_place": 813
+      },
+      "excluded_trajectory_directories": {
+        "missing_gamefile": 1086,
+        "movable_or_sliced": 1735
+      },
+      "manifest_sha256": "088ea5e8927f21434d797e7923de1fb178d5b4ce29d1c5075cc8123180bec146"
+    },
+    "valid_seen": {
+      "count": 140,
+      "task_types": {
+        "look_at_obj_in_light": 13,
+        "pick_and_place_simple": 35,
+        "pick_clean_then_place_in_recep": 27,
+        "pick_cool_then_place_in_recep": 25,
+        "pick_heat_then_place_in_recep": 16,
+        "pick_two_obj_and_place": 24
+      },
+      "excluded_trajectory_directories": {
+        "missing_gamefile": 47,
+        "movable_or_sliced": 64
+      },
+      "manifest_sha256": "f58904bbc7106b6a0c227c8a859c74c4ad22e28be4766d98c4dcefdc875bc21d"
+    },
+    "valid_unseen": {
+      "count": 134,
+      "task_types": {
+        "look_at_obj_in_light": 18,
+        "pick_and_place_simple": 24,
+        "pick_clean_then_place_in_recep": 31,
+        "pick_cool_then_place_in_recep": 21,
+        "pick_heat_then_place_in_recep": 23,
+        "pick_two_obj_and_place": 17
+      },
+      "excluded_trajectory_directories": {
+        "missing_gamefile": 58,
+        "movable_or_sliced": 63
+      },
+      "manifest_sha256": "f6e4e2b466a8a1e476590373d3c03ee161d19a0abec3f8948f8cad5449195dac"
+    }
+  }
+}

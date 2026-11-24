@@ -1,0 +1,647 @@
+memory-p3: complete real-API action trajectories
+Fixed A training tasks; one episode per method per task; cap 75.
+No formal performance inference from these six episodes.
+
+===== M4-V_task1: won=True, steps=4 =====
+TASK ID: pick_and_place_simple-Laptop-None-Bed-302/trial_T20190908_112436_878411
+STEP 1: go to desk 1
+You arrive at desk 1. On the desk 1, you see a alarmclock 1, a bowl 1, a cellphone 2, a laptop 1, a pen 2, a pen 1, and a pencil 2.
+
+STEP 2: take laptop 1 from desk 1
+You pick up the laptop 1 from the desk 1.
+
+STEP 3: go to bed 1
+You arrive at bed 1. On the bed 1, you see a book 1, a pillow 1, and a teddybear 1.
+
+STEP 4: move laptop 1 to bed 1
+You move the laptop 1 to the bed 1.
+
+===== M4-SC_task1: won=True, steps=4 =====
+TASK ID: pick_and_place_simple-Laptop-None-Bed-302/trial_T20190908_112436_878411
+STEP 1: go to desk 1
+You arrive at desk 1. On the desk 1, you see a alarmclock 1, a bowl 1, a cellphone 2, a laptop 1, a pen 2, a pen 1, and a pencil 2.
+SC VOTES: {"go to desk 1": 3}
+
+STEP 2: take laptop 1 from desk 1
+You pick up the laptop 1 from the desk 1.
+SC VOTES: {"take laptop 1 from desk 1": 3}
+
+STEP 3: go to bed 1
+You arrive at bed 1. On the bed 1, you see a book 1, a pillow 1, and a teddybear 1.
+SC VOTES: {"go to bed 1": 3}
+
+STEP 4: move laptop 1 to bed 1
+You move the laptop 1 to the bed 1.
+SC VOTES: {"move laptop 1 to bed 1": 3}
+
+===== M4-V_task2: won=True, steps=8 =====
+TASK ID: pick_clean_then_place_in_recep-Bowl-None-Microwave-23/trial_T20190908_101019_780853
+STEP 1: go to cabinet 1
+You arrive at cabinet 1. The cabinet 1 is closed.
+
+STEP 2: open cabinet 1
+You open the cabinet 1. The cabinet 1 is open. In it, you see a bowl 1.
+
+STEP 3: take bowl 1 from cabinet 1
+You pick up the bowl 1 from the cabinet 1.
+
+STEP 4: go to sinkbasin 1
+You arrive at sinkbasin 1. On the sinkbasin 1, you see nothing.
+
+STEP 5: clean bowl 1 with sinkbasin 1
+You clean the bowl 1 using the sinkbasin 1.
+
+STEP 6: go to microwave 1
+You arrive at microwave 1. The microwave 1 is closed.
+
+STEP 7: open microwave 1
+You open the microwave 1. The microwave 1 is open. In it, you see nothing.
+
+STEP 8: move bowl 1 to microwave 1
+You move the bowl 1 to the microwave 1.
+
+===== M4-SC_task2: won=True, steps=8 =====
+TASK ID: pick_clean_then_place_in_recep-Bowl-None-Microwave-23/trial_T20190908_101019_780853
+STEP 1: go to cabinet 1
+You arrive at cabinet 1. The cabinet 1 is closed.
+SC VOTES: {"go to cabinet 1": 3}
+
+STEP 2: open cabinet 1
+You open the cabinet 1. The cabinet 1 is open. In it, you see a bowl 1.
+SC VOTES: {"open cabinet 1": 3}
+
+STEP 3: take bowl 1 from cabinet 1
+You pick up the bowl 1 from the cabinet 1.
+SC VOTES: {"take bowl 1 from cabinet 1": 3}
+
+STEP 4: go to sinkbasin 1
+You arrive at sinkbasin 1. On the sinkbasin 1, you see nothing.
+SC VOTES: {"go to sinkbasin 1": 3}
+
+STEP 5: clean bowl 1 with sinkbasin 1
+You clean the bowl 1 using the sinkbasin 1.
+SC VOTES: {"clean bowl 1 with sinkbasin 1": 3}
+
+STEP 6: go to microwave 1
+You arrive at microwave 1. The microwave 1 is closed.
+SC VOTES: {"go to microwave 1": 3}
+
+STEP 7: open microwave 1
+You open the microwave 1. The microwave 1 is open. In it, you see nothing.
+SC VOTES: {"open microwave 1": 3}
+
+STEP 8: move bowl 1 to microwave 1
+You move the bowl 1 to the microwave 1.
+SC VOTES: {"move bowl 1 to microwave 1": 3}
+
+===== M4-V_task3: won=False, steps=75 =====
+TASK ID: pick_heat_then_place_in_recep-Cup-None-SideTable-28/trial_T20190907_165415_245751
+STEP 1: go to cabinet 1
+You arrive at cabinet 1. The cabinet 1 is closed.
+
+STEP 2: open cabinet 1
+You open the cabinet 1. The cabinet 1 is open. In it, you see a mug 1.
+
+STEP 3: close cabinet 1
+You close the cabinet 1.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 4: open cabinet 1
+You open the cabinet 1. The cabinet 1 is open. In it, you see a mug 1.
+
+STEP 5: go to microwave 1
+You arrive at microwave 1. The microwave 1 is closed.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 6: open microwave 1
+You open the microwave 1. The microwave 1 is open. In it, you see nothing.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 7: inventory
+You are not carrying anything.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 8: go to cabinet 1
+You arrive at cabinet 1. The cabinet 1 is open. In it, you see a mug 1.
+
+STEP 9: close cabinet 1
+You close the cabinet 1.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 10: look
+You are facing the cabinet 1. Next to it, you see nothing.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 11: go to microwave 1
+You arrive at microwave 1. The microwave 1 is open. In it, you see nothing.
+
+STEP 12: inventory
+You are not carrying anything.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 13: examine microwave 1
+The microwave 1 is open. In it, you see nothing.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 14: go to cabinet 1
+You arrive at cabinet 1. The cabinet 1 is closed.
+
+STEP 15: open cabinet 1
+You open the cabinet 1. The cabinet 1 is open. In it, you see a mug 1.
+
+STEP 16: close cabinet 1
+You close the cabinet 1.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 17: inventory
+You are not carrying anything.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 18: look
+You are facing the cabinet 1. Next to it, you see nothing.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 19: go to microwave 1
+You arrive at microwave 1. The microwave 1 is open. In it, you see nothing.
+
+STEP 20: inventory
+You are not carrying anything.
+
+STEP 21: go to cabinet 1
+You arrive at cabinet 1. The cabinet 1 is closed.
+
+STEP 22: open cabinet 1
+You open the cabinet 1. The cabinet 1 is open. In it, you see a mug 1.
+
+STEP 23: close cabinet 1
+You close the cabinet 1.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 24: inventory
+You are not carrying anything.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 25: open cabinet 1
+You open the cabinet 1. The cabinet 1 is open. In it, you see a mug 1.
+
+STEP 26: take mug 1 from cabinet 1
+You pick up the mug 1 from the cabinet 1.
+
+STEP 27: examine mug 1
+This is a normal mug 1. In it, you see nothing.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 28: go to microwave 1
+You arrive at microwave 1. The microwave 1 is open. In it, you see nothing.
+
+STEP 29: move mug 1 to microwave 1
+You move the mug 1 to the microwave 1.
+
+STEP 30: close microwave 1
+You close the microwave 1.
+
+STEP 31: inventory
+You are not carrying anything.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 32: open microwave 1
+You open the microwave 1. The microwave 1 is open. In it, you see a mug 1.
+
+STEP 33: close microwave 1
+You close the microwave 1.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 34: go to sidetable 1
+You arrive at sidetable 1. On the sidetable 1, you see nothing.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 35: inventory
+You are not carrying anything.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 36: go to microwave 1
+You arrive at microwave 1. The microwave 1 is closed.
+REJECTED MEMORY OPERATIONS: [{"index": 1, "operation": {"op": "append", "path": "/searched", "value": {"location": "microwave 1", "step": 36, "observed_inside": false, "opened": false, "found": [], "last_placed_step": 29}}, "reason": "searched[3]: duplicate location"}]
+
+STEP 37: open microwave 1
+You open the microwave 1. The microwave 1 is open. In it, you see a mug 1.
+
+STEP 38: close microwave 1
+You close the microwave 1.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 39: examine microwave 1
+The microwave 1 is closed.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 40: open microwave 1
+You open the microwave 1. The microwave 1 is open. In it, you see a mug 1.
+
+STEP 41: take mug 1 from microwave 1
+You pick up the mug 1 from the microwave 1.
+
+STEP 42: heat mug 1 with microwave 1
+You heat the mug 1 using the microwave 1.
+
+STEP 43: inventory
+You are carrying: a mug 1.
+NOTE: Verifier changed the initial first candidate.
+
+STEP 44: go to sidetable 1
+You arrive at sidetable 1. On the sidetable 1, you see nothing.
+
+STEP 45: move mug 1 to sidetable 1
+You move the mug 1 to the sidetable 1.
+
+STEP 46: inventory
+You are not carrying anything.
+
+STEP 47: inventory
+You are not carrying anything.
+
+STEP 48: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+
+STEP 49: inventory
+You are not carrying anything.
+
+STEP 50: look
+You are facing the sidetable 1. Next to it, you see nothing.
+
+STEP 51: inventory
+You are not carrying anything.
+
+STEP 52: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+
+STEP 53: inventory
+You are not carrying anything.
+
+STEP 54: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+
+STEP 55: inventory
+You are not carrying anything.
+
+STEP 56: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+
+STEP 57: inventory
+You are not carrying anything.
+
+STEP 58: look
+You are facing the sidetable 1. Next to it, you see nothing.
+
+STEP 59: inventory
+You are not carrying anything.
+
+STEP 60: look
+You are facing the sidetable 1. Next to it, you see nothing.
+
+STEP 61: inventory
+You are not carrying anything.
+
+STEP 62: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+
+STEP 63: inventory
+You are not carrying anything.
+
+STEP 64: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+
+STEP 65: inventory
+You are not carrying anything.
+
+STEP 66: inventory
+You are not carrying anything.
+
+STEP 67: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+
+STEP 68: inventory
+You are not carrying anything.
+
+STEP 69: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+
+STEP 70: inventory
+You are not carrying anything.
+
+STEP 71: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+
+STEP 72: inventory
+You are not carrying anything.
+
+STEP 73: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+
+STEP 74: inventory
+You are not carrying anything.
+
+STEP 75: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+
+===== M4-SC_task3: won=False, steps=75 =====
+TASK ID: pick_heat_then_place_in_recep-Cup-None-SideTable-28/trial_T20190907_165415_245751
+STEP 1: go to cabinet 1
+You arrive at cabinet 1. The cabinet 1 is closed.
+SC VOTES: {"go to cabinet 1": 3}
+
+STEP 2: open cabinet 1
+You open the cabinet 1. The cabinet 1 is open. In it, you see a mug 1.
+SC VOTES: {"open cabinet 1": 3}
+
+STEP 3: take mug 1 from cabinet 1
+You pick up the mug 1 from the cabinet 1.
+SC VOTES: {"take mug 1 from cabinet 1": 3}
+
+STEP 4: go to microwave 1
+You arrive at microwave 1. The microwave 1 is closed.
+SC VOTES: {"go to microwave 1": 3}
+
+STEP 5: open microwave 1
+You open the microwave 1. The microwave 1 is open. In it, you see nothing.
+SC VOTES: {"open microwave 1": 3}
+
+STEP 6: move mug 1 to microwave 1
+You move the mug 1 to the microwave 1.
+SC VOTES: {"move mug 1 to microwave 1": 3}
+
+STEP 7: close microwave 1
+You close the microwave 1.
+SC VOTES: {"close microwave 1": 3}
+
+STEP 8: take mug 1 from microwave 1
+Nothing happens.
+NOTE: Invalid action.
+SC VOTES: {"take mug 1 from microwave 1": 2, "go to sidetable 1": 1}
+
+STEP 9: open microwave 1
+You open the microwave 1. The microwave 1 is open. In it, you see a mug 1.
+SC VOTES: {"open microwave 1": 3}
+
+STEP 10: take mug 1 from microwave 1
+You pick up the mug 1 from the microwave 1.
+SC VOTES: {"take mug 1 from microwave 1": 3}
+
+STEP 11: heat mug 1 with microwave 1
+You heat the mug 1 using the microwave 1.
+SC VOTES: {"heat mug 1 with microwave 1": 3}
+
+STEP 12: go to sidetable 1
+You arrive at sidetable 1. On the sidetable 1, you see nothing.
+SC VOTES: {"go to sidetable 1": 3}
+
+STEP 13: move mug 1 to sidetable 1
+You move the mug 1 to the sidetable 1.
+SC VOTES: {"move mug 1 to sidetable 1": 3}
+
+STEP 14: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 15: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"examine sidetable 1": 1, "look": 1, "take mug 1 from sidetable 1": 1}
+
+STEP 16: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 17: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"examine sidetable 1": 2, "take mug 1 from sidetable 1": 1}
+
+STEP 18: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 19: take mug 1 from sidetable 1
+You pick up the mug 1 from the sidetable 1.
+SC VOTES: {"take mug 1 from sidetable 1": 1, "examine sidetable 1": 1, "inventory": 1}
+
+STEP 20: move mug 1 to sidetable 1
+You move the mug 1 to the sidetable 1.
+SC VOTES: {"move mug 1 to sidetable 1": 3}
+
+STEP 21: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 22: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"inventory": 1, "examine sidetable 1": 2}
+
+STEP 23: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 24: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 1, "examine sidetable 1": 1, "take mug 1 from sidetable 1": 1}
+
+STEP 25: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"examine sidetable 1": 3}
+
+STEP 26: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 27: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"examine sidetable 1": 2, "take mug 1 from sidetable 1": 1}
+
+STEP 28: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 29: take mug 1 from sidetable 1
+You pick up the mug 1 from the sidetable 1.
+SC VOTES: {"look": 1, "take mug 1 from sidetable 1": 2}
+
+STEP 30: move mug 1 to sidetable 1
+You move the mug 1 to the sidetable 1.
+SC VOTES: {"move mug 1 to sidetable 1": 3}
+
+STEP 31: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 32: take mug 1 from sidetable 1
+You pick up the mug 1 from the sidetable 1.
+SC VOTES: {"examine sidetable 1": 1, "take mug 1 from sidetable 1": 2}
+
+STEP 33: move mug 1 to sidetable 1
+You move the mug 1 to the sidetable 1.
+SC VOTES: {"move mug 1 to sidetable 1": 3}
+
+STEP 34: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 35: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"examine sidetable 1": 2, "look": 1}
+
+STEP 36: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 2, "look": 1}
+
+STEP 37: look
+You are facing the sidetable 1. Next to it, you see nothing.
+SC VOTES: {"look": 2, "take mug 1 from sidetable 1": 1}
+
+STEP 38: look
+You are facing the sidetable 1. Next to it, you see nothing.
+SC VOTES: {"inventory": 1, "look": 2}
+
+STEP 39: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 40: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 1, "examine sidetable 1": 1, "take mug 1 from sidetable 1": 1}
+
+STEP 41: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"examine sidetable 1": 2, "look": 1}
+
+STEP 42: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 43: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"examine sidetable 1": 3}
+
+STEP 44: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 45: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"look": 1, "examine sidetable 1": 2}
+
+STEP 46: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 47: take mug 1 from sidetable 1
+You pick up the mug 1 from the sidetable 1.
+SC VOTES: {"take mug 1 from sidetable 1": 2, "examine sidetable 1": 1}
+
+STEP 48: move mug 1 to sidetable 1
+You move the mug 1 to the sidetable 1.
+SC VOTES: {"move mug 1 to sidetable 1": 3}
+
+STEP 49: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 50: look
+You are facing the sidetable 1. Next to it, you see nothing.
+SC VOTES: {"look": 2, "examine sidetable 1": 1}
+
+STEP 51: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 52: take mug 1 from sidetable 1
+You pick up the mug 1 from the sidetable 1.
+SC VOTES: {"take mug 1 from sidetable 1": 2, "look": 1}
+
+STEP 53: move mug 1 to sidetable 1
+You move the mug 1 to the sidetable 1.
+SC VOTES: {"move mug 1 to sidetable 1": 3}
+
+STEP 54: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 55: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"examine sidetable 1": 1, "take mug 1 from sidetable 1": 1, "look": 1}
+
+STEP 56: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 57: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"look": 1, "examine sidetable 1": 2}
+
+STEP 58: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 59: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"examine sidetable 1": 1, "take mug 1 from sidetable 1": 1, "look": 1}
+
+STEP 60: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 61: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"examine sidetable 1": 1, "take mug 1 from sidetable 1": 1, "look": 1}
+
+STEP 62: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 63: look
+You are facing the sidetable 1. Next to it, you see nothing.
+SC VOTES: {"look": 2, "examine sidetable 1": 1}
+
+STEP 64: inventory
+You are not carrying anything.
+SC VOTES: {"look": 1, "inventory": 2}
+
+STEP 65: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"examine sidetable 1": 3}
+
+STEP 66: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 67: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"examine sidetable 1": 2, "look": 1}
+
+STEP 68: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 69: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"look": 1, "examine sidetable 1": 2}
+
+STEP 70: inventory
+You are not carrying anything.
+SC VOTES: {"examine sidetable 1": 1, "inventory": 2}
+
+STEP 71: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"examine sidetable 1": 2, "inventory": 1}
+
+STEP 72: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 73: examine sidetable 1
+On the sidetable 1, you see a mug 1.
+SC VOTES: {"examine sidetable 1": 3}
+
+STEP 74: inventory
+You are not carrying anything.
+SC VOTES: {"inventory": 3}
+
+STEP 75: inventory
+You are not carrying anything.
+SC VOTES: {"look": 1, "inventory": 2}

@@ -1,0 +1,14 @@
+# Optional p2 verification; prepared only, not executed by the prompt update.
+# Reuses the prior spoon training task, with fresh IDs and output directory.
+output_dir: logs/cd_spoon_m4_p2_s75
+batch_size: 1
+workers: 1
+retry_infra: true
+guardrails:
+  total_budget_yuan: 1.0
+  phase_budget_yuan: {must: 1.0}
+  format_error_window: 200
+  format_error_rate_limit: 0.02
+jobs:
+  - {config_id: CD-spoon-M4-V-memory-p2-s75, group: M4-V, task_file: configs/tasks/cd_spoon1_train.txt, k: 3, thought: true, max_steps: 75}
+  - {config_id: CD-spoon-M4-SC-memory-p2-s75, group: M4-SC, task_file: configs/tasks/cd_spoon1_train.txt, k: 1, thought: true, max_steps: 75}

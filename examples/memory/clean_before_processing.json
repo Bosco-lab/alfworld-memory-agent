@@ -1,0 +1,67 @@
+{
+  "source": "synthetic_fixture",
+  "task": {
+    "task_type": "pick_clean_then_place_in_recep",
+    "object_type": "mug",
+    "receptacle_type": "diningtable",
+    "lamp_type": null
+  },
+  "memory": {
+    "schema_version": "memory-v1",
+    "at": "countertop 1",
+    "holding": "mug 1",
+    "objects": {
+      "mug 1": {
+        "location": "hand",
+        "states": [],
+        "last_seen": 4,
+        "source": "feedback"
+      }
+    },
+    "searched": [
+      {
+        "location": "countertop 1",
+        "step": 3,
+        "observed_inside": true,
+        "opened": null,
+        "found": [],
+        "last_placed_step": null
+      }
+    ],
+    "subgoals": [
+      {
+        "id": "find1",
+        "kind": "find",
+        "name": "find a mug",
+        "status": "done",
+        "object": "mug 1",
+        "instance": null
+      },
+      {
+        "id": "take1",
+        "kind": "take",
+        "name": "take the mug",
+        "status": "done",
+        "object": "mug 1",
+        "instance": null
+      },
+      {
+        "id": "clean1",
+        "kind": "clean",
+        "name": "clean the mug",
+        "status": "todo",
+        "object": "mug 1",
+        "instance": null
+      },
+      {
+        "id": "place1",
+        "kind": "place",
+        "name": "put it on a diningtable",
+        "status": "todo",
+        "object": "mug 1",
+        "instance": null
+      }
+    ],
+    "failures": []
+  }
+}

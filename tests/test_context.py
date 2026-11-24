@@ -276,11 +276,17 @@ def counter():
 
 
 @real
-def test_real_tokenizer_matches_api_usage(counter):
+def test_real_tokenizer_matches_recorded_p1_api_usage(counter):
     from agent.prompts import demo_messages
-    # B04 真实试跑时 API 返回的 prompt_tokens：M1 K=1 为 921，K=3 为 926
-    assert counter.count_messages(demo_messages("M1", 1)) == 921
-    assert counter.count_messages(demo_messages("M1", 3)) == 926
+    # B04 measured the original p1 text. Preserve that historical calibration
+    # independently of the post-run p1-limit horizon wording change.
+    for k, expected in [(1, 921), (3, 926)]:
+        messages = demo_messages("M1", k)
+        messages[0]["content"] = messages[0]["content"].replace(
+            "The episode ends when the task is completed or the configured step limit is reached.",
+            "The episode ends when the task is completed or after 50 steps.",
+        )
+        assert counter.count_messages(messages) == expected
 
 
 @real

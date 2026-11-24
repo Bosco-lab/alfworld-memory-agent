@@ -1,0 +1,521 @@
+{
+  "purpose": "development_only",
+  "scope": "3 preselected A training tasks x M4-V/M4-SC, cap 75",
+  "run_common_prompt": "p1",
+  "memory_prompt": "memory-p3",
+  "current_common_prompt": "p1-limit",
+  "post_run_note": "Common horizon wording fixed after archiving this batch; no paid p1-limit run yet.",
+  "all_completed": true,
+  "integrity_errors": [],
+  "totals": {
+    "steps": 174,
+    "logical_calls": 519,
+    "noncached_calls": 507,
+    "cache_hits": 12,
+    "http_attempts": 507,
+    "input_tokens": 901064,
+    "output_tokens": 69975,
+    "cost_yuan_estimated": 0.30874819999999975,
+    "cost_yuan_nominal": 0.32016279999999986
+  },
+  "protocol_warnings": [
+    "The unchanged common action system prompt says 50 steps; actual runner/config cap is 75. This batch remains a development diagnostic, not a frozen formal protocol."
+  ],
+  "episodes": {
+    "M4-V_task1": {
+      "group": "M4-V",
+      "task_id": "pick_and_place_simple-Laptop-None-Bed-302/trial_T20190908_112436_878411",
+      "won": true,
+      "steps": 4,
+      "end_reason": "won",
+      "invalid_actions": 0,
+      "format_error_steps": 0,
+      "repaired_steps": 0,
+      "memory_update_failures": 0,
+      "illegal_memory_operations": 0,
+      "llm_calls": 7,
+      "api_calls": 7,
+      "cache_hits": 0,
+      "cost_yuan_actual": 0.0056966000000000004,
+      "truncated_calls": 0,
+      "memory_accuracy": {
+        "counts": {
+          "location_claims": 6,
+          "location_correct": 6,
+          "holding_claims": 3,
+          "holding_correct": 3,
+          "agent_location_claims": 3,
+          "agent_location_correct": 3,
+          "key_recall_denominator": 6,
+          "key_recall_recovered": 6
+        },
+        "precision": {
+          "location": 1.0,
+          "state": null,
+          "holding": 1.0,
+          "agent_location": 1.0,
+          "opened": null
+        },
+        "observed_key_recall": 1.0,
+        "critical_error_steps": 0
+      },
+      "visible_contents_summary": {
+        "checks": 2,
+        "missing_entry_steps": [],
+        "not_marked_observed_steps": [],
+        "stale_step_steps": [],
+        "omitted_contents_steps": []
+      },
+      "wrong_type_binding_steps": 0,
+      "processing_metadata": [],
+      "successful_take_checks": [
+        {
+          "step": 2,
+          "object": "laptop 1",
+          "source": "desk 1",
+          "holding_correct": true,
+          "object_location_correct": true,
+          "source_record_present": true,
+          "still_listed_at_source": false
+        }
+      ],
+      "sc_audit": null,
+      "replay_status": "matched"
+    },
+    "M4-SC_task1": {
+      "group": "M4-SC",
+      "task_id": "pick_and_place_simple-Laptop-None-Bed-302/trial_T20190908_112436_878411",
+      "won": true,
+      "steps": 4,
+      "end_reason": "won",
+      "invalid_actions": 0,
+      "format_error_steps": 0,
+      "repaired_steps": 0,
+      "memory_update_failures": 0,
+      "illegal_memory_operations": 0,
+      "llm_calls": 15,
+      "api_calls": 12,
+      "cache_hits": 3,
+      "cost_yuan_actual": 0.004744400000000001,
+      "truncated_calls": 0,
+      "memory_accuracy": {
+        "counts": {
+          "location_claims": 6,
+          "location_correct": 6,
+          "holding_claims": 3,
+          "holding_correct": 3,
+          "agent_location_claims": 3,
+          "agent_location_correct": 3,
+          "key_recall_denominator": 6,
+          "key_recall_recovered": 6
+        },
+        "precision": {
+          "location": 1.0,
+          "state": null,
+          "holding": 1.0,
+          "agent_location": 1.0,
+          "opened": null
+        },
+        "observed_key_recall": 1.0,
+        "critical_error_steps": 0
+      },
+      "visible_contents_summary": {
+        "checks": 2,
+        "missing_entry_steps": [],
+        "not_marked_observed_steps": [],
+        "stale_step_steps": [],
+        "omitted_contents_steps": []
+      },
+      "wrong_type_binding_steps": 0,
+      "processing_metadata": [],
+      "successful_take_checks": [
+        {
+          "step": 2,
+          "object": "laptop 1",
+          "source": "desk 1",
+          "holding_correct": true,
+          "object_location_correct": true,
+          "source_record_present": true,
+          "still_listed_at_source": false
+        }
+      ],
+      "sc_audit": {
+        "unanimous": 4,
+        "majority": 4,
+        "changed_from_sample0": 0,
+        "votes": 4
+      },
+      "replay_status": "matched"
+    },
+    "M4-V_task2": {
+      "group": "M4-V",
+      "task_id": "pick_clean_then_place_in_recep-Bowl-None-Microwave-23/trial_T20190908_101019_780853",
+      "won": true,
+      "steps": 8,
+      "end_reason": "won",
+      "invalid_actions": 0,
+      "format_error_steps": 0,
+      "repaired_steps": 0,
+      "memory_update_failures": 0,
+      "illegal_memory_operations": 0,
+      "llm_calls": 15,
+      "api_calls": 15,
+      "cache_hits": 0,
+      "cost_yuan_actual": 0.0109944,
+      "truncated_calls": 0,
+      "memory_accuracy": {
+        "counts": {
+          "holding_claims": 7,
+          "holding_correct": 7,
+          "agent_location_claims": 7,
+          "agent_location_correct": 7,
+          "opened_claims": 9,
+          "opened_correct": 9,
+          "key_recall_denominator": 16,
+          "key_recall_recovered": 16,
+          "location_claims": 6,
+          "location_correct": 6,
+          "state_claims": 3,
+          "state_correct": 3
+        },
+        "precision": {
+          "location": 1.0,
+          "state": 1.0,
+          "holding": 1.0,
+          "agent_location": 1.0,
+          "opened": 1.0
+        },
+        "observed_key_recall": 1.0,
+        "critical_error_steps": 0
+      },
+      "visible_contents_summary": {
+        "checks": 3,
+        "missing_entry_steps": [],
+        "not_marked_observed_steps": [],
+        "stale_step_steps": [],
+        "omitted_contents_steps": []
+      },
+      "wrong_type_binding_steps": 0,
+      "processing_metadata": [
+        {
+          "step": 5,
+          "object": "bowl 1",
+          "tool": "sinkbasin 1",
+          "state_recorded": true,
+          "goal_done": true,
+          "tool_bound": false,
+          "last_seen_current": false
+        }
+      ],
+      "successful_take_checks": [
+        {
+          "step": 3,
+          "object": "bowl 1",
+          "source": "cabinet 1",
+          "holding_correct": true,
+          "object_location_correct": true,
+          "source_record_present": true,
+          "still_listed_at_source": true
+        }
+      ],
+      "sc_audit": null,
+      "replay_status": "matched"
+    },
+    "M4-SC_task2": {
+      "group": "M4-SC",
+      "task_id": "pick_clean_then_place_in_recep-Bowl-None-Microwave-23/trial_T20190908_101019_780853",
+      "won": true,
+      "steps": 8,
+      "end_reason": "won",
+      "invalid_actions": 0,
+      "format_error_steps": 0,
+      "repaired_steps": 0,
+      "memory_update_failures": 0,
+      "illegal_memory_operations": 0,
+      "llm_calls": 31,
+      "api_calls": 24,
+      "cache_hits": 7,
+      "cost_yuan_actual": 0.010293400000000001,
+      "truncated_calls": 0,
+      "memory_accuracy": {
+        "counts": {
+          "holding_claims": 7,
+          "holding_correct": 7,
+          "agent_location_claims": 7,
+          "agent_location_correct": 7,
+          "opened_claims": 9,
+          "opened_correct": 9,
+          "key_recall_denominator": 16,
+          "key_recall_recovered": 16,
+          "location_claims": 6,
+          "location_correct": 6,
+          "state_claims": 3,
+          "state_correct": 3
+        },
+        "precision": {
+          "location": 1.0,
+          "state": 1.0,
+          "holding": 1.0,
+          "agent_location": 1.0,
+          "opened": 1.0
+        },
+        "observed_key_recall": 1.0,
+        "critical_error_steps": 0
+      },
+      "visible_contents_summary": {
+        "checks": 3,
+        "missing_entry_steps": [],
+        "not_marked_observed_steps": [],
+        "stale_step_steps": [],
+        "omitted_contents_steps": []
+      },
+      "wrong_type_binding_steps": 0,
+      "processing_metadata": [
+        {
+          "step": 5,
+          "object": "bowl 1",
+          "tool": "sinkbasin 1",
+          "state_recorded": true,
+          "goal_done": true,
+          "tool_bound": false,
+          "last_seen_current": false
+        }
+      ],
+      "successful_take_checks": [
+        {
+          "step": 3,
+          "object": "bowl 1",
+          "source": "cabinet 1",
+          "holding_correct": true,
+          "object_location_correct": true,
+          "source_record_present": true,
+          "still_listed_at_source": true
+        }
+      ],
+      "sc_audit": {
+        "unanimous": 8,
+        "majority": 8,
+        "changed_from_sample0": 0,
+        "votes": 8
+      },
+      "replay_status": "matched"
+    },
+    "M4-V_task3": {
+      "group": "M4-V",
+      "task_id": "pick_heat_then_place_in_recep-Cup-None-SideTable-28/trial_T20190907_165415_245751",
+      "won": false,
+      "steps": 75,
+      "end_reason": "step_limit",
+      "invalid_actions": 0,
+      "format_error_steps": 0,
+      "repaired_steps": 0,
+      "memory_update_failures": 0,
+      "illegal_memory_operations": 1,
+      "llm_calls": 149,
+      "api_calls": 149,
+      "cache_hits": 0,
+      "cost_yuan_actual": 0.10062000000000003,
+      "truncated_calls": 0,
+      "memory_accuracy": {
+        "counts": {
+          "holding_claims": 74,
+          "holding_correct": 74,
+          "agent_location_claims": 74,
+          "agent_location_correct": 74,
+          "opened_claims": 144,
+          "opened_correct": 123,
+          "key_recall_denominator": 74,
+          "key_recall_recovered": 74,
+          "location_claims": 73,
+          "location_correct": 73,
+          "state_claims": 33,
+          "state_correct": 33
+        },
+        "precision": {
+          "location": 1.0,
+          "state": 1.0,
+          "holding": 1.0,
+          "agent_location": 1.0,
+          "opened": 0.8541666666666666
+        },
+        "observed_key_recall": 1.0,
+        "critical_error_steps": 0
+      },
+      "visible_contents_summary": {
+        "checks": 15,
+        "missing_entry_steps": [],
+        "not_marked_observed_steps": [],
+        "stale_step_steps": [],
+        "omitted_contents_steps": []
+      },
+      "wrong_type_binding_steps": 73,
+      "processing_metadata": [
+        {
+          "step": 42,
+          "object": "mug 1",
+          "tool": "microwave 1",
+          "state_recorded": true,
+          "goal_done": true,
+          "tool_bound": false,
+          "last_seen_current": true
+        }
+      ],
+      "successful_take_checks": [
+        {
+          "step": 26,
+          "object": "mug 1",
+          "source": "cabinet 1",
+          "holding_correct": true,
+          "object_location_correct": true,
+          "source_record_present": true,
+          "still_listed_at_source": false
+        },
+        {
+          "step": 41,
+          "object": "mug 1",
+          "source": "microwave 1",
+          "holding_correct": true,
+          "object_location_correct": true,
+          "source_record_present": true,
+          "still_listed_at_source": false
+        }
+      ],
+      "sc_audit": null,
+      "replay_status": "matched"
+    },
+    "M4-SC_task3": {
+      "group": "M4-SC",
+      "task_id": "pick_heat_then_place_in_recep-Cup-None-SideTable-28/trial_T20190907_165415_245751",
+      "won": false,
+      "steps": 75,
+      "end_reason": "step_limit",
+      "invalid_actions": 1,
+      "format_error_steps": 0,
+      "repaired_steps": 3,
+      "memory_update_failures": 0,
+      "illegal_memory_operations": 0,
+      "llm_calls": 302,
+      "api_calls": 300,
+      "cache_hits": 2,
+      "cost_yuan_actual": 0.17639939999999998,
+      "truncated_calls": 2,
+      "memory_accuracy": {
+        "counts": {
+          "holding_claims": 74,
+          "holding_correct": 74,
+          "agent_location_claims": 74,
+          "agent_location_correct": 74,
+          "opened_claims": 145,
+          "opened_correct": 143,
+          "key_recall_denominator": 74,
+          "key_recall_recovered": 74,
+          "location_claims": 73,
+          "location_correct": 73,
+          "state_claims": 64,
+          "state_correct": 64
+        },
+        "precision": {
+          "location": 1.0,
+          "state": 1.0,
+          "holding": 1.0,
+          "agent_location": 1.0,
+          "opened": 0.9862068965517241
+        },
+        "observed_key_recall": 1.0,
+        "critical_error_steps": 0
+      },
+      "visible_contents_summary": {
+        "checks": 4,
+        "missing_entry_steps": [],
+        "not_marked_observed_steps": [],
+        "stale_step_steps": [],
+        "omitted_contents_steps": []
+      },
+      "wrong_type_binding_steps": 73,
+      "processing_metadata": [
+        {
+          "step": 11,
+          "object": "mug 1",
+          "tool": "microwave 1",
+          "state_recorded": true,
+          "goal_done": true,
+          "tool_bound": false,
+          "last_seen_current": false
+        }
+      ],
+      "successful_take_checks": [
+        {
+          "step": 3,
+          "object": "mug 1",
+          "source": "cabinet 1",
+          "holding_correct": true,
+          "object_location_correct": true,
+          "source_record_present": true,
+          "still_listed_at_source": true
+        },
+        {
+          "step": 10,
+          "object": "mug 1",
+          "source": "microwave 1",
+          "holding_correct": true,
+          "object_location_correct": true,
+          "source_record_present": true,
+          "still_listed_at_source": false
+        },
+        {
+          "step": 19,
+          "object": "mug 1",
+          "source": "sidetable 1",
+          "holding_correct": true,
+          "object_location_correct": true,
+          "source_record_present": true,
+          "still_listed_at_source": false
+        },
+        {
+          "step": 29,
+          "object": "mug 1",
+          "source": "sidetable 1",
+          "holding_correct": true,
+          "object_location_correct": true,
+          "source_record_present": true,
+          "still_listed_at_source": false
+        },
+        {
+          "step": 32,
+          "object": "mug 1",
+          "source": "sidetable 1",
+          "holding_correct": true,
+          "object_location_correct": true,
+          "source_record_present": true,
+          "still_listed_at_source": false
+        },
+        {
+          "step": 47,
+          "object": "mug 1",
+          "source": "sidetable 1",
+          "holding_correct": true,
+          "object_location_correct": true,
+          "source_record_present": true,
+          "still_listed_at_source": false
+        },
+        {
+          "step": 52,
+          "object": "mug 1",
+          "source": "sidetable 1",
+          "holding_correct": true,
+          "object_location_correct": true,
+          "source_record_present": true,
+          "still_listed_at_source": false
+        }
+      ],
+      "sc_audit": {
+        "unanimous": 45,
+        "majority": 68,
+        "changed_from_sample0": 10,
+        "votes": 75
+      },
+      "replay_status": "matched"
+    }
+  },
+  "runner_pause": "After all six completed: format_or_length_rate_exceeded: 5/200 (0.025) > 0.020 for M4-SC configuration."
+}

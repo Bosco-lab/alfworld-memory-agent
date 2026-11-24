@@ -81,8 +81,8 @@ alfworld-memory-agent/
 | 路径                          | 负责人    | 说明                                                               | 状态   |
 |:----------------------------- |:--------- |:------------------------------------------------------------------ |:------ |
 | `CHANGELOG.md`                | A         | 实验冻结后变更记录                                                 | 待提交 |
-| `agent/plan.py`               | C         | 六类任务识别与 Plan 模板生成                                       | 待提交 |
-| `agent/memory.py`             | C         | 结构化记忆维护（规则更新 M5 / LLM 更新 M4 / NL 渲染）              | 待提交 |
+| `agent/plan.py`               | C         | 六类任务识别与 Plan 模板生成                                       | 已本地实现，见 2.4 |
+| `agent/memory.py`             | C         | 结构化记忆维护（规则更新 M5 / LLM 更新 M4 / NL 渲染）              | 已本地实现，见 2.4 |
 | `agent/verifier.py`           | D         | 可执行过滤、R1–R5 软约束打分、兜底规则、M4-SC 与 SC+V              | 待提交 |
 | `agent/replay.py`             | D         | 基于日志命令序列离线重放并提取 TextWorld `facts`                   | 待提交 |
 | `configs/`（YAML 与任务清单） | D / B / E | 实验组配置、预算档位、3,553 / 140 / 134 局任务清单与 60 局闸门子集 | 待提交（`configs/` 已有冒烟 YAML，`tasks/` 下已有校验清单和 B 的局列表，见 2.1） |
@@ -91,6 +91,66 @@ alfworld-memory-agent/
 | `report/`                     | E         | 课程论文源文件与 `figs/`                                           | 待提交 |
 
 ---
+
+### 2.3 D 本地交付（2026-11-24，尚未推送）
+
+在 A/B 最新代码上增加下列文件；目前已合并 `(2).zip`，A/B 的 agent 和 runner 源码保持其最新版。C 模块的后续实现见 2.4，接口测试不能当成正式实验。
+
+| 文件 / 目录 | 作用与状态 |
+|---|---|
+| `agent/memory_contract.py` | memory-v1 字段校验、TaskSpec、空记忆工厂 |
+| `agent/verifier.py` | 可执行过滤、R1–R5、F0–F5、证据可见性与不一致诊断 |
+| `agent/decision.py` | 对接 B Generator，SC / SC+V、修复与重生成互斥、调用审计 |
+| `agent/memory_ports.py` | C/D 的 PlanResult、MemoryUpdate、MemoryBackend 协议与边界检查 |
+| `agent/memory_loop.py` | 接入 A runner 的记忆组循环，C 每个环境动作后更新一次 |
+| `agent/replay.py` | A 轨迹离线重放、逐步精确比对、正事实导出；不在在线 agent 中读取真值 |
+| `analysis/decision_metrics.py` | D 决策指标汇总，明确分母与调用去重；误扣分率需另行标注 |
+| `scripts/build_task_manifests.py` | 生成并校验 train / valid_seen / valid_unseen JSONL 清单 |
+| `configs/tasks/{train,valid_seen,valid_unseen}.jsonl`、`manifest_summary.json` | 3553 / 140 / 134 局及校验汇总 |
+| `scripts/demo_verifier_filter.py`、`scripts/demo_memory_rules.py` | 无 API 的过滤和规则演示 |
+| `scripts/replay_logs.py` | 离线重放 CLI |
+| `scripts/run_d_memory.py`、`configs/d_memory_pilot.yaml` | C 实现到位后接入真实 API 的小规模联调入口；--check 不调用 API |
+| `configs/tasks/d_pilot1_train.txt` | B trial5 第一局的子集，联调用，不增加闸门排除集合 |
+| `scripts/configure_group_api.py` | 本机隐藏输入组 Key，不调用 API、不覆盖既有 .env |
+| `scripts/summarize_d_decisions.py` | 从明确指定的记忆组局日志生成 JSON 汇总 |
+| `docs/memory_contract_v1.md`、`verifier_rules_v1.md`、`replay_v1.md` | 字段、规则、重放说明 |
+| `docs/CD_integration_v1.md` | 给 C / A / B / E 的函数、日志、可见性及验收约定 |
+| `examples/memory/*.json` | 三个合成记忆样例，用于字段和规则测试 |
+| `tests/test_task_manifests.py`、`test_verifier.py`、`test_memory_rules.py`、`test_public_rule_regressions.py`、`test_replay.py` | 任务、规则、公开轨迹回归、真实环境重放测试 |
+| `tests/test_decision.py`、`test_memory_loop.py`、`test_decision_metrics.py` | B 生成器对接、六种组循环、A runner 接入、汇总去重测试 |
+
+运行 `ALFWORLD_DATA=/path/to/alfworld python -m pytest tests -q` 检查全部测试。未缓存 B 指定的 Qwen 分词器时，真实分词器测试跳过。ALFWorld 接入测试使用预设模型回复与测试记忆，网络 API 调用为零，不能作为 M4/M5 的效果结果。
+
+后续状态见 2.4；正式任务/预算由组内统一冻结，误扣分率与反事实分析需真实记忆日志及离线标注。
+
+### 2.4 C＋D 本地交付（基于最新版 `(2).zip`，2026-11-24）
+
+用户接手 C 后已补齐以下实现。详细语义、指标分母、运行方式和剩余工作见 `docs/C_memory_implementation_v1.md`。
+
+当前 C/D 联调上限：按用户决定，`configs/cd_main8_pilot.yaml` 的八组和 `configs/d_memory_pilot.yaml` 的四组均为每局最多 **75 步**，成功/终止后提前结束。config_id 带 `-s75`，输出至 `logs/cd_main8_pilot_s75` / `logs/d_memory_pilot_s75`，防止与早期 15 步记录混合。A 的独立 M1/M2 示例配置及历史离线验证保持原版本；运行本轮请使用 C/D 配置。
+
+| 新增 / 更新文件 | 内容 |
+|---|---|
+| `agent/plan.py` | 六类 Plan + 稳定子目标，全训练集任务句识别校验 |
+| `agent/memory.py`、`memory_rules.py`、`memory_patch.py` | M5 可见反馈规则、M4 增量操作及错误处理 |
+| `agent/memory_render.py` | JSON / NL、预算截断、可见性、搜索与失败视图消融 |
+| `agent/memory_ports.py`、`memory_loop.py` | 更新诊断字段，适配 A 新 budget_tokens；M4 终步跳过付费更新 |
+| `agent/decision.py` | 补充 M4-NL / M5-NL / M4-K3 选择入口 |
+| `agent/experiment.py` | A 原 M1–M3 与 C/D 记忆组统一分发；M3 摘要日志供人工抽查 |
+| `analysis/memory_accuracy.py`、`scripts/score_memory_logs.py` | 离线记忆准确率、已观察关键召回、关键错误与逐步差异 |
+| `scripts/validate_plan_types.py`、`validate_c_memory.py`、`recheck_c_validation.py` | 训练集识别、20+20局真实环境轨迹验证、覆盖率和渲染复核 |
+| `scripts/run_cd_experiment.py`、`configs/cd_main8_pilot.yaml` | 八组主实验统一入口及小规模训练联调配置 |
+| `scripts/smoke_group_api_once.py` | 一次逻辑模型调用的 Key/模型冒烟，沿用 B 传输重试 |
+| `tests/test_memory_impl.py`、`test_memory_accuracy.py`、`test_cd_integration.py` | 记忆行为、指标和全部组循环的离线测试 |
+| `docs/C_memory_implementation_v1.md` | C＋D 实现说明与验收界限 |
+
+已验证：3,553 个训练任务句类型识别全部匹配；20 局专家＋20 局随机共 1,397 步，已写明对象位置/状态及手持信息与离线真值一致；帮助文本处理复核后未覆盖反馈为 0。JSON/NL 渲染使用 B 锁定分词器。详细计数和 token 比见导出的 verification 与 validation 报告。
+
+上述专家/随机开发验证不调用网络模型 API，其结果不代表 M4/M5 模型表现。2026-11-24 又完成了真实百炼开发联调，最新三类型训练任务 × M4-V/M4-SC 共六局：放置与清洗均成功，加热均在 75 步失败；174 步通过离线重放，费用估算 0.3087482 元。详见 [C/D 交接](docs/HANDOFF_CD_20261124.md) 与 [开发报告](reports/development/20261124/REPORT.txt)。这些少量训练局不是正式评测成功率。
+
+当前接口为 `memory-v1`，模型记忆提示为 `memory-p3`。公共动作提示在上述批次归档后仅修正写死的步数描述，标记为 `p1-limit`；这六局的公共提示实际仍是 `p1`，不能混写版本。新增 `tests/test_memory_prompt.py` 验证提示示例与边界；`docs/memory_operations_p2.md` / `memory_operations_p3.md` 记录演进；`configs/cd_memory_p3_dev3_s75.yaml` 固定三类型训练验收；`reports/development/20261124/` 保存精简报告和动作记录。原始调用日志、缓存和密钥不提交。
+
+C 后续优先检查 cup/mug 子目标绑定、拿取后的 found 残留及加工元数据；D 的 R1–R5 仍为软打分。正式矩阵、剩余类型验收和误扣分分析尚待完成。
 
 ## 三、统一运行环境与常用命令
 
@@ -107,7 +167,7 @@ echo "$ALFWORLD_DATA"
 # 3. 运行 agent/env.py 单元测试与实机集成测试
 python -m unittest discover -s tests -v
 
-# 3b. 运行 pytest 测试（A 的 test_env / test_loop / test_runner 36 项 + B 的 llm_client / prompts / context / generator 199 项，共 235 项；不联网不花钱）
+# 3b. 运行全组 pytest 测试（当前交接分支：392 项测试、84 个子测试全部通过；不调用付费 API）
 #     context 的 4 项真实分词器测试及 test_loop 的分词器默认加载测试需先运行一次 python -m agent.context 下载分词器，否则显示 skipped
 #     这些测试用 pytest 写成，上面的 unittest 命令不会运行它们；pytest、python-dotenv、pyyaml、psutil 暂未写进 requirements.lock，需另装
 uv pip install pytest python-dotenv pyyaml psutil

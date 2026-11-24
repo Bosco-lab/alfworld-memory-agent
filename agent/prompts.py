@@ -33,12 +33,12 @@ from typing import Any, Optional, Sequence
 # ---------------------------------------------------------------------------
 
 # 提示词版本：写进试跑汇总和日志，便于区分不同版本的结果。改动提示词文本时加一。
-PROMPT_VERSION = "p1"
+PROMPT_VERSION = "p1-limit"
 
 SYSTEM_RULES = """\
 You are an agent acting in a text-based household environment (ALFWorld). \
 You complete the task by issuing one text command per step. \
-The episode ends when the task is completed or after 50 steps.
+The episode ends when the task is completed or the configured step limit is reached.
 
 How the environment works:
 - You start in the middle of a room. Use "go to <receptacle>" to move around.

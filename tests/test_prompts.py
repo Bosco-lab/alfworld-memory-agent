@@ -18,10 +18,12 @@ def test_system_prompt_mentions_json_and_move():
     assert "help" not in s.lower().split()
 
 
-def test_prompt_version_is_p1():
-    # 组内决定：先用最初版本（p1），不加 B07 试跑后提出的额外规则
+def test_prompt_version_preserves_baseline_rules_with_configured_limit():
+    # Preserve p1 policy rules; only remove the obsolete fixed 50-step claim.
     r = P.SYSTEM_RULES
-    assert P.PROMPT_VERSION == "p1"
+    assert P.PROMPT_VERSION == "p1-limit"
+    assert "configured step limit" in r
+    assert "after 50 steps" not in r
     assert "Do not put the object inside first" not in r
     assert "exactly the type named in the task" not in r
     assert "the task is not finished yet" not in r

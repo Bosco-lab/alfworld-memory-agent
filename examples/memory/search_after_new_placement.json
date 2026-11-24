@@ -1,0 +1,46 @@
+{
+  "source": "synthetic_fixture",
+  "task": {
+    "task_type": "pick_and_place_simple",
+    "object_type": "mug",
+    "receptacle_type": "diningtable",
+    "lamp_type": null
+  },
+  "memory": {
+    "schema_version": "memory-v1",
+    "at": "cabinet 2",
+    "holding": null,
+    "objects": {},
+    "searched": [
+      {
+        "location": "cabinet 1",
+        "step": 2,
+        "observed_inside": true,
+        "opened": true,
+        "found": [
+          "knife 1"
+        ],
+        "last_placed_step": 5
+      }
+    ],
+    "subgoals": [
+      {
+        "id": "find1",
+        "kind": "find",
+        "name": "find a mug",
+        "status": "todo",
+        "object": null,
+        "instance": null
+      },
+      {
+        "id": "place1",
+        "kind": "place",
+        "name": "put it on a diningtable",
+        "status": "todo",
+        "object": null,
+        "instance": null
+      }
+    ],
+    "failures": []
+  }
+}

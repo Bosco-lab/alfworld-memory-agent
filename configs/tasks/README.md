@@ -6,6 +6,8 @@
 
 ## 已有文件
 
+D 本地补充（2026-11-24）：`train.jsonl` / `valid_seen.jsonl` / `valid_unseen.jsonl` 已包含 3553 / 140 / 134 个可用任务；用 `scripts/build_task_manifests.py --check` 校验，详情 `manifest_summary.json`。`d_pilot1_train.txt` 只复用 `trial5_train.txt` 的第一局作接口联调，因此没有增加新的训练调参任务。闸门 60 局仍由 E 抽取，继续排除下面已有 25 局。
+
 | 文件 | 局数 | 数据集 | 用途 | 负责人 |
 |---|---|---|---|---|
 | `trial5_train.txt` | 5 | train | B07 端到端试跑（M1、M2）用过的局 | B |
