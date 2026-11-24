@@ -36,7 +36,7 @@ alfworld-memory-agent/
 ├── agent/                                     # Agent 核心模块
 │   ├── __init__.py                            # 导出环境接口公共符号
 │   ├── env.py                                 # [A] 单槽位复用环境接口（textworld.start + load/reset、命令规范化、屏蔽 help）
-│   ├── loop.py                                # [A] 单局 Agent 运行循环与 M1/M2 批量试跑 CLI（含格式修复兜底、原子 JSONL 落盘与费用/token 汇总）
+│   ├── loop.py                                # [A] 单局 Agent 运行循环与 M1/M2/M3 批量试跑 CLI（接入 ContextBuilder 与摘要循环、格式修复兜底、原子 JSONL 落盘与费用/token 汇总）
 │   ├── llm_client.py                          # [B] 百炼 API 客户端（快照锁定、关闭思考、确定性 seed、磁盘缓存、令牌桶限速、错误分类）
 │   ├── prompts.py                             # [B] 系统提示文本（版本 p1）与 M1/M2 提示词拼接；assemble_user_message 供 context.py 复用
 │   ├── context.py                             # [B] 上下文构造器：各组第③部分、锁定版本的 Qwen3.5 本地分词器计数、按 token 预算截断、闸门档位计算
@@ -61,15 +61,15 @@ alfworld-memory-agent/
 │       └── random_sample.jsonl                # [A] 随机策略（seed=42）跑通 1 局的完整 JSONL 样例（50 步）
 ├── runner/                                    # [A] 实验批调度与运行器
 │   ├── __init__.py                            # 延迟导出 runner 公共接口（避免 python -m runner.run 触发模块预加载警告）
-│   └── run.py                                 # [A] 多槽位并发运行器（must/should 每批 20 局交错调度、summary.jsonl 断点续跑、四类 API 错误与四条熔断规则）
+│   └── run.py                                 # [A] 多槽位并发运行器（must/should 每批 20 局交错调度、summary.jsonl 断点续跑、四类 API 错误与请求前后四条熔断规则）
 ├── scripts/                                   # 工具与冒烟测试脚本
 │   ├── mem_test_300.py                        # [A] 单进程复用 1 个 AlfworldSlotEnv 连续跑 300 局随机策略，验证 RSS 增长 ≤ 200 MB（0 API 费用）
 │   ├── smoke_env.py                           # [A] 单槽位运行 handcoded / random 策略并原子写出 JSONL 的脚本（可供 C 批量导出 20 局轨迹）
 │   └── trial_m1m2.py                          # [B] M1/M2 端到端试跑脚本（B07、B09 用；真实调用 API，不进入实验结果）
 └── tests/                                     # 单元测试与集成测试
     ├── test_env.py                            # [A] agent/env.py 单元测试与 ALFWorld 实机集成测试（7 项，unittest）
-    ├── test_loop.py                           # [A] agent/loop.py 离线单测与 ALFWorld 假 LLM 集成测试（10 项，pytest，不联网不花钱）
-    ├── test_runner.py                         # [A] runner/run.py 并发、断点续跑、四类错误/四条熔断、YAML 加载与双槽实机测试（15 项，pytest，不联网不花钱）
+    ├── test_loop.py                           # [A] agent/loop.py 离线单测（含 M3 摘要、预算截断）与 ALFWorld 假 LLM 集成测试（12 项，pytest，不联网不花钱）
+    ├── test_runner.py                         # [A] runner/run.py 并发、断点续跑、四类错误/前后端熔断、YAML 预算透传与双槽实机测试（17 项，pytest，不联网不花钱）
     ├── test_llm_client.py                     # [B] llm_client 离线测试（37 项，pytest，假 API 不联网）
     ├── test_prompts.py                        # [B] prompts 离线测试（35 项，pytest）
     ├── test_context.py                        # [B] context 离线测试（98 项，pytest；其中 4 项用真实分词器，本机未缓存时跳过）
@@ -107,8 +107,8 @@ echo "$ALFWORLD_DATA"
 # 3. 运行 agent/env.py 单元测试与实机集成测试
 python -m unittest discover -s tests -v
 
-# 3b. 运行 pytest 测试（A 的 test_env / test_loop / test_runner 32 项 + B 的 llm_client / prompts / context / generator 199 项，共 231 项；不联网不花钱）
-#     context 的 4 项真实分词器测试需先运行一次 python -m agent.context 下载分词器，否则显示 skipped
+# 3b. 运行 pytest 测试（A 的 test_env / test_loop / test_runner 36 项 + B 的 llm_client / prompts / context / generator 199 项，共 235 项；不联网不花钱）
+#     context 的 4 项真实分词器测试及 test_loop 的分词器默认加载测试需先运行一次 python -m agent.context 下载分词器，否则显示 skipped
 #     这些测试用 pytest 写成，上面的 unittest 命令不会运行它们；pytest、python-dotenv、pyyaml、psutil 暂未写进 requirements.lock，需另装
 uv pip install pytest python-dotenv pyyaml psutil
 python -m pytest tests -q
@@ -120,7 +120,7 @@ cp .env.example .env
 python scripts/smoke_env.py --policy handcoded --episodes 20 --output-dir logs/export
 python scripts/smoke_env.py --policy random --episodes 20 --seed 42 --output-dir logs/export
 
-# 5. 使用 agent/loop.py 运行 M1、M2 端到端试跑（真实调用 API，输出到 logs/loop_m1m2）
+# 5. 使用 agent/loop.py 运行 M1/M2/M3 端到端试跑（可选 --budget-tokens 指定第③部分 token 预算；真实调用 API，输出到 logs/loop_m1m2）
 python -m agent.loop --groups M1 M2 --tasks configs/tasks/trial5_train.txt --output-dir logs/loop_m1m2
 
 # 6. 使用 runner/run.py 跑 M1/M2 冒烟与断点续跑验证（真实调用 API，输出到 logs/runner_smoke_m1m2）

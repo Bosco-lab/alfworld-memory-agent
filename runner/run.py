@@ -38,6 +38,7 @@ from typing import Any
 
 import yaml
 
+from agent.context import TokenCounter, get_counter
 from agent.env import AlfworldSlotEnv, parse_game_metadata
 from agent.llm_client import (
     AccountError,
@@ -51,6 +52,7 @@ from agent.llm_client import (
 from agent.loop import (
     EpisodeConfig,
     EpisodeResult,
+    InputTokenSpikeError,
     append_jsonl_line,
     episode_log_path,
     load_task_list,
@@ -73,13 +75,15 @@ class JobSpec:
     k: int = 1
     thought: bool = True
     max_steps: int = 50
-    max_rounds: int | None = None
+    budget_tokens: int | None = None
 
     def __post_init__(self) -> None:
         if self.phase not in ("must", "should"):
             raise ValueError(f"Invalid phase {self.phase!r} (expected 'must' or 'should')")
         if self.repeats < 1:
             raise ValueError("repeats must be >= 1")
+        if self.budget_tokens is not None and self.budget_tokens <= 0:
+            raise ValueError("budget_tokens must be >= 1")
 
     def resolved_repeat_ids(self) -> list[int]:
         if self.repeat_ids is not None:
@@ -193,6 +197,8 @@ def load_runner_config(path: str | Path) -> RunnerConfig:
         repeat_ids = entry.get("repeat_ids")
         if repeat_ids is not None:
             repeat_ids = [int(x) for x in repeat_ids]
+        raw_budget = entry.get("budget_tokens")
+        budget_tokens = int(raw_budget) if raw_budget is not None else None
         jobs.append(
             JobSpec(
                 config_id=str(entry["config_id"]),
@@ -205,7 +211,7 @@ def load_runner_config(path: str | Path) -> RunnerConfig:
                 k=int(entry.get("k", 1)),
                 thought=bool(entry.get("thought", True)),
                 max_steps=int(entry.get("max_steps", 50)),
-                max_rounds=entry.get("max_rounds"),
+                budget_tokens=budget_tokens,
             )
         )
 
@@ -390,7 +396,7 @@ def build_interleaved_schedule(
                         k=job.k,
                         thought=job.thought,
                         max_steps=job.max_steps,
-                        max_rounds=job.max_rounds,
+                        budget_tokens=job.budget_tokens,
                         repeat_id=rep_id,
                     )
                     pending.append(
@@ -652,6 +658,19 @@ class GuardrailMonitor:
         if trigger_config is not None:
             self.pause_config(item.config_id, trigger_config)
 
+    def check_pre_call_input_tokens(
+        self,
+        item: TaskItem,
+        purpose: str,
+        estimated_tokens: int,
+    ) -> None:
+        """Fail fast before an API call if estimated prompt tokens exceed ``p99.9 * multiplier``."""
+        p999 = self.guardrails.input_token_p999.get(purpose)
+        if p999 is not None:
+            limit = float(p999) * self.guardrails.input_token_multiplier
+            if estimated_tokens > limit:
+                raise InputTokenSpikeError(purpose, estimated_tokens, limit)
+
     def record_exception(
         self,
         item: TaskItem,
@@ -670,6 +689,9 @@ class GuardrailMonitor:
         elif isinstance(exc, RequestError):
             self.pause_global(f"request_error: {exc}")
             status = "paused_fatal"
+        elif isinstance(exc, InputTokenSpikeError):
+            self.pause_config(item.config_id, str(exc))
+            status = "paused_config"
         elif isinstance(exc, ContentFilterError):
             with self._lock:
                 self.excluded_tasks.add(item.task_id)
@@ -744,6 +766,7 @@ def write_run_metadata(
     started_at: float,
     finished_at: float | None = None,
     report: RunnerReport | None = None,
+    tokenizer_info: dict[str, Any] | None = None,
 ) -> None:
     """Atomically write ``run_meta.json`` in ``output_dir``."""
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -768,6 +791,8 @@ def write_run_metadata(
         "llm_metadata": llm_meta,
         "config": _serialize_runner_config(config),
     }
+    if tokenizer_info is not None:
+        meta["tokenizer"] = tokenizer_info
     if report is not None:
         meta["report"] = asdict(report)
 
@@ -784,6 +809,7 @@ def run_experiment(
     data_dir: str | Path,
     env_factory: Callable[[], Any] = AlfworldSlotEnv,
     episode_runner: Callable[..., EpisodeResult] = run_episode,
+    token_counter: Callable[[str], int] | None = None,
     install_signal_handlers: bool = False,
 ) -> RunnerReport:
     """Run scheduled must/should batches concurrently with resume and guardrails."""
@@ -815,7 +841,16 @@ def run_experiment(
         notify_webhook=config.notify_webhook,
     )
 
-    write_run_metadata(output_dir, config, llm, started_at=started_at)
+    tokenizer_info = (
+        token_counter.info() if isinstance(token_counter, TokenCounter) else None
+    )
+    write_run_metadata(
+        output_dir,
+        config,
+        llm,
+        started_at=started_at,
+        tokenizer_info=tokenizer_info,
+    )
     monitor.check_initial_budgets(tuple({j.phase for j in config.jobs}))
 
     prev_sigint: Any = None
@@ -859,13 +894,26 @@ def run_experiment(
 
             slot = slot_queue.get()
             try:
-                res = episode_runner(
-                    slot,
-                    llm,
-                    item.gamefile,
-                    item.episode_config,
-                    data_dir=data_dir,
-                )
+                if episode_runner is run_episode:
+                    res = episode_runner(
+                        slot,
+                        llm,
+                        item.gamefile,
+                        item.episode_config,
+                        data_dir=data_dir,
+                        token_counter=token_counter,
+                        before_llm_call=lambda purpose, est: monitor.check_pre_call_input_tokens(
+                            item, purpose, est
+                        ),
+                    )
+                else:
+                    res = episode_runner(
+                        slot,
+                        llm,
+                        item.gamefile,
+                        item.episode_config,
+                        data_dir=data_dir,
+                    )
             except Exception as exc:  # noqa: BLE001
                 rec = monitor.record_exception(item, exc, traceback.format_exc())
                 if rec["status"] == "content_filter":
@@ -986,6 +1034,7 @@ def run_experiment(
         started_at=started_at,
         finished_at=time.time(),
         report=report,
+        tokenizer_info=tokenizer_info,
     )
     return report
 
@@ -1046,11 +1095,13 @@ def _main(argv: Sequence[str] | None = None) -> int:
     if args.no_retry_infra:
         cfg.retry_infra = False
 
-    llm = LLMClient()
+    counter = get_counter()
+    llm = LLMClient(token_counter=counter.count_messages)
     report = run_experiment(
         cfg,
         llm,
         data_dir=args.data_dir,
+        token_counter=counter,
         install_signal_handlers=True,
     )
 

@@ -16,6 +16,7 @@ except ImportError:  # pragma: no cover
     import httpx
 
 from agent import llm_client as lc
+from agent.context import TokenizerError
 from agent.env import AlfworldSlotEnv, normalize_command
 from agent.llm_client import AccountError, InfraFailure, LLMClient
 from agent.loop import (
@@ -28,7 +29,11 @@ from agent.loop import (
     summarize_group,
     write_jsonl_atomic,
 )
-from agent.prompts import DEMO_OBS
+from agent.prompts import DEMO_OBS, PROMPT_VERSION
+
+
+def word_counter(text: str) -> int:
+    return len(text.split())
 
 DEFAULT_ADMISSIBLE = [
     "examine bed 1",
@@ -171,7 +176,13 @@ def test_m1_wins_and_logs_complete_schema(tmp_path: Path) -> None:
         cand_json("clean mug 1 with sinkbasin 1", thought="clean the mug"),
         cand_json("move mug 1 to diningtable 1", thought="finish task"),
     )
-    res = run_episode(env, llm, SAMPLE_GAME, EpisodeConfig(group="M1", max_steps=10))
+    res = run_episode(
+        env,
+        llm,
+        SAMPLE_GAME,
+        EpisodeConfig(group="M1", max_steps=10),
+        token_counter=word_counter,
+    )
 
     assert res.summary["won"] is True
     assert res.summary["steps"] == 3
@@ -219,6 +230,12 @@ def test_m1_wins_and_logs_complete_schema(tmp_path: Path) -> None:
         "done",
         "is_invalid_action",
         "inconsistency",
+        "context_kind",
+        "budget_tokens",
+        "part3_tokens",
+        "prompt_tokens_est",
+        "prompt_version",
+        "history_rounds_total",
         "history_rounds_in_prompt",
         "history_rounds_omitted",
         "context_truncated",
@@ -257,10 +274,16 @@ def test_m1_vs_m2_history_window_and_omission_metadata(tmp_path: Path) -> None:
     ]
     replies = [cand_json(c, thought=f"thought-{i + 1}") for i, c in enumerate(cmds)]
 
-    # M1: keeps only last 3 rounds prior to `last` (on step 6: steps 2, 3, 4; omits step 1).
+    # M1 wide: keeps last 3 rounds prior to `last` (steps 2..4); 3-round window is NOT truncation.
     env_m1 = FakeEnv(winning_command=None)
     llm_m1, api_m1 = make_client(tmp_path / "m1", *replies)
-    res_m1 = run_episode(env_m1, llm_m1, SAMPLE_GAME, EpisodeConfig(group="M1", max_steps=6))
+    res_m1 = run_episode(
+        env_m1,
+        llm_m1,
+        SAMPLE_GAME,
+        EpisodeConfig(group="M1", max_steps=6),
+        token_counter=word_counter,
+    )
 
     step6_m1_user = api_m1.calls[5]["messages"][1]["content"]
     assert "Step 1\n" not in step6_m1_user
@@ -268,14 +291,38 @@ def test_m1_vs_m2_history_window_and_omission_metadata(tmp_path: Path) -> None:
     assert "Step 2\n" in step6_m1_user
     assert "Step 4\n" in step6_m1_user
     assert "Last step (step 5)\nCommand: go to countertop 1" in step6_m1_user
+    assert res_m1.rows[5]["history_rounds_total"] == 4
     assert res_m1.rows[5]["history_rounds_in_prompt"] == 3
     assert res_m1.rows[5]["history_rounds_omitted"] == 1
-    assert res_m1.rows[5]["context_truncated"] is True
+    assert res_m1.rows[5]["context_truncated"] is False
+
+    # M1 tight (budget_tokens=45): drops below 3 rounds and marks context_truncated=True.
+    env_m1_tight = FakeEnv(winning_command=None)
+    llm_m1_tight, api_m1_tight = make_client(tmp_path / "m1_tight", *replies)
+    res_m1_tight = run_episode(
+        env_m1_tight,
+        llm_m1_tight,
+        SAMPLE_GAME,
+        EpisodeConfig(group="M1", config_id="M1-tight", max_steps=6, budget_tokens=45),
+        token_counter=word_counter,
+    )
+    step6_m1_tight_user = api_m1_tight.calls[5]["messages"][1]["content"]
+    assert "Step 2\n" not in step6_m1_tight_user
+    assert "Step 3\n" in step6_m1_tight_user
+    assert res_m1_tight.rows[5]["history_rounds_in_prompt"] == 2
+    assert res_m1_tight.rows[5]["history_rounds_omitted"] == 2
+    assert res_m1_tight.rows[5]["context_truncated"] is True
 
     # M2 wide: keeps all prior rounds (steps 1..4).
     env_m2 = FakeEnv(winning_command=None)
     llm_m2, api_m2 = make_client(tmp_path / "m2", *replies)
-    res_m2 = run_episode(env_m2, llm_m2, SAMPLE_GAME, EpisodeConfig(group="M2", max_steps=6))
+    res_m2 = run_episode(
+        env_m2,
+        llm_m2,
+        SAMPLE_GAME,
+        EpisodeConfig(group="M2", max_steps=6),
+        token_counter=word_counter,
+    )
 
     step6_m2_user = api_m2.calls[5]["messages"][1]["content"]
     assert "Step 1\n" in step6_m2_user
@@ -285,14 +332,15 @@ def test_m1_vs_m2_history_window_and_omission_metadata(tmp_path: Path) -> None:
     assert res_m2.rows[5]["history_rounds_omitted"] == 0
     assert res_m2.rows[5]["context_truncated"] is False
 
-    # M2 capped at max_rounds=2: keeps steps 3, 4 and marks 2 omitted steps.
+    # M2 budgeted (budget_tokens=45): keeps steps 3, 4 and marks 2 omitted steps.
     env_m2_cap = FakeEnv(winning_command=None)
     llm_m2_cap, api_m2_cap = make_client(tmp_path / "m2cap", *replies)
     res_m2_cap = run_episode(
         env_m2_cap,
         llm_m2_cap,
         SAMPLE_GAME,
-        EpisodeConfig(group="M2", config_id="M2-cap2", max_steps=6, max_rounds=2),
+        EpisodeConfig(group="M2", config_id="M2-b45", max_steps=6, budget_tokens=45),
+        token_counter=word_counter,
     )
 
     step6_cap_user = api_m2_cap.calls[5]["messages"][1]["content"]
@@ -302,13 +350,16 @@ def test_m1_vs_m2_history_window_and_omission_metadata(tmp_path: Path) -> None:
     assert res_m2_cap.rows[5]["history_rounds_in_prompt"] == 2
     assert res_m2_cap.rows[5]["history_rounds_omitted"] == 2
     assert res_m2_cap.rows[5]["context_truncated"] is True
+    assert res_m2_cap.rows[5]["part3_tokens"] <= 45
 
 
 def test_format_repair_success_counts_both_calls_single_step(tmp_path: Path) -> None:
     env = FakeEnv(winning_command=None)
     llm, _ = make_client(tmp_path, "not json at all", cand_json("look", thought="recovered"))
 
-    res = run_episode(env, llm, SAMPLE_GAME, EpisodeConfig(group="M1", max_steps=1))
+    res = run_episode(
+        env, llm, SAMPLE_GAME, EpisodeConfig(group="M1", max_steps=1), token_counter=word_counter
+    )
 
     assert len(res.rows) == 1
     row = res.rows[0]
@@ -332,7 +383,9 @@ def test_format_repair_failure_falls_back_to_look(tmp_path: Path) -> None:
         json.dumps({"thought": "still broken", "candidates": []}),
     )
 
-    res = run_episode(env, llm, SAMPLE_GAME, EpisodeConfig(group="M2", max_steps=1))
+    res = run_episode(
+        env, llm, SAMPLE_GAME, EpisodeConfig(group="M2", max_steps=1), token_counter=word_counter
+    )
 
     assert env.step_calls == ["look"]
     row = res.rows[0]
@@ -354,7 +407,9 @@ def test_invalid_action_recorded_and_normalized_command_saved(tmp_path: Path) ->
         cand_json("look", thought="ok"),
     )
 
-    res = run_episode(env, llm, SAMPLE_GAME, EpisodeConfig(group="M1", max_steps=2))
+    res = run_episode(
+        env, llm, SAMPLE_GAME, EpisodeConfig(group="M1", max_steps=2), token_counter=word_counter
+    )
 
     row0 = res.rows[0]
     assert row0["raw_command"] == '"Go  to   sinkbasin  9."'
@@ -371,7 +426,9 @@ def test_step_limit_reached(tmp_path: Path) -> None:
     env = FakeEnv(winning_command=None)
     llm, _ = make_client(tmp_path, cand_json("look"), cand_json("look"), cand_json("look"))
 
-    res = run_episode(env, llm, SAMPLE_GAME, EpisodeConfig(group="M2", max_steps=3))
+    res = run_episode(
+        env, llm, SAMPLE_GAME, EpisodeConfig(group="M2", max_steps=3), token_counter=word_counter
+    )
 
     assert res.summary["won"] is False
     assert res.summary["steps"] == 3
@@ -383,11 +440,23 @@ def test_llm_errors_propagate_unswallowed(tmp_path: Path) -> None:
     auth_err = openai.AuthenticationError("invalid key", response=httpx.Response(401, request=req), body=None)
     llm_acc, _ = make_client(tmp_path / "acc", auth_err)
     with pytest.raises(AccountError):
-        run_episode(FakeEnv(), llm_acc, SAMPLE_GAME, EpisodeConfig(group="M1", max_steps=1))
+        run_episode(
+            FakeEnv(),
+            llm_acc,
+            SAMPLE_GAME,
+            EpisodeConfig(group="M1", max_steps=1),
+            token_counter=word_counter,
+        )
 
     llm_infra, _ = make_client(tmp_path / "infra", TimeoutError("timed out"))
     with pytest.raises(InfraFailure):
-        run_episode(FakeEnv(), llm_infra, SAMPLE_GAME, EpisodeConfig(group="M1", max_steps=1))
+        run_episode(
+            FakeEnv(),
+            llm_infra,
+            SAMPLE_GAME,
+            EpisodeConfig(group="M1", max_steps=1),
+            token_counter=word_counter,
+        )
 
 
 def test_write_jsonl_atomic_and_load_task_list(tmp_path: Path) -> None:
@@ -438,6 +507,7 @@ def test_run_batch_reuses_slot_writes_logs_and_tracks_cache_cost(tmp_path: Path)
         output_dir=logs_dir,
         summary_path=summary_path,
         env=env,
+        token_counter=word_counter,
     )
 
     assert len(env.reset_calls) == 2
@@ -467,12 +537,116 @@ def test_run_batch_reuses_slot_writes_logs_and_tracks_cache_cost(tmp_path: Path)
         EpisodeConfig(group="M1", config_id="M1-repeat", max_steps=1),
         output_dir=logs_dir,
         env=env,
+        token_counter=word_counter,
     )
     rs = repeat_summaries[0]
     assert rs["cache_hits"] == 1
     assert rs["api_calls"] == 0
     assert rs["cost_yuan_nominal"] > 0
     assert rs["cost_yuan_actual"] == 0.0
+
+
+def test_m3_summary_loop_updates_truncates_and_handles_summary_failure(tmp_path: Path) -> None:
+    long_summary = " ".join([f"w{i}" for i in range(25)] + ["taildrop"])
+    # 3-step M3 episode:
+    # Step 1: gen -> sum (26 words > budget 15)
+    # Step 2: gen (receives truncated 15-word summary) -> sum fails with length (keeps prev summary)
+    # Step 3 (terminal max_steps=3): gen only (skips unused summarizer call)
+    env = FakeEnv(winning_command=None)
+    llm, api = make_client(
+        tmp_path / "m3",
+        reply(cand_json("go to cabinet 1"), pt=400, ct=15),
+        reply(long_summary, pt=100, ct=30),
+        reply(cand_json("look"), pt=420, ct=16),
+        reply("truncated output", finish="length", pt=110, ct=280),
+        reply(cand_json("inventory"), pt=430, ct=12),
+    )
+
+    res = run_episode(
+        env,
+        llm,
+        SAMPLE_GAME,
+        EpisodeConfig(group="M3", max_steps=3, budget_tokens=15),
+        token_counter=word_counter,
+    )
+
+    assert len(api.calls) == 5
+    assert res.summary["steps"] == 3
+    assert res.summary["llm_calls"] == 5
+    assert res.summary["summary_failed_steps"] == 1
+    assert res.summary["truncated_steps"] == 2
+    assert res.summary["prompt_tokens"] == 400 + 100 + 420 + 110 + 430
+    assert res.summary["completion_tokens"] == 15 + 30 + 16 + 280 + 12
+    expected_cost = sum(
+        [
+            lc.cost_yuan(400, 15),
+            lc.cost_yuan(100, 30),
+            lc.cost_yuan(420, 16),
+            lc.cost_yuan(110, 280),
+            lc.cost_yuan(430, 12),
+        ]
+    )
+    assert res.summary["cost_yuan_nominal"] == pytest.approx(expected_cost)
+    assert res.summary["cost_yuan_actual"] == pytest.approx(expected_cost)
+
+    # Step 1: 2 calls (generate + summary)
+    row0, row1, row2 = res.rows
+    assert len(row0["llm_calls"]) == 2
+    assert row0["context_kind"] == "summary"
+    assert row0["context_truncated"] is False
+    assert row0["summary_failed"] is False
+
+    # Step 2: summary truncated from 26 words down to 15 words; summarizer failed with "length"
+    step2_user = api.calls[2]["messages"][1]["content"]
+    assert "Summary:\nw0 w1 " in step2_user
+    assert "taildrop" not in step2_user
+    assert row1["summary_tokens_raw"] == 26
+    assert row1["part3_tokens"] == 15
+    assert row1["context_truncated"] is True
+    assert row1["summary_failed"] is True
+    assert row1["summary_fail_reason"] == "length"
+    assert len(row1["llm_calls"]) == 2
+
+    # Step 3: preserved previous summary; skipped trailing summarizer call at max_steps
+    step3_user = api.calls[4]["messages"][1]["content"]
+    assert "Summary:\nw0 w1 " in step3_user
+    assert row2["summary_failed"] is False
+    assert row2["summary_fail_reason"] is None
+    assert len(row2["llm_calls"]) == 1
+
+    # Also verify InfraFailure on summary (e.g. missing usage tokens in error log) & win-step skip.
+    infra_outs: list[object] = [reply(cand_json("look"), pt=300, ct=10)]
+    infra_outs.extend([TimeoutError("summary timeout")] * 6)
+    infra_outs.append(reply(cand_json("move mug 1 to diningtable 1"), pt=310, ct=12))
+    llm_inf, api_inf = make_client(tmp_path / "m3_inf", *infra_outs)
+    res_inf = run_episode(
+        FakeEnv(),
+        llm_inf,
+        SAMPLE_GAME,
+        EpisodeConfig(group="M3", max_steps=5, budget_tokens=15),
+        token_counter=word_counter,
+    )
+    assert res_inf.summary["won"] is True
+    assert res_inf.summary["steps"] == 2
+    assert res_inf.summary["summary_failed_steps"] == 1
+    assert res_inf.summary["prompt_tokens"] == 300 + 310
+    assert res_inf.rows[0]["summary_failed"] is True
+    assert res_inf.rows[0]["summary_fail_reason"] == "infra"
+    assert len(res_inf.rows[1]["llm_calls"]) == 1  # win step skips summary update
+    assert api_inf.calls[-1]["messages"][1]["content"].count("Summary:\n(none)") == 1
+
+
+def test_live_tokenizer_default_in_run_episode(tmp_path: Path) -> None:
+    env = FakeEnv(winning_command=None)
+    llm, _ = make_client(tmp_path, cand_json("look"))
+    try:
+        res = run_episode(env, llm, SAMPLE_GAME, EpisodeConfig(group="M1", max_steps=1))
+    except TokenizerError:
+        pytest.skip("Qwen tokenizer not cached locally")
+    row = res.rows[0]
+    assert row["part3_tokens"] >= 1
+    assert row["prompt_tokens_est"] > 50
+    assert row["prompt_version"] == PROMPT_VERSION
 
 
 def test_live_alfworld_episode_with_fake_llm(tmp_path: Path) -> None:
@@ -493,6 +667,7 @@ def test_live_alfworld_episode_with_fake_llm(tmp_path: Path) -> None:
             gamefile,
             EpisodeConfig(group="M2", max_steps=2),
             data_dir=data_env,
+            token_counter=word_counter,
         )
 
     assert res.summary["steps"] == 2

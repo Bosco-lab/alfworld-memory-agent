@@ -20,6 +20,7 @@ except ImportError:  # pragma: no cover
 from agent import llm_client as lc
 from agent.env import AlfworldSlotEnv, normalize_command
 from agent.llm_client import LLMClient
+from agent.loop import episode_log_path
 from agent.prompts import DEMO_OBS
 from runner.run import (
     GuardrailsConfig,
@@ -77,6 +78,10 @@ def cand_json(*cmds: str, thought: str | None = "t") -> str:
     if thought is not None:
         d = {"thought": thought, **d}
     return json.dumps(d)
+
+
+def word_counter(text: str) -> int:
+    return len(text.split())
 
 
 class FakeAPI:
@@ -276,6 +281,7 @@ def test_resume_skips_completed_cleans_tmp_and_partial_jsonl_and_retries_infra(
         llm,
         data_dir=data_dir,
         env_factory=lambda: FakeEnv(on_reset=seen_resets.append),
+        token_counter=word_counter,
     )
 
     assert report.skipped_completed == 1
@@ -295,6 +301,7 @@ def test_resume_skips_completed_cleans_tmp_and_partial_jsonl_and_retries_infra(
         llm,
         data_dir=data_dir,
         env_factory=lambda: FakeEnv(on_reset=seen_resets.append),
+        token_counter=word_counter,
     )
     assert report2.completed == 0
     assert report2.skipped_completed == 3
@@ -351,6 +358,7 @@ def test_api_error_classification_triggers_global_pause(
         llm,
         data_dir=data_dir,
         env_factory=lambda: FakeEnv(on_reset=resets.append),
+        token_counter=word_counter,
     )
 
     assert report.global_pause_reason is not None
@@ -402,7 +410,7 @@ def test_content_filter_excludes_task_across_configs(tmp_path: Path) -> None:
     )
 
     report = run_experiment(
-        cfg, llm, data_dir=data_dir, env_factory=lambda: FakeEnv()
+        cfg, llm, data_dir=data_dir, env_factory=lambda: FakeEnv(), token_counter=word_counter
     )
 
     assert report.global_pause_reason is None
@@ -449,7 +457,11 @@ def test_infra_and_env_failure_recorded_without_stopping_batch(
     )
 
     report = run_experiment(
-        cfg, llm, data_dir=data_dir, env_factory=lambda: FakeEnv(on_reset=on_reset)
+        cfg,
+        llm,
+        data_dir=data_dir,
+        env_factory=lambda: FakeEnv(on_reset=on_reset),
+        token_counter=word_counter,
     )
 
     assert report.global_pause_reason is None
@@ -513,7 +525,7 @@ def test_guardrail_format_error_window_pauses_only_affected_config(
     )
 
     report = run_experiment(
-        cfg, llm, data_dir=data_dir, env_factory=lambda: FakeEnv()
+        cfg, llm, data_dir=data_dir, env_factory=lambda: FakeEnv(), token_counter=word_counter
     )
 
     assert report.global_pause_reason is None
@@ -572,7 +584,11 @@ def test_guardrail_input_token_spike_pauses_only_affected_config(
     )
 
     report = run_experiment(
-        cfg, llm, data_dir=data_dir, env_factory=lambda: FakeEnv()
+        cfg,
+        llm,
+        data_dir=data_dir,
+        env_factory=lambda: FakeEnv(),
+        token_counter=lambda _s: 20,
     )
 
     assert report.global_pause_reason is None
@@ -583,6 +599,74 @@ def test_guardrail_input_token_spike_pauses_only_affected_config(
         for line in (out_dir / "summary.jsonl").read_text(encoding="utf-8").splitlines()
     ]
     assert sum(1 for r in summary_rows if r["config_id"] == "M1") == 1
+    assert sum(1 for r in summary_rows if r["config_id"] == "M2") == 4
+
+
+def test_guardrail_pre_call_input_token_spike_blocks_before_api_call(
+    tmp_path: Path,
+) -> None:
+    data_dir, task_file = make_dummy_tasks(tmp_path, 4)
+    out_dir = tmp_path / "out"
+
+    def handler(kw: dict) -> SimpleNamespace:
+        sys_msg = kw["messages"][0]["content"]
+        if "Give exactly 1 candidate." in sys_msg:
+            return reply(cand_json("look"), pt=80)
+        return reply(cand_json("look", "inventory"), pt=80)
+
+    llm, api = make_client(tmp_path, handler)
+    cfg = RunnerConfig(
+        jobs=[
+            JobSpec(
+                config_id="M1",
+                group="M1",
+                task_file=str(task_file),
+                phase="must",
+                k=1,
+                max_steps=1,
+            ),
+            JobSpec(
+                config_id="M2",
+                group="M2",
+                task_file=str(task_file),
+                phase="must",
+                k=2,
+                max_steps=1,
+            ),
+        ],
+        output_dir=out_dir,
+        batch_size=2,
+        workers=1,
+        guardrails=GuardrailsConfig(
+            total_budget_yuan=10.0,
+            input_token_p999={"generate": 100},
+            input_token_multiplier=1.5,
+        ),
+    )
+
+    report = run_experiment(
+        cfg,
+        llm,
+        data_dir=data_dir,
+        env_factory=lambda: FakeEnv(),
+        token_counter=lambda s: 200 if "Give exactly 1 candidate." in s else 20,
+    )
+
+    assert report.global_pause_reason is None
+    assert "M1" in report.paused_configs
+    assert "input_token_spike (pre-call)" in report.paused_configs["M1"]
+    assert "M2" not in report.paused_configs
+    assert report.infra_failures == 0
+    assert len(api.calls) == 4
+    assert not any(
+        "Give exactly 1 candidate." in call["messages"][0]["content"]
+        for call in api.calls
+    )
+    summary_rows = [
+        json.loads(line)
+        for line in (out_dir / "summary.jsonl").read_text(encoding="utf-8").splitlines()
+    ]
+    assert sum(1 for r in summary_rows if r["config_id"] == "M1") == 0
     assert sum(1 for r in summary_rows if r["config_id"] == "M2") == 4
 
 
@@ -628,7 +712,7 @@ def test_guardrail_phase_and_total_budget_caps_and_resume_persistence(
         ),
     )
     rep_a = run_experiment(
-        cfg_a, llm_a, data_dir=data_dir, env_factory=lambda: FakeEnv()
+        cfg_a, llm_a, data_dir=data_dir, env_factory=lambda: FakeEnv(), token_counter=word_counter
     )
     assert rep_a.global_pause_reason is None
     assert "must" in rep_a.paused_phases
@@ -660,14 +744,14 @@ def test_guardrail_phase_and_total_budget_caps_and_resume_persistence(
         guardrails=GuardrailsConfig(total_budget_yuan=per_ep_cost * 1.5),
     )
     rep_b1 = run_experiment(
-        cfg_b, llm_b, data_dir=data_dir, env_factory=lambda: FakeEnv()
+        cfg_b, llm_b, data_dir=data_dir, env_factory=lambda: FakeEnv(), token_counter=word_counter
     )
     assert rep_b1.global_pause_reason is not None
     assert "total_budget_exceeded" in rep_b1.global_pause_reason
     assert rep_b1.completed == 2
 
     rep_b2 = run_experiment(
-        cfg_b, llm_b, data_dir=data_dir, env_factory=lambda: FakeEnv()
+        cfg_b, llm_b, data_dir=data_dir, env_factory=lambda: FakeEnv(), token_counter=word_counter
     )
     assert rep_b2.completed == 0
     assert rep_b2.global_pause_reason is not None
@@ -711,7 +795,7 @@ jobs:
 
     llm, _ = make_client(tmp_path, lambda _kw: reply(cand_json("look")))
     report = run_experiment(
-        cfg, llm, data_dir=data_dir, env_factory=lambda: FakeEnv()
+        cfg, llm, data_dir=data_dir, env_factory=lambda: FakeEnv(), token_counter=word_counter
     )
     assert report.completed == 1
 
@@ -721,6 +805,68 @@ jobs:
     assert meta["llm_metadata"]["model"] == lc.SNAPSHOT_MODEL
     assert task_file.as_posix() in meta["task_files_sha256"]
     assert meta["report"]["completed"] == 1
+
+
+def test_yaml_budget_tokens_and_m3_scheduling(tmp_path: Path) -> None:
+    data_dir, task_file = make_dummy_tasks(tmp_path, 1)
+    out_dir = tmp_path / "yaml_m3_out"
+    yaml_path = tmp_path / "runner_m3.yaml"
+    yaml_path.write_text(
+        f"""
+output_dir: {out_dir.as_posix()}
+batch_size: 1
+workers: 1
+jobs:
+  - config_id: M3-tight
+    group: M3
+    task_file: {task_file.as_posix()}
+    phase: must
+    budget_tokens: 12
+    max_steps: 2
+  - config_id: M2-wide
+    group: M2
+    task_file: {task_file.as_posix()}
+    phase: must
+    budget_tokens: null
+    max_steps: 1
+""".lstrip(),
+        encoding="utf-8",
+    )
+
+    cfg = load_runner_config(yaml_path)
+    assert cfg.jobs[0].budget_tokens == 12
+    assert cfg.jobs[1].budget_tokens is None
+
+    long_summary = " ".join(f"tok{i}" for i in range(20))
+
+    def handler(kw: dict) -> SimpleNamespace:
+        if "plain text only" in kw["messages"][0]["content"]:
+            return reply(long_summary)
+        return reply(cand_json("look"))
+
+    llm, _ = make_client(tmp_path, handler)
+    report = run_experiment(
+        cfg, llm, data_dir=data_dir, env_factory=lambda: FakeEnv(), token_counter=word_counter
+    )
+
+    assert report.completed == 2
+    assert report.infra_failures == 0
+    assert report.global_pause_reason is None
+    summary_rows = [
+        json.loads(line)
+        for line in (out_dir / "summary.jsonl").read_text(encoding="utf-8").splitlines()
+    ]
+    assert {r["config_id"] for r in summary_rows} == {"M3-tight", "M2-wide"}
+
+    m3_log = episode_log_path(
+        out_dir, "M3-tight", "pick_and_place_simple-Mug-None-Desk-1/trial_000", 0
+    )
+    m3_rows = [json.loads(line) for line in m3_log.read_text(encoding="utf-8").splitlines()]
+    assert len(m3_rows) == 2
+    assert m3_rows[1]["budget_tokens"] == 12
+    assert m3_rows[1]["part3_tokens"] <= 12
+    assert m3_rows[1]["context_truncated"] is True
+    assert m3_rows[1]["summary_tokens_raw"] == 20
 
 
 def test_multithread_slot_concurrency_and_lock(tmp_path: Path) -> None:
@@ -776,7 +922,9 @@ def test_multithread_slot_concurrency_and_lock(tmp_path: Path) -> None:
         workers=4,
     )
 
-    report = run_experiment(cfg, llm, data_dir=data_dir, env_factory=make_env)
+    report = run_experiment(
+        cfg, llm, data_dir=data_dir, env_factory=make_env, token_counter=word_counter
+    )
 
     assert report.completed == 8
     assert max_in_env == 1
@@ -821,14 +969,14 @@ def test_live_alfworld_runner_two_slots_with_fake_llm(tmp_path: Path) -> None:
         workers=2,
     )
 
-    report1 = run_experiment(cfg, llm, data_dir=data_env)
+    report1 = run_experiment(cfg, llm, data_dir=data_env, token_counter=word_counter)
     assert report1.completed == 4
     assert report1.infra_failures == 0
     assert report1.global_pause_reason is None
     assert len(list((out_dir / "M1").glob("*.jsonl"))) == 2
     assert len(list((out_dir / "M2").glob("*.jsonl"))) == 2
 
-    report2 = run_experiment(cfg, llm, data_dir=data_env)
+    report2 = run_experiment(cfg, llm, data_dir=data_env, token_counter=word_counter)
     assert report2.completed == 0
     assert report2.skipped_completed == 4
 

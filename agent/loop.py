@@ -1,12 +1,13 @@
-"""Single-episode agent loop and batch runner for M1/M2 (Member A, M1).
+"""Single-episode agent loop and batch runner for M1/M2/M3 (Member A).
 
-Connects ``agent.env.AlfworldSlotEnv``, ``agent.prompts``, ``agent.generator.Generator``,
-and ``agent.llm_client.LLMClient``. Outputs step-level JSONL logs and episode summaries
-aligned with Section 4.4 / 5.7 of the project proposal.
+Connects ``agent.env.AlfworldSlotEnv``, ``agent.context.ContextBuilder``,
+``agent.generator.Generator`` / ``Summarizer``, and ``agent.llm_client.LLMClient``.
+Outputs step-level JSONL logs and episode summaries aligned with Section 3.4 / 4.4 / 5.7
+of the project proposal.
 
 Usage example::
 
-    python -m agent.loop --groups M1 M2 --tasks configs/tasks/trial5_train.txt
+    python -m agent.loop --groups M1 M2 M3 --tasks configs/tasks/trial5_train.txt
 """
 
 from __future__ import annotations
@@ -21,17 +22,29 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from agent.context import ContextBuilder, MemoryRenderer, get_counter, summary_budget
 from agent.env import AlfworldSlotEnv, normalize_command, parse_game_metadata
-from agent.generator import Generator
+from agent.generator import Generator, Summarizer
 from agent.llm_client import LLMClient
 from agent.prompts import (
     Round,
-    build_messages,
     make_plan_line,
     split_initial_observation,
 )
 
 SCHEMA_VERSION = "loop-v1"
+
+
+class InputTokenSpikeError(RuntimeError):
+    """Raised before an API call when estimated input tokens exceed configured limit."""
+
+    def __init__(self, purpose: str, estimated_tokens: int, limit: float) -> None:
+        self.purpose = purpose
+        self.estimated_tokens = estimated_tokens
+        self.limit = limit
+        super().__init__(
+            f"input_token_spike (pre-call): purpose={purpose} {estimated_tokens} > {limit:.1f}"
+        )
 
 
 @dataclass
@@ -43,8 +56,12 @@ class EpisodeConfig:
     k: int = 1
     thought: bool = True
     max_steps: int = 50
-    max_rounds: int | None = None
+    budget_tokens: int | None = None
     repeat_id: int = 0
+
+    def __post_init__(self) -> None:
+        if self.budget_tokens is not None and self.budget_tokens <= 0:
+            raise ValueError("budget_tokens must be a positive integer or None")
 
     @property
     def resolved_config_id(self) -> str:
@@ -114,22 +131,6 @@ def load_task_list(
     return gamefiles
 
 
-def _history_window_stats(
-    n_rounds: int,
-    group: str,
-    max_rounds: int | None,
-) -> tuple[int, int]:
-    if group == "M1":
-        kept = min(n_rounds, 3)
-        return kept, n_rounds - kept
-    if group == "M2":
-        if max_rounds is None:
-            return n_rounds, 0
-        kept = min(n_rounds, max(max_rounds, 0))
-        return kept, n_rounds - kept
-    raise ValueError(f"Unsupported group for loop.py: {group!r}")
-
-
 def run_episode(
     env: Any,
     llm: LLMClient,
@@ -138,10 +139,23 @@ def run_episode(
     *,
     data_dir: str | Path | None = None,
     plan_fn: Callable[[str], str] = make_plan_line,
+    token_counter: Callable[[str], int] | None = None,
+    memory_renderer: MemoryRenderer | None = None,
+    before_llm_call: Callable[[str, int], None] | None = None,
 ) -> EpisodeResult:
-    """Execute one ALFWorld episode for M1/M2 and return step rows + summary."""
-    if config.group not in ("M1", "M2"):
-        raise ValueError(f"Unsupported group for loop.py: {config.group!r}")
+    """Execute one ALFWorld episode for M1/M2/M3 and return step rows + summary."""
+    ctx = ContextBuilder(
+        group=config.group,
+        budget_tokens=config.budget_tokens,
+        k=config.k,
+        thought=config.thought,
+        counter=token_counter,
+        memory_renderer=memory_renderer,
+    )
+    if ctx.kind not in ("recent", "history", "summary"):
+        raise NotImplementedError(
+            f"Group {config.group!r} (kind={ctx.kind!r}) requires memory/verifier modules not yet integrated"
+        )
 
     t0 = time.monotonic()
     meta = parse_game_metadata(gamefile, data_dir=data_dir)
@@ -154,6 +168,8 @@ def run_episode(
     plan = plan_fn(task)
 
     generator = Generator(llm, k=config.k, thought=config.thought)
+    summarizer = Summarizer(llm) if ctx.kind == "summary" else None
+    summary_text = ""
     observation = initial_obs
     admissible_before = list(state["admissible_commands"])
     history: list[Round] = []
@@ -165,29 +181,35 @@ def run_episode(
             end_reason = "won"
             break
 
-        rounds_before = history[:-1]
         last_round = history[-1] if history else None
-        kept_rounds, omitted_rounds = _history_window_stats(
-            len(rounds_before), config.group, config.max_rounds
-        )
+        if ctx.kind == "summary":
+            ctx_res = ctx.build(
+                task=task,
+                room=room,
+                plan=plan,
+                last=last_round,
+                admissible=admissible_before,
+                step=step_idx,
+                summary=summary_text,
+            )
+        else:
+            rounds_before = history[:-1]
+            ctx_res = ctx.build(
+                task=task,
+                room=room,
+                plan=plan,
+                rounds=rounds_before,
+                last=last_round,
+                admissible=admissible_before,
+                step=step_idx,
+            )
 
-        messages = build_messages(
-            group=config.group,
-            k=config.k,
-            thought=config.thought,
-            task=task,
-            room=room,
-            plan=plan,
-            rounds=rounds_before,
-            last=last_round,
-            admissible=admissible_before,
-            step=step_idx,
-            max_rounds=config.max_rounds,
-        )
+        if before_llm_call is not None:
+            before_llm_call("generate", ctx_res.prompt_tokens_est)
 
         # Let LLMError subclasses propagate so runner / caller can classify them.
         gen_res = generator.generate(
-            messages,
+            ctx_res.messages,
             task_id=meta["task_id"],
             repeat_id=config.repeat_id,
             step=step_idx,
@@ -209,56 +231,78 @@ def run_episode(
             )
         )
 
-        prompt_tokens = sum(int(c["input_tokens"]) for c in gen_res.calls)
-        completion_tokens = sum(int(c["output_tokens"]) for c in gen_res.calls)
-        cost_nominal = sum(float(c["cost_yuan_nominal"]) for c in gen_res.calls)
-        cost_actual = sum(float(c["cost_yuan"]) for c in gen_res.calls)
+        summary_failed = False
+        summary_fail_reason: str | None = None
+        summary_calls: list[dict[str, Any]] = []
+        episode_over = bool(out["won"]) or bool(out["done"]) or step_idx >= config.max_steps
+        if summarizer is not None and not episode_over:
+            sum_res = summarizer.update(
+                summary_text,
+                task=task,
+                plan=plan,
+                step=step_idx,
+                command=out["command"],
+                feedback=out["feedback"],
+                budget_tokens=summary_budget(config.budget_tokens),
+                task_id=meta["task_id"],
+                repeat_id=config.repeat_id,
+            )
+            summary_text = sum_res.text
+            summary_failed = sum_res.failed
+            summary_fail_reason = sum_res.reason
+            summary_calls = list(sum_res.calls)
 
-        rows.append(
-            {
-                "schema_version": SCHEMA_VERSION,
-                "log_source": "agent_loop",
-                "run_key": run_key,
-                "config_id": cfg_id,
-                "group": config.group,
-                "split": meta["split"],
-                "task_id": meta["task_id"],
-                "task_type": meta["task_type"],
-                "repeat_id": config.repeat_id,
-                "gamefile": meta["gamefile"],
-                "step": step_idx,
-                "timestamp": ts,
-                "observation": observation,
-                "admissible_commands_before": list(admissible_before),
-                "at": None,
-                "holding": None,
-                "raw_command": out["raw_command"],
-                "command": out["command"],
-                "feedback": out["feedback"],
-                "admissible_commands": list(out["admissible_commands"]),
-                "won": bool(out["won"]),
-                "done": bool(out["done"]),
-                "is_invalid_action": is_invalid,
-                "inconsistency": {"holding": None, "location": None, "open": None},
-                "history_rounds_in_prompt": kept_rounds,
-                "history_rounds_omitted": omitted_rounds,
-                "context_truncated": omitted_rounds > 0,
-                "llm_thought": gen_res.thought,
-                "candidates": [c.to_dict() for c in gen_res.candidates],
-                "candidates_normalized": [
-                    normalize_command(c.command) for c in gen_res.candidates
-                ],
-                "repaired": gen_res.repaired,
-                "is_format_error": gen_res.format_error,
-                "parse_errors": list(gen_res.errors),
-                "llm_calls": list(gen_res.calls),
-                "prompt_tokens": prompt_tokens,
-                "completion_tokens": completion_tokens,
-                "cost_cny": cost_nominal,
-                "cost_yuan_nominal": cost_nominal,
-                "cost_yuan_actual": cost_actual,
-            }
-        )
+        step_calls = [*gen_res.calls, *summary_calls]
+        prompt_tokens = sum(int(c.get("input_tokens") or 0) for c in step_calls)
+        completion_tokens = sum(int(c.get("output_tokens") or 0) for c in step_calls)
+        cost_nominal = sum(float(c.get("cost_yuan_nominal") or 0.0) for c in step_calls)
+        cost_actual = sum(float(c.get("cost_yuan") or 0.0) for c in step_calls)
+
+        row: dict[str, Any] = {
+            "schema_version": SCHEMA_VERSION,
+            "log_source": "agent_loop",
+            "run_key": run_key,
+            "config_id": cfg_id,
+            "group": config.group,
+            "split": meta["split"],
+            "task_id": meta["task_id"],
+            "task_type": meta["task_type"],
+            "repeat_id": config.repeat_id,
+            "gamefile": meta["gamefile"],
+            "step": step_idx,
+            "timestamp": ts,
+            "observation": observation,
+            "admissible_commands_before": list(admissible_before),
+            "at": None,
+            "holding": None,
+            "raw_command": out["raw_command"],
+            "command": out["command"],
+            "feedback": out["feedback"],
+            "admissible_commands": list(out["admissible_commands"]),
+            "won": bool(out["won"]),
+            "done": bool(out["done"]),
+            "is_invalid_action": is_invalid,
+            "inconsistency": {"holding": None, "location": None, "open": None},
+            **ctx_res.to_log(),
+            "llm_thought": gen_res.thought,
+            "candidates": [c.to_dict() for c in gen_res.candidates],
+            "candidates_normalized": [
+                normalize_command(c.command) for c in gen_res.candidates
+            ],
+            "repaired": gen_res.repaired,
+            "is_format_error": gen_res.format_error,
+            "parse_errors": list(gen_res.errors),
+            "llm_calls": step_calls,
+            "prompt_tokens": prompt_tokens,
+            "completion_tokens": completion_tokens,
+            "cost_cny": cost_nominal,
+            "cost_yuan_nominal": cost_nominal,
+            "cost_yuan_actual": cost_actual,
+        }
+        if summarizer is not None:
+            row["summary_failed"] = summary_failed
+            row["summary_fail_reason"] = summary_fail_reason
+        rows.append(row)
 
         state = out
         observation = out["feedback"]
@@ -299,6 +343,8 @@ def run_episode(
         "format_error_steps": sum(1 for row in rows if row["is_format_error"]),
         "repaired_steps": sum(1 for row in rows if row["repaired"]),
         "invalid_actions": sum(1 for row in rows if row["is_invalid_action"]),
+        "truncated_steps": sum(1 for row in rows if row.get("context_truncated")),
+        "summary_failed_steps": sum(1 for row in rows if row.get("summary_failed")),
         "elapsed_s": round(time.monotonic() - t0, 3),
     }
     return EpisodeResult(rows=rows, summary=summary)
@@ -314,6 +360,8 @@ def run_batch(
     summary_path: Path | None = None,
     env: Any = None,
     plan_fn: Callable[[str], str] = make_plan_line,
+    token_counter: Callable[[str], int] | None = None,
+    memory_renderer: MemoryRenderer | None = None,
 ) -> list[dict[str, Any]]:
     """Run ``gamefiles`` sequentially on a single reused environment slot."""
     summaries: list[dict[str, Any]] = []
@@ -327,6 +375,8 @@ def run_batch(
                 config,
                 data_dir=data_dir,
                 plan_fn=plan_fn,
+                token_counter=token_counter,
+                memory_renderer=memory_renderer,
             )
             if output_dir is not None:
                 log_file = episode_log_path(
@@ -368,6 +418,8 @@ def summarize_group(summaries: Sequence[dict[str, Any]]) -> dict[str, Any]:
             "format_error_steps": 0,
             "repaired_steps": 0,
             "invalid_actions": 0,
+            "truncated_steps": 0,
+            "summary_failed_steps": 0,
         }
 
     won_count = sum(1 for s in summaries if s.get("won"))
@@ -387,6 +439,8 @@ def summarize_group(summaries: Sequence[dict[str, Any]]) -> dict[str, Any]:
         "format_error_steps": sum(int(s["format_error_steps"]) for s in summaries),
         "repaired_steps": sum(int(s["repaired_steps"]) for s in summaries),
         "invalid_actions": sum(int(s["invalid_actions"]) for s in summaries),
+        "truncated_steps": sum(int(s.get("truncated_steps") or 0) for s in summaries),
+        "summary_failed_steps": sum(int(s.get("summary_failed_steps") or 0) for s in summaries),
     }
 
 
@@ -396,7 +450,7 @@ def _main(argv: Sequence[str] | None = None) -> int:
         "--groups",
         nargs="+",
         default=["M1", "M2"],
-        choices=("M1", "M2"),
+        choices=("M1", "M2", "M3"),
         help="Experiment groups to run (default: M1 M2)",
     )
     parser.add_argument(
@@ -417,10 +471,10 @@ def _main(argv: Sequence[str] | None = None) -> int:
         help="Max environment steps per episode (default: 50)",
     )
     parser.add_argument(
-        "--max-rounds",
+        "--budget-tokens",
         type=int,
         default=None,
-        help="Optional M2 history round cap (default: None = full history)",
+        help="Optional part-3 token budget for context truncation (default: None = wide)",
     )
     parser.add_argument(
         "--repeat-id",
@@ -450,12 +504,15 @@ def _main(argv: Sequence[str] | None = None) -> int:
 
     if not args.data_dir:
         parser.error("Set ALFWORLD_DATA or pass --data-dir")
+    if args.budget_tokens is not None and args.budget_tokens <= 0:
+        parser.error("--budget-tokens must be >= 1")
 
     data_dir = args.data_dir.expanduser().resolve()
     gamefiles = load_task_list(args.tasks, data_dir, split=args.split)
     summary_path = args.summary_out or (args.output_dir / "summary.jsonl")
 
-    llm = LLMClient()
+    counter = get_counter()
+    llm = LLMClient(token_counter=counter.count_messages)
     group_stats: dict[str, dict[str, Any]] = {}
 
     with AlfworldSlotEnv() as env:
@@ -463,7 +520,7 @@ def _main(argv: Sequence[str] | None = None) -> int:
             cfg = EpisodeConfig(
                 group=group,
                 max_steps=args.max_steps,
-                max_rounds=args.max_rounds,
+                budget_tokens=args.budget_tokens,
                 repeat_id=args.repeat_id,
             )
             summaries = run_batch(
@@ -474,6 +531,7 @@ def _main(argv: Sequence[str] | None = None) -> int:
                 output_dir=args.output_dir,
                 summary_path=summary_path,
                 env=env,
+                token_counter=counter,
             )
             for s in summaries:
                 print(
