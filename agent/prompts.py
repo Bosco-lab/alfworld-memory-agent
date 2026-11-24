@@ -228,11 +228,30 @@ def build_user_message(
     max_rounds: Optional[int] = None,
 ) -> str:
     """拼接 ②③④⑤。step 是本步要决定的命令的步号（从 1 开始）。"""
+    return assemble_user_message(
+        task=task, room=room, plan=plan,
+        part3_label="History", part3_body=render_history(rounds, group, max_rounds),
+        last=last, admissible=admissible, step=step,
+    )
+
+
+def assemble_user_message(
+    *,
+    task: str,
+    room: str,
+    plan: str,
+    part3_label: str,
+    part3_body: str,
+    last: Optional[Round],
+    admissible: Sequence[str],
+    step: int,
+) -> str:
+    """按 ②③④⑤ 的顺序拼出 user 消息。第③部分的标题和正文由调用方给出（context.py 用它支持所有组）。"""
     sections = [
         f"Task: {task}",
         f"Initial observation: {room}",
         f"Plan: {plan}",
-        "History:\n" + render_history(rounds, group, max_rounds),
+        f"{part3_label}:\n" + part3_body,
     ]
     if last is None:
         sections.append("Last step: none (this is the first step).")
