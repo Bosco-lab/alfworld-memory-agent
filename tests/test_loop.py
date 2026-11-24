@@ -253,6 +253,8 @@ def test_m1_wins_and_logs_complete_schema(tmp_path: Path) -> None:
         "cost_yuan_actual",
     }
     assert required_keys.issubset(res.rows[0].keys())
+    assert "summary_text" not in res.rows[0]
+    assert "summary_in_prompt" not in res.rows[0]
     assert res.rows[0]["schema_version"] == SCHEMA_VERSION
     assert res.rows[2]["won"] is True
     assert res.rows[2]["done"] is True
@@ -594,6 +596,8 @@ def test_m3_summary_loop_updates_truncates_and_handles_summary_failure(tmp_path:
     assert len(row0["llm_calls"]) == 2
     assert row0["context_kind"] == "summary"
     assert row0["context_truncated"] is False
+    assert row0["summary_in_prompt"] == "(none)"
+    assert row0["summary_text"] == long_summary
     assert row0["summary_failed"] is False
 
     # Step 2: summary truncated from 26 words down to 15 words; summarizer failed with "length"
@@ -603,6 +607,9 @@ def test_m3_summary_loop_updates_truncates_and_handles_summary_failure(tmp_path:
     assert row1["summary_tokens_raw"] == 26
     assert row1["part3_tokens"] == 15
     assert row1["context_truncated"] is True
+    assert "taildrop" not in row1["summary_in_prompt"]
+    assert len(row1["summary_in_prompt"].split()) == 15
+    assert row1["summary_text"] == long_summary
     assert row1["summary_failed"] is True
     assert row1["summary_fail_reason"] == "length"
     assert len(row1["llm_calls"]) == 2
@@ -610,6 +617,8 @@ def test_m3_summary_loop_updates_truncates_and_handles_summary_failure(tmp_path:
     # Step 3: preserved previous summary; skipped trailing summarizer call at max_steps
     step3_user = api.calls[4]["messages"][1]["content"]
     assert "Summary:\nw0 w1 " in step3_user
+    assert row2["summary_in_prompt"] == row1["summary_in_prompt"]
+    assert row2["summary_text"] == long_summary
     assert row2["summary_failed"] is False
     assert row2["summary_fail_reason"] is None
     assert len(row2["llm_calls"]) == 1
@@ -630,6 +639,8 @@ def test_m3_summary_loop_updates_truncates_and_handles_summary_failure(tmp_path:
     assert res_inf.summary["steps"] == 2
     assert res_inf.summary["summary_failed_steps"] == 1
     assert res_inf.summary["prompt_tokens"] == 300 + 310
+    assert res_inf.rows[0]["summary_in_prompt"] == "(none)"
+    assert res_inf.rows[0]["summary_text"] == ""
     assert res_inf.rows[0]["summary_failed"] is True
     assert res_inf.rows[0]["summary_fail_reason"] == "infra"
     assert len(res_inf.rows[1]["llm_calls"]) == 1  # win step skips summary update
