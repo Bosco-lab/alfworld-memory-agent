@@ -86,11 +86,50 @@ alfworld-memory-agent/
 | `agent/verifier.py`           | D         | 可执行过滤、R1–R5 软约束打分、兜底规则、M4-SC 与 SC+V              | 待提交 |
 | `agent/replay.py`             | D         | 基于日志命令序列离线重放并提取 TextWorld `facts`                   | 待提交 |
 | `configs/`（YAML 与任务清单） | D / B / E | 实验组配置、预算档位、3,553 / 140 / 134 局任务清单与 60 局闸门子集 | 待提交（`configs/` 已有冒烟 YAML，`tasks/` 下已有校验清单和 B 的局列表，见 2.1） |
-| `eval/`                       | E         | 指标计算、统计检验、作图与 `make_tables`                           | 待提交 |
-| `analysis/`                   | C / D / E | 记忆准确率、验证器指标、反事实分析、失败自动标注                   | 待提交 |
 | `report/`                     | E         | 课程论文源文件与 `figs/`                                           | 待提交 |
 
 ---
+
+## E：评测与统计（2026-11-25，本地待审阅）
+
+- `eval/__init__.py`、`eval/cli.py`：日志校验、逐步查看、基础成绩/token/费用汇总。
+- `eval/gate_subset.py`：分层候选名单抽样；正式任务选择待全组确认。
+- `eval/statistics.py`：成对 bootstrap、精确 McNemar、Holm、pass@k/pass^k。
+- `eval/make_tables.py`：总体/分任务类型 CSV、LaTeX 表与图。
+- `eval/context_audit.py`：对接 B05 与 f7881d4 的摘要原文、token 预算、截断和档位审计。
+- `analysis/__init__.py`、`analysis/triage.py`：依据已记录证据生成失败排查队列。
+- `tests/test_eval.py`、`test_e02.py`、`test_e_context.py`、`test_e_context_loop.py`：基础统计和新日志对接测试。
+- `docs/E01_评测工具使用说明.md`、`E02_统计与闸门使用说明.md`、`E03_提交与对接清单.md`、`E04_上下文与摘要审计.md`、`E05_已完成与待对接.md`：用法和交付状态；E03 是历史检查清单，当前验收见 E04 交付说明。
+
+这些是 E 新增模块，本分支供全组审阅，合并状态以 GitHub 为准。正式结果、M5 档位和语义指标等待完整日志、C/D 接口、正式任务清单和 v7 方案；离线假 API 冒烟不作为成绩。
+
+### E 新增目录与验收
+
+```text
+eval/
+  __init__.py
+  cli.py
+  gate_subset.py
+  statistics.py
+  make_tables.py
+  context_audit.py
+analysis/
+  __init__.py
+  triage.py
+tests/
+  test_eval.py
+  test_e02.py
+  test_e_context.py
+  test_e_context_loop.py
+docs/
+  E01_评测工具使用说明.md
+  E02_统计与闸门使用说明.md
+  E03_提交与对接清单.md
+  E04_上下文与摘要审计.md
+  E05_已完成与待对接.md
+```
+
+2026-11-25 Ubuntu 本地全仓库测试 **295 passed in 37.34s**（上游 235 项、E 累计 60 项；其中 E04 新增 27 项）。所有真实分词器测试均执行，无 skipped。M1/M2/M3 的真实环境与分词器、假 API 离线冒烟均通过；这不是正式模型成功率，未产生真实 API 调用费用。
 
 ## 三、统一运行环境与常用命令
 
