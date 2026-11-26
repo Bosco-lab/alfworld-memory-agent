@@ -52,7 +52,8 @@ alfworld-memory-agent/
 │   ├── API_Key测试说明.md                     # [B] 组员测试个人 API Key 是否可用的步骤
 │   ├── B04_提示词使用说明.md                  # [B] prompts.py 用法与单局循环示例
 │   ├── B05_上下文构造器使用说明.md            # [B] context.py 用法、分词器下载与校验、给 C 的 render_memory 接口约定
-│   └── B09_生成器使用说明.md                  # [B] generator.py 用法，以及 A/C/D/E 各自需要做的事
+│   ├── B09_生成器使用说明.md                  # [B] generator.py 用法，以及 A/C/D/E 各自需要做的事
+│   └── B11_调参记录.md                        # [B] 共用提示 p1→p3 的改动原文、20 局调参集结果与失败分析（附录 D 草稿）
 ├── logs/                                      # 实验日志目录（默认被 .gitignore 忽略，仅以下少量接口样例强制入库）
 │   └── samples/
 │       ├── real_obs_sample.json               # [A] 真实环境初始观测与前几步交互样例（供接口对齐）
