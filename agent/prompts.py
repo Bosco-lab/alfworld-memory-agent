@@ -33,18 +33,22 @@ from typing import Any, Optional, Sequence
 # ---------------------------------------------------------------------------
 
 # 提示词版本：写进试跑汇总和日志，便于区分不同版本的结果。改动提示词文本时加一。
-PROMPT_VERSION = "p1"
+PROMPT_VERSION = "p3"
 
 SYSTEM_RULES = """\
 You are an agent acting in a text-based household environment (ALFWorld). \
 You complete the task by issuing one text command per step. \
-The episode ends when the task is completed or after 50 steps.
+The episode ends as soon as the task is completed, or when the step limit is reached. \
+If the episode is still going on, the task is not completed yet.
 
 How the environment works:
 - You start in the middle of a room. Use "go to <receptacle>" to move around.
 - You only see what is inside a receptacle after you go to it. If it is closed, open it first.
 - You can hold only one object at a time. To clean, heat, cool or place an object, \
 pick it up first and go to the receptacle you need.
+- To clean, heat or cool an object, keep holding it and use "clean/heat/cool <object> with <receptacle>" there. \
+These commands do not work on an object that has been put inside the receptacle.
+- Only objects whose name matches the type in the task count: for example, a mug is not a cup and a pan is not a pot.
 - If a command is not valid, the environment replies "Nothing happens."
 - Each step you are given the list of admissible commands. \
 Choose your command from that list and copy it exactly.
