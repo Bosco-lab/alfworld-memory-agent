@@ -18,15 +18,20 @@ def test_system_prompt_mentions_json_and_move():
     assert "help" not in s.lower().split()
 
 
-def test_prompt_version_preserves_baseline_rules_with_configured_limit():
-    # Preserve p1 policy rules; only remove the obsolete fixed 50-step claim.
+def test_prompt_version_is_p3():
+    # B11 第 1 轮（11/26）：p1 → p3（p2 是 11/23 撤回的试改，名字不再用）。
+    # 只补环境规则：不写死步数（并入 C/D 的 p1-limit）、加工时拿在手里、物体类型要和任务一致。
     r = P.SYSTEM_RULES
-    assert P.PROMPT_VERSION == "p1-limit"
-    assert "configured step limit" in r
+    assert P.PROMPT_VERSION == "p3"
     assert "after 50 steps" not in r
+    assert "when the step limit is reached" in r
+    assert "If the episode is still going on, the task is not completed yet." in r
+    assert "keep holding it" in r
+    assert "These commands do not work on an object that has been put inside the receptacle." in r
+    assert "a mug is not a cup and a pan is not a pot" in r
+    # 撤回的 p2 里的句子不能回来
     assert "Do not put the object inside first" not in r
     assert "exactly the type named in the task" not in r
-    assert "the task is not finished yet" not in r
     assert "Never return an empty candidates list" not in P.output_format(1)
 
 

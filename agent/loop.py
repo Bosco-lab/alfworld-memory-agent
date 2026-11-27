@@ -300,6 +300,8 @@ def run_episode(
             "cost_yuan_actual": cost_actual,
         }
         if summarizer is not None:
+            row["summary_in_prompt"] = ctx_res.part3_text
+            row["summary_text"] = summary_text
             row["summary_failed"] = summary_failed
             row["summary_fail_reason"] = summary_fail_reason
         rows.append(row)

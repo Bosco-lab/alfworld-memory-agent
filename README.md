@@ -38,7 +38,7 @@ alfworld-memory-agent/
 │   ├── env.py                                 # [A] 单槽位复用环境接口（textworld.start + load/reset、命令规范化、屏蔽 help）
 │   ├── loop.py                                # [A] 单局 Agent 运行循环与 M1/M2/M3 批量试跑 CLI（接入 ContextBuilder 与摘要循环、格式修复兜底、原子 JSONL 落盘与费用/token 汇总）
 │   ├── llm_client.py                          # [B] 百炼 API 客户端（快照锁定、关闭思考、确定性 seed、磁盘缓存、令牌桶限速、错误分类）
-│   ├── prompts.py                             # [B] 系统提示文本（版本 p1）与 M1/M2 提示词拼接；assemble_user_message 供 context.py 复用
+│   ├── prompts.py                             # [B] 系统提示文本（版本 p3）与 M1/M2 提示词拼接；assemble_user_message 供 context.py 复用
 │   ├── context.py                             # [B] 上下文构造器：各组第③部分、锁定版本的 Qwen3.5 本地分词器计数、按 token 预算截断、闸门档位计算
 │   └── generator.py                           # [B] 候选生成、格式修复重试、重新生成、M4-SC 采样、M3 摘要器
 ├── configs/                                   # 实验配置与任务校验清单
@@ -52,7 +52,8 @@ alfworld-memory-agent/
 │   ├── API_Key测试说明.md                     # [B] 组员测试个人 API Key 是否可用的步骤
 │   ├── B04_提示词使用说明.md                  # [B] prompts.py 用法与单局循环示例
 │   ├── B05_上下文构造器使用说明.md            # [B] context.py 用法、分词器下载与校验、给 C 的 render_memory 接口约定
-│   └── B09_生成器使用说明.md                  # [B] generator.py 用法，以及 A/C/D/E 各自需要做的事
+│   ├── B09_生成器使用说明.md                  # [B] generator.py 用法，以及 A/C/D/E 各自需要做的事
+│   └── B11_调参记录.md                        # [B] 共用提示 p1→p3 的改动原文、20 局调参集结果与失败分析（附录 D 草稿）
 ├── logs/                                      # 实验日志目录（默认被 .gitignore 忽略，仅以下少量接口样例强制入库）
 │   └── samples/
 │       ├── real_obs_sample.json               # [A] 真实环境初始观测与前几步交互样例（供接口对齐）
@@ -86,8 +87,6 @@ alfworld-memory-agent/
 | `agent/verifier.py`           | D         | 可执行过滤、R1–R5 软约束打分、兜底规则、M4-SC 与 SC+V              | 待提交 |
 | `agent/replay.py`             | D         | 基于日志命令序列离线重放并提取 TextWorld `facts`                   | 待提交 |
 | `configs/`（YAML 与任务清单） | D / B / E | 实验组配置、预算档位、3,553 / 140 / 134 局任务清单与 60 局闸门子集 | 待提交（`configs/` 已有冒烟 YAML，`tasks/` 下已有校验清单和 B 的局列表，见 2.1） |
-| `eval/`                       | E         | 指标计算、统计检验、作图与 `make_tables`                           | 待提交 |
-| `analysis/`                   | C / D / E | 记忆准确率、验证器指标、反事实分析、失败自动标注                   | 待提交 |
 | `report/`                     | E         | 课程论文源文件与 `figs/`                                           | 待提交 |
 
 ---
@@ -148,9 +147,53 @@ alfworld-memory-agent/
 
 上述专家/随机开发验证不调用网络模型 API，其结果不代表 M4/M5 模型表现。2026-11-24 又完成了真实百炼开发联调，最新三类型训练任务 × M4-V/M4-SC 共六局：放置与清洗均成功，加热均在 75 步失败；174 步通过离线重放，费用估算 0.3087482 元。详见 [C/D 交接](docs/HANDOFF_CD_20261124.md) 与 [开发报告](reports/development/20261124/REPORT.txt)。这些少量训练局不是正式评测成功率。
 
-当前接口为 `memory-v1`，模型记忆提示为 `memory-p3`。公共动作提示在上述批次归档后仅修正写死的步数描述，标记为 `p1-limit`；这六局的公共提示实际仍是 `p1`，不能混写版本。新增 `tests/test_memory_prompt.py` 验证提示示例与边界；`docs/memory_operations_p2.md` / `memory_operations_p3.md` 记录演进；`configs/cd_memory_p3_dev3_s75.yaml` 固定三类型训练验收；`reports/development/20261124/` 保存精简报告和动作记录。原始调用日志、缓存和密钥不提交。
+当前接口为 `memory-v1`，模型记忆提示为 `memory-p3`。公共动作提示现已同步 B 的 PR #5，使用 `p3`；C/D 早先的 `p1-limit` 已被取代。这六局的公共提示实际仍是 `p1`，不能混写版本。新增 `tests/test_memory_prompt.py` 验证提示示例与边界；`docs/memory_operations_p2.md` / `memory_operations_p3.md` 记录演进；`configs/cd_memory_p3_dev3_s75.yaml` 固定三类型训练验收；`reports/development/20261124/` 保存精简报告和动作记录。原始调用日志、缓存和密钥不提交。
 
 C 后续优先检查 cup/mug 子目标绑定、拿取后的 found 残留及加工元数据；D 的 R1–R5 仍为软打分。正式矩阵、剩余类型验收和误扣分分析尚待完成。
+## E：评测与统计（2026-11-25，本地待审阅）
+
+- `eval/__init__.py`、`eval/cli.py`：日志校验、逐步查看、基础成绩/token/费用汇总。
+- `eval/gate_subset.py`：分层候选名单抽样；正式任务选择待全组确认。
+- `eval/statistics.py`：成对 bootstrap、精确 McNemar、Holm、pass@k/pass^k。
+- `eval/make_tables.py`：总体/分任务类型 CSV、LaTeX 表与图。
+- `eval/context_audit.py`：对接 B05 与 f7881d4 的摘要原文、token 预算、截断和档位审计。
+- `analysis/__init__.py`、`analysis/triage.py`：依据已记录证据生成失败排查队列。
+- `tests/test_eval.py`、`test_e02.py`、`test_e_context.py`、`test_e_context_loop.py`：基础统计和新日志对接测试。
+- `docs/E01_评测工具使用说明.md`、`E02_统计与闸门使用说明.md`、`E03_提交与对接清单.md`、`E04_上下文与摘要审计.md`、`E05_已完成与待对接.md`：用法和交付状态；E03 是历史检查清单，当前验收见 E04 交付说明。
+
+这些是 E 新增模块，本分支供全组审阅，合并状态以 GitHub 为准。正式结果、M5 档位和语义指标等待完整日志、C/D 接口、正式任务清单和 v7 方案；离线假 API 冒烟不作为成绩。
+
+### E 新增目录与验收
+
+```text
+eval/
+  __init__.py
+  cli.py
+  gate_subset.py
+  statistics.py
+  make_tables.py
+  context_audit.py
+analysis/
+  __init__.py
+  triage.py
+tests/
+  test_eval.py
+  test_e02.py
+  test_e_context.py
+  test_e_context_loop.py
+docs/
+  E01_评测工具使用说明.md
+  E02_统计与闸门使用说明.md
+  E03_提交与对接清单.md
+  E04_上下文与摘要审计.md
+  E05_已完成与待对接.md
+```
+
+2026-11-25 Ubuntu 本地全仓库测试 **295 passed in 37.34s**（上游 235 项、E 累计 60 项；其中 E04 新增 27 项）。所有真实分词器测试均执行，无 skipped。M1/M2/M3 的真实环境与分词器、假 API 离线冒烟均通过；这不是正式模型成功率，未产生真实 API 调用费用。
+
+### 上游同步（2026-11-27）
+
+已将 `main` 的 `ce535ad`（PR #5）合入本地 C/D 分支，保留 C/D 与 E 两部分说明。`agent/prompts.py`、`tests/test_prompts.py`、`tests/test_context.py` 与该上游提交完全一致；公共提示为 `p3`，模型记忆提示仍为独立的 `memory-p3`。同步说明见 [C/D 上游同步记录](docs/CD_upstream_sync_20261127.md)。
 
 ## 三、统一运行环境与常用命令
 

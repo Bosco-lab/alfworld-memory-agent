@@ -276,17 +276,30 @@ def counter():
 
 
 @real
-def test_real_tokenizer_matches_recorded_p1_api_usage(counter):
-    from agent.prompts import demo_messages
-    # B04 measured the original p1 text. Preserve that historical calibration
-    # independently of the post-run p1-limit horizon wording change.
+def test_real_tokenizer_matches_api_usage(counter):
+    from agent.prompts import demo_messages, SYSTEM_RULES
+    # B04 真实试跑时 API 返回的 prompt_tokens（提示词 p1）：M1 K=1 为 921，K=3 为 926。
+    # 提示词改成 p3 之后，把系统提示换回 p1 原文再数，保留这条用真实 API 校准过的检查。
+    added = [
+        "\n- To clean, heat or cool an object, keep holding it and use "
+        "\"clean/heat/cool <object> with <receptacle>\" there. "
+        "These commands do not work on an object that has been put inside the receptacle.",
+        "\n- Only objects whose name matches the type in the task count: "
+        "for example, a mug is not a cup and a pan is not a pot.",
+    ]
+    p1_rules = SYSTEM_RULES.replace(
+        "The episode ends as soon as the task is completed, or when the step limit is reached. "
+        "If the episode is still going on, the task is not completed yet.",
+        "The episode ends when the task is completed or after 50 steps.",
+    )
+    for line in added:
+        assert line in p1_rules
+        p1_rules = p1_rules.replace(line, "")
     for k, expected in [(1, 921), (3, 926)]:
-        messages = demo_messages("M1", k)
-        messages[0]["content"] = messages[0]["content"].replace(
-            "The episode ends when the task is completed or the configured step limit is reached.",
-            "The episode ends when the task is completed or after 50 steps.",
-        )
-        assert counter.count_messages(messages) == expected
+        msgs = demo_messages("M1", k)
+        msgs[0]["content"] = msgs[0]["content"].replace(SYSTEM_RULES, p1_rules)
+        assert SYSTEM_RULES not in msgs[0]["content"]
+        assert counter.count_messages(msgs) == expected
 
 
 @real
