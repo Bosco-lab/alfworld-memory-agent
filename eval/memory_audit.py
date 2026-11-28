@@ -6,7 +6,7 @@ import hashlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from eval.cli import dump, identity, number, read_jsonl, validate
+from eval.cli import call_status, dump, identity, number, read_jsonl, request_attempts, validate
 
 
 def audit(rows):
@@ -51,6 +51,7 @@ def audit(rows):
     for key, batch in sorted(groups.items(), key=lambda item: repr(item[0])):
         counts, reasons, rules = Counter(), Counter(), Counter()
         actual, nominal, unknown = 0.0, 0.0, 0
+        calls = []
         for row in batch:
             update, decision = row["memory_update"], row["decision"]
             skipped = update.get("diagnostics", {}).get("skipped") == "episode_over"
@@ -64,14 +65,11 @@ def audit(rows):
             if update["failed"]:
                 reasons[str(update.get("reason") or "unspecified")] += 1
             for call in row["llm_calls"]:  # Nested decision copies are never billed again.
-                counts["logical_calls"] += 1
+                calls.append(call)
+                status = call_status(call)
+                counts[status] += 1
+                counts["logical_calls"] += status in ("api_calls", "cache_hits")
                 counts["memory_calls"] += call.get("purpose") == "memory_update"
-                if call.get("cached") is True:
-                    counts["cache_hits"] += 1
-                elif call.get("cached") is False:
-                    counts["api_calls"] += 1
-                else:
-                    counts["cache_status_unknown_calls"] += 1
                 if call.get("usage_unknown") or not all(number(call.get(f)) for f in ("cost_yuan", "cost_yuan_nominal")):
                     unknown += 1
                 else:
@@ -92,7 +90,9 @@ def audit(rows):
         results.append({"split": key[0], "config_id": key[1], "group": key[2], "prompt_version": key[3], "evaluation_role": key[4],
                         "counts": dict(counts), "update_failure_rate": counts["update_failures"] / counts["update_attempts"] if counts["update_attempts"] else None,
                         "update_failure_reasons": dict(reasons), "rule_penalty_events": dict(rules),
-                        "unknown_cost_calls": unknown, "actual_cost_yuan": None if unknown else actual,
+                        "unknown_cost_calls": unknown, "request_attempts": request_attempts(calls),
+                        "actual_cost_yuan_lower_bound": actual, "nominal_cost_yuan_lower_bound": nominal,
+                        "actual_cost_yuan": None if unknown else actual,
                         "nominal_cost_yuan": None if unknown else nominal,
                         "memory_accuracy": None, "target_binding_accuracy": None, "false_penalty_rate": None})
     return {"groups": results, "issues": issues,

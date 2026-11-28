@@ -158,6 +158,7 @@ class ResumeState:
     prior_phase_actual_cost_yuan: dict[str, float]
     cleaned_tmp_files: int
     cleaned_partial_logs: int
+    prior_unknown_cost_calls: int = 0
 
 
 @dataclass
@@ -266,6 +267,7 @@ def prepare_resume_state(
     excluded_file = root / "excluded_tasks.jsonl"
     latest_by_key: dict[str, dict[str, Any]] = {}
     prior_actual_cost = 0.0
+    prior_unknown_cost_calls = 0
     prior_phase_cost: dict[str, float] = {}
 
     if summary_file.is_file():
@@ -284,6 +286,9 @@ def prepare_resume_state(
                     continue
                 actual = float(rec.get("cost_yuan_actual", 0.0) or 0.0)
                 prior_actual_cost += actual
+                unknown = rec.get("unknown_cost_calls")
+                if type(unknown) is int and unknown >= 0:
+                    prior_unknown_cost_calls += unknown
                 phase = rec.get("phase")
                 if isinstance(phase, str) and phase:
                     prior_phase_cost[phase] = prior_phase_cost.get(phase, 0.0) + actual
@@ -352,6 +357,7 @@ def prepare_resume_state(
         completed_keys=completed_keys,
         excluded_task_ids=excluded_task_ids,
         prior_actual_cost_yuan=prior_actual_cost,
+        prior_unknown_cost_calls=prior_unknown_cost_calls,
         prior_phase_actual_cost_yuan=prior_phase_cost,
         cleaned_tmp_files=cleaned_tmp,
         cleaned_partial_logs=cleaned_partial,
@@ -522,6 +528,7 @@ class GuardrailMonitor:
         *,
         excluded_tasks: set[str] | None = None,
         prior_actual_cost: float = 0.0,
+        prior_unknown_cost_calls: int = 0,
         prior_phase_actual_cost: dict[str, float] | None = None,
         notify_webhook: str | None = None,
     ) -> None:
@@ -539,7 +546,7 @@ class GuardrailMonitor:
 
         self.total_actual_cost_yuan = float(prior_actual_cost)
         self.total_nominal_cost_yuan = 0.0
-        self.unknown_cost_calls = 0
+        self.unknown_cost_calls = prior_unknown_cost_calls
         self.phase_actual_cost_yuan: dict[str, float] = dict(
             prior_phase_actual_cost or {}
         )
@@ -936,6 +943,7 @@ def run_experiment(
         io_lock,
         excluded_tasks=resume.excluded_task_ids,
         prior_actual_cost=resume.prior_actual_cost_yuan,
+        prior_unknown_cost_calls=resume.prior_unknown_cost_calls,
         prior_phase_actual_cost=resume.prior_phase_actual_cost_yuan,
         notify_webhook=config.notify_webhook,
     )

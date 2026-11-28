@@ -62,6 +62,22 @@ def calls_in(row):
     return result
 
 
+def call_status(call):
+    if call.get("failed") is True or call.get("error_category"):
+        return "failed_calls"
+    if call.get("cached") is True:
+        return "cache_hits"
+    if call.get("cached") is False:
+        return "api_calls"
+    return "cache_status_unknown_calls"
+
+
+def request_attempts(calls):
+    # A recorded cache hit always sends zero HTTP requests.
+    attempts = [0 if call.get("cached") is True else call.get("attempts") for call in calls]
+    return sum(attempts) if all(type(n) is int and n >= 0 for n in attempts) else None
+
+
 def sum_known(rows, name):
     values = [r.get(name) for r in rows]
     return sum(values) if values and all(number(v) for v in values) else None
@@ -173,6 +189,12 @@ def aggregate(rows):
         attempts = [r for r in rows if (r.get("split", "unknown"),
                     r.get("config_id", r.get("group", "unknown")), r.get("group", "unknown")) == (split, config_id, group)]
         out["recorded_attempt_cost_yuan_actual"] = sum_known(attempts, "cost_yuan_actual")
+        for name in ("failed_calls", "request_attempts", "unknown_cost_calls"):
+            out[f"recorded_attempt_{name}"] = sum_known(attempts, name)
+        cost_flags = [r.get("cost_unknown") for r in attempts]
+        out["recorded_attempt_cost_unknown"] = (
+            True if True in cost_flags else False if all(flag is False for flag in cost_flags) else None
+        )
         parse_calls = sum_known(complete, "generation_parse_calls")
         parse_errors = sum_known(complete, "generation_parse_errors")
         out["generation_parse_success_rate"] = (1 - parse_errors / parse_calls
@@ -215,10 +237,26 @@ def trajectory_summary(rows, max_steps=None):
         item["repaired_steps"] = sum(repaired) if all(isinstance(v, bool) for v in repaired) else None
         calls = [c for r in batch for c in calls_in(r) if isinstance(c, dict)]
         has_calls = bool(calls) or all(isinstance(r.get("llm_calls"), list) for r in batch)
-        item["llm_calls"] = len(calls) if has_calls else None
-        item["api_calls"] = sum(c.get("cached") is False for c in calls) if has_calls and all(isinstance(c.get("cached"), bool) for c in calls) else None
-        item["cache_hits"] = sum(c.get("cached") is True for c in calls) if has_calls and all(isinstance(c.get("cached"), bool) for c in calls) else None
-        eligible = [c for c in calls if c.get("purpose") in ("generate", "repair", "regenerate")]
+        counts = Counter(map(call_status, calls))
+        complete_status = has_calls and not counts["cache_status_unknown_calls"]
+        item.update(
+            llm_calls=counts["api_calls"] + counts["cache_hits"] if complete_status else None,
+            api_calls=counts["api_calls"] if complete_status else None,
+            cache_hits=counts["cache_hits"] if complete_status else None,
+            failed_calls=counts["failed_calls"] if complete_status else None,
+            request_attempts=request_attempts(calls) if has_calls else None,
+        )
+        unknown = sum_known(batch, "unknown_cost_calls")
+        if unknown is None and has_calls:
+            unknown = sum(
+                bool(call.get("usage_unknown"))
+                or not all(number(call.get(f)) for f in ("cost_yuan", "cost_yuan_nominal"))
+                for call in calls
+            )
+        item["unknown_cost_calls"] = unknown
+        item["cost_unknown"] = unknown > 0 if unknown is not None else None
+        eligible = [c for c in calls if c.get("purpose") in ("generate", "repair", "regenerate")
+                    and call_status(c) in ("api_calls", "cache_hits")]
         errors = []
         for row in batch:
             gen = row.get("generation")
@@ -227,9 +265,9 @@ def trajectory_summary(rows, max_steps=None):
         error_coverage = all(isinstance((r.get("generation") or {}).get("parse_errors")
                              if isinstance(r.get("generation"), dict) else r.get("parse_errors"), list) for r in batch)
         item["generation_parse_errors"] = len(errors) if error_coverage else None
-        item["generation_parse_calls"] = len(eligible) if has_calls else None
+        item["generation_parse_calls"] = len(eligible) if complete_status else None
         item["generation_parse_success_rate"] = (1 - len(errors) / len(eligible)
-                                                  if error_coverage and eligible and len(errors) <= len(eligible) else None)
+                                                  if complete_status and error_coverage and eligible and len(errors) <= len(eligible) else None)
         item["summary_failure_reasons"] = dict(Counter(
             r["summary"].get("summary_fail_reason", "unknown") for r in batch
             if isinstance(r.get("summary"), dict) and r["summary"].get("summary_failed") is True))
