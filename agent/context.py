@@ -13,7 +13,7 @@ token 用同系列 Qwen3.5 开源模型的分词器在本地计数，实际费�
     M4-NL、M5-NL  同一份记忆用固定模板渲染成英文句子               同上（C 的渲染器负责）
 
 \"上一步\"始终只在第④部分出现，第③部分只放上一步之前的内容（组内已确定的方案甲）。
-M1、M2 在宽档下生成的提示词与 prompts.build_messages 逐字相同（提示词版本 p1）。
+M1、M2 在宽档下生成的提示词与 prompts.build_messages 逐字相同（当前共用提示词版本 p3）。
 
 用法::
 
@@ -29,8 +29,9 @@ M1、M2 在宽档下生成的提示词与 prompts.build_messages 逐字相同（
     # M3：每步把 Summarizer 的结果传进来
     c = ContextBuilder(group="M3", budget_tokens=550).build(..., summary=summary_text)
 
-    # M4 / M5：把记忆对象传进来；C 交付 render_memory 之前用占位渲染器（只支持宽档 JSON）
-    c = ContextBuilder(group="M4", budget_tokens=900, memory_renderer=memory.render_memory).build(..., memory=mem)
+    # M4 / M5：显式注入 C 已交付的渲染器；生产入口通过 render_checked 注入后端
+    from agent.memory_render import render_memory
+    c = ContextBuilder(group="M4", budget_tokens=900, memory_renderer=render_memory).build(..., memory=mem)
 
 命令行::
 
@@ -266,12 +267,12 @@ class MemoryRendererMissing(NotImplementedError):
 
 
 def placeholder_memory_renderer(memory: Any, budget_tokens: Optional[int], fmt: str, count: Callable[[str], int]) -> RenderedMemory:
-    """C 交付 render_memory 之前的占位实现：只支持宽档 JSON，不做截断。"""
+    """保留旧调用兼容的占位实现；生产记忆组须显式注入 C 的渲染器。"""
     if fmt != "json":
-        raise MemoryRendererMissing("NL 渲染要等 C 的 render_memory")
+        raise MemoryRendererMissing("NL 渲染需要显式传入 C 的 render_memory")
     text = json.dumps(memory, ensure_ascii=False)
     if budget_tokens is not None and count(text) > budget_tokens:
-        raise MemoryRendererMissing("记忆超出预算，按优先级截断要等 C 的 render_memory")
+        raise MemoryRendererMissing("记忆超出预算，按优先级截断需要显式传入 C 的 render_memory")
     return RenderedMemory(text, False, {"renderer": "placeholder"})
 
 
@@ -460,6 +461,8 @@ class ContextBuilder:
     def _memory(self, memory: Any) -> ContextResult:
         fmt = "nl" if self.kind == "memory_nl" else "json"
         if memory is None:
+            if self.budget is not None and self.count(EMPTY_PART3) > self.budget:
+                raise ValueError(f"预算 {self.budget} 太小，连空记忆标记都放不下")
             return self._result(EMPTY_PART3, False, memory_info={"empty": True})
         r = self.memory_renderer(memory, self.budget, fmt, self.count)
         text = r.text.strip() or EMPTY_PART3
