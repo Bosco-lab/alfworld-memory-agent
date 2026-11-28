@@ -55,7 +55,7 @@ alfworld-memory-agent/
 │   ├── loop.py                                # [A] 单局 Agent 运行循环与 M1/M2/M3 批量试跑 CLI（接入 ContextBuilder 与摘要循环、.txt/.jsonl 清单加载、格式修复兜底、原子 JSONL 落盘与费用/token 汇总）
 │   ├── llm_client.py                          # [B] 百炼 API 客户端（快照锁定、关闭思考、确定性 seed、磁盘缓存、令牌桶限速、错误分类）
 │   ├── prompts.py                             # [B] 系统提示文本（版本 p3）与 M1/M2 提示词拼接；assemble_user_message 供 context.py 复用
-│   ├── context.py                             # [B] 上下文构造器：各组第③部分、锁定版本的 Qwen3.5 本地分词器计数、按 token 预算截断、闸门档位计算
+│   ├── context.py                             # [B] 上下文构造器：各组第③部分、锁定的 Qwen3.5 分词器、预算截断及闸门档位计算；记忆组接入 C 的 JSON/NL 渲染器
 │   └── generator.py                           # [B] 候选生成、格式修复重试、重新生成、M4-SC 采样、M3 摘要器
 ├── configs/                                   # 实验配置与任务校验清单
 │   ├── runner_smoke_m1m2.yaml                 # [A] runner/run.py 冒烟配置（M1、M2 各跑 trial5_train 5 局，2 并发、batch_size=2）
@@ -67,7 +67,7 @@ alfworld-memory-agent/
 ├── docs/                                      # 使用说明
 │   ├── API_Key测试说明.md                     # [B] 组员测试个人 API Key 是否可用的步骤
 │   ├── B04_提示词使用说明.md                  # [B] prompts.py 用法与单局循环示例
-│   ├── B05_上下文构造器使用说明.md            # [B] context.py 用法、分词器下载与校验、给 C 的 render_memory 接口约定
+│   ├── B05_上下文构造器使用说明.md            # [B] context.py 用法、分词器下载与校验、C 的 render_memory 接入和验收
 │   ├── B09_生成器使用说明.md                  # [B] generator.py 用法，以及 A/C/D/E 各自需要做的事
 │   └── B11_调参记录.md                        # [B] 共用提示 p1→p3 的改动原文、20 局调参集结果与失败分析（附录 D 草稿）
 ├── logs/                                      # 实验日志目录（默认被 .gitignore 忽略，仅以下少量接口样例强制入库）
@@ -90,6 +90,7 @@ alfworld-memory-agent/
     ├── test_llm_client.py                     # [B] llm_client 离线测试（37 项，pytest，假 API 不联网）
     ├── test_prompts.py                        # [B] prompts 离线测试（35 项，pytest）
     ├── test_context.py                        # [B] context 离线测试（98 项，pytest；其中 4 项用真实分词器，本机未缓存时跳过）
+    ├── test_context_memory_integration.py      # [B] 真实 JSON/NL 渲染器、预算、版本及可见路径接入验收
     └── test_generator.py                      # [B] generator 离线测试（29 项，pytest，假 API 不联网）
 ```
 
