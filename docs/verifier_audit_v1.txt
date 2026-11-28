@@ -1,0 +1,82 @@
+R1-R5 offline premise audit (2026-11-28)
+
+Entry: scripts/audit_verifier_logs.py LOG1.jsonl LOG2.jsonl ...
+       --data-dir /path/to/alfworld --output-dir /path/to/new-output
+Use Python 3.11 and the existing project environment. No model API is called.
+Output directories must be new/empty. Original logs and online rules are not edited.
+
+Inputs and integrity
+- Use genuine loop-memory-v1 model trajectories with selection_rounds.
+- Deduplicate run_key. Reject scripted_interface_test_only and non-memory logs.
+- Match each game to the repository manifest and verify its SHA256.
+- Replay all original commands and require exact observation, admissibility,
+  success, termination, invalid-action and step-chain matches.
+- Recompute candidate penalties and compare scores, reasons, evidence values
+  and selected commands. Evidence comes from BEFORE the action, not afterwards.
+- Store source-log, game and evaluator hashes in the report.
+
+What is being measured
+The unit is one (episode, step, selection round, distinct candidate, rule)
+penalty. Actual model candidate events and supplementary admissible-action
+probes are separate populations. They are not independent task samples.
+
+Verdicts: supported / refuted / undetermined.
+Premise error rate = refuted / (supported + refuted).
+Coverage = (supported + refuted) / all penalties.
+No exposure or no assessed claims => null, not 0%.
+
+R1: exact object/destination type from public task; two-object protection and
+    destination binding checked against successful replayed placements.
+R2: target really absent, target not actually held, recorded search has a
+    verifiable full contents observation, and no later successful placement.
+    Unrecognized full-search evidence => undetermined.
+R3: actual clean/hot/cool predicate for the candidate object before action.
+R4: immediate repetition and consecutive inspection are pattern checks only.
+    For the no-progress branch, recover the exact logged five-step interval
+    and check real holding, object positions, opening and processing states,
+    plus first-seen public entity names. Navigation alone is not progress.
+R5: actual held target and required processing predicate before action.
+
+Critical limits
+A supported premise is NOT proof that an action is unnecessary. For example,
+an inspection may help correct memory even though it changes no world facts.
+A refuted premise identifies a factual basis error, NOT proven loss of success.
+No independent action-necessity annotation is available in these logs, so
+formal_action_necessity_false_penalty_rate deliberately stays null.
+Do not substitute the premise error rate for a formal necessary-action gate.
+The current spatial projection does not model every nested movable-container
+relation; it is not a general hidden-state task planner.
+
+Sensitivity
+Rescore the SAME logged candidate pool after removing each rule, all rules,
+or only penalties with refuted premises. Preserve candidate/vote tie breaks.
+These are local choice changes, not new rollouts or counterfactual success.
+
+R3/R5 coverage supplement
+Score every actually admissible command in the replayed states under R3/R5.
+These commands need not have been proposed by the model. Report separately;
+never add them to actual penalty denominators or formal model results.
+
+Artifacts
+summary.json: aggregate counts, limits, provenance and local sensitivity.
+penalties.json / penalties.csv: per-penalty judgments and evidence references.
+supplementary.json: separate R3/R5 exposure probes.
+selection_sensitivity.json: fixed-pool choices under rule removal.
+episode_*.replay.jsonl: offline truth; keep local, do not feed to the online agent.
+
+Observed first audit cohort
+Six existing 2026-11-24 model episodes, 273 steps, four unique train tasks:
+laptop placement, bowl cleaning, cup heating, spoon cleaning.
+Public action prompt p1; memory versions differ by historical batch.
+This is historical development evidence, not an independent formal test set,
+and not evidence of current public p3 model performance.
+
+R1: 13 supported / 0 refuted / 0 undetermined.
+R2: 109 supported / 0 refuted / 0 undetermined.
+R3: no actual candidate exposure.
+R4: 121 supported / 9 refuted / 0 undetermined (6.92% premise error).
+R5: no actual candidate exposure.
+Separate admissible-action probes: R3 3 supported; R5 18 supported.
+All 9 refuted R4 events occur at 7 steps in one cup-heating episode.
+Removing only these penalties changes 4 of 273 local candidate selections.
+No online R1-R5 change, automatic memory correction or paid rollout was made.

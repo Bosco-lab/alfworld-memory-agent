@@ -1,0 +1,100 @@
+R1-R5 OFFLINE AUDIT: 2026-11-28
+
+Baseline source: GitHub ZIP commit 5870cf0a30e7f8b1771bdf185ad655d3542fa8c1.
+New files: analysis/verifier_audit.py, scripts/audit_verifier_logs.py,
+tests/test_verifier_audit.py, docs/verifier_audit_v1.txt, this report.
+Online verifier, memory update, prompts, replay and runner were not modified.
+Model API requests for this audit: 0.
+
+Validation
+Python 3.11.18; 703 tests and 84 subtests passed; zero skipped.
+Full regression time: 114.78 seconds. 21 tests added over the 682-test baseline.
+All six existing trajectories replay exactly, with dataset game SHA256 checks.
+All recorded candidate penalties, reasons, evidence values and selections
+reproduce under the current verifier. No source log was edited.
+
+Pre-push integration validation (2026-11-28)
+Independent branch based on current main 11aa668, including E06's 17 tests.
+The five audit files matched the original tested handoff before adding this
+validation note; only README and this report were updated for publication.
+Python 3.11.18: 720 tests and 84 subtests passed; zero skipped; 121.23 seconds.
+The suite ran offline with API credentials removed and dotenv disabled.
+Online verifier, replay, memory contract/rules and requirements.lock match
+the original 5870cf0 baseline. The six-episode audit results below are unchanged.
+The Git submission contains the five audit files plus the README index.
+
+Cohort
+Historical real model runs from 2026-11-24, all public action prompt p1:
+1. Laptop placement / M4-V / memory-p3 batch: 4 steps, success.
+2. Bowl cleaning / M4-V / memory-p3 batch: 8 steps, success.
+3. Cup heating / M4-V / memory-p3 batch: 75 steps, failure.
+4. Spoon cleaning / M4-V / memory-p2 batch: 49 steps, success.
+5. Spoon cleaning / M4-V / earlier spoon batch: 75 steps, failure.
+6. Spoon cleaning / M5-V / earlier spoon batch: 62 steps, success.
+Total: 6 episodes, 4 distinct training tasks, 3 task types, 273 steps.
+These are development diagnostics, NOT current p3 performance or formal tests.
+
+Actual candidate-rule penalties
+Rule | Count | Premise supported | Premise refuted | Undetermined
+R1   |    13 |                13 |               0 |            0
+R2   |   109 |               109 |               0 |            0
+R3   |     0 |                 0 |               0 |            0
+R4   |   130 |               121 |               9 |            0
+R5   |     0 |                 0 |               0 |            0
+Total: 252 penalties. A candidate can receive more than one rule penalty.
+R4 factual-premise error rate: 9/130 = 6.92%.
+No-exposure R3/R5 rates are null; they are NOT measured 0% error rates.
+
+R4 cases: all nine are in the same cup-heating episode, at seven steps.
+Step 5: close cabinet 1
+Step 10: inventory
+Step 12: go to cabinet 1; inventory
+Step 13: go to cabinet 1
+Step 26: close cabinet 1
+Step 40: open microwave 1
+Step 41: close microwave 1; examine microwave 1
+
+Concrete example
+Step 37 opens microwave 1; step 38 closes it. After step 38, the model memory
+still says opened=true. Step 39 observes that it is closed, but memory keeps
+opened=true. At step 40, R4 penalizes open microwave 1 as a recent repetition
+without memory progress. Replay shows actual intervening opening/closing.
+All three candidates at step 40 receive one penalty, so open microwave 1 is
+still selected by the original tie break. A bad premise does not always
+change the chosen action.
+
+Fixed-candidate-pool sensitivity (not a new environment rollout)
+273 pools inspected; full rules differ from filter-only selection in 30 pools.
+Removing only refuted-premise penalties changes four choices:
+Step 10: look -> inventory
+Step 13: examine microwave 1 -> go to cabinet 1
+Step 26: take mug 1 from cabinet 1 -> close cabinet 1
+Step 41: take mug 1 from microwave 1 -> close microwave 1
+Leave-one-rule-out changes: R1 8, R2 25, R3 0, R4 11, R5 0.
+These changes are not additive, and no success improvement is inferred.
+Some alternatives still concern the wrong mug for a cup task.
+
+Separate coverage supplement
+Score R3/R5 on all admissible commands at the original replayed states.
+R3: 3 triggers, all already-processed state premises supported.
+R5: 18 triggers, all held-target/unprocessed-state premises supported.
+These are NOT model-generated candidate counts and do not fill formal sample
+coverage for lighting, cooling or two-object tasks.
+
+Interpretation and next work
+The evidence establishes nine R4 factual-premise errors induced by missing
+memory updates. It does not establish nine necessary actions were blocked.
+R1/R2 supported premises do not prove the actions are unnecessary under every
+policy; repeated inspections may have memory-repair value. Therefore the
+formal necessary-action false-penalty rate stays null, pending independent
+action-necessity labels. Do not use 6.92% as that formal metric.
+First review open/close state omissions with C. Any online R4 change or rule
+disable should be a separately versioned proposal, not a post-hoc adjustment
+to these historical results. Check the agreed formal gate before enabling or
+disabling rules for the main experiments.
+
+Local evidence
+results/d_false_penalty_20261128/final_audit/ contains full provenance, per-event
+judgments, selection sensitivity and offline replay files.
+Keep raw trajectories and hidden truth local; do not feed them to the agent.
+Only the five new code/test/document/report files are in the handoff ZIP.
