@@ -58,7 +58,7 @@ alfworld-memory-agent/
 │   ├── context.py                             # [B] 上下文构造器：各组第③部分、锁定版本的 Qwen3.5 本地分词器计数、按 token 预算截断、闸门档位计算
 │   └── generator.py                           # [B] 候选生成、格式修复重试、重新生成、M4-SC 采样、M3 摘要器
 ├── configs/                                   # 实验配置与任务校验清单
-│   ├── runner_smoke_m1m2.yaml                 # [A] runner/run.py 冒烟配置（M1、M2 各跑 trial5_train 5 局，2 并发、batch_size=2）
+│   ├── runner_smoke_m1m2.yaml                 # [A] runner/run.py 冒烟配置（M1、M2 各跑 trial5_train 5 局，每局最多 100 步，2 并发、batch_size=2）
 │   └── tasks/
 │       ├── README.md                          # [B] 本目录各局列表的来源、用途、复现方法与闸门子集排除说明
 │       ├── data_sha256.txt                    # [A] ALFWorld json_2.1.1 逐文件 sha256 校验清单（确保全组数据一致）
@@ -335,10 +335,11 @@ cp .env.example .env
 python scripts/smoke_env.py --policy handcoded --episodes 20 --output-dir logs/export
 python scripts/smoke_env.py --policy random --episodes 20 --seed 42 --output-dir logs/export
 
-# 5. 使用 agent/loop.py 运行 M1/M2/M3 端到端试跑（可选 --budget-tokens 指定第③部分 token 预算；真实调用 API，输出到 logs/loop_m1m2）
-python -m agent.loop --groups M1 M2 --tasks configs/tasks/trial5_train.txt --output-dir logs/loop_m1m2
+# 默认每局最多 100 步。复现 B11 的 50 步运行时显式传 --max-steps 50，并使用独立输出目录。
+# 5. 使用 agent/loop.py 运行 M1/M2/M3 端到端试跑（可选 --budget-tokens 指定第③部分 token 预算；真实调用 API，输出到 logs/loop_m1m2_s100）
+python -m agent.loop --groups M1 M2 --tasks configs/tasks/trial5_train.txt --output-dir logs/loop_m1m2_s100
 
-# 6. 使用 runner/run.py 跑 M1/M2 冒烟与断点续跑验证（真实调用 API，输出到 logs/runner_smoke_m1m2）
+# 6. 使用 runner/run.py 跑 M1/M2 冒烟与断点续跑验证（真实调用 API，输出到 logs/runner_smoke_m1m2_s100）
 #    中途按 Ctrl+C 终止后重跑同一命令，可验证自动清理 .tmp 与未确认日志并从断点续跑
 python -m runner.run --config configs/runner_smoke_m1m2.yaml
 

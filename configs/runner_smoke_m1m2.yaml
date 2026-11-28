@@ -3,7 +3,7 @@
 #   ALFWORLD_DATA="$HOME/alfworld_data" python -m runner.run --config configs/runner_smoke_m1m2.yaml
 # Interrupt with Ctrl+C and re-run the exact same command to verify resume + LLM cache hit.
 
-output_dir: logs/runner_smoke_m1m2
+output_dir: logs/runner_smoke_m1m2_s100
 batch_size: 2
 workers: 2
 retry_infra: true
@@ -26,7 +26,7 @@ jobs:
     repeats: 1
     k: 1
     thought: false
-    max_steps: 50
+    max_steps: 100
 
   - config_id: M2
     group: M2
@@ -36,4 +36,4 @@ jobs:
     repeats: 1
     k: 1
     thought: true
-    max_steps: 50
+    max_steps: 100
