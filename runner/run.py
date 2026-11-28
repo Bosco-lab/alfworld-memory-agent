@@ -50,6 +50,7 @@ from agent.llm_client import (
     ThinkingDetected,
 )
 from agent.loop import (
+    DEFAULT_MAX_STEPS,
     EpisodeConfig,
     EpisodeResult,
     InputTokenSpikeError,
@@ -75,7 +76,7 @@ class JobSpec:
     repeat_ids: list[int] | None = None
     k: int = 1
     thought: bool = True
-    max_steps: int = 50
+    max_steps: int = DEFAULT_MAX_STEPS
     budget_tokens: int | None = None
 
     def __post_init__(self) -> None:
@@ -109,7 +110,7 @@ class RunnerConfig:
     """Top-level configuration for ``run_experiment``."""
 
     jobs: list[JobSpec]
-    output_dir: Path = Path("logs/run")
+    output_dir: Path = Path("logs/run_s100")
     batch_size: int = 20
     workers: int = 4
     retry_infra: bool = True
@@ -212,7 +213,7 @@ def load_runner_config(path: str | Path) -> RunnerConfig:
                 repeat_ids=repeat_ids,
                 k=int(entry.get("k", 1)),
                 thought=bool(entry.get("thought", True)),
-                max_steps=int(entry.get("max_steps", 50)),
+                max_steps=int(entry.get("max_steps", DEFAULT_MAX_STEPS)),
                 budget_tokens=budget_tokens,
             )
         )
@@ -235,7 +236,7 @@ def load_runner_config(path: str | Path) -> RunnerConfig:
 
     return RunnerConfig(
         jobs=jobs,
-        output_dir=Path(raw.get("output_dir", "logs/run")),
+        output_dir=Path(raw.get("output_dir", "logs/run_s100")),
         batch_size=int(raw.get("batch_size", 20)),
         workers=int(raw.get("workers", 4)),
         retry_infra=bool(raw.get("retry_infra", True)),

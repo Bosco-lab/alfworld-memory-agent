@@ -987,7 +987,7 @@ def test_repo_smoke_runner_yaml_is_valid() -> None:
     assert yaml_path.is_file(), f"Missing {yaml_path}"
 
     cfg = load_runner_config(yaml_path)
-    assert cfg.output_dir == Path("logs/runner_smoke_m1m2")
+    assert cfg.output_dir == Path("logs/runner_smoke_m1m2_s100")
     assert cfg.batch_size == 2
     assert cfg.workers == 2
     assert cfg.retry_infra is True
@@ -996,6 +996,7 @@ def test_repo_smoke_runner_yaml_is_valid() -> None:
     assert cfg.jobs[0].thought is False
     assert cfg.jobs[1].thought is True
     for job in cfg.jobs:
+        assert job.max_steps == 100
         assert job.phase == "must"
         assert job.split == "train"
         assert job.task_file == "configs/tasks/trial5_train.txt"

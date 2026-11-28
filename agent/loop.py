@@ -48,6 +48,9 @@ class InputTokenSpikeError(RuntimeError):
         )
 
 
+DEFAULT_MAX_STEPS = 100
+
+
 @dataclass
 class EpisodeConfig:
     """Configuration for a single agent episode run."""
@@ -56,7 +59,7 @@ class EpisodeConfig:
     config_id: str | None = None
     k: int = 1
     thought: bool = True
-    max_steps: int = 50
+    max_steps: int = DEFAULT_MAX_STEPS
     budget_tokens: int | None = None
     repeat_id: int = 0
 
@@ -568,8 +571,8 @@ def _main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--max-steps",
         type=int,
-        default=50,
-        help="Max environment steps per episode (default: 50)",
+        default=DEFAULT_MAX_STEPS,
+        help="Max environment steps per episode (default: %(default)s)",
     )
     parser.add_argument(
         "--budget-tokens",
@@ -592,8 +595,8 @@ def _main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("logs/trial_m1m2"),
-        help="Directory for JSONL logs (default: logs/trial_m1m2)",
+        default=Path("logs/trial_m1m2_s100"),
+        help="Directory for JSONL logs (default: logs/trial_m1m2_s100)",
     )
     parser.add_argument(
         "--summary-out",
