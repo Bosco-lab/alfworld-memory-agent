@@ -26,6 +26,7 @@ from agent.context import ContextBuilder, MemoryRenderer, get_counter, summary_b
 from agent.env import AlfworldSlotEnv, normalize_command, parse_game_metadata
 from agent.generator import Generator, Summarizer
 from agent.llm_client import LLMClient
+from agent.llm_client import cost_yuan as llm_cost_yuan
 from agent.prompts import (
     Round,
     make_plan_line,
@@ -76,6 +77,79 @@ class EpisodeResult:
     summary: dict[str, Any]
 
 
+def _is_nonbool_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def summarize_call_logs(calls: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """Aggregate token, cost, logical call, and attempt counts across call logs."""
+    prompt_tokens = 0
+    completion_tokens = 0
+    cost_nominal = 0.0
+    cost_actual = 0.0
+    unknown_cost_calls = 0
+    api_calls = 0
+    cache_hits = 0
+    failed_calls = 0
+    request_attempts = 0
+
+    for call in calls:
+        attempts = call.get("attempts")
+        if _is_nonbool_int(attempts) and attempts > 0:
+            request_attempts += attempts
+
+        in_tok = call.get("input_tokens")
+        out_tok = call.get("output_tokens")
+        if _is_nonbool_int(in_tok) and in_tok >= 0:
+            prompt_tokens += in_tok
+        if _is_nonbool_int(out_tok) and out_tok >= 0:
+            completion_tokens += out_tok
+
+        usage_unknown = bool(call.get("usage_unknown"))
+        if (
+            not usage_unknown
+            and call.get("cost_yuan") is not None
+            and call.get("cost_yuan_nominal") is not None
+        ):
+            cost_nominal += float(call["cost_yuan_nominal"])
+            cost_actual += float(call["cost_yuan"])
+        elif (
+            not usage_unknown
+            and _is_nonbool_int(in_tok)
+            and in_tok >= 0
+            and _is_nonbool_int(out_tok)
+            and out_tok >= 0
+        ):
+            nom = float(llm_cost_yuan(in_tok, out_tok))
+            cost_nominal += nom
+            cost_actual += 0.0 if call.get("cached") is True else nom
+        else:
+            unknown_cost_calls += 1
+
+        cached = call.get("cached")
+        if cached is True:
+            cache_hits += 1
+        elif cached is False and not call.get("error_category") and not call.get("failed"):
+            api_calls += 1
+        else:
+            failed_calls += 1
+
+    return {
+        "prompt_tokens": prompt_tokens,
+        "completion_tokens": completion_tokens,
+        "total_tokens": prompt_tokens + completion_tokens,
+        "cost_yuan_nominal": cost_nominal,
+        "cost_yuan_actual": cost_actual,
+        "cost_unknown": unknown_cost_calls > 0,
+        "unknown_cost_calls": unknown_cost_calls,
+        "llm_calls": api_calls + cache_hits,
+        "api_calls": api_calls,
+        "cache_hits": cache_hits,
+        "failed_calls": failed_calls,
+        "request_attempts": request_attempts,
+    }
+
+
 def write_jsonl_atomic(rows: Sequence[dict[str, Any]], dest: Path) -> None:
     """Write JSONL rows to ``dest.tmp`` and atomically replace ``dest``."""
     target = Path(dest)
@@ -111,19 +185,40 @@ def load_task_list(
     data_dir: str | Path,
     split: str = "train",
 ) -> list[Path]:
-    """Resolve ``game.tw-pddl`` paths from a task ID list file."""
+    """Resolve ``game.tw-pddl`` paths from a ``.txt`` or ``.jsonl`` task list."""
     task_path = Path(task_file)
     data_root = Path(data_dir).expanduser().resolve()
+    is_jsonl = task_path.suffix.lower() == ".jsonl"
     gamefiles: list[Path] = []
 
     with task_path.open("r", encoding="utf-8") as f:
-        for raw_line in f:
+        for line_no, raw_line in enumerate(f, 1):
             line = raw_line.strip()
-            if not line or line.startswith("#"):
+            if not line:
                 continue
-            gf = data_root / "json_2.1.1" / split / line / "game.tw-pddl"
+            if is_jsonl:
+                record = json.loads(line)
+                if not isinstance(record, dict):
+                    raise ValueError(
+                        f"Expected JSON object at {task_path}:{line_no}, got {type(record).__name__}"
+                    )
+                task_id = record.get("task_id")
+                if not isinstance(task_id, str) or not task_id.strip():
+                    raise ValueError(f"Missing non-empty 'task_id' at {task_path}:{line_no}")
+                task_id = task_id.strip()
+                rec_split = record.get("split")
+                if rec_split is not None and rec_split != split:
+                    raise ValueError(
+                        f"Split mismatch at {task_path}:{line_no}: expected {split!r}, got {rec_split!r}"
+                    )
+            else:
+                if line.startswith("#"):
+                    continue
+                task_id = line
+
+            gf = data_root / "json_2.1.1" / split / task_id / "game.tw-pddl"
             if not gf.is_file():
-                raise FileNotFoundError(f"Gamefile not found for task {line!r}: {gf}")
+                raise FileNotFoundError(f"Gamefile not found for task {task_id!r}: {gf}")
             gamefiles.append(gf)
 
     if not gamefiles:
@@ -253,10 +348,7 @@ def run_episode(
             summary_calls = list(sum_res.calls)
 
         step_calls = [*gen_res.calls, *summary_calls]
-        prompt_tokens = sum(int(c.get("input_tokens") or 0) for c in step_calls)
-        completion_tokens = sum(int(c.get("output_tokens") or 0) for c in step_calls)
-        cost_nominal = sum(float(c.get("cost_yuan_nominal") or 0.0) for c in step_calls)
-        cost_actual = sum(float(c.get("cost_yuan") or 0.0) for c in step_calls)
+        step_acc = summarize_call_logs(step_calls)
 
         row: dict[str, Any] = {
             "schema_version": SCHEMA_VERSION,
@@ -293,11 +385,15 @@ def run_episode(
             "is_format_error": gen_res.format_error,
             "parse_errors": list(gen_res.errors),
             "llm_calls": step_calls,
-            "prompt_tokens": prompt_tokens,
-            "completion_tokens": completion_tokens,
-            "cost_cny": cost_nominal,
-            "cost_yuan_nominal": cost_nominal,
-            "cost_yuan_actual": cost_actual,
+            "prompt_tokens": step_acc["prompt_tokens"],
+            "completion_tokens": step_acc["completion_tokens"],
+            "cost_cny": step_acc["cost_yuan_nominal"],
+            "cost_yuan_nominal": step_acc["cost_yuan_nominal"],
+            "cost_yuan_actual": step_acc["cost_yuan_actual"],
+            "cost_unknown": step_acc["cost_unknown"],
+            "unknown_cost_calls": step_acc["unknown_cost_calls"],
+            "failed_calls": step_acc["failed_calls"],
+            "request_attempts": step_acc["request_attempts"],
         }
         if summarizer is not None:
             row["summary_in_prompt"] = ctx_res.part3_text
@@ -318,8 +414,7 @@ def run_episode(
             break
 
     all_calls = [c for row in rows for c in row["llm_calls"]]
-    total_prompt = sum(int(row["prompt_tokens"]) for row in rows)
-    total_completion = sum(int(row["completion_tokens"]) for row in rows)
+    ep_acc = summarize_call_logs(all_calls)
     won = bool(rows[-1]["won"]) if rows else bool(state.get("won", False))
 
     summary: dict[str, Any] = {
@@ -334,14 +429,18 @@ def run_episode(
         "won": won,
         "steps": len(rows),
         "end_reason": end_reason,
-        "llm_calls": len(all_calls),
-        "api_calls": sum(1 for c in all_calls if not c.get("cached")),
-        "cache_hits": sum(1 for c in all_calls if c.get("cached")),
-        "prompt_tokens": total_prompt,
-        "completion_tokens": total_completion,
-        "total_tokens": total_prompt + total_completion,
-        "cost_yuan_nominal": sum(float(row["cost_yuan_nominal"]) for row in rows),
-        "cost_yuan_actual": sum(float(row["cost_yuan_actual"]) for row in rows),
+        "llm_calls": ep_acc["llm_calls"],
+        "api_calls": ep_acc["api_calls"],
+        "cache_hits": ep_acc["cache_hits"],
+        "failed_calls": ep_acc["failed_calls"],
+        "request_attempts": ep_acc["request_attempts"],
+        "prompt_tokens": ep_acc["prompt_tokens"],
+        "completion_tokens": ep_acc["completion_tokens"],
+        "total_tokens": ep_acc["total_tokens"],
+        "cost_yuan_nominal": ep_acc["cost_yuan_nominal"],
+        "cost_yuan_actual": ep_acc["cost_yuan_actual"],
+        "cost_unknown": ep_acc["cost_unknown"],
+        "unknown_cost_calls": ep_acc["unknown_cost_calls"],
         "format_error_steps": sum(1 for row in rows if row["is_format_error"]),
         "repaired_steps": sum(1 for row in rows if row["repaired"]),
         "invalid_actions": sum(1 for row in rows if row["is_invalid_action"]),

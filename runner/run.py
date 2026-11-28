@@ -57,6 +57,7 @@ from agent.loop import (
     episode_log_path,
     load_task_list,
     run_episode,
+    summarize_call_logs,
     write_jsonl_atomic,
 )
 
@@ -174,6 +175,7 @@ class RunnerReport:
     global_pause_reason: str | None
     paused_configs: dict[str, str]
     paused_phases: dict[str, str]
+    unknown_cost_calls: int = 0
 
 
 def load_runner_config(path: str | Path) -> RunnerConfig:
@@ -461,6 +463,53 @@ class _LockedEnvProxy:
         return getattr(self._env, name)
 
 
+class _EpisodeCallLedgerClient:
+    """Per-episode proxy capturing all ``llm.chat`` calls/errors without sharing state."""
+
+    def __init__(self, llm: LLMClient) -> None:
+        self._llm = llm
+        self.calls: list[dict[str, Any]] = []
+
+    def chat(self, *args: Any, **kwargs: Any) -> Any:
+        try:
+            res = self._llm.chat(*args, **kwargs)
+        except Exception as exc:
+            log = getattr(exc, "log", None)
+            if isinstance(log, dict):
+                self.calls.append(dict(log))
+            raise
+        log = getattr(res, "log", None)
+        if isinstance(log, dict):
+            self.calls.append(dict(log))
+        return res
+
+    def completed_steps_before_failure(self) -> int:
+        def _is_failed(call: dict[str, Any]) -> bool:
+            return bool(
+                call.get("error_category")
+                or call.get("failed")
+                or call.get("cached") is None
+            )
+
+        last = self.calls[-1] if self.calls else None
+        fail_step = last.get("step") if last is not None and _is_failed(last) else None
+        steps: set[int] = set()
+        for call in self.calls:
+            if _is_failed(call):
+                continue
+            step = call.get("step")
+            if isinstance(step, int) and not isinstance(step, bool) and step > 0:
+                if isinstance(fail_step, int) and not isinstance(fail_step, bool):
+                    if step < fail_step:
+                        steps.add(step)
+                else:
+                    steps.add(step)
+        return len(steps)
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._llm, name)
+
+
 class GuardrailMonitor:
     """Thread-safe monitor enforcing API error handling and Proposal 5.7 pause rules."""
 
@@ -489,6 +538,7 @@ class GuardrailMonitor:
 
         self.total_actual_cost_yuan = float(prior_actual_cost)
         self.total_nominal_cost_yuan = 0.0
+        self.unknown_cost_calls = 0
         self.phase_actual_cost_yuan: dict[str, float] = dict(
             prior_phase_actual_cost or {}
         )
@@ -631,6 +681,7 @@ class GuardrailMonitor:
             # Guardrail 4: phase and total hard budget caps.
             actual = float(result.summary.get("cost_yuan_actual", 0.0) or 0.0)
             nominal = float(result.summary.get("cost_yuan_nominal", 0.0) or 0.0)
+            self.unknown_cost_calls += int(result.summary.get("unknown_cost_calls") or 0)
             self.total_actual_cost_yuan += actual
             self.total_nominal_cost_yuan += nominal
             self.phase_actual_cost_yuan[item.phase] = (
@@ -676,6 +727,8 @@ class GuardrailMonitor:
         item: TaskItem,
         exc: Exception,
         tb_str: str,
+        *,
+        ledger: _EpisodeCallLedgerClient | None = None,
     ) -> dict[str, Any]:
         if isinstance(exc, ThinkingDetected):
             self.pause_global(f"thinking_detected: {exc}")
@@ -701,6 +754,35 @@ class GuardrailMonitor:
         else:
             status = "infra_failure"
 
+        acc = summarize_call_logs(ledger.calls if ledger is not None else ())
+        trigger_global: str | None = None
+        trigger_phase: str | None = None
+        with self._lock:
+            self.total_actual_cost_yuan += acc["cost_yuan_actual"]
+            self.total_nominal_cost_yuan += acc["cost_yuan_nominal"]
+            self.unknown_cost_calls += acc["unknown_cost_calls"]
+            self.phase_actual_cost_yuan[item.phase] = (
+                self.phase_actual_cost_yuan.get(item.phase, 0.0) + acc["cost_yuan_actual"]
+            )
+            total_cap = self.guardrails.total_budget_yuan
+            if total_cap is not None and self.total_actual_cost_yuan >= total_cap:
+                trigger_global = (
+                    f"total_budget_exceeded: "
+                    f"{self.total_actual_cost_yuan:.4f} >= {total_cap:.4f}"
+                )
+            phase_cap = self.guardrails.phase_budget_yuan.get(item.phase)
+            phase_spent = self.phase_actual_cost_yuan[item.phase]
+            if phase_cap is not None and phase_spent >= phase_cap:
+                trigger_phase = (
+                    f"phase_budget_exceeded: {phase_spent:.4f} >= {phase_cap:.4f}"
+                )
+
+        if trigger_global is not None:
+            self.pause_global(trigger_global)
+        if trigger_phase is not None:
+            self.pause_phase(item.phase, trigger_phase)
+
+        steps_before = ledger.completed_steps_before_failure() if ledger is not None else 0
         return {
             "status": status,
             "phase": item.phase,
@@ -712,9 +794,19 @@ class GuardrailMonitor:
             "repeat_id": item.episode_config.repeat_id,
             "gamefile": item.gamefile.as_posix(),
             "won": False,
-            "steps": 0,
-            "cost_yuan_nominal": 0.0,
-            "cost_yuan_actual": 0.0,
+            "steps": steps_before,
+            "llm_calls": acc["llm_calls"],
+            "api_calls": acc["api_calls"],
+            "cache_hits": acc["cache_hits"],
+            "failed_calls": acc["failed_calls"],
+            "request_attempts": acc["request_attempts"],
+            "prompt_tokens": acc["prompt_tokens"],
+            "completion_tokens": acc["completion_tokens"],
+            "total_tokens": acc["total_tokens"],
+            "cost_yuan_nominal": acc["cost_yuan_nominal"],
+            "cost_yuan_actual": acc["cost_yuan_actual"],
+            "cost_unknown": acc["cost_unknown"],
+            "unknown_cost_calls": acc["unknown_cost_calls"],
             "error_type": type(exc).__name__,
             "error": str(exc),
             "traceback": tb_str,
@@ -767,6 +859,7 @@ def write_run_metadata(
     finished_at: float | None = None,
     report: RunnerReport | None = None,
     tokenizer_info: dict[str, Any] | None = None,
+    extra_metadata: dict[str, Any] | None = None,
 ) -> None:
     """Atomically write ``run_meta.json`` in ``output_dir``."""
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -795,6 +888,10 @@ def write_run_metadata(
         meta["tokenizer"] = tokenizer_info
     if report is not None:
         meta["report"] = asdict(report)
+    if extra_metadata:
+        for k, v in extra_metadata.items():
+            if k not in meta:
+                meta[k] = v
 
     target = output_dir / "run_meta.json"
     tmp_path = target.with_suffix(".json.tmp")
@@ -811,6 +908,7 @@ def run_experiment(
     episode_runner: Callable[..., EpisodeResult] = run_episode,
     token_counter: Callable[[str], int] | None = None,
     install_signal_handlers: bool = False,
+    extra_metadata: dict[str, Any] | None = None,
 ) -> RunnerReport:
     """Run scheduled must/should batches concurrently with resume and guardrails."""
     started_at = time.time()
@@ -850,6 +948,7 @@ def run_experiment(
         llm,
         started_at=started_at,
         tokenizer_info=tokenizer_info,
+        extra_metadata=extra_metadata,
     )
     monitor.check_initial_budgets(tuple({j.phase for j in config.jobs}))
 
@@ -893,11 +992,12 @@ def run_experiment(
                 return skip_reason, False
 
             slot = slot_queue.get()
+            episode_llm = _EpisodeCallLedgerClient(llm)
             try:
                 if episode_runner is run_episode:
                     res = episode_runner(
                         slot,
-                        llm,
+                        episode_llm,
                         item.gamefile,
                         item.episode_config,
                         data_dir=data_dir,
@@ -909,13 +1009,15 @@ def run_experiment(
                 else:
                     res = episode_runner(
                         slot,
-                        llm,
+                        episode_llm,
                         item.gamefile,
                         item.episode_config,
                         data_dir=data_dir,
                     )
             except Exception as exc:  # noqa: BLE001
-                rec = monitor.record_exception(item, exc, traceback.format_exc())
+                rec = monitor.record_exception(
+                    item, exc, traceback.format_exc(), ledger=episode_llm
+                )
                 if rec["status"] == "content_filter":
                     with io_lock:
                         append_jsonl_line(rec, summary_path)
@@ -936,6 +1038,9 @@ def run_experiment(
                         append_jsonl_line(rec, summary_path)
                     with stats_lock:
                         counters["infra_failures"] += 1
+                elif rec["status"] in ("paused_fatal", "paused_config") and episode_llm.calls:
+                    with io_lock:
+                        append_jsonl_line(rec, summary_path)
                 return str(rec["status"]), False
             finally:
                 slot_queue.put(slot)
@@ -1026,6 +1131,7 @@ def run_experiment(
         global_pause_reason=monitor.global_pause_reason,
         paused_configs=dict(monitor.paused_configs),
         paused_phases=dict(monitor.paused_phases),
+        unknown_cost_calls=monitor.unknown_cost_calls,
     )
     write_run_metadata(
         output_dir,
@@ -1035,6 +1141,7 @@ def run_experiment(
         finished_at=time.time(),
         report=report,
         tokenizer_info=tokenizer_info,
+        extra_metadata=extra_metadata,
     )
     return report
 

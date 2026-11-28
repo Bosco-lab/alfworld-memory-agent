@@ -491,6 +491,29 @@ def test_write_jsonl_atomic_and_load_task_list(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError):
         load_task_list(empty_file, data_dir, split="train")
 
+    jsonl_file = tmp_path / "tasks.jsonl"
+    jsonl_file.write_text(
+        json.dumps({"task_id": "taskA/trial1", "split": "train"})
+        + "\n\n"
+        + json.dumps({"task_id": "taskB/trial2", "split": "train"})
+        + "\n",
+        encoding="utf-8",
+    )
+    assert load_task_list(jsonl_file, data_dir, split="train") == [gf1, gf2]
+
+    mismatch_jsonl = tmp_path / "mismatch.jsonl"
+    mismatch_jsonl.write_text(
+        json.dumps({"task_id": "taskA/trial1", "split": "valid_seen"}) + "\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="Split mismatch"):
+        load_task_list(mismatch_jsonl, data_dir, split="train")
+
+    bad_jsonl = tmp_path / "bad.jsonl"
+    bad_jsonl.write_text(json.dumps({"split": "train"}) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="task_id"):
+        load_task_list(bad_jsonl, data_dir, split="train")
+
 
 def test_run_batch_reuses_slot_writes_logs_and_tracks_cache_cost(tmp_path: Path) -> None:
     g1 = Path("json_2.1.1/train/pick_and_place_simple-Laptop-None-Bed-302/trial_1/game.tw-pddl")
@@ -689,3 +712,99 @@ def test_live_alfworld_episode_with_fake_llm(tmp_path: Path) -> None:
     assert res.rows[1]["is_invalid_action"] is False
     assert "Your task is to:" in res.rows[0]["observation"]
     assert len(api.calls) == 2
+
+
+def test_load_task_list_live_official_jsonl_manifests() -> None:
+    data_env = os.environ.get("ALFWORLD_DATA")
+    if not data_env:
+        pytest.skip("ALFWORLD_DATA is not set")
+    tasks_dir = Path(__file__).resolve().parent.parent / "configs" / "tasks"
+    seen_file = tasks_dir / "valid_seen.jsonl"
+    unseen_file = tasks_dir / "valid_unseen.jsonl"
+    if not seen_file.is_file() or not unseen_file.is_file():
+        pytest.skip("Official JSONL task manifests not present")
+
+    seen = load_task_list(seen_file, data_env, split="valid_seen")
+    unseen = load_task_list(unseen_file, data_env, split="valid_unseen")
+    assert len(seen) == 140
+    assert len(unseen) == 134
+
+
+def test_b08_retry_cache_and_m3_summary_failure_accounting(tmp_path: Path) -> None:
+    from eval.cli import aggregate, trajectory_summary, validate
+
+    # 1. Retry-then-success keeps api_calls=1, request_attempts=2, cost_unknown=False,
+    # and subsequent repeat hits cache with actual cost=0.0 and request_attempts=0.
+    llm_retry, _ = make_client(
+        tmp_path / "retry",
+        TimeoutError("transient 1"),
+        reply(cand_json("move mug 1 to diningtable 1"), pt=500, ct=20),
+    )
+    res_retry = run_episode(
+        FakeEnv(),
+        llm_retry,
+        SAMPLE_GAME,
+        EpisodeConfig(group="M1", max_steps=1),
+        token_counter=word_counter,
+    )
+    assert res_retry.summary["won"] is True
+    assert res_retry.summary["llm_calls"] == 1
+    assert res_retry.summary["api_calls"] == 1
+    assert res_retry.summary["cache_hits"] == 0
+    assert res_retry.summary["failed_calls"] == 0
+    assert res_retry.summary["request_attempts"] == 2
+    assert res_retry.summary["cost_unknown"] is False
+    assert res_retry.summary["unknown_cost_calls"] == 0
+    assert res_retry.summary["cost_yuan_actual"] == pytest.approx(lc.cost_yuan(500, 20))
+
+    res_cached = run_episode(
+        FakeEnv(),
+        llm_retry,
+        SAMPLE_GAME,
+        EpisodeConfig(group="M1", config_id="M1-cached", max_steps=1),
+        token_counter=word_counter,
+    )
+    assert res_cached.summary["llm_calls"] == 1
+    assert res_cached.summary["api_calls"] == 0
+    assert res_cached.summary["cache_hits"] == 1
+    assert res_cached.summary["request_attempts"] == 0
+    assert res_cached.summary["cost_yuan_actual"] == 0.0
+    assert res_cached.summary["cost_unknown"] is False
+
+    # 2. M3 summary InfraFailure: known generation cost preserved as lower bound,
+    # unknown summary call flagged separately, and eval.cli.validate reports 0 issues.
+    outs: list[object] = [reply(cand_json("look"), pt=300, ct=10)]
+    outs.extend([TimeoutError("summary timeout")] * lc.MAX_ATTEMPTS)
+    outs.append(reply(cand_json("move mug 1 to diningtable 1"), pt=310, ct=12))
+    llm_m3, _ = make_client(tmp_path / "m3_b08", *outs)
+    res_m3 = run_episode(
+        FakeEnv(),
+        llm_m3,
+        SAMPLE_GAME,
+        EpisodeConfig(group="M3", max_steps=3),
+        token_counter=word_counter,
+    )
+    row0, row1 = res_m3.rows
+    assert row0["cost_yuan_actual"] == pytest.approx(lc.cost_yuan(300, 10))
+    assert row0["cost_unknown"] is True
+    assert row0["unknown_cost_calls"] == 1
+    assert row0["failed_calls"] == 1
+    assert row0["request_attempts"] == 1 + lc.MAX_ATTEMPTS
+    assert row1["cost_unknown"] is False
+    assert row1["unknown_cost_calls"] == 0
+
+    assert res_m3.summary["llm_calls"] == 2
+    assert res_m3.summary["api_calls"] == 2
+    assert res_m3.summary["cache_hits"] == 0
+    assert res_m3.summary["failed_calls"] == 1
+    assert res_m3.summary["request_attempts"] == 2 + lc.MAX_ATTEMPTS
+    assert res_m3.summary["cost_unknown"] is True
+    assert res_m3.summary["unknown_cost_calls"] == 1
+    assert res_m3.summary["cost_yuan_actual"] == pytest.approx(
+        lc.cost_yuan(300, 10) + lc.cost_yuan(310, 12)
+    )
+
+    assert validate(res_m3.rows, "trajectory") == []
+    assert validate([res_m3.summary], "summary") == []
+    assert trajectory_summary(res_m3.rows, max_steps=3)[0]["llm_calls"] == 3
+    assert aggregate([res_m3.summary])[0]["total_api_calls"] == 2

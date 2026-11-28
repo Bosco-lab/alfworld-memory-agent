@@ -188,7 +188,7 @@ def test_real_runner_keeps_shared_cost_when_exception_summary_is_zero(pilot, tas
     assert observed[0][0].k == 3 and observed[0][0].thought is True
     assert observed[0][0].max_steps == 100 and observed[0][0].budget_tokens == 300
     assert manifest["totals"]["cost_yuan_actual"] == pytest.approx(1.2004)
-    assert manifest["episodes"][0]["run_result"]["total_actual_cost_yuan"] == 0
+    assert manifest["episodes"][0]["run_result"]["total_actual_cost_yuan"] == pytest.approx(1.2004)
     assert manifest["episodes"][0]["cost_yuan_actual"] == pytest.approx(1.2004)
     assert remote.calls == 2
     assert len(list((root / "reports").glob("ledger.jsonl"))) == 1
