@@ -189,8 +189,13 @@ def test_cache_survives_new_client(tmp_path):
 
 def test_thinking_content_raises(tmp_path):
     llm, _ = make_client(tmp_path, fake_response(reasoning="let me think"))
-    with pytest.raises(ThinkingDetected):
+    with pytest.raises(ThinkingDetected) as ei:
         llm.chat(JSON_MSGS, purpose="generate", task_id="t")
+    assert ei.value.log["failed"] is True
+    assert ei.value.log["cached"] is False
+    assert ei.value.log["usage_unknown"] is False
+    assert ei.value.log["attempts"] == 1
+    assert ei.value.log["input_tokens"] > 0
 
 
 def test_reasoning_tokens_raise(tmp_path):
@@ -208,8 +213,13 @@ def test_thinking_response_not_cached(tmp_path):
 
 def test_model_mismatch(tmp_path):
     llm, _ = make_client(tmp_path, fake_response(model="qwen3.5-flash-2026-05-01"))
-    with pytest.raises(ModelMismatch):
+    with pytest.raises(ModelMismatch) as ei:
         llm.chat(JSON_MSGS, purpose="generate", task_id="t")
+    assert ei.value.log["failed"] is True
+    assert ei.value.log["cached"] is False
+    assert ei.value.log["usage_unknown"] is False
+    assert ei.value.log["attempts"] == 1
+    assert ei.value.log["input_tokens"] > 0
 
 
 def test_dev_model_not_strict(tmp_path):
@@ -233,6 +243,11 @@ def test_transient_exhausted_is_infra_failure(tmp_path):
         llm.chat(JSON_MSGS, purpose="generate", task_id="t")
     assert len(api.calls) == lc.MAX_ATTEMPTS
     assert ei.value.log["error_category"] == "transient"
+    assert ei.value.log["attempts"] == lc.MAX_ATTEMPTS
+    assert ei.value.log["failed"] is True
+    assert ei.value.log["cached"] is False
+    assert ei.value.log["usage_unknown"] is True
+    assert "cost_yuan" not in ei.value.log
 
 
 def test_timeout_is_transient(tmp_path):
@@ -252,9 +267,13 @@ def test_timeout_is_transient(tmp_path):
 )
 def test_non_retryable_errors(tmp_path, exc, expected):
     llm, api = make_client(tmp_path, exc())
-    with pytest.raises(expected):
+    with pytest.raises(expected) as ei:
         llm.chat(JSON_MSGS, purpose="generate", task_id="t")
     assert len(api.calls) == 1
+    assert ei.value.log["failed"] is True
+    assert ei.value.log["cached"] is False
+    assert ei.value.log["usage_unknown"] is True
+    assert ei.value.log["attempts"] == 1
 
 
 def test_content_filter_retries_once(tmp_path):

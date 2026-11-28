@@ -480,7 +480,15 @@ class LLMClient:
             except Exception as e:  # noqa: BLE001
                 self.limiter.adjust(-est)  # 失败的请求不占 token 额度
                 cat = classify_error(e)
-                fail_log = {**log, "attempts": attempts, "error_category": cat, "error": f"{type(e).__name__}: {e}"}
+                fail_log = {
+                    **log,
+                    "attempts": attempts,
+                    "error_category": cat,
+                    "error": f"{type(e).__name__}: {e}",
+                    "failed": True,
+                    "usage_unknown": True,
+                    "cached": False,
+                }
                 if cat == "transient":
                     if attempts >= MAX_ATTEMPTS:
                         raise InfraFailure(f"连续 {attempts} 次暂时性错误：{e}", fail_log) from e
@@ -510,12 +518,16 @@ class LLMClient:
         }
         self.limiter.adjust(record["input_tokens"] + record["output_tokens"] - est)
 
+        rejection_log = {
+            **log, **record, "attempts": attempts,
+            "failed": True, "usage_unknown": False, "cached": False,
+        }
         # 暂停规则 ①：非思考调用返回了思考内容
         if record["has_reasoning_content"] or reasoning_tokens > 0:
-            raise ThinkingDetected("返回了思考内容：请立即暂停全部运行并检查 enable_thinking", {**log, **record, "attempts": attempts})
+            raise ThinkingDetected("返回了思考内容：请立即暂停全部运行并检查 enable_thinking", rejection_log)
         # 锁定版本：返回的模型名必须是请求的快照
         if self.strict_model and resp.model != self.model:
-            raise ModelMismatch(f"请求 {self.model}，返回 {resp.model}", {**log, **record, "attempts": attempts})
+            raise ModelMismatch(f"请求 {self.model}，返回 {resp.model}", rejection_log)
         return record, latency, attempts
 
     def _finish(self, record: dict, log: dict, json_mode: bool, *, cached: bool, latency: float, attempts: int) -> LLMResult:
