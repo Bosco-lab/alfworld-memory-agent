@@ -1000,3 +1000,266 @@ def test_repo_smoke_runner_yaml_is_valid() -> None:
         assert job.split == "train"
         assert job.task_file == "configs/tasks/trial5_train.txt"
         assert (repo_root / job.task_file).is_file()
+
+
+def test_run_experiment_extra_metadata_writes_non_core_fields_for_run_audit(
+    tmp_path: Path,
+) -> None:
+    from eval.run_audit import metadata_defaults
+
+    data_dir, task_file = make_dummy_tasks(tmp_path, 1)
+    out_dir = tmp_path / "extra_meta_out"
+    llm, _ = make_client(tmp_path, lambda _kw: reply(cand_json("look")))
+    cfg = RunnerConfig(
+        jobs=[
+            JobSpec(
+                config_id="M1",
+                group="M1",
+                task_file=str(task_file),
+                phase="must",
+                max_steps=1,
+            )
+        ],
+        output_dir=out_dir,
+        batch_size=1,
+        workers=1,
+    )
+    report = run_experiment(
+        cfg,
+        llm,
+        data_dir=data_dir,
+        env_factory=lambda: FakeEnv(),
+        token_counter=word_counter,
+        extra_metadata={
+            "memory_prompt_version": "memory-p3",
+            "memory_render_version": "memory-render-v1",
+            "config": "should_not_overwrite_core_key",
+        },
+    )
+    assert report.completed == 1
+    meta = json.loads((out_dir / "run_meta.json").read_text(encoding="utf-8"))
+    assert meta["memory_prompt_version"] == "memory-p3"
+    assert meta["memory_render_version"] == "memory-render-v1"
+    assert isinstance(meta["config"], dict)
+
+    parsed_defaults = metadata_defaults(meta, "M1")
+    assert parsed_defaults["memory_prompt_version"] == "memory-p3"
+    assert parsed_defaults["memory_render_version"] == "memory-render-v1"
+
+
+def test_b08_later_step_infra_failure_preserves_cost_across_resume_and_concurrency(
+    tmp_path: Path,
+) -> None:
+    from eval.cli import aggregate, validate
+
+    # Part A: Step 1 succeeds (500/20), Step 2 times out MAX_ATTEMPTS -> infra_failure
+    # keeps Step 1 cost & step count, then resume hits Step 1 cache (0.0) & completes Step 2.
+    data_dir, task_file = make_dummy_tasks(tmp_path / "part_a", 1)
+    out_dir = tmp_path / "out_a"
+
+    def handler_fail(kw: dict) -> SimpleNamespace:
+        user_msg = kw["messages"][1]["content"]
+        if "Last step (step 1)" not in user_msg:
+            return reply(cand_json("look"), pt=500, ct=20)
+        raise TimeoutError("step 2 transient")
+
+    llm, _ = make_client(tmp_path / "client_a", handler_fail)
+    cfg = RunnerConfig(
+        jobs=[
+            JobSpec(
+                config_id="M1",
+                group="M1",
+                task_file=str(task_file),
+                phase="must",
+                max_steps=2,
+            )
+        ],
+        output_dir=out_dir,
+        batch_size=1,
+        workers=1,
+    )
+    rep1 = run_experiment(
+        cfg, llm, data_dir=data_dir, env_factory=lambda: FakeEnv(), token_counter=word_counter
+    )
+    step1_cost = lc.cost_yuan(500, 20)
+    assert rep1.infra_failures == 1
+    assert rep1.unknown_cost_calls == 1
+    assert rep1.total_actual_cost_yuan == pytest.approx(step1_cost)
+
+    rows1 = [
+        json.loads(line)
+        for line in (out_dir / "summary.jsonl").read_text(encoding="utf-8").splitlines()
+    ]
+    assert validate(rows1, "summary") == []
+    assert len(rows1) == 1
+    fail_row = rows1[0]
+    assert fail_row["status"] == "infra_failure"
+    assert fail_row["steps"] == 1
+    assert fail_row["llm_calls"] == 1
+    assert fail_row["api_calls"] == 1
+    assert fail_row["failed_calls"] == 1
+    assert fail_row["request_attempts"] == 1 + lc.MAX_ATTEMPTS
+    assert fail_row["cost_unknown"] is True
+    assert fail_row["unknown_cost_calls"] == 1
+    assert fail_row["cost_yuan_actual"] == pytest.approx(step1_cost)
+    assert aggregate(rows1)[0]["recorded_attempt_cost_yuan_actual"] == pytest.approx(step1_cost)
+
+    # Resume with Step 2 succeeding (400/15): Step 1 hits cache (actual=0.0), no double counting.
+    def handler_resume(kw: dict) -> SimpleNamespace:
+        user_msg = kw["messages"][1]["content"]
+        if "Last step (step 1)" not in user_msg:
+            raise AssertionError("Step 1 should hit LLM cache")
+        return reply(cand_json("inventory"), pt=400, ct=15)
+
+    llm_res, _ = make_client(tmp_path / "client_a", handler_resume)
+    step2_cost = lc.cost_yuan(400, 15)
+    rep2 = run_experiment(
+        cfg, llm_res, data_dir=data_dir, env_factory=lambda: FakeEnv(), token_counter=word_counter
+    )
+    assert rep2.completed == 1
+    assert rep2.total_actual_cost_yuan == pytest.approx(step1_cost + step2_cost)
+    rows2 = [
+        json.loads(line)
+        for line in (out_dir / "summary.jsonl").read_text(encoding="utf-8").splitlines()
+    ]
+    assert validate(rows2, "summary") == []
+    assert aggregate(rows2)[0]["recorded_attempt_cost_yuan_actual"] == pytest.approx(
+        step1_cost + step2_cost
+    )
+
+    # Part B: Generate succeeds + format-repair fails on Step 1 -> steps=0, preserves gen cost.
+    data_b, task_b = make_dummy_tasks(tmp_path / "part_b", 1)
+
+    def handler_repair_fail(kw: dict) -> SimpleNamespace:
+        if len(kw["messages"]) > 2:
+            raise TimeoutError("repair timeout")
+        return reply("bad json", pt=250, ct=10)
+
+    llm_b, _ = make_client(tmp_path / "client_b", handler_repair_fail)
+    out_b = tmp_path / "out_b"
+    rep_b = run_experiment(
+        RunnerConfig(
+            jobs=[
+                JobSpec(
+                    config_id="M1",
+                    group="M1",
+                    task_file=str(task_b),
+                    phase="must",
+                    max_steps=1,
+                )
+            ],
+            output_dir=out_b,
+            workers=1,
+        ),
+        llm_b,
+        data_dir=data_b,
+        env_factory=lambda: FakeEnv(),
+        token_counter=word_counter,
+    )
+    gen_cost = lc.cost_yuan(250, 10)
+    assert rep_b.infra_failures == 1
+    assert rep_b.total_actual_cost_yuan == pytest.approx(gen_cost)
+    row_b = json.loads((out_b / "summary.jsonl").read_text(encoding="utf-8").splitlines()[0])
+    assert row_b["steps"] == 0
+    assert row_b["llm_calls"] == 1
+    assert row_b["failed_calls"] == 1
+    assert row_b["unknown_cost_calls"] == 1
+    assert row_b["cost_unknown"] is True
+
+    # Part C: Concurrency isolation across 2 tasks (trial_000 succeeds, trial_001 fails Step 2).
+    data_c, task_c = make_dummy_tasks(tmp_path / "part_c", 2)
+
+    def handler_conc(kw: dict) -> SimpleNamespace:
+        user_msg = kw["messages"][1]["content"]
+        if "Last step (step 1)" not in user_msg:
+            if "trial_000" in user_msg:
+                time.sleep(0.02)
+                return reply(cand_json("look"), pt=300, ct=10)
+            return reply(cand_json("look"), pt=600, ct=20)
+        if "trial_000" in user_msg:
+            return reply(cand_json("inventory"), pt=320, ct=12)
+        raise TimeoutError("trial_001 step 2 timeout")
+
+    llm_c, _ = make_client(tmp_path / "client_c", handler_conc)
+    out_c = tmp_path / "out_c"
+    rep_c = run_experiment(
+        RunnerConfig(
+            jobs=[
+                JobSpec(
+                    config_id="M1",
+                    group="M1",
+                    task_file=str(task_c),
+                    phase="must",
+                    max_steps=2,
+                )
+            ],
+            output_dir=out_c,
+            batch_size=2,
+            workers=2,
+        ),
+        llm_c,
+        data_dir=data_c,
+        env_factory=lambda: FakeEnv(),
+        token_counter=word_counter,
+    )
+    c_t0 = lc.cost_yuan(300, 10) + lc.cost_yuan(320, 12)
+    c_t1 = lc.cost_yuan(600, 20)
+    assert rep_c.completed == 1
+    assert rep_c.infra_failures == 1
+    assert rep_c.total_actual_cost_yuan == pytest.approx(c_t0 + c_t1)
+    by_task = {
+        r["task_id"]: r
+        for r in (
+            json.loads(ln)
+            for ln in (out_c / "summary.jsonl").read_text(encoding="utf-8").splitlines()
+        )
+    }
+    assert by_task["pick_and_place_simple-Mug-None-Desk-1/trial_000"]["cost_yuan_actual"] == pytest.approx(c_t0)
+    assert by_task["pick_and_place_simple-Mug-None-Desk-1/trial_001"]["cost_yuan_actual"] == pytest.approx(c_t1)
+
+
+@pytest.mark.parametrize("case", ["thinking", "model_mismatch"])
+def test_b08_thinking_and_model_mismatch_pauses_persist_incurred_cost(
+    tmp_path: Path, case: str
+) -> None:
+    data_dir, task_file = make_dummy_tasks(tmp_path / case, 1)
+    out_dir = tmp_path / f"out_{case}"
+
+    def handler(_kw: dict) -> SimpleNamespace:
+        if case == "thinking":
+            return reply(cand_json("look"), pt=450, ct=18, reasoning_tokens=7)
+        return reply(cand_json("look"), pt=450, ct=18, model="wrong-model-snapshot")
+
+    llm, _ = make_client(tmp_path / f"cli_{case}", handler)
+    report = run_experiment(
+        RunnerConfig(
+            jobs=[
+                JobSpec(
+                    config_id="M1",
+                    group="M1",
+                    task_file=str(task_file),
+                    phase="must",
+                    max_steps=1,
+                )
+            ],
+            output_dir=out_dir,
+            workers=1,
+        ),
+        llm,
+        data_dir=data_dir,
+        env_factory=lambda: FakeEnv(),
+        token_counter=word_counter,
+    )
+    expected_cost = lc.cost_yuan(450, 18)
+    assert report.global_pause_reason is not None
+    assert report.total_actual_cost_yuan == pytest.approx(expected_cost)
+    rows = [
+        json.loads(ln)
+        for ln in (out_dir / "summary.jsonl").read_text(encoding="utf-8").splitlines()
+    ]
+    assert len(rows) == 1
+    assert rows[0]["status"] == "paused_fatal"
+    assert rows[0]["steps"] == 0
+    assert rows[0]["failed_calls"] == 1
+    assert rows[0]["cost_yuan_actual"] == pytest.approx(expected_cost)
+    assert rows[0]["cost_unknown"] is False

@@ -1,5 +1,11 @@
 # alfworld-memory-agent
 
+### A 更新（2026-11-28）
+
+- `agent/loop.py`：`load_task_list()` 新增支持 `.jsonl` 官方任务清单（含 `split` 与 `task_id` 校验）；新增 `summarize_call_logs()` 修复 B08 异常调用计数与 `cost_unknown` / `unknown_cost_calls` 下界标记。
+- `runner/run.py`：`write_run_metadata()` 与 `run_experiment()` 新增可选 `extra_metadata` 参数（不覆盖核心溯源字段）；新增每局独立调用账本 `_EpisodeCallLedgerClient`，保留单局中途失败/暂停前已发生的费用并计入预算与断点续跑。
+- 新增 [`RUNBOOK.md`](RUNBOOK.md)（防休眠、离线预检、`tmux` 启停、断点续跑、熔断恢复、每小时 `rsync` 备份与 B 替班演练）与 [`CHANGELOG.md`](CHANGELOG.md)。
+
 ### E 更新（2026-11-28）
 
 新增 `eval/run_audit.py`、`eval/memory_audit.py` 与 `tests/test_e_handoff_audit.py`（17 项离线用例）：
@@ -38,13 +44,15 @@ DASE7506 Advanced Machine Learning Methods 期末项目代码仓库：**结构�
 ```text
 alfworld-memory-agent/
 ├── README.md                                  # 项目说明、目录索引与组员提交规范（每次变更须同步更新）
+├── RUNBOOK.md                                 # [A] 实验运维与应急手册（防休眠、离线预检、tmux、续跑、熔断恢复、备份与 B 替班演练）
+├── CHANGELOG.md                               # [A] 冻结前关键演进与实验冻结后 5.7(a)/(b) 变更记录
 ├── .gitignore                                 # Git 忽略规则（屏蔽 .env、.venv、logs/、cache/、alfworld_data/ 等）
 ├── .env.example                               # [B] 环境变量模板（DASHSCOPE_API_KEY、LLM_KEY_ALIAS 等，不含真实密钥；复制为 .env 后填写）
 ├── requirements.lock                          # 全组统一的 Python 3.11 + ALFWorld 0.4.2 依赖锁文件
 ├── agent/                                     # Agent 核心模块
 │   ├── __init__.py                            # 导出环境接口公共符号
 │   ├── env.py                                 # [A] 单槽位复用环境接口（textworld.start + load/reset、命令规范化、屏蔽 help）
-│   ├── loop.py                                # [A] 单局 Agent 运行循环与 M1/M2/M3 批量试跑 CLI（接入 ContextBuilder 与摘要循环、格式修复兜底、原子 JSONL 落盘与费用/token 汇总）
+│   ├── loop.py                                # [A] 单局 Agent 运行循环与 M1/M2/M3 批量试跑 CLI（接入 ContextBuilder 与摘要循环、.txt/.jsonl 清单加载、格式修复兜底、原子 JSONL 落盘与费用/token 汇总）
 │   ├── llm_client.py                          # [B] 百炼 API 客户端（快照锁定、关闭思考、确定性 seed、磁盘缓存、令牌桶限速、错误分类）
 │   ├── prompts.py                             # [B] 系统提示文本（版本 p3）与 M1/M2 提示词拼接；assemble_user_message 供 context.py 复用
 │   ├── context.py                             # [B] 上下文构造器：各组第③部分、锁定版本的 Qwen3.5 本地分词器计数、按 token 预算截断、闸门档位计算
@@ -70,7 +78,7 @@ alfworld-memory-agent/
 │       └── random_sample.jsonl                # [A] 随机策略（seed=42）跑通 1 局的完整 JSONL 样例（50 步）
 ├── runner/                                    # [A] 实验批调度与运行器
 │   ├── __init__.py                            # 延迟导出 runner 公共接口（避免 python -m runner.run 触发模块预加载警告）
-│   └── run.py                                 # [A] 多槽位并发运行器（must/should 每批 20 局交错调度、summary.jsonl 断点续跑、四类 API 错误与请求前后四条熔断规则）
+│   └── run.py                                 # [A] 多槽位并发运行器（must/should 每批 20 局交错调度、summary.jsonl 断点续跑、run_meta extra_metadata、四类 API 错误与请求前后四条熔断规则）
 ├── scripts/                                   # 工具与冒烟测试脚本
 │   ├── mem_test_300.py                        # [A] 单进程复用 1 个 AlfworldSlotEnv 连续跑 300 局随机策略，验证 RSS 增长 ≤ 200 MB（0 API 费用）
 │   ├── smoke_env.py                           # [A] 单槽位运行 handcoded / random 策略并原子写出 JSONL 的脚本（可供 C 批量导出 20 局轨迹）
@@ -89,7 +97,8 @@ alfworld-memory-agent/
 
 | 路径                          | 负责人    | 说明                                                               | 状态   |
 |:----------------------------- |:--------- |:------------------------------------------------------------------ |:------ |
-| `CHANGELOG.md`                | A         | 实验冻结后变更记录                                                 | 待提交 |
+| `RUNBOOK.md`                  | A         | 实验运维、断点续跑、熔断恢复、备份与 B 替班演练手册                | 已提交 |
+| `CHANGELOG.md`                | A         | 冻结前关键演进与实验冻结后变更记录                                 | 已提交 |
 | `agent/plan.py`               | C         | 六类任务识别与 Plan 模板生成                                       | 已本地实现，见 2.4 |
 | `agent/memory.py`             | C         | 结构化记忆维护（规则更新 M5 / LLM 更新 M4 / NL 渲染）              | 已本地实现，见 2.4 |
 | `agent/verifier.py`           | D         | 可执行过滤、R1–R5 软约束打分、兜底规则、M4-SC 与 SC+V              | 已实现，见2.3 |
