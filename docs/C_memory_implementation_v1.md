@@ -1,5 +1,7 @@
 # C＋D 实现与验收（2026-11-24）
 
+> 2026-11-27 更新：公共提示已同步为 B 的 p3；C 默认可复现 memory-p3/v1，并新增显式选择的 memory-p4/v2、只读诊断和离线语义评分。最新范围与D/E对接见 [第二轮优化说明](C_memory_optimization_20261127.md)。下文保留11/24历史口径。
+
 基于 `alfworld-memory-agent-main (2).zip`。A 最新的 M1/M2/M3、token 预算、runner 保持其源码；通过 `agent.experiment` 统一分发到 A 的原循环或 C/D 记忆循环。记忆字段继续为 memory-v1。
 
 ## 已实现

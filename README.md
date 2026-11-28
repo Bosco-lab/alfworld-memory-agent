@@ -77,21 +77,21 @@ alfworld-memory-agent/
     └── test_generator.py                      # [B] generator 离线测试（29 项，pytest，假 API 不联网）
 ```
 
-### 2.2 规划中模块（待各负责人提交后移入 2.1 节）
+### 2.2 其他模块与实验冻结状态
 
 | 路径                          | 负责人    | 说明                                                               | 状态   |
 |:----------------------------- |:--------- |:------------------------------------------------------------------ |:------ |
 | `CHANGELOG.md`                | A         | 实验冻结后变更记录                                                 | 待提交 |
 | `agent/plan.py`               | C         | 六类任务识别与 Plan 模板生成                                       | 已本地实现，见 2.4 |
 | `agent/memory.py`             | C         | 结构化记忆维护（规则更新 M5 / LLM 更新 M4 / NL 渲染）              | 已本地实现，见 2.4 |
-| `agent/verifier.py`           | D         | 可执行过滤、R1–R5 软约束打分、兜底规则、M4-SC 与 SC+V              | 待提交 |
-| `agent/replay.py`             | D         | 基于日志命令序列离线重放并提取 TextWorld `facts`                   | 待提交 |
+| `agent/verifier.py`           | D         | 可执行过滤、R1–R5 软约束打分、兜底规则、M4-SC 与 SC+V              | 已实现，见2.3 |
+| `agent/replay.py`             | D         | 基于日志命令序列离线重放并提取 TextWorld `facts`                   | 已实现，见2.3 |
 | `configs/`（YAML 与任务清单） | D / B / E | 实验组配置、预算档位、3,553 / 140 / 134 局任务清单与 60 局闸门子集 | 待提交（`configs/` 已有冒烟 YAML，`tasks/` 下已有校验清单和 B 的局列表，见 2.1） |
 | `report/`                     | E         | 课程论文源文件与 `figs/`                                           | 待提交 |
 
 ---
 
-### 2.3 D 本地交付（2026-11-24，尚未推送）
+### 2.3 D 模块交付（2026-11-24实现记录）
 
 在 A/B 最新代码上增加下列文件；目前已合并 `(2).zip`，A/B 的 agent 和 runner 源码保持其最新版。C 模块的后续实现见 2.4，接口测试不能当成正式实验。
 
@@ -126,7 +126,7 @@ alfworld-memory-agent/
 
 用户接手 C 后已补齐以下实现。详细语义、指标分母、运行方式和剩余工作见 `docs/C_memory_implementation_v1.md`。
 
-当前 C/D 联调上限：按用户决定，`configs/cd_main8_pilot.yaml` 的八组和 `configs/d_memory_pilot.yaml` 的四组均为每局最多 **75 步**，成功/终止后提前结束。config_id 带 `-s75`，输出至 `logs/cd_main8_pilot_s75` / `logs/d_memory_pilot_s75`，防止与早期 15 步记录混合。A 的独立 M1/M2 示例配置及历史离线验证保持原版本；运行本轮请使用 C/D 配置。
+历史复现（2026-11-24）：本节两份配置保留每局75步及独立的-s75输出目录。当前开发联调按用户决定使用100步，入口为 `configs/cd_memory_dev3_s100.yaml` 或 `configs/cd_main8_pilot_s100.yaml`，详见2.5；正式实验矩阵尚待全组冻结。旧配置和历史结果保持原样。
 
 | 新增 / 更新文件 | 内容 |
 |---|---|
@@ -142,6 +142,8 @@ alfworld-memory-agent/
 | `scripts/smoke_group_api_once.py` | 一次逻辑模型调用的 Key/模型冒烟，沿用 B 传输重试 |
 | `tests/test_memory_impl.py`、`test_memory_accuracy.py`、`test_cd_integration.py` | 记忆行为、指标和全部组循环的离线测试 |
 | `docs/C_memory_implementation_v1.md` | C＋D 实现说明与验收界限 |
+| `configs/cd_integration4_s75.yaml`、`configs/cd_spoon4_s75.yaml`、`configs/cd_spoon_m4_p2_s75.yaml` | 历史75步联调/复现配置；当前开发使用2.5的100步入口 |
+| `configs/tasks/cd_memory_p3_dev3_train.txt`、`configs/tasks/cd_spoon1_train.txt` | 原trial5子集与额外勺子开发局；训练闸门排除范围见任务目录README |
 
 已验证：3,553 个训练任务句类型识别全部匹配；20 局专家＋20 局随机共 1,397 步，已写明对象位置/状态及手持信息与离线真值一致；帮助文本处理复核后未覆盖反馈为 0。JSON/NL 渲染使用 B 锁定分词器。详细计数和 token 比见导出的 verification 与 validation 报告。
 
@@ -150,6 +152,74 @@ alfworld-memory-agent/
 当前接口为 `memory-v1`，模型记忆提示为 `memory-p3`。公共动作提示现已同步 B 的 PR #5，使用 `p3`；C/D 早先的 `p1-limit` 已被取代。这六局的公共提示实际仍是 `p1`，不能混写版本。新增 `tests/test_memory_prompt.py` 验证提示示例与边界；`docs/memory_operations_p2.md` / `memory_operations_p3.md` 记录演进；`configs/cd_memory_p3_dev3_s75.yaml` 固定三类型训练验收；`reports/development/20261124/` 保存精简报告和动作记录。原始调用日志、缓存和密钥不提交。
 
 C 后续优先检查 cup/mug 子目标绑定、拿取后的 found 残留及加工元数据；D 的 R1–R5 仍为软打分。正式矩阵、剩余类型验收和误扣分分析尚待完成。
+### 2.5 C 后续优化（2026-11-27，cd-handoff-20261124）
+
+初次优化沿用 memory-v1 / memory-p3；公共动作提示现已通过上游同步统一为 p3。修复 M5 在观察其他同类型物体时重绑已拿取目标，以及换拿目标后沿用旧物体加工完成状态的问题；修正裁剪后的完整集合与 NL 扩展字段的可见路径记录。未用规则替 M4 补写事实，也未改变模型提示文本。
+
+| 新增 / 更新文件 | 内容 |
+|---|---|
+| `agent/memory_rules.py` | 当前阶段目标绑定稳定；换目标时重置其加工子目标，保留物体真实已知状态 |
+| `agent/memory_render.py` | 按实际呈现内容登记完整集合及字段可见性，保留原始索引 |
+| `tests/test_memory_target_binding.py`、`tests/test_memory_visibility.py` | 目标切换、加工进度、双物体阶段与 R2 可见性的回归测试 |
+| `configs/cd_memory_dev3_s100.yaml` | 同三类训练任务 × M4-V/M5-V/M4-SC，每局最多 100 步，workers=3、batch_size=3 |
+| `configs/cd_main8_pilot_s100.yaml` | 八组单任务集成检查，每局最多 100 步；不作并发吞吐基准 |
+| `docs/CD_followup_20261127.md` | 变更、无付费验证、并发调度限制及 2,192 局工期估算口径 |
+
+原 75 步配置与结果保留，新配置使用独立 config_id 和输出目录。大任务集提速须同时提高 workers 与 batch_size；每组单任务不能通过增加 workers 提速。真实 API 吞吐及模型成功率仍需单独实测。
+
+### 2.6 C 第二轮结构化记忆优化（2026-11-27）
+
+公共动作提示沿用 B 的 p3；memory-v1 核心字段不变。默认保留 memory-p3/memory-render-v1，显式选择 memory-p4/memory-render-v2 做开发对照。诊断不注入模型、不改变候选评分；新语义指标独立统计。
+
+| 新增 / 更新文件 | 内容 |
+|---|---|
+| agent/memory_diagnostics.py、agent/memory_ports.py | 只读跨字段诊断，写入已有 diagnostics 元数据 |
+| agent/memory.py | 可选 memory-p4、旧提示保留、公开任务信息传给渲染器 |
+| agent/memory_render.py | v2相关记录优先、双物体阶段、条件性失败去重及可见路径 |
+| agent/memory_rules.py | 保持原记忆语义的复合反馈覆盖诊断 |
+| analysis/memory_accuracy.py、scripts/score_memory_logs.py | found及子目标语义评分，证据不足时未评估 |
+| agent/experiment.py、scripts/run_cd_experiment.py | 版本选择、终步追踪和同级输出目录隔离 |
+| configs/c_memory_tuning20_s100.yaml | 六类20训练任务×M4-V/M5-V；100步、开发预算300token、4/20并发参数 |
+| tests/test_memory_diagnostics.py、test_memory_accuracy_semantics.py、test_score_memory_logs_semantics.py | 非干预诊断、历史证据、评分入口回归 |
+| tests/test_memory_render_priority.py、test_memory_feedback_coverage.py、test_memory_versions.py | 新旧视图、解析兼容、版本与恢复隔离回归 |
+| docs/C_memory_optimization_plan_20261127.md、docs/C_memory_optimization_20261127.md | 中文计划、验收、指标口径与D/E元数据对接 |
+
+详见 [第二轮优化说明](docs/C_memory_optimization_20261127.md)。 完整离线测试622项及84个子测试通过、零跳过；五组配置检查零API请求，独立审查已通过。第二轮实现阶段仅做离线验证，后续真实模型对照见 2.7。memory-p4 系统提示增加800输入token，后续需同时评估效果和费用。旧报告及正式预算档位不在本轮改写。
+
+### 2.7 C 小规模真实模型对照（2026-11-27，已完成）
+
+用户授权本轮所有版本合计 1 元阈值。固定公共 p3、M4-V、100 步和开发预算 300 token；三项既有训练任务按 memory-p3/v1 → memory-p4/v1 → memory-p4/v2 配对串行运行，至多九局，不代表正式评测。
+
+| 新增文件 | 内容 |
+|---|---|
+| scripts/run_c_memory_pilot.py | 跨版本统一费用账本、每请求与局间阈值检查、独立输出目录和零 API 就绪检查 |
+| tests/test_c_memory_pilot.py | 全轮预算、异常记账、版本顺序与禁止重复运行的离线检查 |
+| docs/C_memory_pilot_20261127.md | 固定方案、计费口径与本轮实际结果记录 |
+
+九局全部完成，实付估算 0.3988436 元，未触及全轮 1 元阈值；553 次 API 请求、110 次缓存命中，无重试或未知费用。三个版本结果均为放置 4 步、清洗 8 步成功，加热 100 步未完成。p4 改善部分工具绑定与拿取完成时点，但 cup/mug 错绑仍存在；v2 尚未显示任务收益，其较低实付主要来自缓存。
+
+九局 336 步精确回放通过，E 结构检查零问题；新子目标语义指标暴露了旧关键错误计数未覆盖的任务错绑。新增入口 14 项测试通过，当前全套 636 项及 84 个子测试通过，零跳过。默认仍为 p3/v1，不将训练开发结果当作正式成绩。
+
+原始日志与缓存仅留在已忽略的本机目录，密钥不入库。详细结果、费用和后续优先级见 [本轮真实对照记录](docs/C_memory_pilot_20261127.md)。
+
+### 2.8 C 目标绑定优化 memory-p5（2026-11-27，未通过模型验收）
+
+新增可选 memory-p5：显式提供公开 TaskSpec，优先区分目标类型与观察事实，由模型修正错误目标绑定；保留默认 p3、旧 p3/p4、memory-v1 和单次更新调用。不得把离线真值或 M5 规则纠正注入 M4。
+
+| 新增/更新文件 | 作用 |
+|---|---|
+| agent/memory_prompt_p5.py、agent/memory.py | 独立 p5 提示、结构化公开任务输入与版本选择 |
+| tests/test_memory_grounding.py | 新提示输入、目标绑定、历史保留及旧版本兼容的回归验证 |
+| scripts/run_c_memory_p5_validation.py、tests/test_c_memory_p5_validation.py | 六个局部探针和三项整局复验、跨清单核账、同轮互斥登记及零 API 检查 |
+| scripts/run_c_memory_pilot.py | LedgerClient 支持指定剩余阈值，旧默认及固定九局顺序不变 |
+| docs/C_memory_p5_20261127.md | 根因、资料来源、设计边界与验证结果 |
+| [main推送前冲突与范围确认_20261128.md](docs/main推送前冲突与范围确认_20261128.md) | main发布预审：Git冲突、已确认的文档与训练排除口径、发布范围和验证证据 |
+| [给B的说明_结构化记忆与模型接口协作_20261127.md](docs/给B的说明_结构化记忆与模型接口协作_20261127.md) | 给 B 的独立说明：模型结构输出能力、客户端接口、缓存日志计费、B-1 至 B-3 确认项 |
+| [给D的说明_结构化记忆合同与评测协作_20261127.md](docs/给D的说明_结构化记忆合同与评测协作_20261127.md) | 给 D 的独立说明：memory-v1 合同、逐条补丁处理、语义评分与回归、D-1 至 D-3 确认项 |
+| [给BD的说明_结构化记忆问题与协作清单_20261127.md](docs/给BD的说明_结构化记忆问题与协作清单_20261127.md) | 原合并稿留档；当前转发使用上面 B、D 两份独立说明 |
+
+三个 p5 候选固定单步检查分别通过 3/6、2/6、3/6，均未通过门槛，因此没有新增整局，也未推广为默认版本。当前 p5 对应第三候选，仅供复现；默认 p3/v1 保持不变。完整离线测试 682 项及 84 个子测试通过，零跳过；36 次新 API 请求合计 0.0371502 元，含此前九局累计 0.4359938 元。不能据此宣称已解决加热任务或提高成功率。失败证据、费用与待 B/D 协调的结构输出方案见 [p5 目标绑定优化记录](docs/C_memory_p5_20261127.md)。
+
 ## E：评测与统计（2026-11-25，本地待审阅）
 
 - `eval/__init__.py`、`eval/cli.py`：日志校验、逐步查看、基础成绩/token/费用汇总。
@@ -211,9 +281,9 @@ echo "$ALFWORLD_DATA"
 python -m unittest discover -s tests -v
 
 # 3b. 运行全组 pytest 测试（当前交接分支：392 项测试、84 个子测试全部通过；不调用付费 API）
-#     context 的 4 项真实分词器测试及 test_loop 的分词器默认加载测试需先运行一次 python -m agent.context 下载分词器，否则显示 skipped
-#     这些测试用 pytest 写成，上面的 unittest 命令不会运行它们；pytest、python-dotenv、pyyaml、psutil 暂未写进 requirements.lock，需另装
-uv pip install pytest python-dotenv pyyaml psutil
+#     先运行一次 python -m agent.context 下载并校验固定版本分词器；C/D 集成与渲染测试也需要此资源
+#     这些测试用 pytest 写成，上面的 unittest 命令不会运行它们；依赖已固定在 requirements.lock
+uv pip install -r requirements.lock
 python -m pytest tests -q
 
 # 3c. API 配置：复制模板后填写自己的 Key（.env 已被 .gitignore 屏蔽），步骤见 docs/API_Key测试说明.md

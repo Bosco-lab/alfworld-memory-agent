@@ -1,0 +1,20 @@
+# 仅用于训练集上的集成检查，不作为正式实验结果。单任务，每局最多 100 步，使用一个工作线程。
+# 每组运行一局，用于检查集成情况，不用于测量并发吞吐。
+output_dir: logs/cd_main8_pilot_s100
+batch_size: 1
+workers: 1
+retry_infra: true
+guardrails:
+  total_budget_yuan: 1.0
+  phase_budget_yuan: {must: 1.0}
+  format_error_window: 200
+  format_error_rate_limit: 0.02
+jobs:
+  - {config_id: CD-pilot-M1-s100, group: M1, task_file: configs/tasks/d_pilot1_train.txt, k: 1, thought: false, max_steps: 100}
+  - {config_id: CD-pilot-M2-s100, group: M2, task_file: configs/tasks/d_pilot1_train.txt, k: 1, thought: true, max_steps: 100}
+  - {config_id: CD-pilot-M3-s100, group: M3, task_file: configs/tasks/d_pilot1_train.txt, k: 1, thought: true, max_steps: 100}
+  - {config_id: CD-pilot-M4-s100, group: M4, task_file: configs/tasks/d_pilot1_train.txt, k: 1, thought: true, max_steps: 100}
+  - {config_id: CD-pilot-M5-s100, group: M5, task_file: configs/tasks/d_pilot1_train.txt, k: 1, thought: true, max_steps: 100}
+  - {config_id: CD-pilot-M4-V-s100, group: M4-V, task_file: configs/tasks/d_pilot1_train.txt, k: 3, thought: true, max_steps: 100}
+  - {config_id: CD-pilot-M5-V-s100, group: M5-V, task_file: configs/tasks/d_pilot1_train.txt, k: 3, thought: true, max_steps: 100}
+  - {config_id: CD-pilot-M4-SC-s100, group: M4-SC, task_file: configs/tasks/d_pilot1_train.txt, k: 1, thought: true, max_steps: 100}

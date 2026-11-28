@@ -7,6 +7,7 @@ from typing import Protocol
 
 from agent.context import RenderedMemory
 from agent.memory_contract import TaskSpec, validate_memory
+from agent.memory_diagnostics import diagnose_memory
 
 
 @dataclass(frozen=True)
@@ -57,7 +58,11 @@ def checked_update(backend: MemoryBackend, memory: dict, **kwargs) -> MemoryUpda
         raise ValueError("Memory calls must use purpose=memory_update")
     if result.failed and result.memory != before:
         raise ValueError("Failed memory update must retain previous memory exactly")
-    return deepcopy(result)
+    result = deepcopy(result)
+    plan = kwargs.get("plan")
+    result.diagnostics["consistency"] = diagnose_memory(
+        result.memory, getattr(plan, "task_spec", None))
+    return result
 
 
 def render_checked(backend: MemoryBackend, memory, budget_tokens, fmt, count):

@@ -1,0 +1,16 @@
+# 沿用 A 的 trial5 中已有的三项训练任务：普通放置、清洗后放置、加热后放置。
+# 仅用于工程验收；使用相同训练任务比较 M4-V/M5-V，同时保留 M4-SC 组。
+# 每组最多同时运行 3 局；使用 --check 时不会调用付费 API。
+output_dir: logs/cd_memory_dev3_s100
+batch_size: 3
+workers: 3
+retry_infra: true
+guardrails:
+  total_budget_yuan: 1.0
+  phase_budget_yuan: {must: 1.0}
+  format_error_window: 200
+  format_error_rate_limit: 0.02
+jobs:
+  - {config_id: CD-dev3-M4-V-s100, group: M4-V, task_file: configs/tasks/cd_memory_p3_dev3_train.txt, k: 3, thought: true, max_steps: 100}
+  - {config_id: CD-dev3-M5-V-s100, group: M5-V, task_file: configs/tasks/cd_memory_p3_dev3_train.txt, k: 3, thought: true, max_steps: 100}
+  - {config_id: CD-dev3-M4-SC-s100, group: M4-SC, task_file: configs/tasks/cd_memory_p3_dev3_train.txt, k: 1, thought: true, max_steps: 100}

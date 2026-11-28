@@ -1,0 +1,15 @@
+# 沿用 B 的固定 tuning20_train，覆盖六类任务；仅用于开发对照与吞吐试测。
+# 每局100步，开发裁剪预算300 token；不替代B/E闸门正式档位。新C版本由入口参数选择。
+# 检查命令与版本对照见 docs/C_memory_optimization_20261127.md；--check 不调用 API。
+output_dir: logs/c_memory_tuning20_s100
+batch_size: 20
+workers: 4
+retry_infra: true
+guardrails:
+  total_budget_yuan: 1.0
+  phase_budget_yuan: {must: 1.0}
+  format_error_window: 200
+  format_error_rate_limit: 0.02
+jobs:
+  - {config_id: C-tuning20-M4-V-s100, group: M4-V, task_file: configs/tasks/tuning20_train.txt, k: 3, thought: true, max_steps: 100, budget_tokens: 300}
+  - {config_id: C-tuning20-M5-V-s100, group: M5-V, task_file: configs/tasks/tuning20_train.txt, k: 3, thought: true, max_steps: 100, budget_tokens: 300}

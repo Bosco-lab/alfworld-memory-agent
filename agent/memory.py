@@ -5,8 +5,9 @@ import json
 from agent.llm_client import InfraFailure, ContentFilterError
 from agent.memory_contract import empty_memory, validate_memory
 from agent.memory_patch import apply_operations
+from agent.memory_prompt_p5 import MEMORY_SYSTEM_P5
 from agent.memory_ports import MemoryUpdate
-from agent.memory_render import render_memory
+from agent.memory_render import render_memory, RENDERER_VERSIONS
 from agent.memory_rules import apply_feedback
 
 MEMORY_PROMPT_VERSION = "memory-p3"
@@ -122,6 +123,63 @@ feedback permits recording clean in states and setting clean1 to done at its map
 """
 
 
+# B 的公共 p3 与 C 的 memory-p3/p4 独立，原 p3 文本完整保留。
+MEMORY_PROMPT_VERSIONS = ("memory-p3", "memory-p4", "memory-p5")
+MEMORY_RENDERER_VERSIONS = RENDERER_VERSIONS
+MEMORY_SYSTEM_P4 = MEMORY_SYSTEM + r"""
+TARGET BINDING AND COHERENT UPDATES
+Match the exact task object type before completing a target subgoal: mug is not cup,
+pan is not pot, and pencil is not pen. Preserve other objects as exploration evidence.
+Once a phase's take goal is done, merely seeing another object of that type must NOT
+replace its find/take/processing target. Still record the newly observed object and
+contents normally. The second phase of a two-object task selects its own distinct target.
+A later successful take can explicitly select a different target. Rebind that phase's
+find/take goals to it. If a clean/heat/cool goal was bound to a DIFFERENT object, set that
+processing goal to todo, bind the new object, and clear its instance. Do not transfer the
+old object's processing progress or states. Preserve the old object's known state.
+Re-taking the SAME object preserves its confirmed processing state and progress; only
+contrary feedback invalidates it. A placement goal retrieved from completion becomes todo.
+After a successful take, update holding, location=hand, last_seen/source and source found
+membership together. After placement, clear holding, set destination, update destination
+found/last_placed_step while preserving its last search step. After successful processing,
+update the object's state and observation metadata plus the matching subgoal/tool binding.
+Check each supported effect; an attempted or failed command proves none of these successes.
+No content listing means no new interior facts. No model confidence score is evidence.
+
+SWITCH TARGET EXAMPLE (illustrative indices; use the supplied current path index):
+At step 7, feedback is 'You pick up the cup 2 from the countertop 1.' Holding was null.
+Cup 1 was heated and then put aside; its record has location=microwave 1 and states=[hot].
+Cup 2 already has a record at countertop 1 with states=[]. /searched/0 is countertop 1,
+last searched at step 6 with found=[cup 2]. Goals /subgoals/0, /1, /2 are find1, take1,
+heat1, all done for cup 1; heat1's instance is microwave 1. place1 is still todo.
+{"operations":[{"op":"set","path":"/holding","value":"cup 2"},
+{"op":"set","path":"/objects/cup 2/location","value":"hand"},
+{"op":"set","path":"/objects/cup 2/last_seen","value":7},
+{"op":"set","path":"/objects/cup 2/source","value":"feedback"},
+{"op":"set","path":"/searched/0/found","value":[]},
+{"op":"set","path":"/subgoals/0/status","value":"done"},
+{"op":"set","path":"/subgoals/0/object","value":"cup 2"},
+{"op":"set","path":"/subgoals/0/instance","value":null},
+{"op":"set","path":"/subgoals/1/status","value":"done"},
+{"op":"set","path":"/subgoals/1/object","value":"cup 2"},
+{"op":"set","path":"/subgoals/1/instance","value":null},
+{"op":"set","path":"/subgoals/2/status","value":"todo"},
+{"op":"set","path":"/subgoals/2/object","value":"cup 2"},
+{"op":"set","path":"/subgoals/2/instance","value":null}]}
+If feedback only listed cup 2 while cup 1 was already the taken target, record that
+observation without rebinding these goals. If cup 1 itself were retrieved, preserve its
+heat1 progress and hot state. These alternatives are not additional edits to this example.
+"""
+
+
+def _memory_system(prompt_version):
+    if prompt_version not in MEMORY_PROMPT_VERSIONS:
+        raise ValueError(f"Unknown memory prompt version: {prompt_version}")
+    if prompt_version == "memory-p5":
+        return MEMORY_SYSTEM_P5
+    return MEMORY_SYSTEM if prompt_version == "memory-p3" else MEMORY_SYSTEM_P4
+
+
 def memory_path_index(memory):
     """Addresses derived solely from existing memory; no factual correction."""
     return {
@@ -132,44 +190,69 @@ def memory_path_index(memory):
     }
 
 
-def build_memory_messages(task, plan, memory, step, command, feedback):
+def build_memory_messages(task, plan, memory, step, command, feedback, *, prompt_version=MEMORY_PROMPT_VERSION):
     """Public-feedback prompt with explicit operation/addressing instructions."""
-    return [{"role": "system", "content": MEMORY_SYSTEM}, {"role": "user", "content":
+    messages = [{"role": "system", "content": _memory_system(prompt_version)}, {"role": "user", "content":
              f"Task: {task}\nPlan: {plan.plan_line}\nPrevious full memory:\n" +
              json.dumps(memory, ensure_ascii=False) +
              "\nCurrent path index (derived only from the memory above):\n" +
              json.dumps(memory_path_index(memory), ensure_ascii=False) +
              f"\nStep {step}\nCommand: {command}\nFeedback: {feedback}\nReturn JSON operations."}]
+    if prompt_version == "memory-p5":
+        messages[1]["content"] = ("Task constraints (JSON):\n" +
+                                  json.dumps(plan.task_spec.to_dict(), ensure_ascii=False) +
+                                  "\n" + messages[1]["content"])
+    return messages
 
 
 class RuleMemory:
     mode = "M5"
+    prompt_version = None
+
+    def __init__(self, *, renderer_version="memory-render-v1", omit=()):
+        if renderer_version not in MEMORY_RENDERER_VERSIONS:
+            raise ValueError(f"Unknown memory renderer version: {renderer_version}")
+        if not set(omit) <= {"searched", "failures"}:
+            raise ValueError("Only searched/failures view ablations are supported")
+        self.renderer_version = renderer_version
+        self.omit = tuple(omit)
+        self.task_spec = None
 
     def initialize(self, *, task, plan, initial_observation):
+        self.task_spec = plan.task_spec
         memory = empty_memory(plan.subgoals)
         return apply_feedback(memory, plan=plan, command="look", feedback=initial_observation,
                               step=0, initial=True)[0]
 
     def update(self, memory, *, task, plan, command, feedback, step, task_id, repeat_id):
+        self.task_spec = plan.task_spec
         updated, diagnostic = apply_feedback(memory, plan=plan, command=command, feedback=feedback, step=step)
         result = MemoryUpdate(updated)
         # Structured parser diagnostics do not masquerade as model failures.
         result.diagnostics = diagnostic
         return result
 
-    render_memory = staticmethod(render_memory)
+    def render_memory(self, memory, budget_tokens=None, fmt="json", count=len):
+        return render_memory(memory, budget_tokens, fmt, count, omit=self.omit,
+                             renderer_version=self.renderer_version, task_spec=self.task_spec)
 
 
 class ModelMemory(RuleMemory):
     mode = "M4"
 
-    def __init__(self, llm):
+    def __init__(self, llm, *, prompt_version=MEMORY_PROMPT_VERSION,
+                 renderer_version="memory-render-v1", omit=()):
+        _memory_system(prompt_version)
+        super().__init__(renderer_version=renderer_version, omit=omit)
+        self.prompt_version = prompt_version
         self.llm = llm
 
     def update(self, memory, *, task, plan, command, feedback, step, task_id, repeat_id):
         validate_memory(memory)
-        messages = build_memory_messages(task, plan, memory, step, command, feedback)
-        diagnostic = {"prompt_version": MEMORY_PROMPT_VERSION}
+        self.task_spec = plan.task_spec
+        messages = build_memory_messages(task, plan, memory, step, command, feedback,
+                                         prompt_version=self.prompt_version)
+        diagnostic = {"prompt_version": self.prompt_version}
         try:
             response = self.llm.chat(messages, purpose="memory_update", task_id=task_id,
                                      repeat_id=repeat_id, step=step)
@@ -184,17 +267,19 @@ class ModelMemory(RuleMemory):
             return MemoryUpdate(deepcopy(memory), calls, True, "invalid_operations_envelope", diagnostics=diagnostic)
         updated, rejected = apply_operations(memory, parsed["operations"], step=step)
         result = MemoryUpdate(updated, calls, illegal_operations=rejected)
-        result.diagnostics = {"prompt_version": MEMORY_PROMPT_VERSION,
+        result.diagnostics = {"prompt_version": self.prompt_version,
                               "operations_proposed": len(parsed["operations"]),
                               "operations_applied": len(parsed["operations"]) - len(rejected)}
         return result
 
 
-def create_memory_backend(mode, llm):
+def create_memory_backend(mode, llm, *, prompt_version=MEMORY_PROMPT_VERSION,
+                          renderer_version="memory-render-v1", omit=()):
+    _memory_system(prompt_version)
     if mode == "M5":
-        return RuleMemory()
+        return RuleMemory(renderer_version=renderer_version, omit=omit)
     if mode == "M4":
         if llm is None:
             raise ValueError("M4 requires B's model client")
-        return ModelMemory(llm)
+        return ModelMemory(llm, prompt_version=prompt_version, renderer_version=renderer_version, omit=omit)
     raise ValueError("mode must be M4 or M5")

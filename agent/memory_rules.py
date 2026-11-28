@@ -52,6 +52,9 @@ def _mark(m, kind, phase, obj, instance=None):
 
 def _seen_target(m, plan, names):
     phase = _phase(m, plan)
+    # A successful take binds this phase until a later take changes the target.
+    if any(g["id"] == f"take{phase}" and g["status"] == "done" for g in m["subgoals"]):
+        return
     protected = {g["object"] for g in m["subgoals"] if g["kind"] == "place" and g["status"] == "done"}
     for name in names:
         if entity_type(name) == plan.task_spec.object_type and name not in protected:
@@ -72,18 +75,23 @@ def update_subgoals(m, plan, event, obj=None, dest=None):
             if g["kind"] == "place" and g["object"] == obj and g["status"] == "done":
                 g["status"] = "todo"
     phase = _phase(m, plan)
+    operation = TASK_OPERATIONS[spec.task_type]
     if event == "take":
         _mark(m, "find", phase, obj)
         _mark(m, "take", phase, obj)
+        if operation is not None:
+            for goal in m["subgoals"]:
+                if goal["id"] == f"{operation}{phase}" and goal["object"] not in (None, obj):
+                    goal.update(status="todo", object=obj, instance=None)
     if event in {"clean", "heat", "cool"}:
-        if event == TASK_OPERATIONS[spec.task_type]:
+        if event == operation:
             _mark(m, event, phase, obj, dest)
         opposite = {"heat": "cool", "cool": "heat"}.get(event)
         for goal in m["subgoals"]:
             if goal["kind"] == opposite and goal["object"] == obj:
                 goal["status"] = "todo"
     if event == "move" and entity_type(dest) == spec.receptacle_type:
-        required = {"clean": "clean", "heat": "hot", "cool": "cool"}.get(TASK_OPERATIONS[spec.task_type])
+        required = {"clean": "clean", "heat": "hot", "cool": "cool"}.get(operation)
         if required and required not in m["objects"][obj]["states"]:
             return
         if spec.task_type == "pick_two_obj_and_place":
@@ -95,6 +103,56 @@ def update_subgoals(m, plan, event, obj=None, dest=None):
             next(g for g in m["subgoals"] if g["id"] == "place2")["instance"] = dest
 
 
+def _cover_match(spans, match, *, list_groups=(), state_group=None):
+    """只标记已理解的文本；宽泛模板中的未知列表或状态词保留为残文。"""
+    if match is None:
+        return
+    unknown = []
+    item = rf"(?:(?:a|an|the)\s+)?{ENTITY}"
+    entity_list = rf"(?:nothing|\[\s*\]|{item}(?:(?:,\s*(?:and\s+)?|\s+and\s+){item})*)"
+    for group in list_groups:
+        if re.fullmatch(entity_list, match[group].strip()) is None:
+            unknown.append(match.span(group))
+    if state_group is not None:
+        words = match[state_group].split()
+        if not set(words) <= {"normal", "hot", "cool", "cold", "clean", "sliced", "and"}:
+            unknown.append(match.span(state_group))
+    cursor = match.start()
+    for start, end in sorted(unknown):
+        spans.append((cursor, start))
+        cursor = end
+    spans.append((cursor, match.end()))
+
+
+def _feedback_coverage(text, spans, events):
+    """返回只读的覆盖诊断；重叠匹配按区间合并，不增加事件或记忆事实。"""
+    spans = list(spans)
+    decoration_patterns = [
+        r"\b(?:pickupobjectfromreceptacleobject|pickupemptyreceptacleobject|"
+        r"pickupfullreceptacleobject|putobjectinreceptacleobject|"
+        r"putemptyreceptacleobjectinreceptacle|putfullreceptacleobjectinreceptacle):",
+        r"\*+\s*(?:the end|you won!?|you lost!?)\s*\*+",
+        r"\byou (?:won|lost)!",
+        r"\byour task is to:[^\n.!?]*(?:[.!?]|\n|$)",
+    ]
+    for pattern in decoration_patterns:
+        spans.extend(match.span() for match in re.finditer(pattern, text))
+    fragments = []
+    cursor = 0
+    for start, end in sorted(spans) + [(len(text), len(text))]:
+        if start > cursor:
+            for fragment in re.split(r"(?<=[.!?])\s+|\n+", text[cursor:start]):
+                fragment = re.sub(r"\s+", " ", fragment).strip()
+                if re.search(r"\w", fragment):
+                    fragments.append(fragment)
+        cursor = max(cursor, end)
+    return {
+        "version": "feedback-coverage-v1",
+        "status": "full" if not fragments else "partial" if events else "unrecognized",
+        "unrecognized_fragments": fragments,
+    }
+
+
 def apply_feedback(memory, *, plan, command, feedback, step, initial=False):
     """Return (copy, diagnostic); unrecognized feedback never fabricates effects.
 
@@ -104,20 +162,40 @@ def apply_feedback(memory, *, plan, command, feedback, step, initial=False):
     m = deepcopy(memory)
     source = "initial_observation" if initial else "feedback"
     text = feedback.strip().lower()
+    task_separator = task_suffix = ""
     if initial:
-        text = text.split("your task is to:", 1)[0]
+        text, task_separator, task_suffix = text.partition("your task is to:")
     text = re.sub(r"-=.*?=-", "", text).strip()
+    # 事实解析仍停在初始任务说明之前；诊断单独保留尾部，避免遮蔽未知句子。
+    coverage_text = text + ("\n" + task_separator + task_suffix if task_separator else "")
     events = []
+    covered_spans = []
     if text.startswith("available commands:"):
-        return m, {"recognized": True, "events": ["help_no_effect"]}
+        help_pattern = (
+            r"(?m)^[ \t]*(?:available commands:|"
+            r"(?:look|inventory|go to \(receptacle\)|open \(receptacle\)|"
+            r"close \(receptacle\)|take \(object\) from \(receptacle\)|"
+            r"move \(object\) to \(receptacle\)|examine \(something\)|"
+            r"use \(object\)|(?:heat|clean|cool) \(object\) with \(receptacle\)|"
+            r"slice \(object\) with \(object\)):[^\n]*)"
+        )
+        covered_spans.extend(match.span() for match in re.finditer(help_pattern, text))
+        return m, {"recognized": True, "events": ["help_no_effect"],
+                   "coverage": _feedback_coverage(coverage_text, covered_spans, ["help_no_effect"])}
     if "nothing happens" in text or re.search(r"you (?:can't|cannot|don't see any switch)", text):
         m["failures"].append({"command": normalize_command(command), "step": step,
                               "condition": json.dumps({"at": m["at"], "holding": m["holding"],
                                                        "feedback": feedback}, ensure_ascii=False)})
-        return m, {"recognized": True, "events": ["failure"]}
+        failure_pattern = r"(?:nothing happens|you (?:can't|cannot|don't see any switch))[^.!?\n]*[.!?]?"
+        covered_spans.extend(match.span() for match in re.finditer(failure_pattern, text))
+        return m, {"recognized": True, "events": ["failure"],
+                   "coverage": _feedback_coverage(coverage_text, covered_spans, ["failure"])}
     if "you are in the middle of a room" in text:
         m["at"] = "middle of room"
         events.append("initial_room")
+        _cover_match(covered_spans, re.search(r"you are in the middle of a room\.?", text))
+        _cover_match(covered_spans, re.search(
+            r"looking quickly around you, you see (.*?)\.", text), list_groups=(1,))
     facing = re.search(r"you are facing the (.*?)\. next to it, you see (.*?)\.", text)
     if facing:
         places = instances(facing[1])
@@ -128,19 +206,23 @@ def apply_feedback(memory, *, plan, command, feedback, step, initial=False):
             _obj(m, obj, step, source)
         _seen_target(m, plan, instances(facing[2]))
         events.append("look")
+        _cover_match(covered_spans, facing, list_groups=(1, 2))
     arrive = re.search(rf"you arrive at ({ENTITY})\.", text)
     if arrive:
         m["at"] = arrive[1]
         _search(m, arrive[1], step)
         events.append("arrive")
+        _cover_match(covered_spans, arrive)
     for opened, pattern in [(True, rf"you open the ({ENTITY})\."), (False, rf"you close the ({ENTITY})\.")]:
         match = re.search(pattern, text)
         if match:
             _search(m, match[1], step)["opened"] = opened
             events.append("open" if opened else "close")
+            _cover_match(covered_spans, match)
     for match in re.finditer(rf"the ({ENTITY}) is closed\.", text):
         _search(m, match[1], step)["opened"] = False
         events.append("closed_receptacle")
+        _cover_match(covered_spans, match)
     patterns = [rf"the ({ENTITY}) is open\. in it, you see (.*?)\.",
                 rf"on the ({ENTITY}), you see (.*?)\.",
                 rf"this is a normal ({ENTITY})\. in it, you see (.*?)\."]
@@ -158,6 +240,7 @@ def apply_feedback(memory, *, plan, command, feedback, step, initial=False):
                 _relocate(m, obj, loc, step, source)
             _seen_target(m, plan, found)
             events.append("contents")
+            _cover_match(covered_spans, match, list_groups=(2,))
     take = re.search(rf"you pick up the ({ENTITY})(?: from the ({ENTITY}))?\.", text)
     if take:
         obj = take[1]
@@ -165,6 +248,7 @@ def apply_feedback(memory, *, plan, command, feedback, step, initial=False):
         m["holding"] = obj
         update_subgoals(m, plan, "take", obj)
         events.append("take")
+        _cover_match(covered_spans, take)
     move = re.search(rf"you (?:move|put) the ({ENTITY}) (?:to|in) the ({ENTITY})\.", text)
     if move:
         obj, dest = move[1], move[2]
@@ -176,6 +260,7 @@ def apply_feedback(memory, *, plan, command, feedback, step, initial=False):
         entry["last_placed_step"] = step
         update_subgoals(m, plan, "move", obj, dest)
         events.append("move")
+        _cover_match(covered_spans, move)
     process = re.search(rf"you (clean|heat|cool) the ({ENTITY}) using the ({ENTITY})\.", text)
     if process:
         operation, obj, dest = process.groups()
@@ -185,10 +270,12 @@ def apply_feedback(memory, *, plan, command, feedback, step, initial=False):
         item["states"] = sorted((set(item["states"]) - {opposite}) | {state})
         update_subgoals(m, plan, operation, obj, dest)
         events.append(operation)
+        _cover_match(covered_spans, process)
     sliced = re.search(rf"you sliced the ({ENTITY}) with the ({ENTITY})\.", text)
     if sliced:
         _obj(m, sliced[1], step, source)
         events.append("slice")  # sliced is not a memory-v1 tracked state
+        _cover_match(covered_spans, sliced)
     toggle = re.search(rf"(?:you turn (on|off) the ({ENTITY})|this ({ENTITY}) is (on|off))\.", text)
     if toggle:
         mode, obj = (toggle[1], toggle[2]) if toggle[1] else (toggle[4], toggle[3])
@@ -196,6 +283,7 @@ def apply_feedback(memory, *, plan, command, feedback, step, initial=False):
         item["states"] = sorted((set(item["states"]) - {"on"}) | ({"on"} if mode == "on" else set()))
         update_subgoals(m, plan, "use", obj)
         events.append("toggle")
+        _cover_match(covered_spans, toggle)
     inventory = re.search(r"you are carrying: (.*?)\.", text)
     if inventory or "you are not carrying anything." in text:
         held = instances(inventory[1]) if inventory else []
@@ -207,6 +295,10 @@ def apply_feedback(memory, *, plan, command, feedback, step, initial=False):
             for obj in held:
                 _relocate(m, obj, "hand", step, source)
             events.append("inventory")
+            if inventory:
+                _cover_match(covered_spans, inventory, list_groups=(1,))
+            else:
+                _cover_match(covered_spans, re.search(r"you are not carrying anything\.", text))
     examine = re.search(rf"this is a (.*?)({ENTITY})\.", text)
     if examine:
         words, obj = examine.groups()
@@ -219,13 +311,16 @@ def apply_feedback(memory, *, plan, command, feedback, step, initial=False):
         if "normal" not in words.split():
             item["states"] = sorted((set(item["states"]) - {"clean", "hot", "cool"}) | states)
         events.append("examine")
+        _cover_match(covered_spans, examine, state_group=1)
     ordinary = re.search(rf"there's nothing special about ({ENTITY})\.", text)
     if ordinary:
         item = _obj(m, ordinary[1], step, source)
         item["states"] = []
         events.append("examine")
+        _cover_match(covered_spans, ordinary)
     if "you won!" in text:
         events.append("terminal")  # no unobserved action effects inferred
     validate_memory(m)
     return m, {"recognized": bool(events), "events": events,
-               "unrecognized_feedback": None if events else feedback}
+               "unrecognized_feedback": None if events else feedback,
+               "coverage": _feedback_coverage(coverage_text, covered_spans, events)}
