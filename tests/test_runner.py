@@ -1121,6 +1121,7 @@ def test_b08_later_step_infra_failure_preserves_cost_across_resume_and_concurren
     )
     assert rep2.completed == 1
     assert rep2.total_actual_cost_yuan == pytest.approx(step1_cost + step2_cost)
+    assert rep2.unknown_cost_calls == 1
     rows2 = [
         json.loads(line)
         for line in (out_dir / "summary.jsonl").read_text(encoding="utf-8").splitlines()

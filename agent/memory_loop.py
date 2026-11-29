@@ -14,7 +14,7 @@ from agent.context import ContextBuilder, get_counter
 from agent.decision import GROUP_K, decide_step
 from agent.env import normalize_command, parse_game_metadata
 from agent.generator import Generator
-from agent.loop import EpisodeResult
+from agent.loop import EpisodeResult, summarize_call_logs
 from agent.memory_contract import validate_memory
 from agent.memory_ports import MemoryUpdate, PlanResult, checked_update, render_checked
 from agent.prompts import Round, split_initial_observation
@@ -100,6 +100,8 @@ def run_memory_episode(env, llm, gamefile, config, *, data_dir=None,
         transitions = transitions[-5:]
         history.append(Round(step, out["command"], out["feedback"], decision.thought))
         calls = decision.calls + deepcopy(update.calls)
+        accounting = summarize_call_logs(calls)
+        accounting.pop("llm_calls")  # The step schema stores the call list here.
         initial_generations = [g for g in decision.generations if g.purpose == "generate"]
         candidates = [c.to_dict() for g in initial_generations for c in g.candidates]
         rows.append({
@@ -124,11 +126,8 @@ def run_memory_episode(env, llm, gamefile, config, *, data_dir=None,
             "repaired": decision.repaired, "is_format_error": decision.format_error,
             "parse_errors": [e for g in decision.generations for e in g.errors],
             "llm_calls": calls,
-            "prompt_tokens": sum(int(c.get("input_tokens") or 0) for c in calls),
-            "completion_tokens": sum(int(c.get("output_tokens") or 0) for c in calls),
-            "cost_cny": sum(float(c.get("cost_yuan_nominal") or 0) for c in calls),
-            "cost_yuan_nominal": sum(float(c.get("cost_yuan_nominal") or 0) for c in calls),
-            "cost_yuan_actual": sum(float(c.get("cost_yuan") or 0) for c in calls),
+            **accounting,
+            "cost_cny": accounting["cost_yuan_nominal"],
             **context.to_log(),
         })
         state = out
@@ -136,17 +135,11 @@ def run_memory_episode(env, llm, gamefile, config, *, data_dir=None,
             end_reason = "won" if out["won"] else "done"
             break
     calls = [c for row in rows for c in row["llm_calls"]]
-    prompt = sum(r["prompt_tokens"] for r in rows)
-    completion = sum(r["completion_tokens"] for r in rows)
     return EpisodeResult(rows, {
         "run_key": run_key, "config_id": cfg_id, "group": config.group, **meta,
         "repeat_id": config.repeat_id, "won": bool(state["won"]), "steps": len(rows),
-        "end_reason": end_reason, "llm_calls": len(calls),
-        "api_calls": sum(not c.get("cached", False) for c in calls),
-        "cache_hits": sum(bool(c.get("cached")) for c in calls),
-        "prompt_tokens": prompt, "completion_tokens": completion, "total_tokens": prompt + completion,
-        "cost_yuan_nominal": sum(r["cost_yuan_nominal"] for r in rows),
-        "cost_yuan_actual": sum(r["cost_yuan_actual"] for r in rows),
+        "end_reason": end_reason,
+        **summarize_call_logs(calls),
         "format_error_steps": sum(r["is_format_error"] for r in rows),
         "repaired_steps": sum(r["repaired"] for r in rows),
         "invalid_actions": sum(r["is_invalid_action"] for r in rows),
