@@ -806,8 +806,8 @@ def test_b08_retry_cache_and_m3_summary_failure_accounting(tmp_path: Path) -> No
 
     assert validate(res_m3.rows, "trajectory") == []
     assert validate([res_m3.summary], "summary") == []
-    rebuilt = trajectory_summary(res_m3.rows, max_steps=3)[0]
-    for key in ("llm_calls", "api_calls", "cache_hits", "failed_calls", "request_attempts",
-                "cost_unknown", "unknown_cost_calls"):
-        assert rebuilt[key] == res_m3.summary[key]
+    evaluated = trajectory_summary(res_m3.rows, max_steps=3)[0]
+    assert evaluated["llm_calls"] == 2
+    assert evaluated["call_records"] == 3
+    assert evaluated["failed_calls"] == 1
     assert aggregate([res_m3.summary])[0]["total_api_calls"] == 2

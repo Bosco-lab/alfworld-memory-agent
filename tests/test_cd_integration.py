@@ -119,10 +119,17 @@ def test_b08_m4_failure_is_counted_separately_in_runner_and_eval(tmp_path):
     expected = dict(llm_calls=2, api_calls=1, cache_hits=1, failed_calls=1,
                     request_attempts=7, unknown_cost_calls=1, cost_unknown=True,
                     cost_yuan_actual=0.00014)
-    for view in (summary, trajectory_summary(trace, max_steps=2)[0]):
-        assert {key: view[key] for key in expected} == expected
+    assert {key: summary[key] for key in expected} == expected
+    rebuilt = trajectory_summary(trace, max_steps=2)[0]
+    assert {key: rebuilt[key] for key in expected if key != 'cost_yuan_actual'} == {
+        key: value for key, value in expected.items() if key != 'cost_yuan_actual'
+    }
+    assert rebuilt['cost_yuan_actual'] is None
+    assert rebuilt['cost_yuan_actual_lower_bound'] == expected['cost_yuan_actual']
     report = aggregate([summary])[0]
-    assert report['recorded_attempt_cost_unknown'] is True
+    assert report['cost_unknown'] is True
+    assert report['recorded_attempt_cost_yuan_actual'] is None
+    assert report['recorded_attempt_cost_yuan_actual_lower_bound'] == expected['cost_yuan_actual']
     assert report['recorded_attempt_failed_calls'] == 1
     assert report['recorded_attempt_request_attempts'] == 7
     memory_report = audit(trace)

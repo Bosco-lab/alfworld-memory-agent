@@ -6,7 +6,8 @@ import hashlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from eval.cli import call_status, dump, identity, number, read_jsonl, request_attempts, validate
+from eval.cli import dump, identity, number, read_jsonl, validate
+from eval.accounting import call_counts, unknown_call_cost
 
 
 def audit(rows):
@@ -51,7 +52,6 @@ def audit(rows):
     for key, batch in sorted(groups.items(), key=lambda item: repr(item[0])):
         counts, reasons, rules = Counter(), Counter(), Counter()
         actual, nominal, unknown = 0.0, 0.0, 0
-        calls = []
         for row in batch:
             update, decision = row["memory_update"], row["decision"]
             skipped = update.get("diagnostics", {}).get("skipped") == "episode_over"
@@ -65,15 +65,14 @@ def audit(rows):
             if update["failed"]:
                 reasons[str(update.get("reason") or "unspecified")] += 1
             for call in row["llm_calls"]:  # Nested decision copies are never billed again.
-                calls.append(call)
-                status = call_status(call)
-                counts[status] += 1
-                counts["logical_calls"] += status in ("api_calls", "cache_hits")
                 counts["memory_calls"] += call.get("purpose") == "memory_update"
-                if call.get("usage_unknown") or not all(number(call.get(f)) for f in ("cost_yuan", "cost_yuan_nominal")):
+                if type(call.get("cached")) is not bool:
+                    counts["cache_status_unknown_calls"] += 1
+                if unknown_call_cost(call):
                     unknown += 1
-                else:
+                if number(call.get("cost_yuan")):
                     actual += call["cost_yuan"]
+                if number(call.get("cost_yuan_nominal")):
                     nominal += call["cost_yuan_nominal"]
             counts["decision_covered_steps"] += bool(decision)
             for field in ("regeneration_used", "changed_from_initial_first"):
@@ -87,13 +86,16 @@ def audit(rows):
                 for candidate in pool.get("scored_candidates", []):
                     for penalty in candidate.get("penalties", []):
                         rules[str(penalty.get("rule", "unknown"))] += 1
+        accounting = call_counts([c for row in batch for c in row["llm_calls"]])
+        counts.update({k: v for k, v in accounting.items() if v is not None})
+        counts["logical_calls"] = accounting["llm_calls"]
         results.append({"split": key[0], "config_id": key[1], "group": key[2], "prompt_version": key[3], "evaluation_role": key[4],
                         "counts": dict(counts), "update_failure_rate": counts["update_failures"] / counts["update_attempts"] if counts["update_attempts"] else None,
                         "update_failure_reasons": dict(reasons), "rule_penalty_events": dict(rules),
-                        "unknown_cost_calls": unknown, "request_attempts": request_attempts(calls),
-                        "actual_cost_yuan_lower_bound": actual, "nominal_cost_yuan_lower_bound": nominal,
-                        "actual_cost_yuan": None if unknown else actual,
+                        "unknown_cost_calls": unknown, "actual_cost_yuan": None if unknown else actual,
                         "nominal_cost_yuan": None if unknown else nominal,
+                        "actual_cost_yuan_lower_bound": actual, "nominal_cost_yuan_lower_bound": nominal,
+                        "request_attempts": accounting["request_attempts"],
                         "memory_accuracy": None, "target_binding_accuracy": None, "false_penalty_rate": None})
     return {"groups": results, "issues": issues,
             "semantic_metrics": "not evaluated: requires C/D truth alignment, target binding/completion scoring and terminal-step policy",
