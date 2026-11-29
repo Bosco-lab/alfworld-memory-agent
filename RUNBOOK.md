@@ -51,11 +51,13 @@ HF_HUB_OFFLINE=1 python scripts/run_cd_experiment.py --config configs/cd_main8_p
 
 ## 3. 正式运行与断点续跑（必须在 `tmux` 中启动）
 
-### 3.1 入口选择
-- **M1–M3 独立运行 / 冒烟**：`python -m runner.run --config <YAML>`（支持 `--output-dir`、`--workers`、`--batch-size`、`--no-retry-infra`）。
-- **全组 M1–M5 / M4-V / M5-V / M4-SC 统一调度**：`python scripts/run_cd_experiment.py --config <YAML>`（内置按公共/记忆提示版本后缀隔离输出目录，先用 `--check` 确认 `output_dir` 与 `config_ids`）。
+### 3.1 入口选择（方案一已收口）
+- **唯一正式入口（闸门、并发压测、全组 M1–M5 / M4-V / M5-V / M4-SC 及消融）**：统一使用 `python scripts/run_cd_experiment.py --config <YAML>`。
+  - 支持参数：`--check`、`--workers`、`--batch-size`、`--output-dir`、`--no-retry-infra`、`--memory-prompt-version`、`--memory-renderer-version`、`--filter-only`、`--omit-memory`。
+  - 默认按公共/记忆版本后缀（`-{variant}`）自动隔离 `output_dir` 与 `config_id`，并在 `run_meta.json` 自动记录 `entrypoint`、`prompt_version`、`variant`、`cli_options` 与按 `config_id` 分组的 `group_memory_versions`（兼容 `eval/run_audit.py --strict`）。
+- **底层引擎与轻量调试入口**：`python -m runner.run --config <YAML>` 仅作为底层调度库及 M1–M3 轻量冒烟调试入口，**不得用于正式实验或全组 8 配置调度**。
 
-### 3.2 `tmux` 启动模板
+### 3.2 `tmux` 启动模板与交付留档清单
 
 ```bash
 tmux new -s alfworld_run
@@ -70,6 +72,14 @@ python scripts/run_cd_experiment.py --config <FROZEN_YAML> 2>&1 | tee -a logs/ru
 ```
 
 断开终端不影响运行（`Ctrl+B` 后按 `D`），重连查看：`tmux attach -t alfworld_run`。
+
+**交付留档与离线审计清单**（每次联调/闸门/正式运行同步保留）：
+- 保留当场 `run_meta.json`、实际 YAML、完整 CLI 启动命令、逐步轨迹 `.jsonl`、`summary.jsonl` 以及 `pause_events.jsonl`/`excluded_tasks.jsonl`/控制台续跑记录。
+- 跑完后执行离线严格版本审计与验证器前提审计：
+  ```bash
+  python -m eval.run_audit <OUT_DIR>/*/*.jsonl --metadata <OUT_DIR>/run_meta.json --require-prompt p3 --strict --out <OUT_DIR>/run_audit.json
+  python scripts/audit_verifier_logs.py <OUT_DIR>
+  ```
 
 ### 3.3 断点续跑与目录隔离铁律
 - **严禁混用输出目录**：不同 `prompt_version`（如 `p1` 与 `p3`）、不同 `max_steps`、不同 `budget_tokens` 或不同记忆版本的实验，**必须使用不同的 `output_dir`**。`runner/run.py` 断点续跑按 `summary.jsonl` 中的 `run_key`（`config_id:task_id:repeat_id`）判断是否跳过，不跨版本自动作废旧结果。
@@ -142,6 +152,7 @@ B 按以下步骤可在自己的机器上独立完成演练和紧急接替：
      --require-prompt p3 --strict \
      --out logs/rehearsal_b_audit.json
    ```
+7. 提示：若 B 需要正式接管闸门或全组 8 配置实验，请改用第 3.2 节的唯一正式入口 `python scripts/run_cd_experiment.py --config <FROZEN_YAML>`。
 
 ---
 

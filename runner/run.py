@@ -61,6 +61,7 @@ from agent.loop import (
     summarize_call_logs,
     write_jsonl_atomic,
 )
+from agent.prompts import PROMPT_VERSION
 
 
 @dataclass
@@ -1156,7 +1157,12 @@ def run_experiment(
 
 
 def _main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Underlying runner engine and lightweight M1-M3 debug CLI. "
+            "For full 8-group formal experiments, gates, and ablations, use scripts/run_cd_experiment.py."
+        )
+    )
     parser.add_argument(
         "--config",
         type=Path,
@@ -1219,6 +1225,7 @@ def _main(argv: Sequence[str] | None = None) -> int:
         data_dir=args.data_dir,
         token_counter=counter,
         install_signal_handlers=True,
+        extra_metadata={"entrypoint": "runner.run", "prompt_version": PROMPT_VERSION},
     )
 
     print("\n=== Runner Report ===")
