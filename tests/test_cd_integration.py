@@ -140,3 +140,147 @@ def test_b08_m4_failure_is_counted_separately_in_runner_and_eval(tmp_path):
     assert group['actual_cost_yuan'] is None
     assert group['actual_cost_yuan_lower_bound'] == 0.00014
     assert group['request_attempts'] == 7
+
+
+
+def test_run_cd_experiment_cli_overrides_in_check_mode(tmp_path, monkeypatch, capsys):
+    import sys
+    import yaml
+    from scripts import run_cd_experiment as entry
+
+    task_file = tmp_path / 'tasks.txt'
+    task_file.write_text('task_placeholder\n', encoding='utf-8')
+    cfg_file = tmp_path / 'gate.yaml'
+    cfg_file.write_text(yaml.safe_dump({
+        'output_dir': str(tmp_path / 'default_out'),
+        'workers': 1,
+        'batch_size': 1,
+        'retry_infra': True,
+        'jobs': [
+            {'config_id': 'G-M2', 'group': 'M2', 'k': 1, 'thought': True, 'max_steps': 2,
+             'budget_tokens': None, 'task_file': str(task_file)},
+            {'config_id': 'G-M5', 'group': 'M5', 'k': 1, 'thought': True, 'max_steps': 2,
+             'budget_tokens': None, 'task_file': str(task_file)},
+        ],
+    }), encoding='utf-8')
+
+    class DummyCounter:
+        def info(self):
+            return {'fixture': True}
+
+    def forbidden_client(*args, **kwargs):
+        raise AssertionError('--check mode must not construct LLMClient')
+
+    monkeypatch.setattr(entry, 'get_counter', lambda: DummyCounter())
+    monkeypatch.setattr(entry, 'LLMClient', forbidden_client)
+
+    custom_dir = tmp_path / 'custom_out'
+    monkeypatch.setattr(sys, 'argv', [
+        'run_cd_experiment.py',
+        '--config', str(cfg_file),
+        '--output-dir', str(custom_dir),
+        '--workers', '8',
+        '--batch-size', '20',
+        '--no-retry-infra',
+        '--check',
+    ])
+    assert entry.main() == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload['entrypoint'] == 'scripts/run_cd_experiment.py'
+    assert payload['workers'] == 8
+    assert payload['batch_size'] == 20
+    assert payload['retry_infra'] is False
+    assert payload['api_requests'] == 0
+    assert Path(payload['output_dir']).name.startswith('custom_out-p3-memory-p3-memory-render-v1')
+    assert Path(payload['output_dir']).parent == custom_dir.parent
+
+    for bad_flag in (['--workers', '0'], ['--batch-size', '0']):
+        monkeypatch.setattr(sys, 'argv', [
+            'run_cd_experiment.py', '--config', str(cfg_file), *bad_flag, '--check',
+        ])
+        with pytest.raises(SystemExit) as exc:
+            entry.main()
+        assert exc.value.code != 0
+
+
+def test_run_cd_experiment_writes_audit_compatible_run_meta(tmp_path, monkeypatch):
+    import sys
+    import yaml
+    from eval.run_audit import audit as run_audit
+    from scripts import run_cd_experiment as entry
+
+    data = os.environ.get('ALFWORLD_DATA')
+    if not data:
+        pytest.skip('ALFWORLD_DATA not configured')
+    source = [json.loads(s) for s in (ROOT / 'logs/samples/handcoded_sample.jsonl').read_text(encoding='utf-8').splitlines()]
+
+    class AuditFixtureClient(PurposeFixture):
+        def run_metadata(self):
+            return {'model': 'qwen-offline-fixture'}
+
+        def chat(self, messages, **kwargs):
+            reply = super().chat(messages, **kwargs)
+            reply.log.update({
+                'model_requested': 'qwen-offline-fixture',
+                'params': {'temperature': 0.0},
+                'attempts': 1,
+            })
+            return reply
+
+    task_file = tmp_path / 'tasks.txt'
+    task_file.write_text(source[0]['task_id'] + '\n', encoding='utf-8')
+    base_out = tmp_path / 'mixed_run'
+    cfg_file = tmp_path / 'mixed.yaml'
+    cfg_file.write_text(yaml.safe_dump({
+        'output_dir': str(base_out),
+        'workers': 2,
+        'batch_size': 2,
+        'jobs': [
+            {'config_id': 'Gate-M2', 'group': 'M2', 'k': 1, 'thought': True, 'max_steps': 2,
+             'budget_tokens': None, 'task_file': str(task_file), 'split': source[0]['split']},
+            {'config_id': 'Gate-M4', 'group': 'M4', 'k': 1, 'thought': True, 'max_steps': 2,
+             'budget_tokens': None, 'task_file': str(task_file), 'split': source[0]['split']},
+            {'config_id': 'Gate-M5', 'group': 'M5', 'k': 1, 'thought': True, 'max_steps': 2,
+             'budget_tokens': None, 'task_file': str(task_file), 'split': source[0]['split']},
+        ],
+    }), encoding='utf-8')
+
+    monkeypatch.setattr(entry, 'LLMClient', lambda *a, **kw: AuditFixtureClient(source))
+    monkeypatch.setattr(sys, 'argv', [
+        'run_cd_experiment.py',
+        '--config', str(cfg_file),
+        '--data-dir', data,
+        '--workers', '1',
+        '--batch-size', '1',
+    ])
+    assert entry.main() == 0
+
+    out_dir = tmp_path / 'mixed_run-p3-memory-p3-memory-render-v1'
+    meta_path = out_dir / 'run_meta.json'
+    assert meta_path.exists()
+    meta = json.loads(meta_path.read_text(encoding='utf-8'))
+    assert meta['entrypoint'] == 'scripts/run_cd_experiment.py'
+    assert meta['prompt_version'] == 'p3'
+    assert meta['cli_options']['memory_render_version'] == 'memory-render-v1'
+    assert meta['cli_options']['workers'] == 1
+    assert 'memory_prompt_version' not in meta
+    assert 'memory_render_version' not in meta
+    assert 'memory_renderer_version' not in meta
+
+    variant = 'p3-memory-p3-memory-render-v1'
+    expected_versions = {
+        f'Gate-M2-wide-{variant}': {'group': 'M2', 'memory_prompt_version': None, 'memory_render_version': None},
+        f'Gate-M4-wide-{variant}': {'group': 'M4', 'memory_prompt_version': 'memory-p3', 'memory_render_version': 'memory-render-v1'},
+        f'Gate-M5-wide-{variant}': {'group': 'M5', 'memory_prompt_version': None, 'memory_render_version': 'memory-render-v1'},
+    }
+    assert meta['group_memory_versions'] == expected_versions
+
+    rows = []
+    for cid in expected_versions:
+        for path in sorted((out_dir / cid).glob('*.jsonl')):
+            rows.extend(json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line.strip())
+    assert len(rows) == 6
+    audit_res = run_audit(rows, meta, required_prompt='p3')
+    assert audit_res['configuration_complete'] is True
+    assert audit_res['issues'] == []
+    assert audit_res['missing_fields'] == []

@@ -1,5 +1,13 @@
 # alfworld-memory-agent
 
+### A 更新（2026-11-29）
+
+- 正式实验与闸门统一入口收口至 `scripts/run_cd_experiment.py`（`runner/run.py` 保留作底层调度引擎与 M1–M3 轻量调试入口）。
+- `scripts/run_cd_experiment.py` 新增 `--output-dir`、`--workers`、`--batch-size`、`--no-retry-infra` 透传覆盖参数，并将 `entrypoint`、`prompt_version`、`variant`、`cli_options` 与按 `config_id` 分组的 `group_memory_versions` 通过 `extra_metadata` 写入 `run_meta.json`（兼容 `eval/run_audit.py --strict` 对 M2/M4/M5 混合运行的安全审计）。
+- `runner/run.py` CLI 补写 `extra_metadata`（`entrypoint="runner.run"`、`prompt_version`）并更新帮助说明；同步更新 [`RUNBOOK.md`](RUNBOOK.md)。
+- `tests/test_cd_integration.py` 新增 2 项离线测试（CLI 覆盖透传 `--check` 校验、M2/M4/M5 混合跑写入 `run_meta.json` 并通过 `eval.run_audit.audit`）。
+- Ubuntu / Python 3.11.18 离线全仓库回归：**768 passed, 84 subtests passed**（零跳过，耗时 127.09 秒，0 次真实 API 请求）。
+
 ### E 更新（2026-11-29）
 
 - 新增 `eval/accounting.py`，并更新 `eval/cli.py`、`eval/memory_audit.py`：读取 B08 的未知费用和失败调用标记，区分完整费用与已知下界、完成调用与失败记录、逻辑调用与请求尝试。
@@ -352,8 +360,12 @@ python scripts/smoke_env.py --policy random --episodes 20 --seed 42 --output-dir
 # 5. 使用 agent/loop.py 运行 M1/M2/M3 端到端试跑（可选 --budget-tokens 指定第③部分 token 预算；真实调用 API，输出到 logs/loop_m1m2_s100）
 python -m agent.loop --groups M1 M2 --tasks configs/tasks/trial5_train.txt --output-dir logs/loop_m1m2_s100
 
-# 6. 使用 runner/run.py 跑 M1/M2 冒烟与断点续跑验证（真实调用 API，输出到 logs/runner_smoke_m1m2_s100）
-#    中途按 Ctrl+C 终止后重跑同一命令，可验证自动清理 .tmp 与未确认日志并从断点续跑
+# 6a. 全组正式实验 / 闸门 / 并发压测唯一正式入口（M1-M5, M4-V, M5-V, M4-SC 及消融；先用 --check 零费用预检）
+python scripts/run_cd_experiment.py --config configs/cd_main8_pilot_s100.yaml --check
+python scripts/run_cd_experiment.py --config <FROZEN_YAML> --workers 8 --batch-size 20
+
+# 6b. 仅 M1/M2/M3 底层轻量调试或替班单跑冒烟（非全组正式入口）
+#     中途按 Ctrl+C 终止后重跑同一命令，可验证自动清理 .tmp 与未确认日志并从断点续跑
 python -m runner.run --config configs/runner_smoke_m1m2.yaml
 
 # 7. 单进程 300 局内存泄漏测试（随机策略，0 API 费用，验证 RSS 增长 ≤ 200 MB）
