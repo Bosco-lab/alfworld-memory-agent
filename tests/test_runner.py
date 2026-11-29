@@ -1103,7 +1103,9 @@ def test_b08_later_step_infra_failure_preserves_cost_across_resume_and_concurren
     assert fail_row["cost_unknown"] is True
     assert fail_row["unknown_cost_calls"] == 1
     assert fail_row["cost_yuan_actual"] == pytest.approx(step1_cost)
-    assert aggregate(rows1)[0]["recorded_attempt_cost_yuan_actual"] == pytest.approx(step1_cost)
+    evaluated1 = aggregate(rows1)[0]
+    assert evaluated1["recorded_attempt_cost_yuan_actual"] is None
+    assert evaluated1["recorded_attempt_cost_yuan_actual_lower_bound"] == pytest.approx(step1_cost)
 
     # Resume with Step 2 succeeding (400/15): Step 1 hits cache (actual=0.0), no double counting.
     def handler_resume(kw: dict) -> SimpleNamespace:
@@ -1124,7 +1126,9 @@ def test_b08_later_step_infra_failure_preserves_cost_across_resume_and_concurren
         for line in (out_dir / "summary.jsonl").read_text(encoding="utf-8").splitlines()
     ]
     assert validate(rows2, "summary") == []
-    assert aggregate(rows2)[0]["recorded_attempt_cost_yuan_actual"] == pytest.approx(
+    evaluated2 = aggregate(rows2)[0]
+    assert evaluated2["recorded_attempt_cost_yuan_actual"] is None
+    assert evaluated2["recorded_attempt_cost_yuan_actual_lower_bound"] == pytest.approx(
         step1_cost + step2_cost
     )
 

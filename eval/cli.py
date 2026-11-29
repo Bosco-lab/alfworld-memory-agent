@@ -8,6 +8,8 @@ import math
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from eval.accounting import call_counts, cost_floor, total_cost, unknown_cost
+
 
 def number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
@@ -63,6 +65,8 @@ def calls_in(row):
 
 
 def sum_known(rows, name):
+    if name in ("cost_yuan_actual", "cost_yuan_nominal"):
+        return total_cost(rows, name)
     values = [r.get(name) for r in rows]
     return sum(values) if values and all(number(v) for v in values) else None
 
@@ -79,14 +83,19 @@ def validate(rows, kind):
         for key in ("task_id", "config_id", "split"):
             if not isinstance(row.get(key), str) or not row[key]:
                 issue(index, f"missing or invalid {key}")
-        for key in ("won", "done", "is_invalid_action", "is_format_error", "format_error_step", "repaired"):
+        for key in ("won", "done", "is_invalid_action", "is_format_error", "format_error_step", "repaired", "cost_unknown"):
             if row.get(key) is not None and not isinstance(row[key], bool):
                 issue(index, f"{key} must be boolean or null")
         for key in ("step", "steps", "repeat_id", "prompt_tokens", "completion_tokens", "total_tokens",
-                    "api_calls", "cache_hits", "format_error_steps", "repaired_steps", "invalid_actions"):
+                    "api_calls", "cache_hits", "format_error_steps", "repaired_steps", "invalid_actions",
+                    "unknown_cost_calls", "failed_calls", "request_attempts", "call_records"):
+            if key == "request_attempts" and row.get(key) is None:
+                continue
             if key in row and (not isinstance(row[key], int) or isinstance(row[key], bool) or row[key] < 0):
                 issue(index, f"{key} must be a nonnegative integer")
         for key in ("cost_cny", "cost_yuan_nominal", "cost_yuan_actual", "elapsed_s"):
+            if key != "elapsed_s" and row.get(key) is None and unknown_cost(row):
+                continue
             if key in row and (not number(row[key]) or row[key] < 0):
                 issue(index, f"{key} must be finite and nonnegative")
         if all(number(row.get(k)) for k in ("prompt_tokens", "completion_tokens", "total_tokens")):
@@ -132,12 +141,28 @@ def validate(rows, kind):
             if not isinstance(call, dict):
                 issue(index, "llm_calls entries must be objects")
                 continue
+            for field in ("failed", "usage_unknown"):
+                if field in call and type(call[field]) is not bool:
+                    issue(index, f"call-level {field} must be boolean")
             for field in ("input_tokens", "output_tokens", "cost_yuan", "cost_yuan_nominal"):
+                if call.get(field) is None and (call.get("usage_unknown") is True or call.get("failed") is True):
+                    continue
                 if field in call and (not number(call[field]) or call[field] < 0):
                     issue(index, f"invalid call-level {field}")
             if call.get("cached") is True and call.get("cost_yuan") not in (None, 0, 0.0):
                 issue(index, "cached call has nonzero actual cost")
         if calls and all(isinstance(c, dict) for c in calls):
+            counts = call_counts(calls)
+            for field in ("unknown_cost_calls", "failed_calls", "request_attempts"):
+                if field in row and counts[field] is not None and row[field] != counts[field]:
+                    issue(index, f"{field} differs from llm_calls")
+            if row.get("cost_unknown") is False and counts["unknown_cost_calls"]:
+                issue(index, "cost_unknown=false conflicts with unknown call costs")
+            for target, source in (("cost_yuan_actual", "cost_yuan"), ("cost_yuan_nominal", "cost_yuan_nominal")):
+                minimum = sum(c[source] for c in calls if number(c.get(source)))
+                floor = row.get(target + "_lower_bound", row.get(target))
+                if number(floor) and floor + 1e-8 < minimum:
+                    issue(index, f"{target} lower bound loses known call costs")
             for target, source in [("prompt_tokens", "input_tokens"), ("completion_tokens", "output_tokens"),
                                    ("cost_yuan_actual", "cost_yuan"), ("cost_yuan_nominal", "cost_yuan_nominal")]:
                 total = sum_known(calls, source)
@@ -173,6 +198,10 @@ def aggregate(rows):
         attempts = [r for r in rows if (r.get("split", "unknown"),
                     r.get("config_id", r.get("group", "unknown")), r.get("group", "unknown")) == (split, config_id, group)]
         out["recorded_attempt_cost_yuan_actual"] = sum_known(attempts, "cost_yuan_actual")
+        out["recorded_attempt_cost_yuan_actual_lower_bound"] = cost_floor(attempts, "cost_yuan_actual")
+        out["cost_unknown"] = any(unknown_cost(r) for r in attempts)
+        for name in ("failed_calls", "unknown_cost_calls", "request_attempts"):
+            out[f"recorded_attempt_{name}"] = sum_known(attempts, name)
         parse_calls = sum_known(complete, "generation_parse_calls")
         parse_errors = sum_known(complete, "generation_parse_errors")
         out["generation_parse_success_rate"] = (1 - parse_errors / parse_calls
@@ -182,6 +211,11 @@ def aggregate(rows):
             total = sum_known(complete, name)
             out[f"total_{name}"] = total
             out[f"avg_{name}"] = total / n if total is not None and n else None
+        for name in ("cost_yuan_actual", "cost_yuan_nominal"):
+            out[f"total_{name}_lower_bound"] = cost_floor(complete, name)
+        out["total_total_tokens_lower_bound"] = out["total_total_tokens"]
+        if any(unknown_cost(r) for r in complete):
+            out["total_total_tokens"] = out["avg_total_tokens"] = None
         steps = sum(r["steps"] for r in complete)
         for metric, source in [("format_error_rate", "total_format_error_steps"), ("invalid_action_rate", "total_invalid_actions")]:
             out[metric] = out[source] / steps if steps and out[source] is not None else None
@@ -205,6 +239,8 @@ def trajectory_summary(rows, max_steps=None):
                     end_reason="won" if won else "done" if terminal else "step_limit" if at_limit else "unknown")
         for name in ("prompt_tokens", "completion_tokens", "cost_yuan_actual", "cost_yuan_nominal"):
             item[name] = sum_known(batch, name)
+        for name in ("cost_yuan_actual", "cost_yuan_nominal"):
+            item[name + "_lower_bound"] = cost_floor(batch, name)
         item["total_tokens"] = (item["prompt_tokens"] + item["completion_tokens"]
                                 if item["prompt_tokens"] is not None and item["completion_tokens"] is not None else None)
         invalid = [r.get("is_invalid_action") for r in batch]
@@ -215,10 +251,9 @@ def trajectory_summary(rows, max_steps=None):
         item["repaired_steps"] = sum(repaired) if all(isinstance(v, bool) for v in repaired) else None
         calls = [c for r in batch for c in calls_in(r) if isinstance(c, dict)]
         has_calls = bool(calls) or all(isinstance(r.get("llm_calls"), list) for r in batch)
-        item["llm_calls"] = len(calls) if has_calls else None
-        item["api_calls"] = sum(c.get("cached") is False for c in calls) if has_calls and all(isinstance(c.get("cached"), bool) for c in calls) else None
-        item["cache_hits"] = sum(c.get("cached") is True for c in calls) if has_calls and all(isinstance(c.get("cached"), bool) for c in calls) else None
-        eligible = [c for c in calls if c.get("purpose") in ("generate", "repair", "regenerate")]
+        item.update(call_counts(calls) if has_calls else dict(llm_calls=None, api_calls=None, cache_hits=None))
+        item["cost_unknown"] = any(unknown_cost(r) for r in batch)
+        eligible = [c for c in calls if c.get("purpose") in ("generate", "repair", "regenerate") and not c.get("failed") and not c.get("error_category")]
         errors = []
         for row in batch:
             gen = row.get("generation")
