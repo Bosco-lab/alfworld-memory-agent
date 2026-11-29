@@ -13,12 +13,18 @@ FIELDS = ("prompt_version", "model", "thought", "k", "max_steps", "budget_tokens
           "temperature", "memory_prompt_version", "memory_render_version")
 ALIASES = {"model": ("model", "model_requested"),
            "memory_prompt_version": ("memory_prompt_version", "memory_version"),
-           "memory_render_version": ("memory_render_version", "render_version")}
+           "memory_render_version": ("memory_render_version", "memory_renderer_version", "render_version")}
 
 
 def metadata_defaults(meta, config_id):
     """Read A's run_meta structure; return only a public configuration allowlist."""
-    out = {f: meta[f] for f in FIELDS if f in meta}
+    out = {}
+    for field in FIELDS:
+        found = [meta[a] for a in ALIASES.get(field, (field,)) if a in meta]
+        if found:
+            if any(v != found[0] for v in found):
+                raise ValueError(f"conflicting metadata aliases for {field}")
+            out[field] = found[0]
     llm = meta.get("llm_metadata", {})
     if isinstance(llm, dict) and "model" in llm:
         out["model"] = llm["model"]
@@ -27,7 +33,7 @@ def metadata_defaults(meta, config_id):
     if len(matches) > 1:
         raise ValueError(f"ambiguous metadata jobs for {config_id}")
     if matches:
-        out.update({f: matches[0][f] for f in FIELDS if f in matches[0]})
+        out.update(metadata_defaults(matches[0], config_id))
     return out
 
 
@@ -40,9 +46,20 @@ def audit(rows, metadata=None, required_prompt=None):
         if not isinstance(config_id, str) or not isinstance(row.get("split"), str):
             issues.append({"record": index, "error": "split/config_id must be strings"})
             continue
-        values = metadata_defaults(metadata, config_id)
+        try:
+            values = metadata_defaults(metadata, config_id)
+        except ValueError as exc:
+            issues.append({"record": index, "error": str(exc)})
+            values = {}
         observed = defaultdict(list)
         sources = [row]
+        update = row.get("memory_update", {})
+        diagnostic = update.get("diagnostics", {}) if isinstance(update, dict) else {}
+        if isinstance(diagnostic, dict) and str(row.get("group", "")).startswith(("M4", "M5")):
+            # These are recorded memory versions, never the public action prompt.
+            sources.append({target: diagnostic[source] for source, target in (
+                ("prompt_version", "memory_prompt_version"), ("renderer_version", "memory_render_version"))
+                if source in diagnostic})
         # Top-level calls are authoritative; nested audit copies are not needed.
         calls = row.get("llm_calls", [])
         if not isinstance(calls, list) or not all(isinstance(c, dict) for c in calls):
@@ -73,7 +90,8 @@ def audit(rows, metadata=None, required_prompt=None):
             required.extend(FIELDS[7:])
         for field in required:
             # An explicit null budget is the documented wide condition.
-            if field not in values or (values[field] is None and field != "budget_tokens"):
+            nullable = field == "budget_tokens" or (field == "memory_prompt_version" and str(group).startswith("M5"))
+            if field not in values or (values[field] is None and not nullable):
                 missing.append({"record": index, "config_id": config_id, "field": field})
         for field in ("thought",):
             if field in values and type(values[field]) is not bool:
@@ -97,6 +115,7 @@ def audit(rows, metadata=None, required_prompt=None):
                                "error": "mixed configuration: keep these records in separate experimental runs"})
         summaries.append({"split": split, "config_id": config_id, "records": len(batch), "observed": versions})
     return {"groups": summaries, "issues": issues, "missing_fields": missing,
+            "provenance": {f: metadata[f] for f in ("metadata_kind", "original_run_meta_available", "git_commit", "evaluation_role") if f in metadata},
             "configuration_complete": bool(rows) and not issues and not missing,
             "note": "Audit only: does not certify matched tasks, intended ablations, or final team freeze. No inferred defaults."}
 

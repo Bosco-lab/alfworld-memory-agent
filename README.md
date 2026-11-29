@@ -1,5 +1,13 @@
 # alfworld-memory-agent
 
+### E 更新（2026-11-29）
+
+- 新增 `eval/accounting.py`，并更新 `eval/cli.py`、`eval/memory_audit.py`：读取 B08 的未知费用和失败调用标记，区分完整费用与已知下界、完成调用与失败记录、逻辑调用与请求尝试。
+- `eval/run_audit.py` 支持 C/D 已记录的渲染版本别名和嵌套记忆版本，保留事后重建元数据的来源提示；M5 显式不适用与字段缺失继续分开。
+- 新增 `tests/test_e_accounting.py`，同步 `tests/test_loop.py` 的完成调用计数断言和 `tests/test_runner.py` 的费用下界断言。技术用法见 [E08](docs/E08_异常费用与版本兼容.md)。
+- B 的 40 局历史 p3 / 50 步训练日志已在本地复核，批量轨迹及协调说明不入库；闸门候选仍待全组确认，正式必要动作误罚率仍未评估。
+- Ubuntu / Python 3.11.18 离线全仓库回归：765 passed、84 subtests passed、零跳过，耗时 164.63 秒；本轮新增 16 项用例，无真实模型请求。
+
 ### A 更新（2026-11-28）
 
 - `agent/loop.py`：`load_task_list()` 新增支持 `.jsonl` 官方任务清单（含 `split` 与 `task_id` 校验）；新增 `summarize_call_logs()` 修复 B08 异常调用计数与 `cost_unknown` / `unknown_cost_calls` 下界标记。
