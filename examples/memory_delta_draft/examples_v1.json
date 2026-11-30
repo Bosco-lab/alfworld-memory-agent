@@ -1,0 +1,1059 @@
+{
+  "schema_version": "memory-delta-examples-v1",
+  "description": "六个独立手写离线示例，期望未由转换器或M5生成；不是模型成绩。",
+  "cases": [
+    {
+      "id": "close-preserve-history",
+      "description": "仅关闭已有容器，搜索历史与内容保持。",
+      "step": 8,
+      "memory": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cup 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "mug 1": {
+            "location": "cabinet 9",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 9",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": 1
+          },
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "cup 1"
+            ],
+            "last_placed_step": 1
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": [],
+        "note": {
+          "保留": "根扩展"
+        }
+      },
+      "payload": {
+        "schema_version": "memory-delta-draft-v1",
+        "fact_delta": [
+          {
+            "record": "searched",
+            "key": "cabinet 1",
+            "path": "/opened",
+            "op": "set",
+            "value": false
+          }
+        ],
+        "goal_delta": []
+      },
+      "expected_operations": [
+        {
+          "op": "set",
+          "path": "/searched/1/opened",
+          "value": false
+        }
+      ],
+      "expected_memory": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cup 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "mug 1": {
+            "location": "cabinet 9",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 9",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": 1
+          },
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": false,
+            "found": [
+              "cup 1"
+            ],
+            "last_placed_step": 1
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": [],
+        "note": {
+          "保留": "根扩展"
+        }
+      },
+      "expected_conversion_rejections": [],
+      "expected_patch_rejection_indices": []
+    },
+    {
+      "id": "create-then-edit",
+      "description": "模型先创建完整对象再改位置；缺少holding编辑仍不由程序补写。",
+      "step": 8,
+      "memory": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cup 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "mug 1": {
+            "location": "cabinet 9",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 9",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": 1
+          },
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "cup 1"
+            ],
+            "last_placed_step": 1
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": [],
+        "note": {
+          "保留": "根扩展"
+        }
+      },
+      "payload": {
+        "schema_version": "memory-delta-draft-v1",
+        "fact_delta": [
+          {
+            "record": "object",
+            "key": "cup 7",
+            "path": "",
+            "op": "set",
+            "value": {
+              "location": null,
+              "states": [],
+              "last_seen": 8,
+              "source": "feedback"
+            }
+          },
+          {
+            "record": "object",
+            "key": "cup 7",
+            "path": "/location",
+            "op": "set",
+            "value": "hand"
+          }
+        ],
+        "goal_delta": []
+      },
+      "expected_operations": [
+        {
+          "op": "set",
+          "path": "/objects/cup 7",
+          "value": {
+            "location": null,
+            "states": [],
+            "last_seen": 8,
+            "source": "feedback"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/objects/cup 7/location",
+          "value": "hand"
+        }
+      ],
+      "expected_memory": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cup 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "mug 1": {
+            "location": "cabinet 9",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "cup 7": {
+            "location": "hand",
+            "states": [],
+            "last_seen": 8,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 9",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": 1
+          },
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "cup 1"
+            ],
+            "last_placed_step": 1
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": [],
+        "note": {
+          "保留": "根扩展"
+        }
+      },
+      "expected_conversion_rejections": [],
+      "expected_patch_rejection_indices": []
+    },
+    {
+      "id": "false-goal-retained",
+      "description": "Cup目标的错误Mug信念仍保留；引用文本形状有效不表示结论正确。",
+      "step": 8,
+      "memory": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cup 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "mug 1": {
+            "location": "cabinet 9",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 9",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": 1
+          },
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "cup 1"
+            ],
+            "last_placed_step": 1
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": [],
+        "note": {
+          "保留": "根扩展"
+        }
+      },
+      "payload": {
+        "schema_version": "memory-delta-draft-v1",
+        "fact_delta": [],
+        "goal_delta": [
+          {
+            "id": "find1",
+            "field": "object",
+            "value": "mug 1"
+          },
+          {
+            "id": "find1",
+            "field": "status",
+            "value": "done",
+            "evidence": [
+              {
+                "source": "feedback",
+                "quote": "A mug proves the cup goal."
+              }
+            ]
+          }
+        ]
+      },
+      "expected_operations": [
+        {
+          "op": "set",
+          "path": "/subgoals/1/object",
+          "value": "mug 1"
+        },
+        {
+          "op": "set",
+          "path": "/subgoals/1/status",
+          "value": "done"
+        }
+      ],
+      "expected_memory": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cup 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "mug 1": {
+            "location": "cabinet 9",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 9",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": 1
+          },
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "cup 1"
+            ],
+            "last_placed_step": 1
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          }
+        ],
+        "failures": [],
+        "note": {
+          "保留": "根扩展"
+        }
+      },
+      "expected_conversion_rejections": [],
+      "expected_patch_rejection_indices": []
+    },
+    {
+      "id": "duplicate-no-upsert",
+      "description": "重复append由原patch拒绝，后续精确更新仍命中原记录，不自动合并。",
+      "step": 8,
+      "memory": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cup 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "mug 1": {
+            "location": "cabinet 9",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 9",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": 1
+          },
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "cup 1"
+            ],
+            "last_placed_step": 1
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": [],
+        "note": {
+          "保留": "根扩展"
+        }
+      },
+      "payload": {
+        "schema_version": "memory-delta-draft-v1",
+        "fact_delta": [
+          {
+            "record": "searched_list",
+            "path": "",
+            "op": "append",
+            "value": {
+              "location": "cabinet 1",
+              "step": 2,
+              "observed_inside": true,
+              "opened": true,
+              "found": [
+                "mug 1"
+              ],
+              "last_placed_step": 1
+            }
+          },
+          {
+            "record": "searched",
+            "key": "cabinet 1",
+            "path": "/opened",
+            "op": "set",
+            "value": false
+          }
+        ],
+        "goal_delta": []
+      },
+      "expected_operations": [
+        {
+          "op": "append",
+          "path": "/searched",
+          "value": {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/searched/1/opened",
+          "value": false
+        }
+      ],
+      "expected_memory": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cup 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "mug 1": {
+            "location": "cabinet 9",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 9",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": 1
+          },
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": false,
+            "found": [
+              "cup 1"
+            ],
+            "last_placed_step": 1
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": [],
+        "note": {
+          "保留": "根扩展"
+        }
+      },
+      "expected_conversion_rejections": [],
+      "expected_patch_rejection_indices": [
+        0
+      ]
+    },
+    {
+      "id": "rejected-create-not-addressable",
+      "description": "未来时间戳创建被拒后不可寻址；无关合法at修改继续。",
+      "step": 8,
+      "memory": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cup 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "mug 1": {
+            "location": "cabinet 9",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 9",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": 1
+          },
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "cup 1"
+            ],
+            "last_placed_step": 1
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": [],
+        "note": {
+          "保留": "根扩展"
+        }
+      },
+      "payload": {
+        "schema_version": "memory-delta-draft-v1",
+        "fact_delta": [
+          {
+            "record": "searched_list",
+            "path": "",
+            "op": "append",
+            "value": {
+              "location": "drawer 4",
+              "step": 99,
+              "observed_inside": false,
+              "opened": false,
+              "found": [],
+              "last_placed_step": null
+            }
+          },
+          {
+            "record": "searched",
+            "key": "drawer 4",
+            "path": "/opened",
+            "op": "set",
+            "value": true
+          },
+          {
+            "record": "root",
+            "path": "/at",
+            "op": "set",
+            "value": "drawer 4"
+          }
+        ],
+        "goal_delta": []
+      },
+      "expected_operations": [
+        {
+          "op": "append",
+          "path": "/searched",
+          "value": {
+            "location": "drawer 4",
+            "step": 99,
+            "observed_inside": false,
+            "opened": false,
+            "found": [],
+            "last_placed_step": null
+          }
+        },
+        {
+          "op": "set",
+          "path": "/at",
+          "value": "drawer 4"
+        }
+      ],
+      "expected_memory": {
+        "schema_version": "memory-v1",
+        "at": "drawer 4",
+        "holding": null,
+        "objects": {
+          "cup 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "mug 1": {
+            "location": "cabinet 9",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 9",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": 1
+          },
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "cup 1"
+            ],
+            "last_placed_step": 1
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": [],
+        "note": {
+          "保留": "根扩展"
+        }
+      },
+      "expected_conversion_rejections": [
+        {
+          "section": "fact_delta",
+          "index": 1
+        }
+      ],
+      "expected_patch_rejection_indices": [
+        0
+      ]
+    },
+    {
+      "id": "delete-and-reindex",
+      "description": "删除前项后按location定位新下标；不联动删除物体事实。",
+      "step": 8,
+      "memory": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cup 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "mug 1": {
+            "location": "cabinet 9",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 9",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": 1
+          },
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "cup 1"
+            ],
+            "last_placed_step": 1
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": [],
+        "note": {
+          "保留": "根扩展"
+        }
+      },
+      "payload": {
+        "schema_version": "memory-delta-draft-v1",
+        "fact_delta": [
+          {
+            "record": "searched",
+            "key": "cabinet 9",
+            "path": "",
+            "op": "remove"
+          },
+          {
+            "record": "searched",
+            "key": "cabinet 1",
+            "path": "/opened",
+            "op": "set",
+            "value": false
+          }
+        ],
+        "goal_delta": []
+      },
+      "expected_operations": [
+        {
+          "op": "remove",
+          "path": "/searched/0"
+        },
+        {
+          "op": "set",
+          "path": "/searched/0/opened",
+          "value": false
+        }
+      ],
+      "expected_memory": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cup 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "mug 1": {
+            "location": "cabinet 9",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": false,
+            "found": [
+              "cup 1"
+            ],
+            "last_placed_step": 1
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": [],
+        "note": {
+          "保留": "根扩展"
+        }
+      },
+      "expected_conversion_rejections": [],
+      "expected_patch_rejection_indices": []
+    }
+  ]
+}

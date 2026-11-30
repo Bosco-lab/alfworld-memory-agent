@@ -8,6 +8,7 @@ from typing import Protocol
 from agent.context import RenderedMemory
 from agent.memory_contract import TaskSpec, validate_memory
 from agent.memory_diagnostics import diagnose_memory
+from agent.memory_feedback_diagnostics import diagnose_feedback
 
 
 @dataclass(frozen=True)
@@ -62,6 +63,9 @@ def checked_update(backend: MemoryBackend, memory: dict, **kwargs) -> MemoryUpda
     plan = kwargs.get("plan")
     result.diagnostics["consistency"] = diagnose_memory(
         result.memory, getattr(plan, "task_spec", None))
+    result.diagnostics["feedback_consistency"] = diagnose_feedback(
+        before, result.memory, command=kwargs.get("command"), feedback=kwargs.get("feedback"),
+        update_failed=result.failed)
     return result
 
 

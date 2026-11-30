@@ -1,0 +1,1074 @@
+{
+  "version": "open-state-cases-v1",
+  "description": "2026-11-27 加热任务的六条真实 M4-V 记忆更新记录。所有案例均遗漏已关闭柜门的状态变化。p4-v2-step7 命中缓存，同一回复不构成独立模型样本。行散列包含原始行结束符。",
+  "pilot_manifest": {
+    "path": "logs/c_memory_pilot_20261127/reports/manifest.json",
+    "sha256": "a3bc6626a4462ba113adf5bb0b1ca9d6100ad6b929cf2a36ca2944ba98ea247f"
+  },
+  "source_snapshot": {
+    "description": "原试跑使用此 Git 基点并带有未提交改动。源码文件及补丁的完整证据位于本机试跑快照。",
+    "branch": "cd-handoff-20261124",
+    "git_head": "914679defd48e5594a7a69476ba904218dd53675",
+    "dirty": true,
+    "cache_relative_directory": "alfworld-c-memory-pilot-20261127",
+    "source_manifest_sha256": "4af906488a2ac7057ac6b3a20934c7ac70325dcf2ca076637eb78e98c8573b6d",
+    "tracked_changes_patch_sha256": "3fcc9233d2a90c93c9475e03dedd46859a13eb9c7b840afb76088f8808fa88f2",
+    "source_file_sha256": {
+      "agent/memory.py": "4ff4197c367aa6a52fa052e7b81343a116d16d37b3cfda39380c02c11ef4ae04",
+      "agent/memory_patch.py": "840d8083a119a72da9038749005acc26ed7cea679d9a7f1e95d181f2a2000a6c",
+      "agent/memory_ports.py": "a0d7759ff94324ff0b14ef10f2c5bd91425f20e9fa8ee91d2f083e26c8074f57",
+      "agent/plan.py": "a45d61cddcae62c10d94f610014610cc11f17f4a795a0736463fc46ce13dc367"
+    }
+  },
+  "cases": [
+    {
+      "id": "p3-v1-step7",
+      "task": "heat some cup and put it in sidetable.",
+      "task_spec": {
+        "task_type": "pick_heat_then_place_in_recep",
+        "object_type": "cup",
+        "receptacle_type": "sidetable",
+        "lamp_type": null
+      },
+      "plan": "1) find a cup  2) heat it with a microwave  3) put it in a sidetable",
+      "step": 7,
+      "command": "close cabinet 1",
+      "feedback": "You close the cabinet 1.",
+      "prompt_version": "p3",
+      "memory_prompt_version": "memory-p3",
+      "memory_renderer_version": "memory-render-v1",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 6,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "model_reply": {
+        "content": "{\"operations\":[]}",
+        "model_requested": "qwen3.5-flash-2026-02-23",
+        "model_returned": "qwen3.5-flash-2026-02-23",
+        "finish_reason": "stop",
+        "cached": false,
+        "attempts": 1
+      },
+      "memory_update": {
+        "failed": false,
+        "reason": null,
+        "illegal_operations": []
+      },
+      "memory_after": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 6,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "source": {
+        "path": "logs/c_memory_pilot_20261127/task03-p3-memory-p3-memory-render-v1/task03-p3-memory-p3-memory-render-v1/pick_heat_then_place_in_recep-Cup-None-SideTable-28__trial_T20190907_165415_245751_r0.jsonl",
+        "line": 7,
+        "sha256": "8174dae7f16c9846364c9c762d93c0cfd597baf8e681848524e9533842687ef2",
+        "line_sha256": "dbf260216aeac81268bb9d1c481cef3c0b8cd2092ce8cbc0fc7df64d87a8efa3"
+      }
+    },
+    {
+      "id": "p3-v1-step12",
+      "task": "heat some cup and put it in sidetable.",
+      "task_spec": {
+        "task_type": "pick_heat_then_place_in_recep",
+        "object_type": "cup",
+        "receptacle_type": "sidetable",
+        "lamp_type": null
+      },
+      "plan": "1) find a cup  2) heat it with a microwave  3) put it in a sidetable",
+      "step": 12,
+      "command": "go to cabinet 1",
+      "feedback": "You arrive at cabinet 1. The cabinet 1 is closed.",
+      "prompt_version": "p3",
+      "memory_prompt_version": "memory-p3",
+      "memory_renderer_version": "memory-render-v1",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "microwave 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 6,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 11,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "model_reply": {
+        "content": "{\"operations\":[{\"op\":\"set\",\"path\":\"/at\",\"value\":\"cabinet 1\"},{\"op\":\"append\",\"path\":\"/searched\",\"value\":{\"location\":\"cabinet 1\",\"step\":12,\"observed_inside\":false,\"opened\":false,\"found\":[],\"last_placed_step\":null}}]}",
+        "model_requested": "qwen3.5-flash-2026-02-23",
+        "model_returned": "qwen3.5-flash-2026-02-23",
+        "finish_reason": "stop",
+        "cached": false,
+        "attempts": 1
+      },
+      "memory_update": {
+        "failed": false,
+        "reason": null,
+        "illegal_operations": [
+          {
+            "index": 1,
+            "operation": {
+              "op": "append",
+              "path": "/searched",
+              "value": {
+                "location": "cabinet 1",
+                "step": 12,
+                "observed_inside": false,
+                "opened": false,
+                "found": [],
+                "last_placed_step": null
+              }
+            },
+            "reason": "searched[2]: duplicate location"
+          }
+        ]
+      },
+      "memory_after": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 6,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 11,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "source": {
+        "path": "logs/c_memory_pilot_20261127/task03-p3-memory-p3-memory-render-v1/task03-p3-memory-p3-memory-render-v1/pick_heat_then_place_in_recep-Cup-None-SideTable-28__trial_T20190907_165415_245751_r0.jsonl",
+        "line": 12,
+        "sha256": "8174dae7f16c9846364c9c762d93c0cfd597baf8e681848524e9533842687ef2",
+        "line_sha256": "7bb567abcd417f95b860f32464c2355fefc66fb6d9249a6c3dae2ee471ef8719"
+      }
+    },
+    {
+      "id": "p3-v1-step18",
+      "task": "heat some cup and put it in sidetable.",
+      "task_spec": {
+        "task_type": "pick_heat_then_place_in_recep",
+        "object_type": "cup",
+        "receptacle_type": "sidetable",
+        "lamp_type": null
+      },
+      "plan": "1) find a cup  2) heat it with a microwave  3) put it in a sidetable",
+      "step": 18,
+      "command": "go to cabinet 1",
+      "feedback": "You arrive at cabinet 1. The cabinet 1 is closed.",
+      "prompt_version": "p3",
+      "memory_prompt_version": "memory-p3",
+      "memory_renderer_version": "memory-render-v1",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "microwave 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 13,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 13,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 16,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "model_reply": {
+        "content": "{\"operations\":[{\"op\":\"set\",\"path\":\"/at\",\"value\":\"cabinet 1\"},{\"op\":\"set\",\"path\":\"/searched/0/step\",\"value\":18}]}",
+        "model_requested": "qwen3.5-flash-2026-02-23",
+        "model_returned": "qwen3.5-flash-2026-02-23",
+        "finish_reason": "stop",
+        "cached": false,
+        "attempts": 1
+      },
+      "memory_update": {
+        "failed": false,
+        "reason": null,
+        "illegal_operations": []
+      },
+      "memory_after": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 13,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 18,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 16,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "source": {
+        "path": "logs/c_memory_pilot_20261127/task03-p3-memory-p3-memory-render-v1/task03-p3-memory-p3-memory-render-v1/pick_heat_then_place_in_recep-Cup-None-SideTable-28__trial_T20190907_165415_245751_r0.jsonl",
+        "line": 18,
+        "sha256": "8174dae7f16c9846364c9c762d93c0cfd597baf8e681848524e9533842687ef2",
+        "line_sha256": "d58efb43a8757db5e9f7a15315bf7fefeae7d3b218cf93f88a521c5f85f54574"
+      }
+    },
+    {
+      "id": "p3-v1-step28",
+      "task": "heat some cup and put it in sidetable.",
+      "task_spec": {
+        "task_type": "pick_heat_then_place_in_recep",
+        "object_type": "cup",
+        "receptacle_type": "sidetable",
+        "lamp_type": null
+      },
+      "plan": "1) find a cup  2) heat it with a microwave  3) put it in a sidetable",
+      "step": 28,
+      "command": "examine cabinet 1",
+      "feedback": "The cabinet 1 is closed.",
+      "prompt_version": "p3",
+      "memory_prompt_version": "memory-p3",
+      "memory_renderer_version": "memory-render-v1",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 20,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 25,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 23,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "model_reply": {
+        "content": "{\"operations\":[{\"op\":\"set\",\"path\":\"/at\",\"value\":\"cabinet 1\"}]}",
+        "model_requested": "qwen3.5-flash-2026-02-23",
+        "model_returned": "qwen3.5-flash-2026-02-23",
+        "finish_reason": "stop",
+        "cached": false,
+        "attempts": 1
+      },
+      "memory_update": {
+        "failed": false,
+        "reason": null,
+        "illegal_operations": []
+      },
+      "memory_after": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 20,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 25,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 23,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "source": {
+        "path": "logs/c_memory_pilot_20261127/task03-p3-memory-p3-memory-render-v1/task03-p3-memory-p3-memory-render-v1/pick_heat_then_place_in_recep-Cup-None-SideTable-28__trial_T20190907_165415_245751_r0.jsonl",
+        "line": 28,
+        "sha256": "8174dae7f16c9846364c9c762d93c0cfd597baf8e681848524e9533842687ef2",
+        "line_sha256": "bfd85fd6d7432c793fdacc4b1a309363e5c0fcd75101a6ec3b2758f12edb64b8"
+      }
+    },
+    {
+      "id": "p4-v1-step7",
+      "task": "heat some cup and put it in sidetable.",
+      "task_spec": {
+        "task_type": "pick_heat_then_place_in_recep",
+        "object_type": "cup",
+        "receptacle_type": "sidetable",
+        "lamp_type": null
+      },
+      "plan": "1) find a cup  2) heat it with a microwave  3) put it in a sidetable",
+      "step": 7,
+      "command": "close cabinet 1",
+      "feedback": "You close the cabinet 1.",
+      "prompt_version": "p3",
+      "memory_prompt_version": "memory-p4",
+      "memory_renderer_version": "memory-render-v1",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 6,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "model_reply": {
+        "content": "{\"operations\":[]}",
+        "model_requested": "qwen3.5-flash-2026-02-23",
+        "model_returned": "qwen3.5-flash-2026-02-23",
+        "finish_reason": "stop",
+        "cached": false,
+        "attempts": 1
+      },
+      "memory_update": {
+        "failed": false,
+        "reason": null,
+        "illegal_operations": []
+      },
+      "memory_after": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 6,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "source": {
+        "path": "logs/c_memory_pilot_20261127/task03-p3-memory-p4-memory-render-v1/task03-p3-memory-p4-memory-render-v1/pick_heat_then_place_in_recep-Cup-None-SideTable-28__trial_T20190907_165415_245751_r0.jsonl",
+        "line": 7,
+        "sha256": "f8f091c18ccdde5c797fc2fc3ea2af845464098e773ca0136d1a9d96255810e6",
+        "line_sha256": "1eae64f038287ff8a1a65f4a127ede6ace8c03ff66e67442868fbc58fab99145"
+      }
+    },
+    {
+      "id": "p4-v2-step7",
+      "task": "heat some cup and put it in sidetable.",
+      "task_spec": {
+        "task_type": "pick_heat_then_place_in_recep",
+        "object_type": "cup",
+        "receptacle_type": "sidetable",
+        "lamp_type": null
+      },
+      "plan": "1) find a cup  2) heat it with a microwave  3) put it in a sidetable",
+      "step": 7,
+      "command": "close cabinet 1",
+      "feedback": "You close the cabinet 1.",
+      "prompt_version": "p3",
+      "memory_prompt_version": "memory-p4",
+      "memory_renderer_version": "memory-render-v2",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 6,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "model_reply": {
+        "content": "{\"operations\":[]}",
+        "model_requested": "qwen3.5-flash-2026-02-23",
+        "model_returned": "qwen3.5-flash-2026-02-23",
+        "finish_reason": "stop",
+        "cached": true,
+        "attempts": 0
+      },
+      "memory_update": {
+        "failed": false,
+        "reason": null,
+        "illegal_operations": []
+      },
+      "memory_after": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 6,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "source": {
+        "path": "logs/c_memory_pilot_20261127/task03-p3-memory-p4-memory-render-v2/task03-p3-memory-p4-memory-render-v2/pick_heat_then_place_in_recep-Cup-None-SideTable-28__trial_T20190907_165415_245751_r0.jsonl",
+        "line": 7,
+        "sha256": "b334e1c760ec30617edb0b903cc9bcbd023dc338d11682763de5ee558433f226",
+        "line_sha256": "eee81b4d32cfa42b564d345e0435e51ef4b79c8bc1c423da247bb8a8a45bc783"
+      }
+    }
+  ]
+}

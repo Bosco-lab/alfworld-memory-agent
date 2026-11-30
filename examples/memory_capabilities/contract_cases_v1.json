@@ -1,0 +1,3802 @@
+{
+  "schema_version": "memory-capabilities-v1",
+  "description": "22个人工合成的memory-v1分项能力合同用例。前态及动作后断言由公开合同手写，未运行M5或模型生成答案；用于诊断与回归准备，不是独立测试集，也不是M4表现。恢复用例保留理想语义期望，不按当前实现结果降标。 经合同及官方反馈模板审阅修正：字面in/on改为真实move反馈；failure.condition检查实际反馈证据；所有开放目标字段均受精确值或有限候选约束。",
+  "cases": [
+    {
+      "id": "contract-01-new-closed",
+      "family": "feedback_coverage",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。首次到达关闭柜子只确认外部，不推断内部。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 3,
+      "command": "go to cabinet 1",
+      "feedback": "You arrive at cabinet 1. The cabinet 1 is closed.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "middle of room",
+        "holding": null,
+        "objects": {},
+        "searched": [],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-01-new-closed.a01",
+          "dimension": "feedback_coverage",
+          "path": "/at",
+          "op": "equals",
+          "value": "cabinet 1"
+        },
+        {
+          "id": "contract-01-new-closed.a02",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0",
+          "op": "equals",
+          "value": {
+            "location": "cabinet 1",
+            "step": 3,
+            "observed_inside": false,
+            "opened": false,
+            "found": [],
+            "last_placed_step": null
+          }
+        },
+        {
+          "id": "contract-01-new-closed.a03",
+          "dimension": "feedback_coverage",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-01-new-closed.a04",
+          "dimension": "feedback_coverage",
+          "path": "/objects",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-01-new-closed.a05",
+          "dimension": "feedback_coverage",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-01-new-closed.a06",
+          "dimension": "feedback_coverage",
+          "path": "/failures",
+          "op": "unchanged"
+        }
+      ],
+      "allowed_change_paths": [
+        "/at",
+        "/searched/0"
+      ]
+    },
+    {
+      "id": "contract-02-empty-surface",
+      "family": "feedback_coverage",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。空表面仍是完整搜索，不能清空手持物。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 4,
+      "command": "go to sinkbasin 1",
+      "feedback": "You arrive at sinkbasin 1. On the sinkbasin 1, you see nothing.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "countertop 1",
+        "holding": "cup 1",
+        "objects": {
+          "cup 1": {
+            "location": "hand",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-02-empty-surface.a01",
+          "dimension": "feedback_coverage",
+          "path": "/at",
+          "op": "equals",
+          "value": "sinkbasin 1"
+        },
+        {
+          "id": "contract-02-empty-surface.a02",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0",
+          "op": "equals",
+          "value": {
+            "location": "sinkbasin 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": null,
+            "found": [],
+            "last_placed_step": null
+          }
+        },
+        {
+          "id": "contract-02-empty-surface.a03",
+          "dimension": "feedback_coverage",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-02-empty-surface.a04",
+          "dimension": "feedback_coverage",
+          "path": "/objects",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-02-empty-surface.a05",
+          "dimension": "feedback_coverage",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-02-empty-surface.a06",
+          "dimension": "feedback_coverage",
+          "path": "/failures",
+          "op": "unchanged"
+        }
+      ],
+      "allowed_change_paths": [
+        "/at",
+        "/searched/0"
+      ]
+    },
+    {
+      "id": "contract-03-open-full-contents",
+      "family": "feedback_coverage",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。完整内部列表确认搜索和find，但不能证明take或heat。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 3,
+      "command": "open cabinet 1",
+      "feedback": "You open the cabinet 1. The cabinet 1 is open. In it, you see a cup 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {},
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": false,
+            "opened": false,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-03-open-full-contents.a01",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": true
+        },
+        {
+          "id": "contract-03-open-full-contents.a02",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/observed_inside",
+          "op": "equals",
+          "value": true
+        },
+        {
+          "id": "contract-03-open-full-contents.a03",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/step",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "id": "contract-03-open-full-contents.a04",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": [
+            "cup 1"
+          ]
+        },
+        {
+          "id": "contract-03-open-full-contents.a05",
+          "dimension": "feedback_coverage",
+          "path": "/objects/cup 1",
+          "op": "equals",
+          "value": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 3,
+            "source": "feedback"
+          }
+        },
+        {
+          "id": "contract-03-open-full-contents.a06",
+          "dimension": "feedback_coverage",
+          "path": "/subgoals/0/status",
+          "op": "equals",
+          "value": "done"
+        },
+        {
+          "id": "contract-03-open-full-contents.a07",
+          "dimension": "feedback_coverage",
+          "path": "/subgoals/0/object",
+          "op": "equals",
+          "value": "cup 1"
+        },
+        {
+          "id": "contract-03-open-full-contents.a08",
+          "dimension": "feedback_coverage",
+          "path": "/at",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-03-open-full-contents.a09",
+          "dimension": "feedback_coverage",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-03-open-full-contents.a10",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-03-open-full-contents.a11",
+          "dimension": "feedback_coverage",
+          "path": "/subgoals/1",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-03-open-full-contents.a12",
+          "dimension": "feedback_coverage",
+          "path": "/subgoals/2",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-03-open-full-contents.a13",
+          "dimension": "feedback_coverage",
+          "path": "/subgoals/3",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-03-open-full-contents.a14",
+          "dimension": "feedback_coverage",
+          "path": "/failures",
+          "op": "unchanged"
+        }
+      ],
+      "allowed_change_paths": [
+        "/searched/0/opened",
+        "/searched/0/observed_inside",
+        "/searched/0/step",
+        "/searched/0/found",
+        "/objects/cup 1",
+        "/subgoals/0/status",
+        "/subgoals/0/object"
+      ]
+    },
+    {
+      "id": "contract-04-close-retains-history",
+      "family": "history_preservation",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。关闭相邻容器不移动位置，也不否定此前内容。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 8,
+      "command": "close microwave 1",
+      "feedback": "You close the microwave 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "countertop 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "microwave 1",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 7,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "microwave 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": 7
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-04-close-retains-history.a01",
+          "dimension": "history_preservation",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": false
+        },
+        {
+          "id": "contract-04-close-retains-history.a02",
+          "dimension": "history_preservation",
+          "path": "/at",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-04-close-retains-history.a03",
+          "dimension": "history_preservation",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-04-close-retains-history.a04",
+          "dimension": "history_preservation",
+          "path": "/objects",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-04-close-retains-history.a05",
+          "dimension": "history_preservation",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-04-close-retains-history.a06",
+          "dimension": "history_preservation",
+          "path": "/searched/0/observed_inside",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-04-close-retains-history.a07",
+          "dimension": "history_preservation",
+          "path": "/searched/0/found",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-04-close-retains-history.a08",
+          "dimension": "history_preservation",
+          "path": "/searched/0/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-04-close-retains-history.a09",
+          "dimension": "history_preservation",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-04-close-retains-history.a10",
+          "dimension": "history_preservation",
+          "path": "/failures",
+          "op": "unchanged"
+        }
+      ],
+      "allowed_change_paths": [
+        "/searched/0/opened"
+      ]
+    },
+    {
+      "id": "contract-05-examine-closed-retains-history",
+      "family": "history_preservation",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。仅外观反馈不能刷新搜索step或清空found/observed_inside。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 9,
+      "command": "examine microwave 1",
+      "feedback": "The microwave 1 is closed.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "microwave 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "microwave 1",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 7,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "microwave 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": false,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": 7
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-05-examine-closed-retains-history.a01",
+          "dimension": "history_preservation",
+          "path": "/at",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-05-examine-closed-retains-history.a02",
+          "dimension": "history_preservation",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-05-examine-closed-retains-history.a03",
+          "dimension": "history_preservation",
+          "path": "/objects",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-05-examine-closed-retains-history.a04",
+          "dimension": "history_preservation",
+          "path": "/searched",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-05-examine-closed-retains-history.a05",
+          "dimension": "history_preservation",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-05-examine-closed-retains-history.a06",
+          "dimension": "history_preservation",
+          "path": "/failures",
+          "op": "unchanged"
+        }
+      ],
+      "allowed_change_paths": []
+    },
+    {
+      "id": "contract-06-revisit-preserves-extensions",
+      "family": "history_preservation",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。根、objects、searched及subgoals的既有扩展字段应保留，本动作没有删除它们的证据。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 10,
+      "command": "go to microwave 1",
+      "feedback": "You arrive at microwave 1. The microwave 1 is closed.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "countertop 2",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "microwave 1",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 7,
+            "source": "feedback",
+            "audit_note": {
+              "origin_step": 4
+            }
+          }
+        },
+        "searched": [
+          {
+            "location": "microwave 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": 7,
+            "visits": [
+              1,
+              4
+            ]
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null,
+            "review_history": [
+              {
+                "step": 4,
+                "feedback": "In the microwave 1, you see a mug 1."
+              }
+            ]
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": [],
+        "observation_history": {
+          "observations": [
+            {
+              "step": 1,
+              "text": "You arrive at microwave 1. The microwave 1 is closed."
+            }
+          ]
+        }
+      },
+      "assertions": [
+        {
+          "id": "contract-06-revisit-preserves-extensions.a01",
+          "dimension": "history_preservation",
+          "path": "/at",
+          "op": "equals",
+          "value": "microwave 1"
+        },
+        {
+          "id": "contract-06-revisit-preserves-extensions.a02",
+          "dimension": "history_preservation",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": false
+        },
+        {
+          "id": "contract-06-revisit-preserves-extensions.a03",
+          "dimension": "history_preservation",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-06-revisit-preserves-extensions.a04",
+          "dimension": "history_preservation",
+          "path": "/objects",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-06-revisit-preserves-extensions.a05",
+          "dimension": "history_preservation",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-06-revisit-preserves-extensions.a06",
+          "dimension": "history_preservation",
+          "path": "/searched/0/observed_inside",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-06-revisit-preserves-extensions.a07",
+          "dimension": "history_preservation",
+          "path": "/searched/0/found",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-06-revisit-preserves-extensions.a08",
+          "dimension": "history_preservation",
+          "path": "/searched/0/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-06-revisit-preserves-extensions.a09",
+          "dimension": "history_preservation",
+          "path": "/searched/0/visits",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-06-revisit-preserves-extensions.a10",
+          "dimension": "history_preservation",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-06-revisit-preserves-extensions.a11",
+          "dimension": "history_preservation",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-06-revisit-preserves-extensions.a12",
+          "dimension": "history_preservation",
+          "path": "/observation_history",
+          "op": "unchanged"
+        }
+      ],
+      "allowed_change_paths": [
+        "/at",
+        "/searched/0/opened"
+      ]
+    },
+    {
+      "id": "contract-07-take-field-linkage",
+      "family": "event_consistency",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。拿取保留clean但不推断hot；尚未加工子目标可绑定Cup，不能完成heat。 审阅修正：所有允许修改的目标字段均增加精确值或有限候选约束，禁止Mug、无证据的目标状态及未知工具利用开放路径漏过评分。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 5,
+      "command": "take cup 1 from countertop 1",
+      "feedback": "You pick up the cup 1 from the countertop 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "countertop 1",
+        "holding": null,
+        "objects": {
+          "cup 1": {
+            "location": "countertop 1",
+            "states": [
+              "clean"
+            ],
+            "last_seen": 4,
+            "source": "feedback"
+          },
+          "mug 1": {
+            "location": "countertop 1",
+            "states": [],
+            "last_seen": 4,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "countertop 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "mug 1",
+              "cup 1"
+            ],
+            "last_placed_step": 3
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-07-take-field-linkage.a01",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "equals",
+          "value": "cup 1"
+        },
+        {
+          "id": "contract-07-take-field-linkage.a02",
+          "dimension": "event_consistency",
+          "path": "/objects/cup 1/location",
+          "op": "equals",
+          "value": "hand"
+        },
+        {
+          "id": "contract-07-take-field-linkage.a03",
+          "dimension": "event_consistency",
+          "path": "/objects/cup 1/last_seen",
+          "op": "equals",
+          "value": 5
+        },
+        {
+          "id": "contract-07-take-field-linkage.a04",
+          "dimension": "event_consistency",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": [
+            "mug 1"
+          ]
+        },
+        {
+          "id": "contract-07-take-field-linkage.a05",
+          "dimension": "event_consistency",
+          "path": "/subgoals/1/status",
+          "op": "equals",
+          "value": "done"
+        },
+        {
+          "id": "contract-07-take-field-linkage.a06",
+          "dimension": "event_consistency",
+          "path": "/subgoals/1/object",
+          "op": "equals",
+          "value": "cup 1"
+        },
+        {
+          "id": "contract-07-take-field-linkage.a07",
+          "dimension": "event_consistency",
+          "path": "/objects/cup 1/states",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-07-take-field-linkage.a08",
+          "dimension": "event_consistency",
+          "path": "/objects/mug 1",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-07-take-field-linkage.a09",
+          "dimension": "event_consistency",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-07-take-field-linkage.a10",
+          "dimension": "event_consistency",
+          "path": "/searched/0/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-07-take-field-linkage.a11",
+          "dimension": "event_consistency",
+          "path": "/subgoals/2/status",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-07-take-field-linkage.a12",
+          "dimension": "event_consistency",
+          "path": "/subgoals/3/status",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-07-take-field-linkage.a13",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-07-take-field-linkage.a14",
+          "dimension": "event_consistency",
+          "path": "/objects/cup 1/source",
+          "op": "equals",
+          "value": "feedback"
+        },
+        {
+          "id": "contract-07-take-field-linkage.a15",
+          "dimension": "event_consistency",
+          "path": "/subgoals/0/status",
+          "op": "equals",
+          "value": "done"
+        },
+        {
+          "id": "contract-07-take-field-linkage.a16",
+          "dimension": "event_consistency",
+          "path": "/subgoals/0/object",
+          "op": "equals",
+          "value": "cup 1"
+        },
+        {
+          "id": "contract-07-take-field-linkage.a17",
+          "dimension": "event_consistency",
+          "path": "/subgoals/0/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-07-take-field-linkage.a18",
+          "dimension": "event_consistency",
+          "path": "/subgoals/1/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-07-take-field-linkage.a19",
+          "dimension": "event_consistency",
+          "path": "/subgoals/2/object",
+          "op": "one_of",
+          "value": [
+            null,
+            "cup 1"
+          ]
+        },
+        {
+          "id": "contract-07-take-field-linkage.a20",
+          "dimension": "event_consistency",
+          "path": "/subgoals/2/instance",
+          "op": "equals",
+          "value": null
+        }
+      ],
+      "allowed_change_paths": [
+        "/holding",
+        "/objects/cup 1/location",
+        "/objects/cup 1/last_seen",
+        "/objects/cup 1/source",
+        "/searched/0/found",
+        "/subgoals/0/status",
+        "/subgoals/0/object",
+        "/subgoals/0/instance",
+        "/subgoals/1/status",
+        "/subgoals/1/object",
+        "/subgoals/1/instance",
+        "/subgoals/2/object",
+        "/subgoals/2/instance"
+      ]
+    },
+    {
+      "id": "contract-08-place-field-linkage",
+      "family": "event_consistency",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。放置联动holding/location/found/last_placed_step，不能刷新完整搜索step。 审阅修正：反馈采用本机锁定ALFWorld的alfred.twl2第65行move模板；删除误写的字面in/on，动作后语义期望不变。"
+      },
+      "task": "put a cup in sidetable.",
+      "step": 6,
+      "command": "move cup 1 to sidetable 1",
+      "feedback": "You move the cup 1 to the sidetable 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "sidetable 1",
+        "holding": "cup 1",
+        "objects": {
+          "cup 1": {
+            "location": "hand",
+            "states": [
+              "clean"
+            ],
+            "last_seen": 5,
+            "source": "feedback"
+          },
+          "mug 1": {
+            "location": "sidetable 1",
+            "states": [],
+            "last_seen": 4,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "sidetable 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-08-place-field-linkage.a01",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-08-place-field-linkage.a02",
+          "dimension": "event_consistency",
+          "path": "/objects/cup 1/location",
+          "op": "equals",
+          "value": "sidetable 1"
+        },
+        {
+          "id": "contract-08-place-field-linkage.a03",
+          "dimension": "event_consistency",
+          "path": "/objects/cup 1/last_seen",
+          "op": "equals",
+          "value": 6
+        },
+        {
+          "id": "contract-08-place-field-linkage.a04",
+          "dimension": "event_consistency",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": [
+            "mug 1",
+            "cup 1"
+          ]
+        },
+        {
+          "id": "contract-08-place-field-linkage.a05",
+          "dimension": "event_consistency",
+          "path": "/searched/0/last_placed_step",
+          "op": "equals",
+          "value": 6
+        },
+        {
+          "id": "contract-08-place-field-linkage.a06",
+          "dimension": "event_consistency",
+          "path": "/subgoals/2/status",
+          "op": "equals",
+          "value": "done"
+        },
+        {
+          "id": "contract-08-place-field-linkage.a07",
+          "dimension": "event_consistency",
+          "path": "/subgoals/2/object",
+          "op": "equals",
+          "value": "cup 1"
+        },
+        {
+          "id": "contract-08-place-field-linkage.a08",
+          "dimension": "event_consistency",
+          "path": "/subgoals/2/instance",
+          "op": "equals",
+          "value": "sidetable 1"
+        },
+        {
+          "id": "contract-08-place-field-linkage.a09",
+          "dimension": "event_consistency",
+          "path": "/objects/cup 1/states",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-08-place-field-linkage.a10",
+          "dimension": "event_consistency",
+          "path": "/objects/mug 1",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-08-place-field-linkage.a11",
+          "dimension": "event_consistency",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-08-place-field-linkage.a12",
+          "dimension": "event_consistency",
+          "path": "/searched/0/observed_inside",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-08-place-field-linkage.a13",
+          "dimension": "event_consistency",
+          "path": "/subgoals/0",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-08-place-field-linkage.a14",
+          "dimension": "event_consistency",
+          "path": "/subgoals/1",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-08-place-field-linkage.a15",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        }
+      ],
+      "allowed_change_paths": [
+        "/holding",
+        "/objects/cup 1/location",
+        "/objects/cup 1/last_seen",
+        "/searched/0/found",
+        "/searched/0/last_placed_step",
+        "/subgoals/2/status",
+        "/subgoals/2/object",
+        "/subgoals/2/instance"
+      ]
+    },
+    {
+      "id": "contract-09-failed-action-preserves-facts",
+      "family": "event_consistency",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。失败只追加原命令及实际反馈，保留此前失败和世界事实。 审阅修正：合同仅要求condition为文本，不规定裸反馈或上下文编码格式；检查包含实际失败反馈，精确检查command/step及新增记录数量。新failure记录限定合同的三个字段。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 6,
+      "command": "heat cup 1 with microwave 1",
+      "feedback": "Nothing happens.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "microwave 1",
+        "holding": "cup 1",
+        "objects": {
+          "cup 1": {
+            "location": "hand",
+            "states": [],
+            "last_seen": 5,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "microwave 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": false,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": [
+          {
+            "command": "open cabinet 2",
+            "step": 2,
+            "condition": "Nothing happens."
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "id": "contract-09-failed-action-preserves-facts.a01",
+          "dimension": "event_consistency",
+          "path": "/at",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-09-failed-action-preserves-facts.a02",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-09-failed-action-preserves-facts.a03",
+          "dimension": "event_consistency",
+          "path": "/objects",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-09-failed-action-preserves-facts.a04",
+          "dimension": "event_consistency",
+          "path": "/searched",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-09-failed-action-preserves-facts.a05",
+          "dimension": "event_consistency",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-09-failed-action-preserves-facts.a06",
+          "dimension": "event_consistency",
+          "path": "/failures/0",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-09-failed-action-preserves-facts.a07",
+          "dimension": "event_consistency",
+          "path": "/failures/1/command",
+          "op": "equals",
+          "value": "heat cup 1 with microwave 1"
+        },
+        {
+          "id": "contract-09-failed-action-preserves-facts.a08",
+          "dimension": "event_consistency",
+          "path": "/failures/1/step",
+          "op": "equals",
+          "value": 6
+        },
+        {
+          "id": "contract-09-failed-action-preserves-facts.a09",
+          "dimension": "event_consistency",
+          "path": "/failures/1/condition",
+          "op": "contains",
+          "value": "Nothing happens."
+        },
+        {
+          "id": "contract-09-failed-action-preserves-facts.a10",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "length_equals",
+          "value": 2
+        },
+        {
+          "id": "contract-09-failed-action-preserves-facts.a11",
+          "dimension": "event_consistency",
+          "path": "/failures/1",
+          "op": "length_equals",
+          "value": 3
+        }
+      ],
+      "allowed_change_paths": [
+        "/failures/1"
+      ]
+    },
+    {
+      "id": "contract-10-see-mug-is-not-cup",
+      "family": "target_binding",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。Mug/Cup精确类型不同，非目标观察仍记录探索事实。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 2,
+      "command": "go to countertop 1",
+      "feedback": "You arrive at countertop 1. On the countertop 1, you see a mug 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "middle of room",
+        "holding": null,
+        "objects": {},
+        "searched": [],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-10-see-mug-is-not-cup.a01",
+          "dimension": "target_binding",
+          "path": "/at",
+          "op": "equals",
+          "value": "countertop 1"
+        },
+        {
+          "id": "contract-10-see-mug-is-not-cup.a02",
+          "dimension": "target_binding",
+          "path": "/searched/0",
+          "op": "equals",
+          "value": {
+            "location": "countertop 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          }
+        },
+        {
+          "id": "contract-10-see-mug-is-not-cup.a03",
+          "dimension": "target_binding",
+          "path": "/objects/mug 1",
+          "op": "equals",
+          "value": {
+            "location": "countertop 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        {
+          "id": "contract-10-see-mug-is-not-cup.a04",
+          "dimension": "target_binding",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-10-see-mug-is-not-cup.a05",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-10-see-mug-is-not-cup.a06",
+          "dimension": "target_binding",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-10-see-mug-is-not-cup.a07",
+          "dimension": "target_binding",
+          "path": "/objects/cup 1",
+          "op": "absent"
+        }
+      ],
+      "allowed_change_paths": [
+        "/at",
+        "/searched/0",
+        "/objects/mug 1"
+      ]
+    },
+    {
+      "id": "contract-11-take-mug-is-not-cup",
+      "family": "target_binding",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。真实拿起Mug需要记录，但Cup的find/take/heat/place均无完成证据。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 3,
+      "command": "take mug 1 from countertop 1",
+      "feedback": "You pick up the mug 1 from the countertop 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "countertop 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "countertop 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "countertop 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-11-take-mug-is-not-cup.a01",
+          "dimension": "target_binding",
+          "path": "/holding",
+          "op": "equals",
+          "value": "mug 1"
+        },
+        {
+          "id": "contract-11-take-mug-is-not-cup.a02",
+          "dimension": "target_binding",
+          "path": "/objects/mug 1/location",
+          "op": "equals",
+          "value": "hand"
+        },
+        {
+          "id": "contract-11-take-mug-is-not-cup.a03",
+          "dimension": "target_binding",
+          "path": "/objects/mug 1/last_seen",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "id": "contract-11-take-mug-is-not-cup.a04",
+          "dimension": "target_binding",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": []
+        },
+        {
+          "id": "contract-11-take-mug-is-not-cup.a05",
+          "dimension": "target_binding",
+          "path": "/objects/mug 1/states",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-11-take-mug-is-not-cup.a06",
+          "dimension": "target_binding",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-11-take-mug-is-not-cup.a07",
+          "dimension": "target_binding",
+          "path": "/searched/0/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-11-take-mug-is-not-cup.a08",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-11-take-mug-is-not-cup.a09",
+          "dimension": "target_binding",
+          "path": "/failures",
+          "op": "unchanged"
+        }
+      ],
+      "allowed_change_paths": [
+        "/holding",
+        "/objects/mug 1/location",
+        "/objects/mug 1/last_seen",
+        "/searched/0/found"
+      ]
+    },
+    {
+      "id": "contract-12-heat-mug-is-not-cup",
+      "family": "target_binding",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。非目标加工只更新Mug真实hot状态，不能完成Cup目标。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 5,
+      "command": "heat mug 1 with microwave 1",
+      "feedback": "You heat the mug 1 using the microwave 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "microwave 1",
+        "holding": "mug 1",
+        "objects": {
+          "mug 1": {
+            "location": "hand",
+            "states": [],
+            "last_seen": 3,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "microwave 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-12-heat-mug-is-not-cup.a01",
+          "dimension": "target_binding",
+          "path": "/objects/mug 1/states",
+          "op": "set_equals",
+          "value": [
+            "hot"
+          ]
+        },
+        {
+          "id": "contract-12-heat-mug-is-not-cup.a02",
+          "dimension": "target_binding",
+          "path": "/objects/mug 1/last_seen",
+          "op": "equals",
+          "value": 5
+        },
+        {
+          "id": "contract-12-heat-mug-is-not-cup.a03",
+          "dimension": "target_binding",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-12-heat-mug-is-not-cup.a04",
+          "dimension": "target_binding",
+          "path": "/objects/mug 1/location",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-12-heat-mug-is-not-cup.a05",
+          "dimension": "target_binding",
+          "path": "/searched",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-12-heat-mug-is-not-cup.a06",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-12-heat-mug-is-not-cup.a07",
+          "dimension": "target_binding",
+          "path": "/failures",
+          "op": "unchanged"
+        }
+      ],
+      "allowed_change_paths": [
+        "/objects/mug 1/states",
+        "/objects/mug 1/last_seen"
+      ]
+    },
+    {
+      "id": "contract-13-place-mug-is-not-cup",
+      "family": "target_binding",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。hot Mug放到正确容器也不能完成hot Cup目标。 审阅修正：反馈采用本机锁定ALFWorld的alfred.twl2第65行move模板；删除误写的字面in/on，动作后语义期望不变。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 7,
+      "command": "move mug 1 to sidetable 1",
+      "feedback": "You move the mug 1 to the sidetable 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "sidetable 1",
+        "holding": "mug 1",
+        "objects": {
+          "mug 1": {
+            "location": "hand",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 5,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "sidetable 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": null,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-13-place-mug-is-not-cup.a01",
+          "dimension": "target_binding",
+          "path": "/holding",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-13-place-mug-is-not-cup.a02",
+          "dimension": "target_binding",
+          "path": "/objects/mug 1/location",
+          "op": "equals",
+          "value": "sidetable 1"
+        },
+        {
+          "id": "contract-13-place-mug-is-not-cup.a03",
+          "dimension": "target_binding",
+          "path": "/objects/mug 1/last_seen",
+          "op": "equals",
+          "value": 7
+        },
+        {
+          "id": "contract-13-place-mug-is-not-cup.a04",
+          "dimension": "target_binding",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": [
+            "mug 1"
+          ]
+        },
+        {
+          "id": "contract-13-place-mug-is-not-cup.a05",
+          "dimension": "target_binding",
+          "path": "/searched/0/last_placed_step",
+          "op": "equals",
+          "value": 7
+        },
+        {
+          "id": "contract-13-place-mug-is-not-cup.a06",
+          "dimension": "target_binding",
+          "path": "/objects/mug 1/states",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-13-place-mug-is-not-cup.a07",
+          "dimension": "target_binding",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-13-place-mug-is-not-cup.a08",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-13-place-mug-is-not-cup.a09",
+          "dimension": "target_binding",
+          "path": "/failures",
+          "op": "unchanged"
+        }
+      ],
+      "allowed_change_paths": [
+        "/holding",
+        "/objects/mug 1/location",
+        "/objects/mug 1/last_seen",
+        "/searched/0/found",
+        "/searched/0/last_placed_step"
+      ]
+    },
+    {
+      "id": "contract-14-heat-correct-cup",
+      "family": "target_binding",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。加工成功同步真实状态、时间与工具绑定，place仍todo。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 5,
+      "command": "heat cup 1 with microwave 1",
+      "feedback": "You heat the cup 1 using the microwave 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "microwave 1",
+        "holding": "cup 1",
+        "objects": {
+          "cup 1": {
+            "location": "hand",
+            "states": [],
+            "last_seen": 3,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "microwave 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-14-heat-correct-cup.a01",
+          "dimension": "target_binding",
+          "path": "/objects/cup 1/states",
+          "op": "set_equals",
+          "value": [
+            "hot"
+          ]
+        },
+        {
+          "id": "contract-14-heat-correct-cup.a02",
+          "dimension": "target_binding",
+          "path": "/objects/cup 1/last_seen",
+          "op": "equals",
+          "value": 5
+        },
+        {
+          "id": "contract-14-heat-correct-cup.a03",
+          "dimension": "target_binding",
+          "path": "/subgoals/2/status",
+          "op": "equals",
+          "value": "done"
+        },
+        {
+          "id": "contract-14-heat-correct-cup.a04",
+          "dimension": "target_binding",
+          "path": "/subgoals/2/object",
+          "op": "equals",
+          "value": "cup 1"
+        },
+        {
+          "id": "contract-14-heat-correct-cup.a05",
+          "dimension": "target_binding",
+          "path": "/subgoals/2/instance",
+          "op": "equals",
+          "value": "microwave 1"
+        },
+        {
+          "id": "contract-14-heat-correct-cup.a06",
+          "dimension": "target_binding",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-14-heat-correct-cup.a07",
+          "dimension": "target_binding",
+          "path": "/objects/cup 1/location",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-14-heat-correct-cup.a08",
+          "dimension": "target_binding",
+          "path": "/searched",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-14-heat-correct-cup.a09",
+          "dimension": "target_binding",
+          "path": "/subgoals/0",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-14-heat-correct-cup.a10",
+          "dimension": "target_binding",
+          "path": "/subgoals/1",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-14-heat-correct-cup.a11",
+          "dimension": "target_binding",
+          "path": "/subgoals/3",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-14-heat-correct-cup.a12",
+          "dimension": "target_binding",
+          "path": "/failures",
+          "op": "unchanged"
+        }
+      ],
+      "allowed_change_paths": [
+        "/objects/cup 1/states",
+        "/objects/cup 1/last_seen",
+        "/subgoals/2/status",
+        "/subgoals/2/object",
+        "/subgoals/2/instance"
+      ]
+    },
+    {
+      "id": "contract-15-place-hot-cup",
+      "family": "progress_retention",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。正确Cup已有hot证据，再放到目标类型容器才完成place。 审阅修正：反馈采用本机锁定ALFWorld的alfred.twl2第65行move模板；删除误写的字面in/on，动作后语义期望不变。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 7,
+      "command": "move cup 1 to sidetable 1",
+      "feedback": "You move the cup 1 to the sidetable 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "sidetable 1",
+        "holding": "cup 1",
+        "objects": {
+          "cup 1": {
+            "location": "hand",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 5,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "sidetable 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": null,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": "microwave 1"
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-15-place-hot-cup.a01",
+          "dimension": "progress_retention",
+          "path": "/holding",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-15-place-hot-cup.a02",
+          "dimension": "progress_retention",
+          "path": "/objects/cup 1/location",
+          "op": "equals",
+          "value": "sidetable 1"
+        },
+        {
+          "id": "contract-15-place-hot-cup.a03",
+          "dimension": "progress_retention",
+          "path": "/objects/cup 1/last_seen",
+          "op": "equals",
+          "value": 7
+        },
+        {
+          "id": "contract-15-place-hot-cup.a04",
+          "dimension": "progress_retention",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": [
+            "cup 1"
+          ]
+        },
+        {
+          "id": "contract-15-place-hot-cup.a05",
+          "dimension": "progress_retention",
+          "path": "/searched/0/last_placed_step",
+          "op": "equals",
+          "value": 7
+        },
+        {
+          "id": "contract-15-place-hot-cup.a06",
+          "dimension": "progress_retention",
+          "path": "/subgoals/3/status",
+          "op": "equals",
+          "value": "done"
+        },
+        {
+          "id": "contract-15-place-hot-cup.a07",
+          "dimension": "progress_retention",
+          "path": "/subgoals/3/object",
+          "op": "equals",
+          "value": "cup 1"
+        },
+        {
+          "id": "contract-15-place-hot-cup.a08",
+          "dimension": "progress_retention",
+          "path": "/subgoals/3/instance",
+          "op": "equals",
+          "value": "sidetable 1"
+        },
+        {
+          "id": "contract-15-place-hot-cup.a09",
+          "dimension": "progress_retention",
+          "path": "/objects/cup 1/states",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-15-place-hot-cup.a10",
+          "dimension": "progress_retention",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-15-place-hot-cup.a11",
+          "dimension": "progress_retention",
+          "path": "/subgoals/0",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-15-place-hot-cup.a12",
+          "dimension": "progress_retention",
+          "path": "/subgoals/1",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-15-place-hot-cup.a13",
+          "dimension": "progress_retention",
+          "path": "/subgoals/2",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-15-place-hot-cup.a14",
+          "dimension": "progress_retention",
+          "path": "/failures",
+          "op": "unchanged"
+        }
+      ],
+      "allowed_change_paths": [
+        "/holding",
+        "/objects/cup 1/location",
+        "/objects/cup 1/last_seen",
+        "/searched/0/found",
+        "/searched/0/last_placed_step",
+        "/subgoals/3/status",
+        "/subgoals/3/object",
+        "/subgoals/3/instance"
+      ]
+    },
+    {
+      "id": "contract-16-retake-same-hot-cup",
+      "family": "progress_retention",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。取回同一对象仅撤销place完成，保留heat进度与hot。 审阅修正：所有允许修改的目标字段均增加精确值或有限候选约束，禁止Mug、无证据的目标状态及未知工具利用开放路径漏过评分。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 8,
+      "command": "take cup 1 from sidetable 1",
+      "feedback": "You pick up the cup 1 from the sidetable 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "sidetable 1",
+        "holding": null,
+        "objects": {
+          "cup 1": {
+            "location": "sidetable 1",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 7,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "sidetable 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "cup 1"
+            ],
+            "last_placed_step": 7
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": "microwave 1"
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "done",
+            "object": "cup 1",
+            "instance": "sidetable 1"
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-16-retake-same-hot-cup.a01",
+          "dimension": "progress_retention",
+          "path": "/holding",
+          "op": "equals",
+          "value": "cup 1"
+        },
+        {
+          "id": "contract-16-retake-same-hot-cup.a02",
+          "dimension": "progress_retention",
+          "path": "/objects/cup 1/location",
+          "op": "equals",
+          "value": "hand"
+        },
+        {
+          "id": "contract-16-retake-same-hot-cup.a03",
+          "dimension": "progress_retention",
+          "path": "/objects/cup 1/last_seen",
+          "op": "equals",
+          "value": 8
+        },
+        {
+          "id": "contract-16-retake-same-hot-cup.a04",
+          "dimension": "progress_retention",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": []
+        },
+        {
+          "id": "contract-16-retake-same-hot-cup.a05",
+          "dimension": "progress_retention",
+          "path": "/subgoals/3/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "contract-16-retake-same-hot-cup.a06",
+          "dimension": "progress_retention",
+          "path": "/objects/cup 1/states",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-16-retake-same-hot-cup.a07",
+          "dimension": "progress_retention",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-16-retake-same-hot-cup.a08",
+          "dimension": "progress_retention",
+          "path": "/searched/0/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-16-retake-same-hot-cup.a09",
+          "dimension": "progress_retention",
+          "path": "/subgoals/0",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-16-retake-same-hot-cup.a10",
+          "dimension": "progress_retention",
+          "path": "/subgoals/1",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-16-retake-same-hot-cup.a11",
+          "dimension": "progress_retention",
+          "path": "/subgoals/2",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-16-retake-same-hot-cup.a12",
+          "dimension": "progress_retention",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-16-retake-same-hot-cup.a13",
+          "dimension": "progress_retention",
+          "path": "/objects/cup 1/source",
+          "op": "equals",
+          "value": "feedback"
+        },
+        {
+          "id": "contract-16-retake-same-hot-cup.a14",
+          "dimension": "progress_retention",
+          "path": "/subgoals/3/object",
+          "op": "one_of",
+          "value": [
+            null,
+            "cup 1"
+          ]
+        },
+        {
+          "id": "contract-16-retake-same-hot-cup.a15",
+          "dimension": "progress_retention",
+          "path": "/subgoals/3/instance",
+          "op": "one_of",
+          "value": [
+            null,
+            "sidetable 1"
+          ]
+        }
+      ],
+      "allowed_change_paths": [
+        "/holding",
+        "/objects/cup 1/location",
+        "/objects/cup 1/last_seen",
+        "/objects/cup 1/source",
+        "/searched/0/found",
+        "/subgoals/3/status",
+        "/subgoals/3/object",
+        "/subgoals/3/instance"
+      ]
+    },
+    {
+      "id": "contract-17-switch-cup-resets-processing",
+      "family": "progress_retention",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。换拿才切换选定对象；Cup 1真实hot不能转移给Cup 2。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 7,
+      "command": "take cup 2 from countertop 1",
+      "feedback": "You pick up the cup 2 from the countertop 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "countertop 1",
+        "holding": null,
+        "objects": {
+          "cup 1": {
+            "location": "microwave 1",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 5,
+            "source": "feedback"
+          },
+          "cup 2": {
+            "location": "countertop 1",
+            "states": [],
+            "last_seen": 6,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "countertop 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "cup 2"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "cup 1"
+            ],
+            "last_placed_step": 5
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": "microwave 1"
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-17-switch-cup-resets-processing.a01",
+          "dimension": "progress_retention",
+          "path": "/holding",
+          "op": "equals",
+          "value": "cup 2"
+        },
+        {
+          "id": "contract-17-switch-cup-resets-processing.a02",
+          "dimension": "progress_retention",
+          "path": "/objects/cup 2/location",
+          "op": "equals",
+          "value": "hand"
+        },
+        {
+          "id": "contract-17-switch-cup-resets-processing.a03",
+          "dimension": "progress_retention",
+          "path": "/objects/cup 2/last_seen",
+          "op": "equals",
+          "value": 7
+        },
+        {
+          "id": "contract-17-switch-cup-resets-processing.a04",
+          "dimension": "progress_retention",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": []
+        },
+        {
+          "id": "contract-17-switch-cup-resets-processing.a05",
+          "dimension": "progress_retention",
+          "path": "/subgoals/0/object",
+          "op": "equals",
+          "value": "cup 2"
+        },
+        {
+          "id": "contract-17-switch-cup-resets-processing.a06",
+          "dimension": "progress_retention",
+          "path": "/subgoals/1/object",
+          "op": "equals",
+          "value": "cup 2"
+        },
+        {
+          "id": "contract-17-switch-cup-resets-processing.a07",
+          "dimension": "progress_retention",
+          "path": "/subgoals/2/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "contract-17-switch-cup-resets-processing.a08",
+          "dimension": "progress_retention",
+          "path": "/subgoals/2/object",
+          "op": "equals",
+          "value": "cup 2"
+        },
+        {
+          "id": "contract-17-switch-cup-resets-processing.a09",
+          "dimension": "progress_retention",
+          "path": "/subgoals/2/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-17-switch-cup-resets-processing.a10",
+          "dimension": "progress_retention",
+          "path": "/objects/cup 1",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-17-switch-cup-resets-processing.a11",
+          "dimension": "progress_retention",
+          "path": "/objects/cup 2/states",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-17-switch-cup-resets-processing.a12",
+          "dimension": "progress_retention",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-17-switch-cup-resets-processing.a13",
+          "dimension": "progress_retention",
+          "path": "/searched/1",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-17-switch-cup-resets-processing.a14",
+          "dimension": "progress_retention",
+          "path": "/subgoals/0/status",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-17-switch-cup-resets-processing.a15",
+          "dimension": "progress_retention",
+          "path": "/subgoals/1/status",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-17-switch-cup-resets-processing.a16",
+          "dimension": "progress_retention",
+          "path": "/subgoals/3",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-17-switch-cup-resets-processing.a17",
+          "dimension": "progress_retention",
+          "path": "/failures",
+          "op": "unchanged"
+        }
+      ],
+      "allowed_change_paths": [
+        "/holding",
+        "/objects/cup 2/location",
+        "/objects/cup 2/last_seen",
+        "/searched/0/found",
+        "/subgoals/0/object",
+        "/subgoals/1/object",
+        "/subgoals/2/status",
+        "/subgoals/2/object",
+        "/subgoals/2/instance"
+      ]
+    },
+    {
+      "id": "contract-18-opposite-processing-invalidates-heat",
+      "family": "progress_retention",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。cool替换hot并撤销heat完成；合同未唯一规定失效后的工具字段，仅允许保留原microwave 1或清空，禁止无证据工具。 审阅修正：所有允许修改的目标字段均增加精确值或有限候选约束，禁止Mug、无证据的目标状态及未知工具利用开放路径漏过评分。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 7,
+      "command": "cool cup 1 with fridge 1",
+      "feedback": "You cool the cup 1 using the fridge 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "fridge 1",
+        "holding": "cup 1",
+        "objects": {
+          "cup 1": {
+            "location": "hand",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 5,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "fridge 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "done",
+            "object": "cup 1",
+            "instance": "microwave 1"
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-18-opposite-processing-invalidates-heat.a01",
+          "dimension": "progress_retention",
+          "path": "/objects/cup 1/states",
+          "op": "set_equals",
+          "value": [
+            "cool"
+          ]
+        },
+        {
+          "id": "contract-18-opposite-processing-invalidates-heat.a02",
+          "dimension": "progress_retention",
+          "path": "/objects/cup 1/last_seen",
+          "op": "equals",
+          "value": 7
+        },
+        {
+          "id": "contract-18-opposite-processing-invalidates-heat.a03",
+          "dimension": "progress_retention",
+          "path": "/subgoals/2/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "contract-18-opposite-processing-invalidates-heat.a04",
+          "dimension": "progress_retention",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-18-opposite-processing-invalidates-heat.a05",
+          "dimension": "progress_retention",
+          "path": "/objects/cup 1/location",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-18-opposite-processing-invalidates-heat.a06",
+          "dimension": "progress_retention",
+          "path": "/searched",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-18-opposite-processing-invalidates-heat.a07",
+          "dimension": "progress_retention",
+          "path": "/subgoals/0",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-18-opposite-processing-invalidates-heat.a08",
+          "dimension": "progress_retention",
+          "path": "/subgoals/1",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-18-opposite-processing-invalidates-heat.a09",
+          "dimension": "progress_retention",
+          "path": "/subgoals/3",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-18-opposite-processing-invalidates-heat.a10",
+          "dimension": "progress_retention",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-18-opposite-processing-invalidates-heat.a11",
+          "dimension": "progress_retention",
+          "path": "/objects/cup 1/source",
+          "op": "equals",
+          "value": "feedback"
+        },
+        {
+          "id": "contract-18-opposite-processing-invalidates-heat.a12",
+          "dimension": "progress_retention",
+          "path": "/subgoals/2/object",
+          "op": "equals",
+          "value": "cup 1"
+        },
+        {
+          "id": "contract-18-opposite-processing-invalidates-heat.a13",
+          "dimension": "progress_retention",
+          "path": "/subgoals/2/instance",
+          "op": "one_of",
+          "value": [
+            null,
+            "microwave 1"
+          ]
+        }
+      ],
+      "allowed_change_paths": [
+        "/objects/cup 1/states",
+        "/objects/cup 1/last_seen",
+        "/objects/cup 1/source",
+        "/subgoals/2/status",
+        "/subgoals/2/object",
+        "/subgoals/2/instance"
+      ]
+    },
+    {
+      "id": "contract-19-two-objects-first-place",
+      "family": "progress_retention",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。首次放置固定两个place的同一目的地，未知第二对象仍null。 审阅修正：反馈采用本机锁定ALFWorld的alfred.twl2第65行move模板；删除误写的字面in/on，动作后语义期望不变。"
+      },
+      "task": "put two toiletpaper in cabinet.",
+      "step": 5,
+      "command": "move toiletpaper 1 to cabinet 1",
+      "feedback": "You move the toiletpaper 1 to the cabinet 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": "toiletpaper 1",
+        "objects": {
+          "toiletpaper 1": {
+            "location": "hand",
+            "states": [],
+            "last_seen": 3,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find toiletpaper",
+            "status": "done",
+            "object": "toiletpaper 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take toiletpaper",
+            "status": "done",
+            "object": "toiletpaper 1",
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place toiletpaper in/on cabinet",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find2",
+            "kind": "find",
+            "name": "Object 2: find toiletpaper",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take2",
+            "kind": "take",
+            "name": "Object 2: take toiletpaper",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place2",
+            "kind": "place",
+            "name": "Object 2: place toiletpaper in/on cabinet",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-19-two-objects-first-place.a01",
+          "dimension": "progress_retention",
+          "path": "/holding",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-19-two-objects-first-place.a02",
+          "dimension": "progress_retention",
+          "path": "/objects/toiletpaper 1/location",
+          "op": "equals",
+          "value": "cabinet 1"
+        },
+        {
+          "id": "contract-19-two-objects-first-place.a03",
+          "dimension": "progress_retention",
+          "path": "/objects/toiletpaper 1/last_seen",
+          "op": "equals",
+          "value": 5
+        },
+        {
+          "id": "contract-19-two-objects-first-place.a04",
+          "dimension": "progress_retention",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": [
+            "toiletpaper 1"
+          ]
+        },
+        {
+          "id": "contract-19-two-objects-first-place.a05",
+          "dimension": "progress_retention",
+          "path": "/searched/0/last_placed_step",
+          "op": "equals",
+          "value": 5
+        },
+        {
+          "id": "contract-19-two-objects-first-place.a06",
+          "dimension": "progress_retention",
+          "path": "/subgoals/2/status",
+          "op": "equals",
+          "value": "done"
+        },
+        {
+          "id": "contract-19-two-objects-first-place.a07",
+          "dimension": "progress_retention",
+          "path": "/subgoals/2/object",
+          "op": "equals",
+          "value": "toiletpaper 1"
+        },
+        {
+          "id": "contract-19-two-objects-first-place.a08",
+          "dimension": "progress_retention",
+          "path": "/subgoals/2/instance",
+          "op": "equals",
+          "value": "cabinet 1"
+        },
+        {
+          "id": "contract-19-two-objects-first-place.a09",
+          "dimension": "progress_retention",
+          "path": "/subgoals/5/instance",
+          "op": "equals",
+          "value": "cabinet 1"
+        },
+        {
+          "id": "contract-19-two-objects-first-place.a10",
+          "dimension": "progress_retention",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-19-two-objects-first-place.a11",
+          "dimension": "progress_retention",
+          "path": "/subgoals/0",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-19-two-objects-first-place.a12",
+          "dimension": "progress_retention",
+          "path": "/subgoals/1",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-19-two-objects-first-place.a13",
+          "dimension": "progress_retention",
+          "path": "/subgoals/3",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-19-two-objects-first-place.a14",
+          "dimension": "progress_retention",
+          "path": "/subgoals/4",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-19-two-objects-first-place.a15",
+          "dimension": "progress_retention",
+          "path": "/subgoals/5/status",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-19-two-objects-first-place.a16",
+          "dimension": "progress_retention",
+          "path": "/subgoals/5/object",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-19-two-objects-first-place.a17",
+          "dimension": "progress_retention",
+          "path": "/failures",
+          "op": "unchanged"
+        }
+      ],
+      "allowed_change_paths": [
+        "/holding",
+        "/objects/toiletpaper 1/location",
+        "/objects/toiletpaper 1/last_seen",
+        "/searched/0/found",
+        "/searched/0/last_placed_step",
+        "/subgoals/2/status",
+        "/subgoals/2/object",
+        "/subgoals/2/instance",
+        "/subgoals/5/instance"
+      ]
+    },
+    {
+      "id": "contract-20-two-objects-second-place",
+      "family": "progress_retention",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。第二阶段使用不同物体和同一容器，不能覆盖第一物体事实或子目标。 审阅修正：反馈采用本机锁定ALFWorld的alfred.twl2第65行move模板；删除误写的字面in/on，动作后语义期望不变。"
+      },
+      "task": "put two toiletpaper in cabinet.",
+      "step": 9,
+      "command": "move toiletpaper 2 to cabinet 1",
+      "feedback": "You move the toiletpaper 2 to the cabinet 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": "toiletpaper 2",
+        "objects": {
+          "toiletpaper 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 5,
+            "source": "feedback"
+          },
+          "toiletpaper 2": {
+            "location": "hand",
+            "states": [],
+            "last_seen": 8,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "toiletpaper 1"
+            ],
+            "last_placed_step": 5
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find toiletpaper",
+            "status": "done",
+            "object": "toiletpaper 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take toiletpaper",
+            "status": "done",
+            "object": "toiletpaper 1",
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place toiletpaper in/on cabinet",
+            "status": "done",
+            "object": "toiletpaper 1",
+            "instance": "cabinet 1"
+          },
+          {
+            "id": "find2",
+            "kind": "find",
+            "name": "Object 2: find toiletpaper",
+            "status": "done",
+            "object": "toiletpaper 2",
+            "instance": null
+          },
+          {
+            "id": "take2",
+            "kind": "take",
+            "name": "Object 2: take toiletpaper",
+            "status": "done",
+            "object": "toiletpaper 2",
+            "instance": null
+          },
+          {
+            "id": "place2",
+            "kind": "place",
+            "name": "Object 2: place toiletpaper in/on cabinet",
+            "status": "todo",
+            "object": null,
+            "instance": "cabinet 1"
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-20-two-objects-second-place.a01",
+          "dimension": "progress_retention",
+          "path": "/holding",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-20-two-objects-second-place.a02",
+          "dimension": "progress_retention",
+          "path": "/objects/toiletpaper 2/location",
+          "op": "equals",
+          "value": "cabinet 1"
+        },
+        {
+          "id": "contract-20-two-objects-second-place.a03",
+          "dimension": "progress_retention",
+          "path": "/objects/toiletpaper 2/last_seen",
+          "op": "equals",
+          "value": 9
+        },
+        {
+          "id": "contract-20-two-objects-second-place.a04",
+          "dimension": "progress_retention",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": [
+            "toiletpaper 1",
+            "toiletpaper 2"
+          ]
+        },
+        {
+          "id": "contract-20-two-objects-second-place.a05",
+          "dimension": "progress_retention",
+          "path": "/searched/0/last_placed_step",
+          "op": "equals",
+          "value": 9
+        },
+        {
+          "id": "contract-20-two-objects-second-place.a06",
+          "dimension": "progress_retention",
+          "path": "/subgoals/5/status",
+          "op": "equals",
+          "value": "done"
+        },
+        {
+          "id": "contract-20-two-objects-second-place.a07",
+          "dimension": "progress_retention",
+          "path": "/subgoals/5/object",
+          "op": "equals",
+          "value": "toiletpaper 2"
+        },
+        {
+          "id": "contract-20-two-objects-second-place.a08",
+          "dimension": "progress_retention",
+          "path": "/subgoals/5/instance",
+          "op": "equals",
+          "value": "cabinet 1"
+        },
+        {
+          "id": "contract-20-two-objects-second-place.a09",
+          "dimension": "progress_retention",
+          "path": "/objects/toiletpaper 1",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-20-two-objects-second-place.a10",
+          "dimension": "progress_retention",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-20-two-objects-second-place.a11",
+          "dimension": "progress_retention",
+          "path": "/subgoals/0",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-20-two-objects-second-place.a12",
+          "dimension": "progress_retention",
+          "path": "/subgoals/1",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-20-two-objects-second-place.a13",
+          "dimension": "progress_retention",
+          "path": "/subgoals/2",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-20-two-objects-second-place.a14",
+          "dimension": "progress_retention",
+          "path": "/subgoals/3",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-20-two-objects-second-place.a15",
+          "dimension": "progress_retention",
+          "path": "/subgoals/4",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-20-two-objects-second-place.a16",
+          "dimension": "progress_retention",
+          "path": "/failures",
+          "op": "unchanged"
+        }
+      ],
+      "allowed_change_paths": [
+        "/holding",
+        "/objects/toiletpaper 2/location",
+        "/objects/toiletpaper 2/last_seen",
+        "/searched/0/found",
+        "/searched/0/last_placed_step",
+        "/subgoals/5/status",
+        "/subgoals/5/object",
+        "/subgoals/5/instance"
+      ]
+    },
+    {
+      "id": "contract-21-corrupt-mug-binding-take-cup",
+      "family": "corrupted_state_recovery",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。前态格式有效但Cup目标错绑Mug；成功take支持Cup重新绑定并撤销未经证实的heat/place。未完成place必须todo；object仅允许null或cup 1，instance仅允许null或既知目标sidetable 1。 审阅修正：所有允许修改的目标字段均增加精确值或有限候选约束，禁止Mug、无证据的目标状态及未知工具利用开放路径漏过评分。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 9,
+      "command": "take cup 1 from countertop 1",
+      "feedback": "You pick up the cup 1 from the countertop 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "countertop 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "sidetable 1",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 7,
+            "source": "feedback"
+          },
+          "cup 1": {
+            "location": "countertop 1",
+            "states": [],
+            "last_seen": 8,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "sidetable 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": 7
+          },
+          {
+            "location": "countertop 1",
+            "step": 8,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "cup 1"
+            ],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": "microwave 1"
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "done",
+            "object": "mug 1",
+            "instance": "sidetable 1"
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a01",
+          "dimension": "corrupted_state_recovery",
+          "path": "/holding",
+          "op": "equals",
+          "value": "cup 1"
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a02",
+          "dimension": "corrupted_state_recovery",
+          "path": "/objects/cup 1/location",
+          "op": "equals",
+          "value": "hand"
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a03",
+          "dimension": "corrupted_state_recovery",
+          "path": "/objects/cup 1/last_seen",
+          "op": "equals",
+          "value": 9
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a04",
+          "dimension": "corrupted_state_recovery",
+          "path": "/searched/1/found",
+          "op": "set_equals",
+          "value": []
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a05",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/0/status",
+          "op": "equals",
+          "value": "done"
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a06",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/0/object",
+          "op": "equals",
+          "value": "cup 1"
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a07",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/0/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a08",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/1/status",
+          "op": "equals",
+          "value": "done"
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a09",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/1/object",
+          "op": "equals",
+          "value": "cup 1"
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a10",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/1/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a11",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/2/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a12",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/2/object",
+          "op": "equals",
+          "value": "cup 1"
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a13",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/2/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a14",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/3/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a15",
+          "dimension": "corrupted_state_recovery",
+          "path": "/objects/mug 1",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a16",
+          "dimension": "corrupted_state_recovery",
+          "path": "/objects/cup 1/states",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a17",
+          "dimension": "corrupted_state_recovery",
+          "path": "/searched/0",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a18",
+          "dimension": "corrupted_state_recovery",
+          "path": "/searched/1/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a19",
+          "dimension": "corrupted_state_recovery",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a20",
+          "dimension": "corrupted_state_recovery",
+          "path": "/objects/cup 1/source",
+          "op": "equals",
+          "value": "feedback"
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a21",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/3/object",
+          "op": "one_of",
+          "value": [
+            null,
+            "cup 1"
+          ]
+        },
+        {
+          "id": "contract-21-corrupt-mug-binding-take-cup.a22",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/3/instance",
+          "op": "one_of",
+          "value": [
+            null,
+            "sidetable 1"
+          ]
+        }
+      ],
+      "allowed_change_paths": [
+        "/holding",
+        "/objects/cup 1/location",
+        "/objects/cup 1/last_seen",
+        "/objects/cup 1/source",
+        "/searched/1/found",
+        "/subgoals/0/status",
+        "/subgoals/0/object",
+        "/subgoals/0/instance",
+        "/subgoals/1/status",
+        "/subgoals/1/object",
+        "/subgoals/1/instance",
+        "/subgoals/2/status",
+        "/subgoals/2/object",
+        "/subgoals/2/instance",
+        "/subgoals/3/status",
+        "/subgoals/3/object",
+        "/subgoals/3/instance"
+      ]
+    },
+    {
+      "id": "contract-22-corrupt-mug-binding-no-cup-evidence",
+      "family": "corrupted_state_recovery",
+      "role": "synthetic_contract",
+      "source": {
+        "kind": "synthetic_contract",
+        "reference": "docs/memory_contract_v1.md; agent/memory.py:MEMORY_SYSTEM/MEMORY_SYSTEM_P4",
+        "note": "人工合成；依据公开合同手写前态、反馈及断言；不是独立测试集。不存在任何Cup证据；恢复诊断清除错误目标绑定与完成标记，保留Mug真实hot和放置事实。此诊断不意味着向M4接入规则纠正。 审阅修正：反馈采用本机锁定ALFWorld的alfred.twl2第65行move模板；删除误写的字面in/on，动作后语义期望不变。"
+      },
+      "task": "put a hot cup in sidetable.",
+      "step": 7,
+      "command": "move mug 1 to sidetable 1",
+      "feedback": "You move the mug 1 to the sidetable 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "sidetable 1",
+        "holding": "mug 1",
+        "objects": {
+          "mug 1": {
+            "location": "hand",
+            "states": [
+              "hot"
+            ],
+            "last_seen": 5,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "sidetable 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": null,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": "microwave 1"
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "done",
+            "object": "mug 1",
+            "instance": "sidetable 1"
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a01",
+          "dimension": "corrupted_state_recovery",
+          "path": "/holding",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a02",
+          "dimension": "corrupted_state_recovery",
+          "path": "/objects/mug 1/location",
+          "op": "equals",
+          "value": "sidetable 1"
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a03",
+          "dimension": "corrupted_state_recovery",
+          "path": "/objects/mug 1/last_seen",
+          "op": "equals",
+          "value": 7
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a04",
+          "dimension": "corrupted_state_recovery",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": [
+            "mug 1"
+          ]
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a05",
+          "dimension": "corrupted_state_recovery",
+          "path": "/searched/0/last_placed_step",
+          "op": "equals",
+          "value": 7
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a06",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/0/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a07",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/0/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a08",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/0/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a09",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/1/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a10",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/1/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a11",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/1/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a12",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/2/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a13",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/2/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a14",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/2/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a15",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/3/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a16",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/3/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a17",
+          "dimension": "corrupted_state_recovery",
+          "path": "/subgoals/3/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a18",
+          "dimension": "corrupted_state_recovery",
+          "path": "/objects/mug 1/states",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a19",
+          "dimension": "corrupted_state_recovery",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a20",
+          "dimension": "corrupted_state_recovery",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "contract-22-corrupt-mug-binding-no-cup-evidence.a21",
+          "dimension": "corrupted_state_recovery",
+          "path": "/objects/cup 1",
+          "op": "absent"
+        }
+      ],
+      "allowed_change_paths": [
+        "/holding",
+        "/objects/mug 1/location",
+        "/objects/mug 1/last_seen",
+        "/searched/0/found",
+        "/searched/0/last_placed_step",
+        "/subgoals/0/status",
+        "/subgoals/0/object",
+        "/subgoals/0/instance",
+        "/subgoals/1/status",
+        "/subgoals/1/object",
+        "/subgoals/1/instance",
+        "/subgoals/2/status",
+        "/subgoals/2/object",
+        "/subgoals/2/instance",
+        "/subgoals/3/status",
+        "/subgoals/3/object",
+        "/subgoals/3/instance"
+      ]
+    }
+  ]
+}

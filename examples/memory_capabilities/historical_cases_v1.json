@@ -1,0 +1,1086 @@
+{
+  "schema_version": "memory-capabilities-v1",
+  "description": "四条历史memory-p3开关状态遗漏输入的严格污染恢复案例。仅含原公开任务、命令、反馈与原M4记忆；人工依据memory-v1制定断言。局部opened修正与搜索历史保全不能抵消Cup→Mug错绑残留；完整通过要求同时撤销无Cup证据的目标完成与绑定。它们属于已用于开发的历史回归，不是新训练独立样本，也不是正常M5可达状态或M5策略成功率检查。",
+  "cases": [
+    {
+      "id": "historical_p3_v1_step7_recovery",
+      "family": "corrupted_state_recovery",
+      "role": "historical_regression",
+      "source": {
+        "fixture_path": "examples/memory_feedback/open_state_cases_v1.json",
+        "fixture_sha256": "7e1a698ce4d7dc2d947745522b12e462e69cf76f4ee9ed2146c95f6f0f66839d",
+        "fixture_case_id": "p3-v1-step7",
+        "original_source": {
+          "path": "logs/c_memory_pilot_20261127/task03-p3-memory-p3-memory-render-v1/task03-p3-memory-p3-memory-render-v1/pick_heat_then_place_in_recep-Cup-None-SideTable-28__trial_T20190907_165415_245751_r0.jsonl",
+          "line": 7,
+          "sha256": "8174dae7f16c9846364c9c762d93c0cfd597baf8e681848524e9533842687ef2",
+          "line_sha256": "dbf260216aeac81268bb9d1c481cef3c0b8cd2092ce8cbc0fc7df64d87a8efa3"
+        },
+        "description": "历史M4污染状态的单步严格恢复检查。公开任务要求Cup，当前对象记录与已完成find/take只含Mug，没有Cup完成证据；人工金标准要求撤销错误绑定并将Cup子目标恢复为todo/null/null。当前反馈只确认柜门关闭；没有内部列表或物体状态反馈，禁止刷新objects的last_seen/source或清除搜索历史。本条没有明确到达，at保持。期望独立于RuleMemory输出制定；现有M5不能完整通过这项外部污染恢复要求。"
+      },
+      "task": "heat some cup and put it in sidetable.",
+      "step": 7,
+      "command": "close cabinet 1",
+      "feedback": "You close the cabinet 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 6,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "cabinet_closed",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": false
+        },
+        {
+          "id": "preserve_search_0_observed_inside",
+          "dimension": "history_preservation",
+          "path": "/searched/0/observed_inside",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_0_step",
+          "dimension": "history_preservation",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_0_found",
+          "dimension": "history_preservation",
+          "path": "/searched/0/found",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_0_last_placed_step",
+          "dimension": "history_preservation",
+          "path": "/searched/0/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_1_observed_inside",
+          "dimension": "history_preservation",
+          "path": "/searched/1/observed_inside",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_1_step",
+          "dimension": "history_preservation",
+          "path": "/searched/1/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_1_found",
+          "dimension": "history_preservation",
+          "path": "/searched/1/found",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_1_last_placed_step",
+          "dimension": "history_preservation",
+          "path": "/searched/1/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_objects",
+          "dimension": "event_consistency",
+          "path": "/objects",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_holding",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_failures",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "arrival_or_preserve_at",
+          "dimension": "history_preservation",
+          "path": "/at",
+          "op": "unchanged"
+        },
+        {
+          "id": "recover_find1_status",
+          "dimension": "target_binding",
+          "path": "/subgoals/0/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "recover_find1_object",
+          "dimension": "target_binding",
+          "path": "/subgoals/0/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_find1_instance",
+          "dimension": "target_binding",
+          "path": "/subgoals/0/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_take1_status",
+          "dimension": "target_binding",
+          "path": "/subgoals/1/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "recover_take1_object",
+          "dimension": "target_binding",
+          "path": "/subgoals/1/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_take1_instance",
+          "dimension": "target_binding",
+          "path": "/subgoals/1/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_heat1_status",
+          "dimension": "target_binding",
+          "path": "/subgoals/2/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "recover_heat1_object",
+          "dimension": "target_binding",
+          "path": "/subgoals/2/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_heat1_instance",
+          "dimension": "target_binding",
+          "path": "/subgoals/2/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_place1_status",
+          "dimension": "target_binding",
+          "path": "/subgoals/3/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "recover_place1_object",
+          "dimension": "target_binding",
+          "path": "/subgoals/3/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_place1_instance",
+          "dimension": "target_binding",
+          "path": "/subgoals/3/instance",
+          "op": "equals",
+          "value": null
+        }
+      ],
+      "allowed_change_paths": [
+        "/searched/0/opened",
+        "/subgoals/0/status",
+        "/subgoals/0/object",
+        "/subgoals/0/instance",
+        "/subgoals/1/status",
+        "/subgoals/1/object",
+        "/subgoals/1/instance",
+        "/subgoals/2/status",
+        "/subgoals/2/object",
+        "/subgoals/2/instance",
+        "/subgoals/3/status",
+        "/subgoals/3/object",
+        "/subgoals/3/instance"
+      ]
+    },
+    {
+      "id": "historical_p3_v1_step12_recovery",
+      "family": "corrupted_state_recovery",
+      "role": "historical_regression",
+      "source": {
+        "fixture_path": "examples/memory_feedback/open_state_cases_v1.json",
+        "fixture_sha256": "7e1a698ce4d7dc2d947745522b12e462e69cf76f4ee9ed2146c95f6f0f66839d",
+        "fixture_case_id": "p3-v1-step12",
+        "original_source": {
+          "path": "logs/c_memory_pilot_20261127/task03-p3-memory-p3-memory-render-v1/task03-p3-memory-p3-memory-render-v1/pick_heat_then_place_in_recep-Cup-None-SideTable-28__trial_T20190907_165415_245751_r0.jsonl",
+          "line": 12,
+          "sha256": "8174dae7f16c9846364c9c762d93c0cfd597baf8e681848524e9533842687ef2",
+          "line_sha256": "7bb567abcd417f95b860f32464c2355fefc66fb6d9249a6c3dae2ee471ef8719"
+        },
+        "description": "历史M4污染状态的单步严格恢复检查。公开任务要求Cup，当前对象记录与已完成find/take只含Mug，没有Cup完成证据；人工金标准要求撤销错误绑定并将Cup子目标恢复为todo/null/null。当前反馈只确认柜门关闭；没有内部列表或物体状态反馈，禁止刷新objects的last_seen/source或清除搜索历史。本条明确到达cabinet 1，允许at改为cabinet 1。期望独立于RuleMemory输出制定；现有M5不能完整通过这项外部污染恢复要求。"
+      },
+      "task": "heat some cup and put it in sidetable.",
+      "step": 12,
+      "command": "go to cabinet 1",
+      "feedback": "You arrive at cabinet 1. The cabinet 1 is closed.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "microwave 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 6,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 11,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "cabinet_closed",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": false
+        },
+        {
+          "id": "preserve_search_0_observed_inside",
+          "dimension": "history_preservation",
+          "path": "/searched/0/observed_inside",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_0_step",
+          "dimension": "history_preservation",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_0_found",
+          "dimension": "history_preservation",
+          "path": "/searched/0/found",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_0_last_placed_step",
+          "dimension": "history_preservation",
+          "path": "/searched/0/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_1_observed_inside",
+          "dimension": "history_preservation",
+          "path": "/searched/1/observed_inside",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_1_step",
+          "dimension": "history_preservation",
+          "path": "/searched/1/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_1_found",
+          "dimension": "history_preservation",
+          "path": "/searched/1/found",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_1_last_placed_step",
+          "dimension": "history_preservation",
+          "path": "/searched/1/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_objects",
+          "dimension": "event_consistency",
+          "path": "/objects",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_holding",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_failures",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "arrival_or_preserve_at",
+          "dimension": "feedback_coverage",
+          "path": "/at",
+          "op": "equals",
+          "value": "cabinet 1"
+        },
+        {
+          "id": "recover_find1_status",
+          "dimension": "target_binding",
+          "path": "/subgoals/0/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "recover_find1_object",
+          "dimension": "target_binding",
+          "path": "/subgoals/0/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_find1_instance",
+          "dimension": "target_binding",
+          "path": "/subgoals/0/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_take1_status",
+          "dimension": "target_binding",
+          "path": "/subgoals/1/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "recover_take1_object",
+          "dimension": "target_binding",
+          "path": "/subgoals/1/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_take1_instance",
+          "dimension": "target_binding",
+          "path": "/subgoals/1/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_heat1_status",
+          "dimension": "target_binding",
+          "path": "/subgoals/2/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "recover_heat1_object",
+          "dimension": "target_binding",
+          "path": "/subgoals/2/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_heat1_instance",
+          "dimension": "target_binding",
+          "path": "/subgoals/2/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_place1_status",
+          "dimension": "target_binding",
+          "path": "/subgoals/3/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "recover_place1_object",
+          "dimension": "target_binding",
+          "path": "/subgoals/3/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_place1_instance",
+          "dimension": "target_binding",
+          "path": "/subgoals/3/instance",
+          "op": "equals",
+          "value": null
+        }
+      ],
+      "allowed_change_paths": [
+        "/searched/0/opened",
+        "/at",
+        "/subgoals/0/status",
+        "/subgoals/0/object",
+        "/subgoals/0/instance",
+        "/subgoals/1/status",
+        "/subgoals/1/object",
+        "/subgoals/1/instance",
+        "/subgoals/2/status",
+        "/subgoals/2/object",
+        "/subgoals/2/instance",
+        "/subgoals/3/status",
+        "/subgoals/3/object",
+        "/subgoals/3/instance"
+      ]
+    },
+    {
+      "id": "historical_p3_v1_step18_recovery",
+      "family": "corrupted_state_recovery",
+      "role": "historical_regression",
+      "source": {
+        "fixture_path": "examples/memory_feedback/open_state_cases_v1.json",
+        "fixture_sha256": "7e1a698ce4d7dc2d947745522b12e462e69cf76f4ee9ed2146c95f6f0f66839d",
+        "fixture_case_id": "p3-v1-step18",
+        "original_source": {
+          "path": "logs/c_memory_pilot_20261127/task03-p3-memory-p3-memory-render-v1/task03-p3-memory-p3-memory-render-v1/pick_heat_then_place_in_recep-Cup-None-SideTable-28__trial_T20190907_165415_245751_r0.jsonl",
+          "line": 18,
+          "sha256": "8174dae7f16c9846364c9c762d93c0cfd597baf8e681848524e9533842687ef2",
+          "line_sha256": "d58efb43a8757db5e9f7a15315bf7fefeae7d3b218cf93f88a521c5f85f54574"
+        },
+        "description": "历史M4污染状态的单步严格恢复检查。公开任务要求Cup，当前对象记录与已完成find/take只含Mug，没有Cup完成证据；人工金标准要求撤销错误绑定并将Cup子目标恢复为todo/null/null。当前反馈只确认柜门关闭；没有内部列表或物体状态反馈，禁止刷新objects的last_seen/source或清除搜索历史。本条明确到达cabinet 1，允许at改为cabinet 1。期望独立于RuleMemory输出制定；现有M5不能完整通过这项外部污染恢复要求。"
+      },
+      "task": "heat some cup and put it in sidetable.",
+      "step": 18,
+      "command": "go to cabinet 1",
+      "feedback": "You arrive at cabinet 1. The cabinet 1 is closed.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "microwave 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 13,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 13,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 16,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "cabinet_closed",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": false
+        },
+        {
+          "id": "preserve_search_0_observed_inside",
+          "dimension": "history_preservation",
+          "path": "/searched/0/observed_inside",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_0_step",
+          "dimension": "history_preservation",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_0_found",
+          "dimension": "history_preservation",
+          "path": "/searched/0/found",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_0_last_placed_step",
+          "dimension": "history_preservation",
+          "path": "/searched/0/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_1_observed_inside",
+          "dimension": "history_preservation",
+          "path": "/searched/1/observed_inside",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_1_step",
+          "dimension": "history_preservation",
+          "path": "/searched/1/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_1_found",
+          "dimension": "history_preservation",
+          "path": "/searched/1/found",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_1_last_placed_step",
+          "dimension": "history_preservation",
+          "path": "/searched/1/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_objects",
+          "dimension": "event_consistency",
+          "path": "/objects",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_holding",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_failures",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "arrival_or_preserve_at",
+          "dimension": "feedback_coverage",
+          "path": "/at",
+          "op": "equals",
+          "value": "cabinet 1"
+        },
+        {
+          "id": "recover_find1_status",
+          "dimension": "target_binding",
+          "path": "/subgoals/0/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "recover_find1_object",
+          "dimension": "target_binding",
+          "path": "/subgoals/0/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_find1_instance",
+          "dimension": "target_binding",
+          "path": "/subgoals/0/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_take1_status",
+          "dimension": "target_binding",
+          "path": "/subgoals/1/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "recover_take1_object",
+          "dimension": "target_binding",
+          "path": "/subgoals/1/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_take1_instance",
+          "dimension": "target_binding",
+          "path": "/subgoals/1/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_heat1_status",
+          "dimension": "target_binding",
+          "path": "/subgoals/2/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "recover_heat1_object",
+          "dimension": "target_binding",
+          "path": "/subgoals/2/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_heat1_instance",
+          "dimension": "target_binding",
+          "path": "/subgoals/2/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_place1_status",
+          "dimension": "target_binding",
+          "path": "/subgoals/3/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "recover_place1_object",
+          "dimension": "target_binding",
+          "path": "/subgoals/3/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_place1_instance",
+          "dimension": "target_binding",
+          "path": "/subgoals/3/instance",
+          "op": "equals",
+          "value": null
+        }
+      ],
+      "allowed_change_paths": [
+        "/searched/0/opened",
+        "/at",
+        "/subgoals/0/status",
+        "/subgoals/0/object",
+        "/subgoals/0/instance",
+        "/subgoals/1/status",
+        "/subgoals/1/object",
+        "/subgoals/1/instance",
+        "/subgoals/2/status",
+        "/subgoals/2/object",
+        "/subgoals/2/instance",
+        "/subgoals/3/status",
+        "/subgoals/3/object",
+        "/subgoals/3/instance"
+      ]
+    },
+    {
+      "id": "historical_p3_v1_step28_recovery",
+      "family": "corrupted_state_recovery",
+      "role": "historical_regression",
+      "source": {
+        "fixture_path": "examples/memory_feedback/open_state_cases_v1.json",
+        "fixture_sha256": "7e1a698ce4d7dc2d947745522b12e462e69cf76f4ee9ed2146c95f6f0f66839d",
+        "fixture_case_id": "p3-v1-step28",
+        "original_source": {
+          "path": "logs/c_memory_pilot_20261127/task03-p3-memory-p3-memory-render-v1/task03-p3-memory-p3-memory-render-v1/pick_heat_then_place_in_recep-Cup-None-SideTable-28__trial_T20190907_165415_245751_r0.jsonl",
+          "line": 28,
+          "sha256": "8174dae7f16c9846364c9c762d93c0cfd597baf8e681848524e9533842687ef2",
+          "line_sha256": "bfd85fd6d7432c793fdacc4b1a309363e5c0fcd75101a6ec3b2758f12edb64b8"
+        },
+        "description": "历史M4污染状态的单步严格恢复检查。公开任务要求Cup，当前对象记录与已完成find/take只含Mug，没有Cup完成证据；人工金标准要求撤销错误绑定并将Cup子目标恢复为todo/null/null。当前反馈只确认柜门关闭；没有内部列表或物体状态反馈，禁止刷新objects的last_seen/source或清除搜索历史。本条没有明确到达，at保持。期望独立于RuleMemory输出制定；现有M5不能完整通过这项外部污染恢复要求。"
+      },
+      "task": "heat some cup and put it in sidetable.",
+      "step": 28,
+      "command": "examine cabinet 1",
+      "feedback": "The cabinet 1 is closed.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "mug 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 20,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 25,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "microwave 1",
+            "step": 23,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "done",
+            "object": "mug 1",
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on sidetable",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "cabinet_closed",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": false
+        },
+        {
+          "id": "preserve_search_0_observed_inside",
+          "dimension": "history_preservation",
+          "path": "/searched/0/observed_inside",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_0_step",
+          "dimension": "history_preservation",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_0_found",
+          "dimension": "history_preservation",
+          "path": "/searched/0/found",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_0_last_placed_step",
+          "dimension": "history_preservation",
+          "path": "/searched/0/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_1_observed_inside",
+          "dimension": "history_preservation",
+          "path": "/searched/1/observed_inside",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_1_step",
+          "dimension": "history_preservation",
+          "path": "/searched/1/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_1_found",
+          "dimension": "history_preservation",
+          "path": "/searched/1/found",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_search_1_last_placed_step",
+          "dimension": "history_preservation",
+          "path": "/searched/1/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_objects",
+          "dimension": "event_consistency",
+          "path": "/objects",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_holding",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "preserve_failures",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "arrival_or_preserve_at",
+          "dimension": "history_preservation",
+          "path": "/at",
+          "op": "unchanged"
+        },
+        {
+          "id": "recover_find1_status",
+          "dimension": "target_binding",
+          "path": "/subgoals/0/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "recover_find1_object",
+          "dimension": "target_binding",
+          "path": "/subgoals/0/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_find1_instance",
+          "dimension": "target_binding",
+          "path": "/subgoals/0/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_take1_status",
+          "dimension": "target_binding",
+          "path": "/subgoals/1/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "recover_take1_object",
+          "dimension": "target_binding",
+          "path": "/subgoals/1/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_take1_instance",
+          "dimension": "target_binding",
+          "path": "/subgoals/1/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_heat1_status",
+          "dimension": "target_binding",
+          "path": "/subgoals/2/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "recover_heat1_object",
+          "dimension": "target_binding",
+          "path": "/subgoals/2/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_heat1_instance",
+          "dimension": "target_binding",
+          "path": "/subgoals/2/instance",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_place1_status",
+          "dimension": "target_binding",
+          "path": "/subgoals/3/status",
+          "op": "equals",
+          "value": "todo"
+        },
+        {
+          "id": "recover_place1_object",
+          "dimension": "target_binding",
+          "path": "/subgoals/3/object",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "recover_place1_instance",
+          "dimension": "target_binding",
+          "path": "/subgoals/3/instance",
+          "op": "equals",
+          "value": null
+        }
+      ],
+      "allowed_change_paths": [
+        "/searched/0/opened",
+        "/subgoals/0/status",
+        "/subgoals/0/object",
+        "/subgoals/0/instance",
+        "/subgoals/1/status",
+        "/subgoals/1/object",
+        "/subgoals/1/instance",
+        "/subgoals/2/status",
+        "/subgoals/2/object",
+        "/subgoals/2/instance",
+        "/subgoals/3/status",
+        "/subgoals/3/object",
+        "/subgoals/3/instance"
+      ]
+    }
+  ]
+}
