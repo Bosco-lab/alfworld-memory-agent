@@ -15,6 +15,9 @@
     res.truncated      # finish_reason == "length"
     res.log            # 写入每步日志的 LLM 调用字段（4.4）
 
+attempts 记录当前逻辑调用的传输尝试次数；http_429_count 记录其中 HTTP 429 的次数。
+两项在缓存命中时均为 0，已知异常通过异常日志提供这两个字段。
+
 调用用途 purpose 与默认参数（3.5 的表）：
 
     generate / regenerate / repair   JSON 模式，max_completion_tokens=1024
@@ -419,12 +422,13 @@ class LLMClient:
         if use_cache:
             hit = self._cache_read(key)
             if hit is not None:
-                return self._finish(hit, log, json_mode, cached=True, latency=0.0, attempts=0)
+                return self._finish(hit, log, json_mode, cached=True, latency=0.0, attempts=0, http_429_count=0)
 
-        record, latency, attempts = self._call_api(messages, params, seed, log)
+        record, latency, attempts, http_429_count = self._call_api(messages, params, seed, log)
         if use_cache:
             self._cache_write(key, record)
-        return self._finish(record, log, json_mode, cached=False, latency=latency, attempts=attempts)
+        return self._finish(record, log, json_mode, cached=False, latency=latency,
+                            attempts=attempts, http_429_count=http_429_count)
 
     def stats(self) -> dict:
         """按调用用途汇总的调用数、缓存命中、token 和费用（E 的费用汇总可以直接读这里）。"""
@@ -452,7 +456,7 @@ class LLMClient:
 
     # ---------------- 内部实现 ----------------
 
-    def _call_api(self, messages: list[dict], params: dict, seed: int, log: dict) -> tuple[dict, float, int]:
+    def _call_api(self, messages: list[dict], params: dict, seed: int, log: dict) -> tuple[dict, float, int, int]:
         kwargs = dict(
             model=self.model,
             messages=messages,
@@ -468,6 +472,7 @@ class LLMClient:
 
         est = self.token_counter(messages) + min(self.output_reserve, params["max_completion_tokens"])
         attempts = 0
+        http_429_count = 0
         content_retry_used = False
         while True:
             attempts += 1
@@ -479,10 +484,13 @@ class LLMClient:
                 break
             except Exception as e:  # noqa: BLE001
                 self.limiter.adjust(-est)  # 失败的请求不占 token 额度
+                if getattr(e, "status_code", None) == 429:
+                    http_429_count += 1
                 cat = classify_error(e)
                 fail_log = {
                     **log,
                     "attempts": attempts,
+                    "http_429_count": http_429_count,
                     "error_category": cat,
                     "error": f"{type(e).__name__}: {e}",
                     "failed": True,
@@ -519,7 +527,7 @@ class LLMClient:
         self.limiter.adjust(record["input_tokens"] + record["output_tokens"] - est)
 
         rejection_log = {
-            **log, **record, "attempts": attempts,
+            **log, **record, "attempts": attempts, "http_429_count": http_429_count,
             "failed": True, "usage_unknown": False, "cached": False,
         }
         # 暂停规则 ①：非思考调用返回了思考内容
@@ -528,9 +536,10 @@ class LLMClient:
         # 锁定版本：返回的模型名必须是请求的快照
         if self.strict_model and resp.model != self.model:
             raise ModelMismatch(f"请求 {self.model}，返回 {resp.model}", rejection_log)
-        return record, latency, attempts
+        return record, latency, attempts, http_429_count
 
-    def _finish(self, record: dict, log: dict, json_mode: bool, *, cached: bool, latency: float, attempts: int) -> LLMResult:
+    def _finish(self, record: dict, log: dict, json_mode: bool, *, cached: bool, latency: float,
+                attempts: int, http_429_count: int) -> LLMResult:
         nominal = cost_yuan(record["input_tokens"], record["output_tokens"])
         log.update(record)
         log.update(
@@ -538,6 +547,7 @@ class LLMClient:
                 "cached": cached,
                 "latency_s": round(latency, 3),
                 "attempts": attempts,
+                "http_429_count": http_429_count,
                 # 缓存命中时仍记录原调用的 usage（计入 token 指标），但不计入实际费用（3.5）
                 "cost_yuan_nominal": nominal,
                 "cost_yuan": 0.0 if cached else nominal,
