@@ -1,0 +1,9 @@
+{
+  "exclusion_audit.json": "a41eb544be3ac2b0dbdae639f5c744421538e9f31e8d19a568f48158ffa487d6",
+  "gate60_train.jsonl": "a78a4c9c8543bc6b96f4054758ca4cffe36c8ab603befe8edc267a1fa3dc5ee9",
+  "gate60_train.txt": "d438b4bd93776320f9f54e7c75abfd6796ef0b1da806c644521a02754539114f",
+  "gate_phase1_20_train.jsonl": "b427d99bbf1a19bdde36d9b7c3ecbcb9ead2ca51681cd118db2a8559c3cee181",
+  "gate_phase1_20_train.txt": "ea9c552042fb079ba5bc59f3abcf5cae7a97a12c4c0485a5bf08f191c7a969b3",
+  "gate_phase1_expected_pairs.jsonl": "633d92de0b8b5f7da2561cdd69e6f7641c78f88bf93787fb882a9e6cb0e30fbd",
+  "manifest.json": "f0ec9c254bec6dca02508821aa309260cab380830318f51ffcf6ff976b5541b8"
+}
