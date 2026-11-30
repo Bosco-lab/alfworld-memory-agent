@@ -993,7 +993,7 @@ def test_repo_smoke_runner_yaml_is_valid() -> None:
     assert cfg.retry_infra is True
     assert [job.config_id for job in cfg.jobs] == ["M1", "M2"]
     assert [job.group for job in cfg.jobs] == ["M1", "M2"]
-    assert cfg.jobs[0].thought is False
+    assert cfg.jobs[0].thought is True
     assert cfg.jobs[1].thought is True
     for job in cfg.jobs:
         assert job.max_steps == 100

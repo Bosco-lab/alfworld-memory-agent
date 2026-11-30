@@ -115,7 +115,7 @@ alfworld-memory-agent/
 │   ├── context.py                             # [B] 上下文构造器：各组第③部分、锁定的 Qwen3.5 分词器、预算截断及闸门档位计算；记忆组接入 C 的 JSON/NL 渲染器
 │   └── generator.py                           # [B] 候选生成、格式修复重试、重新生成、M4-SC 采样、M3 摘要器
 ├── configs/                                   # 实验配置与任务校验清单
-│   ├── runner_smoke_m1m2.yaml                 # [A] runner/run.py 冒烟配置（M1、M2 各跑 trial5_train 5 局，每局最多 100 步，2 并发、batch_size=2）
+│   ├── runner_smoke_m1m2.yaml                 # [A] runner/run.py 冒烟配置（M1、M2 统一 thought=true，各跑 trial5_train 5 局，每局最多 100 步，2 并发、batch_size=2）
 │   ├── loadtest_m2_tuning20_s100.yaml         # [A] 三档并发压测正式配置（M2 宽档 tuning20_train，100 步，单档硬上限 2.5 元，含 429 >= 1% 停发）
 │   ├── gate_phase1_20pairs_s100.yaml          # [A] 闸门第一阶段正式配置（M2 + M5 宽档各 20 局，32 局排除版清单，100 步，硬上限 5.0 元）
 │   └── tasks/

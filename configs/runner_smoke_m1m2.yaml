@@ -25,7 +25,7 @@ jobs:
     split: train
     repeats: 1
     k: 1
-    thought: false
+    thought: true
     max_steps: 100
 
   - config_id: M2
