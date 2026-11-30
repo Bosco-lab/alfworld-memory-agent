@@ -1,0 +1,16 @@
+# 三档并发压测正式配置（workers=4/8/16, batch_size=20，每档通过 --workers / --output-dir 与独立 LLM_CACHE_DIR 隔离）
+# 任务清单：configs/tasks/tuning20_train.txt（已属 32 局排除集，20 局对齐 batch_size=20）
+# 单档预算硬上限：2.5 元（三档合计 <= 7.5 元）；429 停止规则：累计 attempts >= 50 且 429 比例 >= 1% 停发新局
+output_dir: logs/loadtest_m2_tuning20_s100
+batch_size: 20
+workers: 4
+retry_infra: true
+guardrails:
+  total_budget_yuan: 2.5
+  phase_budget_yuan: {must: 2.5}
+  format_error_window: 200
+  format_error_rate_limit: 0.02
+  http_429_rate_limit: 0.01
+  http_429_min_attempts: 50
+jobs:
+  - {config_id: LoadTest-M2-s100, group: M2, task_file: configs/tasks/tuning20_train.txt, phase: must, split: train, repeats: 1, repeat_ids: [0], k: 1, thought: true, max_steps: 100, budget_tokens: null}

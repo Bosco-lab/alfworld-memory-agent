@@ -7,6 +7,7 @@
   - `runner/run.py`：成功与失败记录均写 `http_429_*` 到 `summary.jsonl`；`prepare_resume_state()` 续跑时累计各次实际尝试的 `request_attempts`、`http_429_count` 与未知标记；`GuardrailsConfig` / `GuardrailMonitor` 新增 `http_429_rate_limit` 与 `http_429_min_attempts`（默认 `50`），在单档累计窗口内于每局落盘后检查，达到阈值即触发全局停止派发新局、等待在途收尾并在 `pause_events.jsonl` 与 `RunnerReport` 记录原因及已落盘实际费用。
 - `tests/test_loop.py` 与 `tests/test_runner.py` 新增 5 项离线模拟用例（覆盖 429 后成功、429 后失败、缓存命中、缺字段未知、续跑累计及触发停发+落盘），同步更新 [`RUNBOOK.md`](RUNBOOK.md)（429 停止规则及 B 实查 `60 次 / 6 秒`、`1,000,000 TPM` 对照客户端 `8 RPS / 14,000 TPS` 限速说明）。
 - Ubuntu / Python 3.11.18 离线全仓库回归：**1256 passed, 84 subtests passed**（零跳过，耗时 90.05 秒，0 次真实 API 请求）。
+- 新增正式实验配置：`configs/loadtest_m2_tuning20_s100.yaml`（三档并发压测）与 `configs/gate_phase1_20pairs_s100.yaml`（闸门首轮 M2/M5 20 对宽档）。
 
 ### E 与 C 主线集成更新（2026-11-30）
 
@@ -110,6 +111,8 @@ alfworld-memory-agent/
 │   └── generator.py                           # [B] 候选生成、格式修复重试、重新生成、M4-SC 采样、M3 摘要器
 ├── configs/                                   # 实验配置与任务校验清单
 │   ├── runner_smoke_m1m2.yaml                 # [A] runner/run.py 冒烟配置（M1、M2 各跑 trial5_train 5 局，每局最多 100 步，2 并发、batch_size=2）
+│   ├── loadtest_m2_tuning20_s100.yaml         # [A] 三档并发压测正式配置（M2 宽档 tuning20_train，100 步，单档硬上限 2.5 元，含 429 >= 1% 停发）
+│   ├── gate_phase1_20pairs_s100.yaml          # [A] 闸门第一阶段正式配置（M2 + M5 宽档各 20 局，32 局排除版清单，100 步，硬上限 5.0 元）
 │   └── tasks/
 │       ├── README.md                          # [B] 本目录各局列表的来源、用途、复现方法与闸门子集排除说明
 │       ├── data_sha256.txt                    # [A] ALFWorld json_2.1.1 逐文件 sha256 校验清单（确保全组数据一致）

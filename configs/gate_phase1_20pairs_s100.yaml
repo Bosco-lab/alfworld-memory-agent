@@ -1,0 +1,19 @@
+# 闸门第一阶段正式配置（M2 宽档 + M5 宽档，各 20 局配对共 40 局，max_steps=100，budget_tokens=null）
+# 入口：python scripts/run_cd_experiment.py --config configs/gate_phase1_20pairs_s100.yaml --workers <CHOSEN_WORKERS>
+# 任务清单：configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl
+# 任务清单 SHA-256：b427d99bbf1a19bdde36d9b7c3ecbcb9ead2ca51681cd118db2a8559c3cee181
+# 预算硬上限：5.0 元；M5 渲染版本：memory-render-v1（memory_prompt_version 记 null/不适用）
+output_dir: logs/gate_phase1_20pairs_s100
+batch_size: 20
+workers: 4
+retry_infra: true
+guardrails:
+  total_budget_yuan: 5.0
+  phase_budget_yuan: {must: 5.0}
+  format_error_window: 200
+  format_error_rate_limit: 0.02
+  http_429_rate_limit: 0.01
+  http_429_min_attempts: 50
+jobs:
+  - {config_id: GateP1-M2-s100, group: M2, task_file: configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl, phase: must, split: train, repeats: 1, repeat_ids: [0], k: 1, thought: true, max_steps: 100, budget_tokens: null}
+  - {config_id: GateP1-M5-s100, group: M5, task_file: configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl, phase: must, split: train, repeats: 1, repeat_ids: [0], k: 1, thought: true, max_steps: 100, budget_tokens: null}
