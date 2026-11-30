@@ -1,0 +1,103 @@
+{
+  "schema_version": "e-phase1-registration-v1",
+  "status": "proposed_by_E_pending_A_and_team_confirmation",
+  "purpose": "Task/version registration only. Not an executable runner config or authorization for model requests.",
+  "source_commits": {
+    "C_delivery": "cf3a13859e55c154428fe0c9c1e6e4ec703abc5d",
+    "E_exclusion_artifacts": "bc355d00ccccd5c2becc0c904c6ed1e82bbd54c5",
+    "original_gate26": "eabfab0ed6cda1b77e5e9adeae981245863eee01"
+  },
+  "split": "train",
+  "repeat_ids": [
+    0
+  ],
+  "groups": [
+    "M2",
+    "M5"
+  ],
+  "paired_tasks": 20,
+  "expected_episodes": 40,
+  "candidate_tasks": 60,
+  "excluded_development_tasks": 32,
+  "files": {
+    "exclusion_audit.json": {
+      "path": "configs/tasks/e_gate_candidates_20261130_exclude32/exclusion_audit.json",
+      "sha256": "a41eb544be3ac2b0dbdae639f5c744421538e9f31e8d19a568f48158ffa487d6"
+    },
+    "gate60_train.jsonl": {
+      "path": "configs/tasks/e_gate_candidates_20261130_exclude32/gate60_train.jsonl",
+      "sha256": "a78a4c9c8543bc6b96f4054758ca4cffe36c8ab603befe8edc267a1fa3dc5ee9"
+    },
+    "gate60_train.txt": {
+      "path": "configs/tasks/e_gate_candidates_20261130_exclude32/gate60_train.txt",
+      "sha256": "d438b4bd93776320f9f54e7c75abfd6796ef0b1da806c644521a02754539114f"
+    },
+    "gate_phase1_20_train.jsonl": {
+      "path": "configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl",
+      "sha256": "b427d99bbf1a19bdde36d9b7c3ecbcb9ead2ca51681cd118db2a8559c3cee181"
+    },
+    "gate_phase1_20_train.txt": {
+      "path": "configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.txt",
+      "sha256": "ea9c552042fb079ba5bc59f3abcf5cae7a97a12c4c0485a5bf08f191c7a969b3"
+    },
+    "gate_phase1_expected_pairs.jsonl": {
+      "path": "configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_expected_pairs.jsonl",
+      "sha256": "633d92de0b8b5f7da2561cdd69e6f7641c78f88bf93787fb882a9e6cb0e30fbd"
+    },
+    "manifest.json": {
+      "path": "configs/tasks/e_gate_candidates_20261130_exclude32/manifest.json",
+      "sha256": "f0ec9c254bec6dca02508821aa309260cab380830318f51ffcf6ff976b5541b8"
+    }
+  },
+  "proposed_conditions": {
+    "entrypoint": "scripts/run_cd_experiment.py",
+    "model": "qwen3.5-flash-2026-02-23",
+    "public_prompt_version": "p3",
+    "temperature": 0,
+    "thought": true,
+    "k": 1,
+    "max_steps": 100,
+    "budget_tokens": null,
+    "memory_versions": {
+      "M2": {
+        "memory_prompt_version": null,
+        "memory_render_version": null
+      },
+      "M5": {
+        "memory_prompt_version": null,
+        "memory_render_version": "memory-render-v1"
+      }
+    },
+    "seed_rule": {
+      "function": "agent.llm_client.make_seed",
+      "fields": [
+        "task_id",
+        "repeat_id",
+        "step",
+        "purpose",
+        "sample_idx",
+        "retry_idx"
+      ]
+    },
+    "proposed_output_base": "logs/gate_phase1_20pairs_s100"
+  },
+  "source_checks": {
+    "memory_rules_sha256": "6a0c0ba8cf98a8c4aa1c21185e93604a54bef62983875e5376f58f9422666317",
+    "memory_render_sha256": "54443f81efd1dae5e586af335da8436f6bb04c50af6597d0c07975aefa04fa8f"
+  },
+  "pending_confirmations": [
+    "A: same task file/version and actual YAML/command/output directory",
+    "A/B: key snapshot permission, live account QPS/TPM and connectivity-test approval",
+    "A/B: separate budgets for connectivity, each load-test tier, and phase-one rollout",
+    "A/B: measured workers setting and stop conditions",
+    "Team: task list, max_steps and thought/family/exclusion policy"
+  ],
+  "approved_budget_yuan": {
+    "connectivity": null,
+    "loadtest_each_tier": null,
+    "phase1": null
+  },
+  "approved_workers": null,
+  "final_runtime_yaml": null,
+  "real_api_calls_authorized_by_this_record": false
+}

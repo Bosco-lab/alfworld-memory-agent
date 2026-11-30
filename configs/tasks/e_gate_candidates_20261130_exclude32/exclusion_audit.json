@@ -1,0 +1,78 @@
+{
+  "excluded_count": 32,
+  "excluded_task_ids": [
+    "look_at_obj_in_light-AlarmClock-None-DeskLamp-301/trial_T20190907_174142_375532",
+    "look_at_obj_in_light-Book-None-DeskLamp-305/trial_T20190908_215714_132085",
+    "look_at_obj_in_light-Pencil-None-DeskLamp-307/trial_T20190909_014358_444702",
+    "look_at_obj_in_light-Pillow-None-DeskLamp-216/trial_T20190907_220649_204897",
+    "look_at_obj_in_light-TissueBox-None-DeskLamp-301/trial_T20190908_011302_767722",
+    "pick_and_place_simple-Candle-None-Cabinet-428/trial_T20190907_024307_904810",
+    "pick_and_place_simple-CellPhone-None-Dresser-317/trial_T20190908_033554_295049",
+    "pick_and_place_simple-Laptop-None-Bed-302/trial_T20190908_112436_878411",
+    "pick_and_place_simple-SprayBottle-None-GarbageCan-409/trial_T20190908_054803_198732",
+    "pick_and_place_simple-Watch-None-DiningTable-326/trial_T20190908_132712_949739",
+    "pick_clean_then_place_in_recep-Bowl-None-Microwave-23/trial_T20190908_101019_780853",
+    "pick_clean_then_place_in_recep-ButterKnife-None-DiningTable-4/trial_T20190908_080722_082490",
+    "pick_clean_then_place_in_recep-Lettuce-None-GarbageCan-17/trial_T20190907_163810_199572",
+    "pick_clean_then_place_in_recep-SoapBar-None-Cabinet-402/trial_T20190908_055202_188428",
+    "pick_clean_then_place_in_recep-SoapBar-None-Cart-401/trial_T20190906_183132_047199",
+    "pick_clean_then_place_in_recep-Spatula-None-Drawer-22/trial_T20190907_145107_155555",
+    "pick_clean_then_place_in_recep-Spoon-None-CounterTop-8/trial_T20190908_224527_710355",
+    "pick_cool_then_place_in_recep-Bread-None-DiningTable-15/trial_T20190908_195749_792875",
+    "pick_cool_then_place_in_recep-Egg-None-Microwave-20/trial_T20190908_052011_844993",
+    "pick_cool_then_place_in_recep-Pot-None-CounterTop-1/trial_T20190909_124252_504581",
+    "pick_cool_then_place_in_recep-Pot-None-DiningTable-23/trial_T20190909_023542_512588",
+    "pick_cool_then_place_in_recep-WineBottle-None-CounterTop-17/trial_T20190907_002730_199024",
+    "pick_heat_then_place_in_recep-Apple-None-DiningTable-26/trial_T20190907_060258_549114",
+    "pick_heat_then_place_in_recep-Cup-None-Shelf-1/trial_T20190906_230209_175441",
+    "pick_heat_then_place_in_recep-Cup-None-Shelf-7/trial_T20190906_211214_598438",
+    "pick_heat_then_place_in_recep-Cup-None-SideTable-28/trial_T20190907_165415_245751",
+    "pick_heat_then_place_in_recep-Plate-None-Fridge-13/trial_T20190907_035716_975895",
+    "pick_heat_then_place_in_recep-Tomato-None-DiningTable-24/trial_T20190907_073329_394002",
+    "pick_two_obj_and_place-AlarmClock-None-Dresser-305/trial_T20190907_165731_066415",
+    "pick_two_obj_and_place-Pencil-None-Desk-327/trial_T20190911_224632_531947",
+    "pick_two_obj_and_place-RemoteControl-None-ArmChair-217/trial_T20190909_115832_508705",
+    "pick_two_obj_and_place-WineBottle-None-Cabinet-17/trial_T20190909_014123_556566"
+  ],
+  "source_hash_format": "UTF-8 without BOM; universal line endings normalized to LF",
+  "lists": {
+    "trial5_train.txt": {
+      "count": 5,
+      "canonical_sha256": "6593c0ddcea3db38cbdf0b8553e4fc0f7ef9454b55164bcc5ae26b6c3afd574f",
+      "outside_registered_exclusions": []
+    },
+    "tuning20_train.txt": {
+      "count": 20,
+      "canonical_sha256": "4ea03492878d004d6531f775e5eaf1bcf38398508c476a12628d91b28b4664cf",
+      "outside_registered_exclusions": []
+    },
+    "cd_spoon1_train.txt": {
+      "count": 1,
+      "canonical_sha256": "e6ddf2208d9d5c36b1f2ce9114791f75e7072ae1b116a05a70993f6de7d853dd",
+      "outside_registered_exclusions": []
+    },
+    "c_memory_p6_pilot3_train_20261129.txt": {
+      "count": 3,
+      "canonical_sha256": "554e298a19d9b27e2d971bb92fdf9dfe696db9cda8ae651ab8289fedfc28effa",
+      "outside_registered_exclusions": []
+    },
+    "c_memory_capability4_train_20261129.txt": {
+      "count": 4,
+      "canonical_sha256": "7a7ae8d39fe5219de7f5a3c164229e8b78840a8498cfed37cb24b5de8386dd89",
+      "outside_registered_exclusions": []
+    },
+    "cd_memory_p3_dev3_train.txt": {
+      "count": 3,
+      "canonical_sha256": "38e89c001b2a7f8a5d1038f889473bb078f3c9e3d12e18bd4fd84d025238fd10",
+      "outside_registered_exclusions": []
+    },
+    "d_pilot1_train.txt": {
+      "count": 1,
+      "canonical_sha256": "6e53a8ce6a66d1ee6a62d941e435e37c747edc8036d823bd8ace764dab2ab006",
+      "outside_registered_exclusions": []
+    }
+  },
+  "gate_overlap": [],
+  "phase1_overlap": [],
+  "scope": "Only registered lists in this repository; undisclosed development runs remain unknown."
+}
