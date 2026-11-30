@@ -1,5 +1,13 @@
 # alfworld-memory-agent
 
+### E 更新（2026-11-30）
+
+- 新增 `eval/gate_handoff.py`、`tests/test_e_gate_handoff.py` 和 `configs/tasks/e_gate_candidates_20261130/`：共享六十局候选、首轮二十局 M2/M5 配对子集、任务类型/游戏哈希/种子/排除复核与文件 SHA256。
+- 六十局保持此前候选不变；二十局从中按固定种子分层选取。两份额外开发清单均包含在原二十六局排除集中。状态仍为待团队确认，不代表正式开跑条件已冻结。
+- `eval/run_audit.py` 补读 A 的 `group_memory_versions[config_id]` 并核对逐步版本冲突。`.gitattributes` 仅固定本批候选目录的 LF 换行，稳定交付文件字节哈希。
+- 复现方式与范围见 [E09](docs/E09_闸门候选与首轮20局.md)。微信群协调说明与给 B/D 的回复单独交付，不放入仓库。
+- 本轮 E 实测：Ubuntu / Python 3.11.18，全仓库 774 passed、84 subtests passed、零跳过，225.96 秒（新增 6 项）；B08/统一入口针对性 6 passed。真实数据集 60 个游戏哈希全部匹配，首轮 TXT/JSONL 运行器读取一致，实际首轮路径离线预检 ready、API 请求为 0。此前 Windows 的 E 回归 72 passed 保留为辅助记录；正式任务/费用/配置仍待确认。
+
 ### A 更新（2026-11-29）
 
 - 正式实验与闸门统一入口收口至 `scripts/run_cd_experiment.py`（`runner/run.py` 保留作底层调度引擎与 M1–M3 轻量调试入口）。

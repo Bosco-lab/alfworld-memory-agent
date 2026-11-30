@@ -6,6 +6,8 @@
 
 ## 已有文件
 
+E 2026-11-30：`e_gate_candidates_20261130/` 提供六十局候选及首轮二十局建议子集（TXT / JSONL）、配对约定、游戏哈希、排除复核和文件校验。两者均待团队确认，不替代正式冻结。详见 [E09](../../docs/E09_闸门候选与首轮20局.md)。
+
 D 本地补充（2026-11-24）：`train.jsonl` / `valid_seen.jsonl` / `valid_unseen.jsonl` 已包含 3553 / 140 / 134 个可用任务；用 `scripts/build_task_manifests.py --check` 校验，详情 `manifest_summary.json`。`d_pilot1_train.txt` 只复用 `trial5_train.txt` 的第一局作接口联调，因此没有增加新的训练调参任务。闸门 60 局仍由 E 抽取，排除下方登记的26个开发任务。
 
 | 文件 | 局数 | 数据集 | 用途 | 负责人 |
