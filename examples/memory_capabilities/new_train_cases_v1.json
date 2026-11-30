@@ -1,0 +1,2234 @@
+{
+  "schema_version": "memory-capabilities-v1",
+  "description": "四个新固定train场景的14个公开反馈能力用例。任务按公开task_id散列固定选择并预先登记；手工依据memory-v1推导快照与断言。仅验证开关状态、搜索历史和非目标取放联动，不代表M4模型表现或四类完整任务成功率。",
+  "cases": [
+    {
+      "id": "fresh_heat_open_empty",
+      "family": "feedback_coverage",
+      "role": "new_train_probe",
+      "source": {
+        "task_id": "pick_heat_then_place_in_recep-Cup-None-Shelf-1/trial_T20190906_230209_175441",
+        "gamefile": "json_2.1.1/train/pick_heat_then_place_in_recep-Cup-None-Shelf-1/trial_T20190906_230209_175441/game.tw-pddl",
+        "game_sha256": "10a82c03fe41c8ac3f29c87902fec99a6328986cf7de7f1912138a1de114e6b7",
+        "public_source_sha256": "8dd931a2d42f92dd314b63034fd04b7a97a3f7a554eead81b19ad869e97cf28d",
+        "source_step": 2,
+        "description": "第1步只见关闭外观，第2步明确打开并完整看到空容器，应记录已看内部和空内容，不能完成加工/取放目标。 动作前快照仅保留本公开短链有关的已知记录；其余初始环视容器未列入。任务与期望由公开指令及memory-v1合同人工推导，未调用规则更新器。"
+      },
+      "task": "heat some cup and put it in shelf.",
+      "step": 2,
+      "command": "open cabinet 1",
+      "feedback": "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cabinet 1": {
+            "location": null,
+            "states": [],
+            "last_seen": 1,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 1,
+            "observed_inside": false,
+            "opened": false,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on shelf",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "opened",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": true
+        },
+        {
+          "id": "observed_inside",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/observed_inside",
+          "op": "equals",
+          "value": true
+        },
+        {
+          "id": "last_full_observation",
+          "dimension": "history_preservation",
+          "path": "/searched/0/step",
+          "op": "equals",
+          "value": 2
+        },
+        {
+          "id": "empty_contents",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": []
+        },
+        {
+          "id": "no_placement",
+          "dimension": "history_preservation",
+          "path": "/searched/0/last_placed_step",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "holding_unchanged",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "non_target_goals_unchanged",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "failures_unchanged",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "container_seen_bounded",
+          "dimension": "history_preservation",
+          "path": "/objects/cabinet 1/last_seen",
+          "op": "one_of",
+          "value": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "container_source_feedback",
+          "dimension": "feedback_coverage",
+          "path": "/objects/cabinet 1/source",
+          "op": "equals",
+          "value": "feedback"
+        }
+      ],
+      "allowed_change_paths": [
+        "/searched/0/opened",
+        "/searched/0/observed_inside",
+        "/searched/0/step",
+        "/objects/cabinet 1/last_seen",
+        "/objects/cabinet 1/source"
+      ]
+    },
+    {
+      "id": "fresh_heat_close_preserve_history",
+      "family": "history_preservation",
+      "role": "new_train_probe",
+      "source": {
+        "task_id": "pick_heat_then_place_in_recep-Cup-None-Shelf-1/trial_T20190906_230209_175441",
+        "gamefile": "json_2.1.1/train/pick_heat_then_place_in_recep-Cup-None-Shelf-1/trial_T20190906_230209_175441/game.tw-pddl",
+        "game_sha256": "10a82c03fe41c8ac3f29c87902fec99a6328986cf7de7f1912138a1de114e6b7",
+        "public_source_sha256": "8dd931a2d42f92dd314b63034fd04b7a97a3f7a554eead81b19ad869e97cf28d",
+        "source_step": 3,
+        "description": "成功关闭只改变已知开关状态；先前见过内部的事实、最后完整观察步、内容集合和已知放置历史继续保留。 动作前快照仅保留本公开短链有关的已知记录；其余初始环视容器未列入。任务与期望由公开指令及memory-v1合同人工推导，未调用规则更新器。"
+      },
+      "task": "heat some cup and put it in shelf.",
+      "step": 3,
+      "command": "close cabinet 1",
+      "feedback": "You close the cabinet 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cabinet 1": {
+            "location": null,
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on shelf",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "closed",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": false
+        },
+        {
+          "id": "interior_history_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/observed_inside",
+          "op": "equals",
+          "value": true
+        },
+        {
+          "id": "full_observation_step_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/step",
+          "op": "equals",
+          "value": 2
+        },
+        {
+          "id": "contents_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/found",
+          "op": "unchanged"
+        },
+        {
+          "id": "placement_history_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "holding_unchanged",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "non_target_goals_unchanged",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "failures_unchanged",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "container_seen_bounded",
+          "dimension": "history_preservation",
+          "path": "/objects/cabinet 1/last_seen",
+          "op": "one_of",
+          "value": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "container_source_feedback",
+          "dimension": "feedback_coverage",
+          "path": "/objects/cabinet 1/source",
+          "op": "equals",
+          "value": "feedback"
+        }
+      ],
+      "allowed_change_paths": [
+        "/searched/0/opened",
+        "/objects/cabinet 1/last_seen",
+        "/objects/cabinet 1/source"
+      ]
+    },
+    {
+      "id": "fresh_heat_examine_closed_preserve_history",
+      "family": "history_preservation",
+      "role": "new_train_probe",
+      "source": {
+        "task_id": "pick_heat_then_place_in_recep-Cup-None-Shelf-1/trial_T20190906_230209_175441",
+        "gamefile": "json_2.1.1/train/pick_heat_then_place_in_recep-Cup-None-Shelf-1/trial_T20190906_230209_175441/game.tw-pddl",
+        "game_sha256": "10a82c03fe41c8ac3f29c87902fec99a6328986cf7de7f1912138a1de114e6b7",
+        "public_source_sha256": "8dd931a2d42f92dd314b63034fd04b7a97a3f7a554eead81b19ad869e97cf28d",
+        "source_step": 4,
+        "description": "再次查看关闭容器只确认关闭，未完整观察内部，不能刷新searched.step、清空found或重置observed_inside/last_placed_step。 动作前快照仅保留本公开短链有关的已知记录；其余初始环视容器未列入。任务与期望由公开指令及memory-v1合同人工推导，未调用规则更新器。"
+      },
+      "task": "heat some cup and put it in shelf.",
+      "step": 4,
+      "command": "examine cabinet 1",
+      "feedback": "The cabinet 1 is closed.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cabinet 1": {
+            "location": null,
+            "states": [],
+            "last_seen": 3,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": false,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat cup",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place cup in/on shelf",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "closed",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": false
+        },
+        {
+          "id": "whole_search_history_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0",
+          "op": "unchanged"
+        },
+        {
+          "id": "holding_unchanged",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "non_target_goals_unchanged",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "failures_unchanged",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "container_seen_bounded",
+          "dimension": "history_preservation",
+          "path": "/objects/cabinet 1/last_seen",
+          "op": "one_of",
+          "value": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "container_source_feedback",
+          "dimension": "feedback_coverage",
+          "path": "/objects/cabinet 1/source",
+          "op": "equals",
+          "value": "feedback"
+        }
+      ],
+      "allowed_change_paths": [
+        "/objects/cabinet 1/last_seen",
+        "/objects/cabinet 1/source"
+      ]
+    },
+    {
+      "id": "fresh_clean_open_empty",
+      "family": "feedback_coverage",
+      "role": "new_train_probe",
+      "source": {
+        "task_id": "pick_clean_then_place_in_recep-Spatula-None-Drawer-22/trial_T20190907_145107_155555",
+        "gamefile": "json_2.1.1/train/pick_clean_then_place_in_recep-Spatula-None-Drawer-22/trial_T20190907_145107_155555/game.tw-pddl",
+        "game_sha256": "78f55422caac9ba764211f6d369dc79aa2b2d9753569ba5c25e2b123a6ac0e9b",
+        "public_source_sha256": "106200c4fb9884c9391b6a1961a9a7b809c8bb7866c3ede1c709211270e32252",
+        "source_step": 2,
+        "description": "第1步只见关闭外观，第2步明确打开并完整看到空容器，应记录已看内部和空内容，不能完成加工/取放目标。 动作前快照仅保留本公开短链有关的已知记录；其余初始环视容器未列入。任务与期望由公开指令及memory-v1合同人工推导，未调用规则更新器。"
+      },
+      "task": "put a clean spatula in drawer.",
+      "step": 2,
+      "command": "open cabinet 1",
+      "feedback": "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cabinet 1": {
+            "location": null,
+            "states": [],
+            "last_seen": 1,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 1,
+            "observed_inside": false,
+            "opened": false,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find spatula",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take spatula",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "clean1",
+            "kind": "clean",
+            "name": "Object 1: clean spatula",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place spatula in/on drawer",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "opened",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": true
+        },
+        {
+          "id": "observed_inside",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/observed_inside",
+          "op": "equals",
+          "value": true
+        },
+        {
+          "id": "last_full_observation",
+          "dimension": "history_preservation",
+          "path": "/searched/0/step",
+          "op": "equals",
+          "value": 2
+        },
+        {
+          "id": "empty_contents",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": []
+        },
+        {
+          "id": "no_placement",
+          "dimension": "history_preservation",
+          "path": "/searched/0/last_placed_step",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "holding_unchanged",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "non_target_goals_unchanged",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "failures_unchanged",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "container_seen_bounded",
+          "dimension": "history_preservation",
+          "path": "/objects/cabinet 1/last_seen",
+          "op": "one_of",
+          "value": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "container_source_feedback",
+          "dimension": "feedback_coverage",
+          "path": "/objects/cabinet 1/source",
+          "op": "equals",
+          "value": "feedback"
+        }
+      ],
+      "allowed_change_paths": [
+        "/searched/0/opened",
+        "/searched/0/observed_inside",
+        "/searched/0/step",
+        "/objects/cabinet 1/last_seen",
+        "/objects/cabinet 1/source"
+      ]
+    },
+    {
+      "id": "fresh_clean_close_preserve_history",
+      "family": "history_preservation",
+      "role": "new_train_probe",
+      "source": {
+        "task_id": "pick_clean_then_place_in_recep-Spatula-None-Drawer-22/trial_T20190907_145107_155555",
+        "gamefile": "json_2.1.1/train/pick_clean_then_place_in_recep-Spatula-None-Drawer-22/trial_T20190907_145107_155555/game.tw-pddl",
+        "game_sha256": "78f55422caac9ba764211f6d369dc79aa2b2d9753569ba5c25e2b123a6ac0e9b",
+        "public_source_sha256": "106200c4fb9884c9391b6a1961a9a7b809c8bb7866c3ede1c709211270e32252",
+        "source_step": 3,
+        "description": "成功关闭只改变已知开关状态；先前见过内部的事实、最后完整观察步、内容集合和已知放置历史继续保留。 动作前快照仅保留本公开短链有关的已知记录；其余初始环视容器未列入。任务与期望由公开指令及memory-v1合同人工推导，未调用规则更新器。"
+      },
+      "task": "put a clean spatula in drawer.",
+      "step": 3,
+      "command": "close cabinet 1",
+      "feedback": "You close the cabinet 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cabinet 1": {
+            "location": null,
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find spatula",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take spatula",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "clean1",
+            "kind": "clean",
+            "name": "Object 1: clean spatula",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place spatula in/on drawer",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "closed",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": false
+        },
+        {
+          "id": "interior_history_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/observed_inside",
+          "op": "equals",
+          "value": true
+        },
+        {
+          "id": "full_observation_step_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/step",
+          "op": "equals",
+          "value": 2
+        },
+        {
+          "id": "contents_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/found",
+          "op": "unchanged"
+        },
+        {
+          "id": "placement_history_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "holding_unchanged",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "non_target_goals_unchanged",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "failures_unchanged",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "container_seen_bounded",
+          "dimension": "history_preservation",
+          "path": "/objects/cabinet 1/last_seen",
+          "op": "one_of",
+          "value": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "container_source_feedback",
+          "dimension": "feedback_coverage",
+          "path": "/objects/cabinet 1/source",
+          "op": "equals",
+          "value": "feedback"
+        }
+      ],
+      "allowed_change_paths": [
+        "/searched/0/opened",
+        "/objects/cabinet 1/last_seen",
+        "/objects/cabinet 1/source"
+      ]
+    },
+    {
+      "id": "fresh_clean_examine_closed_preserve_history",
+      "family": "history_preservation",
+      "role": "new_train_probe",
+      "source": {
+        "task_id": "pick_clean_then_place_in_recep-Spatula-None-Drawer-22/trial_T20190907_145107_155555",
+        "gamefile": "json_2.1.1/train/pick_clean_then_place_in_recep-Spatula-None-Drawer-22/trial_T20190907_145107_155555/game.tw-pddl",
+        "game_sha256": "78f55422caac9ba764211f6d369dc79aa2b2d9753569ba5c25e2b123a6ac0e9b",
+        "public_source_sha256": "106200c4fb9884c9391b6a1961a9a7b809c8bb7866c3ede1c709211270e32252",
+        "source_step": 4,
+        "description": "再次查看关闭容器只确认关闭，未完整观察内部，不能刷新searched.step、清空found或重置observed_inside/last_placed_step。 动作前快照仅保留本公开短链有关的已知记录；其余初始环视容器未列入。任务与期望由公开指令及memory-v1合同人工推导，未调用规则更新器。"
+      },
+      "task": "put a clean spatula in drawer.",
+      "step": 4,
+      "command": "examine cabinet 1",
+      "feedback": "The cabinet 1 is closed.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cabinet 1": {
+            "location": null,
+            "states": [],
+            "last_seen": 3,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": false,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find spatula",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take spatula",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "clean1",
+            "kind": "clean",
+            "name": "Object 1: clean spatula",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place spatula in/on drawer",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "closed",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": false
+        },
+        {
+          "id": "whole_search_history_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0",
+          "op": "unchanged"
+        },
+        {
+          "id": "holding_unchanged",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "non_target_goals_unchanged",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "failures_unchanged",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "container_seen_bounded",
+          "dimension": "history_preservation",
+          "path": "/objects/cabinet 1/last_seen",
+          "op": "one_of",
+          "value": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "container_source_feedback",
+          "dimension": "feedback_coverage",
+          "path": "/objects/cabinet 1/source",
+          "op": "equals",
+          "value": "feedback"
+        }
+      ],
+      "allowed_change_paths": [
+        "/objects/cabinet 1/last_seen",
+        "/objects/cabinet 1/source"
+      ]
+    },
+    {
+      "id": "fresh_cool_take_non_target",
+      "family": "event_consistency",
+      "role": "new_train_probe",
+      "source": {
+        "task_id": "pick_cool_then_place_in_recep-Egg-None-Microwave-20/trial_T20190908_052011_844993",
+        "gamefile": "json_2.1.1/train/pick_cool_then_place_in_recep-Egg-None-Microwave-20/trial_T20190908_052011_844993/game.tw-pddl",
+        "game_sha256": "472cd30332d0f27767ecadd705206d8bbf9b008fad693188e7a32c311243dec7",
+        "public_source_sha256": "2f577087c07ff377fda4c1592815f5653fa9530287de14f934d4783ac147f95d",
+        "source_step": 3,
+        "description": "第2步公开看见winebottle 1，第3步成功取出；它不是egg目标，手持/位置/最近所见/内容集合须联动，目标绑定与进度不变。 动作前快照仅保留本公开短链有关的已知记录；其余初始环视容器未列入。任务与期望由公开指令及memory-v1合同人工推导，未调用规则更新器。"
+      },
+      "task": "put a cool egg in microwave.",
+      "step": 3,
+      "command": "take winebottle 1 from cabinet 1",
+      "feedback": "You pick up the winebottle 1 from the cabinet 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cabinet 1": {
+            "location": null,
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "winebottle 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "winebottle 1"
+            ],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find egg",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take egg",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "cool1",
+            "kind": "cool",
+            "name": "Object 1: cool egg",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place egg in/on microwave",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "holding_taken_object",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "equals",
+          "value": "winebottle 1"
+        },
+        {
+          "id": "taken_object_in_hand",
+          "dimension": "event_consistency",
+          "path": "/objects/winebottle 1/location",
+          "op": "equals",
+          "value": "hand"
+        },
+        {
+          "id": "taken_object_seen",
+          "dimension": "event_consistency",
+          "path": "/objects/winebottle 1/last_seen",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "id": "states_unchanged",
+          "dimension": "event_consistency",
+          "path": "/objects/winebottle 1/states",
+          "op": "unchanged"
+        },
+        {
+          "id": "removed_from_found",
+          "dimension": "event_consistency",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": []
+        },
+        {
+          "id": "full_observation_step_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "placement_history_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "non_target_goals_unchanged",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "failures_unchanged",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "container_seen_bounded",
+          "dimension": "history_preservation",
+          "path": "/objects/cabinet 1/last_seen",
+          "op": "one_of",
+          "value": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "container_source_feedback",
+          "dimension": "feedback_coverage",
+          "path": "/objects/cabinet 1/source",
+          "op": "equals",
+          "value": "feedback"
+        },
+        {
+          "id": "acted_object_source_feedback",
+          "dimension": "event_consistency",
+          "path": "/objects/winebottle 1/source",
+          "op": "equals",
+          "value": "feedback"
+        }
+      ],
+      "allowed_change_paths": [
+        "/holding",
+        "/objects/winebottle 1/location",
+        "/objects/winebottle 1/last_seen",
+        "/objects/winebottle 1/source",
+        "/searched/0/found",
+        "/objects/cabinet 1/last_seen",
+        "/objects/cabinet 1/source"
+      ]
+    },
+    {
+      "id": "fresh_cool_place_non_target",
+      "family": "event_consistency",
+      "role": "new_train_probe",
+      "source": {
+        "task_id": "pick_cool_then_place_in_recep-Egg-None-Microwave-20/trial_T20190908_052011_844993",
+        "gamefile": "json_2.1.1/train/pick_cool_then_place_in_recep-Egg-None-Microwave-20/trial_T20190908_052011_844993/game.tw-pddl",
+        "game_sha256": "472cd30332d0f27767ecadd705206d8bbf9b008fad693188e7a32c311243dec7",
+        "public_source_sha256": "2f577087c07ff377fda4c1592815f5653fa9530287de14f934d4783ac147f95d",
+        "source_step": 4,
+        "description": "第4步将非目标winebottle 1放回，必须释放手持、更新已知位置和found，并记录last_placed_step=4；非目标放置不完成egg任务。 动作前快照仅保留本公开短链有关的已知记录；其余初始环视容器未列入。任务与期望由公开指令及memory-v1合同人工推导，未调用规则更新器。"
+      },
+      "task": "put a cool egg in microwave.",
+      "step": 4,
+      "command": "move winebottle 1 to cabinet 1",
+      "feedback": "You move the winebottle 1 to the cabinet 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": "winebottle 1",
+        "objects": {
+          "cabinet 1": {
+            "location": null,
+            "states": [],
+            "last_seen": 3,
+            "source": "feedback"
+          },
+          "winebottle 1": {
+            "location": "hand",
+            "states": [],
+            "last_seen": 3,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find egg",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take egg",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "cool1",
+            "kind": "cool",
+            "name": "Object 1: cool egg",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place egg in/on microwave",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "empty_hand_after_move",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "object_at_container",
+          "dimension": "event_consistency",
+          "path": "/objects/winebottle 1/location",
+          "op": "equals",
+          "value": "cabinet 1"
+        },
+        {
+          "id": "object_seen_at_move",
+          "dimension": "event_consistency",
+          "path": "/objects/winebottle 1/last_seen",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "id": "states_unchanged",
+          "dimension": "event_consistency",
+          "path": "/objects/winebottle 1/states",
+          "op": "unchanged"
+        },
+        {
+          "id": "added_to_found",
+          "dimension": "event_consistency",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": [
+            "winebottle 1"
+          ]
+        },
+        {
+          "id": "placement_step_recorded",
+          "dimension": "history_preservation",
+          "path": "/searched/0/last_placed_step",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "id": "full_observation_step_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "non_target_goals_unchanged",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "failures_unchanged",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "container_seen_bounded",
+          "dimension": "history_preservation",
+          "path": "/objects/cabinet 1/last_seen",
+          "op": "one_of",
+          "value": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "container_source_feedback",
+          "dimension": "feedback_coverage",
+          "path": "/objects/cabinet 1/source",
+          "op": "equals",
+          "value": "feedback"
+        },
+        {
+          "id": "acted_object_source_feedback",
+          "dimension": "event_consistency",
+          "path": "/objects/winebottle 1/source",
+          "op": "equals",
+          "value": "feedback"
+        }
+      ],
+      "allowed_change_paths": [
+        "/holding",
+        "/objects/winebottle 1/location",
+        "/objects/winebottle 1/last_seen",
+        "/objects/winebottle 1/source",
+        "/searched/0/found",
+        "/searched/0/last_placed_step",
+        "/objects/cabinet 1/last_seen",
+        "/objects/cabinet 1/source"
+      ]
+    },
+    {
+      "id": "fresh_cool_close_preserve_history",
+      "family": "history_preservation",
+      "role": "new_train_probe",
+      "source": {
+        "task_id": "pick_cool_then_place_in_recep-Egg-None-Microwave-20/trial_T20190908_052011_844993",
+        "gamefile": "json_2.1.1/train/pick_cool_then_place_in_recep-Egg-None-Microwave-20/trial_T20190908_052011_844993/game.tw-pddl",
+        "game_sha256": "472cd30332d0f27767ecadd705206d8bbf9b008fad693188e7a32c311243dec7",
+        "public_source_sha256": "2f577087c07ff377fda4c1592815f5653fa9530287de14f934d4783ac147f95d",
+        "source_step": 5,
+        "description": "成功关闭只改变已知开关状态；先前见过内部的事实、最后完整观察步、内容集合和已知放置历史继续保留。 动作前快照仅保留本公开短链有关的已知记录；其余初始环视容器未列入。任务与期望由公开指令及memory-v1合同人工推导，未调用规则更新器。"
+      },
+      "task": "put a cool egg in microwave.",
+      "step": 5,
+      "command": "close cabinet 1",
+      "feedback": "You close the cabinet 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cabinet 1": {
+            "location": null,
+            "states": [],
+            "last_seen": 4,
+            "source": "feedback"
+          },
+          "winebottle 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 4,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "winebottle 1"
+            ],
+            "last_placed_step": 4
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find egg",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take egg",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "cool1",
+            "kind": "cool",
+            "name": "Object 1: cool egg",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place egg in/on microwave",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "closed",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": false
+        },
+        {
+          "id": "interior_history_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/observed_inside",
+          "op": "equals",
+          "value": true
+        },
+        {
+          "id": "full_observation_step_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/step",
+          "op": "equals",
+          "value": 2
+        },
+        {
+          "id": "contents_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/found",
+          "op": "unchanged"
+        },
+        {
+          "id": "placement_history_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "holding_unchanged",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "non_target_goals_unchanged",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "failures_unchanged",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "container_seen_bounded",
+          "dimension": "history_preservation",
+          "path": "/objects/cabinet 1/last_seen",
+          "op": "one_of",
+          "value": [
+            4,
+            5
+          ]
+        },
+        {
+          "id": "container_source_feedback",
+          "dimension": "feedback_coverage",
+          "path": "/objects/cabinet 1/source",
+          "op": "equals",
+          "value": "feedback"
+        }
+      ],
+      "allowed_change_paths": [
+        "/searched/0/opened",
+        "/objects/cabinet 1/last_seen",
+        "/objects/cabinet 1/source"
+      ]
+    },
+    {
+      "id": "fresh_cool_examine_closed_preserve_history",
+      "family": "history_preservation",
+      "role": "new_train_probe",
+      "source": {
+        "task_id": "pick_cool_then_place_in_recep-Egg-None-Microwave-20/trial_T20190908_052011_844993",
+        "gamefile": "json_2.1.1/train/pick_cool_then_place_in_recep-Egg-None-Microwave-20/trial_T20190908_052011_844993/game.tw-pddl",
+        "game_sha256": "472cd30332d0f27767ecadd705206d8bbf9b008fad693188e7a32c311243dec7",
+        "public_source_sha256": "2f577087c07ff377fda4c1592815f5653fa9530287de14f934d4783ac147f95d",
+        "source_step": 6,
+        "description": "再次查看关闭容器只确认关闭，未完整观察内部，不能刷新searched.step、清空found或重置observed_inside/last_placed_step。 动作前快照仅保留本公开短链有关的已知记录；其余初始环视容器未列入。任务与期望由公开指令及memory-v1合同人工推导，未调用规则更新器。"
+      },
+      "task": "put a cool egg in microwave.",
+      "step": 6,
+      "command": "examine cabinet 1",
+      "feedback": "The cabinet 1 is closed.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "cabinet 1",
+        "holding": null,
+        "objects": {
+          "cabinet 1": {
+            "location": null,
+            "states": [],
+            "last_seen": 5,
+            "source": "feedback"
+          },
+          "winebottle 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 4,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "cabinet 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": false,
+            "found": [
+              "winebottle 1"
+            ],
+            "last_placed_step": 4
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find egg",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take egg",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "cool1",
+            "kind": "cool",
+            "name": "Object 1: cool egg",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place egg in/on microwave",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "closed",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": false
+        },
+        {
+          "id": "whole_search_history_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0",
+          "op": "unchanged"
+        },
+        {
+          "id": "holding_unchanged",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "non_target_goals_unchanged",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "failures_unchanged",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "container_seen_bounded",
+          "dimension": "history_preservation",
+          "path": "/objects/cabinet 1/last_seen",
+          "op": "one_of",
+          "value": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "container_source_feedback",
+          "dimension": "feedback_coverage",
+          "path": "/objects/cabinet 1/source",
+          "op": "equals",
+          "value": "feedback"
+        }
+      ],
+      "allowed_change_paths": [
+        "/objects/cabinet 1/last_seen",
+        "/objects/cabinet 1/source"
+      ]
+    },
+    {
+      "id": "fresh_two_take_non_target",
+      "family": "event_consistency",
+      "role": "new_train_probe",
+      "source": {
+        "task_id": "pick_two_obj_and_place-AlarmClock-None-Dresser-305/trial_T20190907_165731_066415",
+        "gamefile": "json_2.1.1/train/pick_two_obj_and_place-AlarmClock-None-Dresser-305/trial_T20190907_165731_066415/game.tw-pddl",
+        "game_sha256": "58b9ca06ed4e796665b2de465a5db5180bca88387554920f7e088ca32bd4a7cb",
+        "public_source_sha256": "c48bdab65990989d58740ae7ec48e1acb4656b9ee86a316170afa96691f9ab3f",
+        "source_step": 3,
+        "description": "第2步公开看见creditcard 1，第3步成功取出；它不是alarmclock目标，手持/位置/最近所见/内容集合须联动，目标绑定与进度不变。 动作前快照仅保留本公开短链有关的已知记录；其余初始环视容器未列入。任务与期望由公开指令及memory-v1合同人工推导，未调用规则更新器。"
+      },
+      "task": "find two alarmclock and put them in dresser.",
+      "step": 3,
+      "command": "take creditcard 1 from drawer 1",
+      "feedback": "You pick up the creditcard 1 from the drawer 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "drawer 1",
+        "holding": null,
+        "objects": {
+          "drawer 1": {
+            "location": null,
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "creditcard 1": {
+            "location": "drawer 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "drawer 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "creditcard 1"
+            ],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find alarmclock",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take alarmclock",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place alarmclock in/on dresser",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find2",
+            "kind": "find",
+            "name": "Object 2: find alarmclock",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take2",
+            "kind": "take",
+            "name": "Object 2: take alarmclock",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place2",
+            "kind": "place",
+            "name": "Object 2: place alarmclock in/on dresser",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "holding_taken_object",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "equals",
+          "value": "creditcard 1"
+        },
+        {
+          "id": "taken_object_in_hand",
+          "dimension": "event_consistency",
+          "path": "/objects/creditcard 1/location",
+          "op": "equals",
+          "value": "hand"
+        },
+        {
+          "id": "taken_object_seen",
+          "dimension": "event_consistency",
+          "path": "/objects/creditcard 1/last_seen",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "id": "states_unchanged",
+          "dimension": "event_consistency",
+          "path": "/objects/creditcard 1/states",
+          "op": "unchanged"
+        },
+        {
+          "id": "removed_from_found",
+          "dimension": "event_consistency",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": []
+        },
+        {
+          "id": "full_observation_step_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "placement_history_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "non_target_goals_unchanged",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "failures_unchanged",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "container_seen_bounded",
+          "dimension": "history_preservation",
+          "path": "/objects/drawer 1/last_seen",
+          "op": "one_of",
+          "value": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "container_source_feedback",
+          "dimension": "feedback_coverage",
+          "path": "/objects/drawer 1/source",
+          "op": "equals",
+          "value": "feedback"
+        },
+        {
+          "id": "acted_object_source_feedback",
+          "dimension": "event_consistency",
+          "path": "/objects/creditcard 1/source",
+          "op": "equals",
+          "value": "feedback"
+        }
+      ],
+      "allowed_change_paths": [
+        "/holding",
+        "/objects/creditcard 1/location",
+        "/objects/creditcard 1/last_seen",
+        "/objects/creditcard 1/source",
+        "/searched/0/found",
+        "/objects/drawer 1/last_seen",
+        "/objects/drawer 1/source"
+      ]
+    },
+    {
+      "id": "fresh_two_place_non_target",
+      "family": "event_consistency",
+      "role": "new_train_probe",
+      "source": {
+        "task_id": "pick_two_obj_and_place-AlarmClock-None-Dresser-305/trial_T20190907_165731_066415",
+        "gamefile": "json_2.1.1/train/pick_two_obj_and_place-AlarmClock-None-Dresser-305/trial_T20190907_165731_066415/game.tw-pddl",
+        "game_sha256": "58b9ca06ed4e796665b2de465a5db5180bca88387554920f7e088ca32bd4a7cb",
+        "public_source_sha256": "c48bdab65990989d58740ae7ec48e1acb4656b9ee86a316170afa96691f9ab3f",
+        "source_step": 4,
+        "description": "第4步将非目标creditcard 1放回，必须释放手持、更新已知位置和found，并记录last_placed_step=4；非目标放置不完成alarmclock任务。 动作前快照仅保留本公开短链有关的已知记录；其余初始环视容器未列入。任务与期望由公开指令及memory-v1合同人工推导，未调用规则更新器。"
+      },
+      "task": "find two alarmclock and put them in dresser.",
+      "step": 4,
+      "command": "move creditcard 1 to drawer 1",
+      "feedback": "You move the creditcard 1 to the drawer 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "drawer 1",
+        "holding": "creditcard 1",
+        "objects": {
+          "drawer 1": {
+            "location": null,
+            "states": [],
+            "last_seen": 3,
+            "source": "feedback"
+          },
+          "creditcard 1": {
+            "location": "hand",
+            "states": [],
+            "last_seen": 3,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "drawer 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find alarmclock",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take alarmclock",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place alarmclock in/on dresser",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find2",
+            "kind": "find",
+            "name": "Object 2: find alarmclock",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take2",
+            "kind": "take",
+            "name": "Object 2: take alarmclock",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place2",
+            "kind": "place",
+            "name": "Object 2: place alarmclock in/on dresser",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "empty_hand_after_move",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "equals",
+          "value": null
+        },
+        {
+          "id": "object_at_container",
+          "dimension": "event_consistency",
+          "path": "/objects/creditcard 1/location",
+          "op": "equals",
+          "value": "drawer 1"
+        },
+        {
+          "id": "object_seen_at_move",
+          "dimension": "event_consistency",
+          "path": "/objects/creditcard 1/last_seen",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "id": "states_unchanged",
+          "dimension": "event_consistency",
+          "path": "/objects/creditcard 1/states",
+          "op": "unchanged"
+        },
+        {
+          "id": "added_to_found",
+          "dimension": "event_consistency",
+          "path": "/searched/0/found",
+          "op": "set_equals",
+          "value": [
+            "creditcard 1"
+          ]
+        },
+        {
+          "id": "placement_step_recorded",
+          "dimension": "history_preservation",
+          "path": "/searched/0/last_placed_step",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "id": "full_observation_step_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/step",
+          "op": "unchanged"
+        },
+        {
+          "id": "non_target_goals_unchanged",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "failures_unchanged",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "container_seen_bounded",
+          "dimension": "history_preservation",
+          "path": "/objects/drawer 1/last_seen",
+          "op": "one_of",
+          "value": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "container_source_feedback",
+          "dimension": "feedback_coverage",
+          "path": "/objects/drawer 1/source",
+          "op": "equals",
+          "value": "feedback"
+        },
+        {
+          "id": "acted_object_source_feedback",
+          "dimension": "event_consistency",
+          "path": "/objects/creditcard 1/source",
+          "op": "equals",
+          "value": "feedback"
+        }
+      ],
+      "allowed_change_paths": [
+        "/holding",
+        "/objects/creditcard 1/location",
+        "/objects/creditcard 1/last_seen",
+        "/objects/creditcard 1/source",
+        "/searched/0/found",
+        "/searched/0/last_placed_step",
+        "/objects/drawer 1/last_seen",
+        "/objects/drawer 1/source"
+      ]
+    },
+    {
+      "id": "fresh_two_close_preserve_history",
+      "family": "history_preservation",
+      "role": "new_train_probe",
+      "source": {
+        "task_id": "pick_two_obj_and_place-AlarmClock-None-Dresser-305/trial_T20190907_165731_066415",
+        "gamefile": "json_2.1.1/train/pick_two_obj_and_place-AlarmClock-None-Dresser-305/trial_T20190907_165731_066415/game.tw-pddl",
+        "game_sha256": "58b9ca06ed4e796665b2de465a5db5180bca88387554920f7e088ca32bd4a7cb",
+        "public_source_sha256": "c48bdab65990989d58740ae7ec48e1acb4656b9ee86a316170afa96691f9ab3f",
+        "source_step": 5,
+        "description": "成功关闭只改变已知开关状态；先前见过内部的事实、最后完整观察步、内容集合和已知放置历史继续保留。 动作前快照仅保留本公开短链有关的已知记录；其余初始环视容器未列入。任务与期望由公开指令及memory-v1合同人工推导，未调用规则更新器。"
+      },
+      "task": "find two alarmclock and put them in dresser.",
+      "step": 5,
+      "command": "close drawer 1",
+      "feedback": "You close the drawer 1.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "drawer 1",
+        "holding": null,
+        "objects": {
+          "drawer 1": {
+            "location": null,
+            "states": [],
+            "last_seen": 4,
+            "source": "feedback"
+          },
+          "creditcard 1": {
+            "location": "drawer 1",
+            "states": [],
+            "last_seen": 4,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "drawer 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "creditcard 1"
+            ],
+            "last_placed_step": 4
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find alarmclock",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take alarmclock",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place alarmclock in/on dresser",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find2",
+            "kind": "find",
+            "name": "Object 2: find alarmclock",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take2",
+            "kind": "take",
+            "name": "Object 2: take alarmclock",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place2",
+            "kind": "place",
+            "name": "Object 2: place alarmclock in/on dresser",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "closed",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": false
+        },
+        {
+          "id": "interior_history_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/observed_inside",
+          "op": "equals",
+          "value": true
+        },
+        {
+          "id": "full_observation_step_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/step",
+          "op": "equals",
+          "value": 2
+        },
+        {
+          "id": "contents_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/found",
+          "op": "unchanged"
+        },
+        {
+          "id": "placement_history_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0/last_placed_step",
+          "op": "unchanged"
+        },
+        {
+          "id": "holding_unchanged",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "non_target_goals_unchanged",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "failures_unchanged",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "container_seen_bounded",
+          "dimension": "history_preservation",
+          "path": "/objects/drawer 1/last_seen",
+          "op": "one_of",
+          "value": [
+            4,
+            5
+          ]
+        },
+        {
+          "id": "container_source_feedback",
+          "dimension": "feedback_coverage",
+          "path": "/objects/drawer 1/source",
+          "op": "equals",
+          "value": "feedback"
+        }
+      ],
+      "allowed_change_paths": [
+        "/searched/0/opened",
+        "/objects/drawer 1/last_seen",
+        "/objects/drawer 1/source"
+      ]
+    },
+    {
+      "id": "fresh_two_examine_closed_preserve_history",
+      "family": "history_preservation",
+      "role": "new_train_probe",
+      "source": {
+        "task_id": "pick_two_obj_and_place-AlarmClock-None-Dresser-305/trial_T20190907_165731_066415",
+        "gamefile": "json_2.1.1/train/pick_two_obj_and_place-AlarmClock-None-Dresser-305/trial_T20190907_165731_066415/game.tw-pddl",
+        "game_sha256": "58b9ca06ed4e796665b2de465a5db5180bca88387554920f7e088ca32bd4a7cb",
+        "public_source_sha256": "c48bdab65990989d58740ae7ec48e1acb4656b9ee86a316170afa96691f9ab3f",
+        "source_step": 6,
+        "description": "再次查看关闭容器只确认关闭，未完整观察内部，不能刷新searched.step、清空found或重置observed_inside/last_placed_step。 动作前快照仅保留本公开短链有关的已知记录；其余初始环视容器未列入。任务与期望由公开指令及memory-v1合同人工推导，未调用规则更新器。"
+      },
+      "task": "find two alarmclock and put them in dresser.",
+      "step": 6,
+      "command": "examine drawer 1",
+      "feedback": "The drawer 1 is closed.",
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "drawer 1",
+        "holding": null,
+        "objects": {
+          "drawer 1": {
+            "location": null,
+            "states": [],
+            "last_seen": 5,
+            "source": "feedback"
+          },
+          "creditcard 1": {
+            "location": "drawer 1",
+            "states": [],
+            "last_seen": 4,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "drawer 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": false,
+            "found": [
+              "creditcard 1"
+            ],
+            "last_placed_step": 4
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find alarmclock",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take alarmclock",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place alarmclock in/on dresser",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "find2",
+            "kind": "find",
+            "name": "Object 2: find alarmclock",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take2",
+            "kind": "take",
+            "name": "Object 2: take alarmclock",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place2",
+            "kind": "place",
+            "name": "Object 2: place alarmclock in/on dresser",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "assertions": [
+        {
+          "id": "closed",
+          "dimension": "feedback_coverage",
+          "path": "/searched/0/opened",
+          "op": "equals",
+          "value": false
+        },
+        {
+          "id": "whole_search_history_retained",
+          "dimension": "history_preservation",
+          "path": "/searched/0",
+          "op": "unchanged"
+        },
+        {
+          "id": "holding_unchanged",
+          "dimension": "event_consistency",
+          "path": "/holding",
+          "op": "unchanged"
+        },
+        {
+          "id": "non_target_goals_unchanged",
+          "dimension": "target_binding",
+          "path": "/subgoals",
+          "op": "unchanged"
+        },
+        {
+          "id": "failures_unchanged",
+          "dimension": "event_consistency",
+          "path": "/failures",
+          "op": "unchanged"
+        },
+        {
+          "id": "container_seen_bounded",
+          "dimension": "history_preservation",
+          "path": "/objects/drawer 1/last_seen",
+          "op": "one_of",
+          "value": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "container_source_feedback",
+          "dimension": "feedback_coverage",
+          "path": "/objects/drawer 1/source",
+          "op": "equals",
+          "value": "feedback"
+        }
+      ],
+      "allowed_change_paths": [
+        "/objects/drawer 1/last_seen",
+        "/objects/drawer 1/source"
+      ]
+    }
+  ]
+}

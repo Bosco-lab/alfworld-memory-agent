@@ -4,6 +4,7 @@ import json
 
 from agent.llm_client import InfraFailure, ContentFilterError
 from agent.memory_contract import empty_memory, validate_memory
+from agent.memory_input import build_path_record_message
 from agent.memory_patch import apply_operations
 from agent.memory_prompt_p5 import MEMORY_SYSTEM_P5
 from agent.memory_ports import MemoryUpdate
@@ -124,7 +125,7 @@ feedback permits recording clean in states and setting clean1 to done at its map
 
 
 # B 的公共 p3 与 C 的 memory-p3/p4 独立，原 p3 文本完整保留。
-MEMORY_PROMPT_VERSIONS = ("memory-p3", "memory-p4", "memory-p5")
+MEMORY_PROMPT_VERSIONS = ("memory-p3", "memory-p4", "memory-p5", "memory-p6")
 MEMORY_RENDERER_VERSIONS = RENDERER_VERSIONS
 MEMORY_SYSTEM_P4 = MEMORY_SYSTEM + r"""
 TARGET BINDING AND COHERENT UPDATES
@@ -177,7 +178,7 @@ def _memory_system(prompt_version):
         raise ValueError(f"Unknown memory prompt version: {prompt_version}")
     if prompt_version == "memory-p5":
         return MEMORY_SYSTEM_P5
-    return MEMORY_SYSTEM if prompt_version == "memory-p3" else MEMORY_SYSTEM_P4
+    return MEMORY_SYSTEM if prompt_version in {"memory-p3", "memory-p6"} else MEMORY_SYSTEM_P4
 
 
 def memory_path_index(memory):
@@ -192,6 +193,12 @@ def memory_path_index(memory):
 
 def build_memory_messages(task, plan, memory, step, command, feedback, *, prompt_version=MEMORY_PROMPT_VERSION):
     """Public-feedback prompt with explicit operation/addressing instructions."""
+    if prompt_version == "memory-p6":
+        return [
+            {"role": "system", "content": _memory_system(prompt_version)},
+            {"role": "user", "content": build_path_record_message(
+                task, plan.plan_line, memory, step, command, feedback)},
+        ]
     messages = [{"role": "system", "content": _memory_system(prompt_version)}, {"role": "user", "content":
              f"Task: {task}\nPlan: {plan.plan_line}\nPrevious full memory:\n" +
              json.dumps(memory, ensure_ascii=False) +

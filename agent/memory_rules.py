@@ -37,6 +37,16 @@ def _relocate(m, obj, location, step, source="feedback"):
     _obj(m, obj, step, source)["location"] = location
 
 
+def _clear_wrong_type_bindings(m, plan):
+    """仅撤销公开任务已能否定的目标绑定，保留独立的物体事实与合法进度。"""
+    cleared = set()
+    for goal in m["subgoals"]:
+        if goal["object"] is not None and entity_type(goal["object"]) != plan.task_spec.object_type:
+            goal.update(status="todo", object=None, instance=None)
+            cleared.add(goal["id"])
+    return cleared
+
+
 def _phase(m, plan):
     if plan.task_spec.task_type == "pick_two_obj_and_place":
         first = next(g for g in m["subgoals"] if g["id"] == "place1")
@@ -62,7 +72,7 @@ def _seen_target(m, plan, names):
             break
 
 
-def update_subgoals(m, plan, event, obj=None, dest=None):
+def update_subgoals(m, plan, event, obj=None, dest=None, *, cleared_bindings=()):
     spec = plan.task_spec
     if event == "use" and entity_type(obj) == spec.lamp_type and entity_type(m["holding"]) == spec.object_type:
         if "on" in m["objects"].get(obj, {}).get("states", []):
@@ -81,7 +91,9 @@ def update_subgoals(m, plan, event, obj=None, dest=None):
         _mark(m, "take", phase, obj)
         if operation is not None:
             for goal in m["subgoals"]:
-                if goal["id"] == f"{operation}{phase}" and goal["object"] not in (None, obj):
+                if goal["id"] == f"{operation}{phase}" and (
+                        goal["object"] not in (None, obj) or goal["id"] in cleared_bindings):
+                    # 成功拿取可绑定本次已清理的加工目标，但不能证明加工完成。
                     goal.update(status="todo", object=obj, instance=None)
     if event in {"clean", "heat", "cool"}:
         if event == operation:
@@ -158,8 +170,12 @@ def apply_feedback(memory, *, plan, command, feedback, step, initial=False):
 
     Successful action effects are recognized from feedback text, not inferred
     merely from the command. Multiple reachable drawers are not contents.
+    非初始化更新会先撤销与公开任务类型冲突的目标绑定；这不表示当前动作成功。
     """
     m = deepcopy(memory)
+    # 只用于M5后续更新，且先于阶段选择及failure/help等提前返回。
+    # M4共享的initial=True初始化不进入恢复；M4.update不调用本解析器。
+    cleared_bindings = _clear_wrong_type_bindings(m, plan) if not initial else set()
     source = "initial_observation" if initial else "feedback"
     text = feedback.strip().lower()
     task_separator = task_suffix = ""
@@ -246,7 +262,7 @@ def apply_feedback(memory, *, plan, command, feedback, step, initial=False):
         obj = take[1]
         _relocate(m, obj, "hand", step, source)
         m["holding"] = obj
-        update_subgoals(m, plan, "take", obj)
+        update_subgoals(m, plan, "take", obj, cleared_bindings=cleared_bindings)
         events.append("take")
         _cover_match(covered_spans, take)
     move = re.search(rf"you (?:move|put) the ({ENTITY}) (?:to|in) the ({ENTITY})\.", text)

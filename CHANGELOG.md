@@ -18,6 +18,13 @@
 
 ## 冻结前关键演进记录
 
+### 2026-11-30（C：已验收工程发布）
+
+- 基于eabfab0保留E候选说明及C修改；交付M5异类型绑定恢复、c-memory-metrics-v2评分与CLI、分项回归、M3人工材料工具和中文验收说明。范围见[本次发布](docs/C_main_release_20261130.md)。
+- 日志加性扩展：memory_update.diagnostics.feedback_consistency，只读反馈诊断，不修改记忆或模型输入；提交信息注明，A/D/E按可选诊断对接。memory-v1、默认memory-p3 / memory-render-v1保持，M5纠错不接入M4。
+- C两份新增开发清单及32局排除登记入库；E生成器和历史审计仍为26局，需E接续；当前60/20候选与32局无交集。
+- 历史p6/delta实验与负结果保留为隔离复现，不升级默认；本次零付费API。正式冻结、闸门及研究结果仍待团队推进。
+
 ### 2026-11-28（A：`11aa668` 之上待推送修订）
 - `agent/loop.py`：`load_task_list()` 新增 `.jsonl` 任务清单解析与 `split` 一致性校验，支持直接读取 `configs/tasks/{train,valid_seen,valid_unseen}.jsonl`；新增 `summarize_call_logs()` 修复 B08 M3 摘要失败/异常调用口径（区分 `api_calls`、`cache_hits`、`failed_calls`、`request_attempts`，并记录 `cost_unknown` 与 `unknown_cost_calls` 下界）。
 - `runner/run.py`：`write_run_metadata()` 与 `run_experiment()` 新增可选 `extra_metadata` 参数（不覆盖核心溯源字段），便于记忆组入口将 `memory_prompt_version` / `memory_render_version` 写入 `run_meta.json` 供 `eval.run_audit` 读取；新增每局独立 `_EpisodeCallLedgerClient` 账本，修复 B08 中途异常/暂停丢费并支持跨并发隔离与断点续跑累计核算。
