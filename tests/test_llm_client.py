@@ -235,6 +235,11 @@ def test_transient_then_success(tmp_path):
     r = llm.chat(JSON_MSGS, purpose="generate", task_id="t")
     assert r.log["attempts"] == 3 and len(api.calls) == 3
     assert api.calls[0]["seed"] == api.calls[2]["seed"]  # 重试沿用同一 seed
+    assert r.log["http_429_count"] == 1
+
+    replay = llm.chat(JSON_MSGS, purpose="generate", task_id="t")
+    assert replay.cached and replay.log["attempts"] == replay.log["http_429_count"] == 0
+    assert len(api.calls) == 3
 
 
 def test_transient_exhausted_is_infra_failure(tmp_path):
@@ -244,16 +249,42 @@ def test_transient_exhausted_is_infra_failure(tmp_path):
     assert len(api.calls) == lc.MAX_ATTEMPTS
     assert ei.value.log["error_category"] == "transient"
     assert ei.value.log["attempts"] == lc.MAX_ATTEMPTS
+    assert ei.value.log["http_429_count"] == lc.MAX_ATTEMPTS
     assert ei.value.log["failed"] is True
     assert ei.value.log["cached"] is False
     assert ei.value.log["usage_unknown"] is True
     assert "cost_yuan" not in ei.value.log
 
 
+@pytest.mark.parametrize("response,exception", [
+    (fake_response(reasoning="x"), ThinkingDetected),
+    (fake_response(model="qwen3.5-flash-2026-05-01"), ModelMismatch),
+])
+def test_429_before_guardrail_rejection_is_logged(tmp_path, response, exception):
+    llm, api = make_client(tmp_path, http_error(openai.RateLimitError, 429), response)
+    with pytest.raises(exception) as err:
+        llm.chat(JSON_MSGS, purpose="generate", task_id="t")
+    assert len(api.calls) == err.value.log["attempts"] == 2
+    assert err.value.log["http_429_count"] == 1
+
+
+def test_429_before_nonretryable_error_is_logged(tmp_path):
+    llm, api = make_client(
+        tmp_path, http_error(openai.RateLimitError, 429),
+        http_error(openai.BadRequestError, 400, "InvalidParameter"),
+    )
+    with pytest.raises(RequestError) as err:
+        llm.chat(JSON_MSGS, purpose="generate", task_id="t")
+    assert len(api.calls) == err.value.log["attempts"] == 2
+    assert err.value.log["http_429_count"] == 1
+
+
 def test_timeout_is_transient(tmp_path):
     req = httpx.Request("POST", "https://example.invalid")
     llm, _ = make_client(tmp_path, openai.APITimeoutError(request=req), fake_response())
-    assert llm.chat(JSON_MSGS, purpose="generate", task_id="t").log["attempts"] == 2
+    result = llm.chat(JSON_MSGS, purpose="generate", task_id="t")
+    assert result.log["attempts"] == 2
+    assert result.log["http_429_count"] == 0
 
 
 @pytest.mark.parametrize(

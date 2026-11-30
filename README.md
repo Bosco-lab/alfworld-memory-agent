@@ -96,7 +96,7 @@ alfworld-memory-agent/
 │   ├── __init__.py                            # 导出环境接口公共符号
 │   ├── env.py                                 # [A] 单槽位复用环境接口（textworld.start + load/reset、命令规范化、屏蔽 help）
 │   ├── loop.py                                # [A] 单局 Agent 运行循环与 M1/M2/M3 批量试跑 CLI（接入 ContextBuilder 与摘要循环、.txt/.jsonl 清单加载、格式修复兜底、原子 JSONL 落盘与费用/token 汇总）
-│   ├── llm_client.py                          # [B] 百炼 API 客户端（快照锁定、关闭思考、确定性 seed、磁盘缓存、令牌桶限速、错误分类和显式失败日志）
+│   ├── llm_client.py                          # [B] 百炼 API 客户端（快照锁定、关闭思考、确定性 seed、磁盘缓存、令牌桶限速、错误分类、显式失败日志和 HTTP 429 尝试计数）
 │   ├── prompts.py                             # [B] 系统提示文本（版本 p3）与 M1/M2 提示词拼接；assemble_user_message 供 context.py 复用
 │   ├── context.py                             # [B] 上下文构造器：各组第③部分、锁定的 Qwen3.5 分词器、预算截断及闸门档位计算；记忆组接入 C 的 JSON/NL 渲染器
 │   └── generator.py                           # [B] 候选生成、格式修复重试、重新生成、M4-SC 采样、M3 摘要器
