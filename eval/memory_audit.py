@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from eval.cli import dump, identity, number, read_jsonl, validate
-from eval.accounting import call_counts, unknown_call_cost
+from eval.accounting import call_counts, http_429_counts, unknown_call_cost
 
 
 def audit(rows):
@@ -96,6 +96,7 @@ def audit(rows):
                         "nominal_cost_yuan": None if unknown else nominal,
                         "actual_cost_yuan_lower_bound": actual, "nominal_cost_yuan_lower_bound": nominal,
                         "request_attempts": accounting["request_attempts"],
+                        **http_429_counts([c for row in batch for c in row["llm_calls"]], calls=True),
                         "memory_accuracy": None, "target_binding_accuracy": None, "false_penalty_rate": None})
     return {"groups": results, "issues": issues,
             "semantic_metrics": "not evaluated: requires C/D truth alignment, target binding/completion scoring and terminal-step policy",

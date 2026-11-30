@@ -8,7 +8,7 @@ import math
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from eval.accounting import call_counts, cost_floor, total_cost, unknown_cost
+from eval.accounting import call_counts, cost_floor, http_429_counts, total_cost, unknown_cost
 
 
 def number(value):
@@ -83,16 +83,25 @@ def validate(rows, kind):
         for key in ("task_id", "config_id", "split"):
             if not isinstance(row.get(key), str) or not row[key]:
                 issue(index, f"missing or invalid {key}")
-        for key in ("won", "done", "is_invalid_action", "is_format_error", "format_error_step", "repaired", "cost_unknown"):
+        for key in ("won", "done", "is_invalid_action", "is_format_error", "format_error_step", "repaired", "cost_unknown", "http_429_unknown"):
             if row.get(key) is not None and not isinstance(row[key], bool):
                 issue(index, f"{key} must be boolean or null")
         for key in ("step", "steps", "repeat_id", "prompt_tokens", "completion_tokens", "total_tokens",
                     "api_calls", "cache_hits", "format_error_steps", "repaired_steps", "invalid_actions",
-                    "unknown_cost_calls", "failed_calls", "request_attempts", "call_records"):
+                    "unknown_cost_calls", "failed_calls", "request_attempts", "call_records", "http_429_count", "http_429_unknown_calls"):
             if key == "request_attempts" and row.get(key) is None:
                 continue
             if key in row and (not isinstance(row[key], int) or isinstance(row[key], bool) or row[key] < 0):
                 issue(index, f"{key} must be a nonnegative integer")
+        if number(row.get("http_429_count")) and number(row.get("request_attempts")) and row["http_429_count"] > row["request_attempts"]:
+            issue(index, "http_429_count exceeds request_attempts")
+        if "http_429_rate" in row and row["http_429_rate"] is not None:
+            rate = row["http_429_rate"]
+            expected = http_429_counts([row])["http_429_rate"]
+            if not number(rate) or expected is None or not math.isclose(rate, expected, abs_tol=1e-10):
+                issue(index, "http_429_rate conflicts with counters or unknown coverage")
+        if row.get("http_429_unknown") is False and row.get("http_429_unknown_calls", 0):
+            issue(index, "http_429_unknown=false conflicts with unknown calls")
         for key in ("cost_cny", "cost_yuan_nominal", "cost_yuan_actual", "elapsed_s"):
             if key != "elapsed_s" and row.get(key) is None and unknown_cost(row):
                 continue
@@ -151,8 +160,17 @@ def validate(rows, kind):
                     issue(index, f"invalid call-level {field}")
             if call.get("cached") is True and call.get("cost_yuan") not in (None, 0, 0.0):
                 issue(index, "cached call has nonzero actual cost")
+            for field in ("attempts", "http_429_count"):
+                if field in call and (type(call[field]) is not int or call[field] < 0):
+                    issue(index, f"invalid call-level {field}")
+            if call.get("cached") is not True and all(type(call.get(k)) is int for k in ("http_429_count", "attempts")) and call["http_429_count"] > call["attempts"]:
+                issue(index, "call-level http_429_count exceeds attempts")
         if calls and all(isinstance(c, dict) for c in calls):
             counts = call_counts(calls)
+            transport = http_429_counts(calls, calls=True)
+            for field in ("http_429_count", "http_429_unknown", "http_429_unknown_calls"):
+                if field in row and row[field] != transport[field]:
+                    issue(index, f"{field} differs from llm_calls")
             for field in ("unknown_cost_calls", "failed_calls", "request_attempts"):
                 if field in row and counts[field] is not None and row[field] != counts[field]:
                     issue(index, f"{field} differs from llm_calls")
@@ -202,6 +220,7 @@ def aggregate(rows):
         out["cost_unknown"] = any(unknown_cost(r) for r in attempts)
         for name in ("failed_calls", "unknown_cost_calls", "request_attempts"):
             out[f"recorded_attempt_{name}"] = sum_known(attempts, name)
+        out.update({"recorded_attempt_" + k: v for k, v in http_429_counts(attempts).items()})
         parse_calls = sum_known(complete, "generation_parse_calls")
         parse_errors = sum_known(complete, "generation_parse_errors")
         out["generation_parse_success_rate"] = (1 - parse_errors / parse_calls
@@ -252,6 +271,8 @@ def trajectory_summary(rows, max_steps=None):
         calls = [c for r in batch for c in calls_in(r) if isinstance(c, dict)]
         has_calls = bool(calls) or all(isinstance(r.get("llm_calls"), list) for r in batch)
         item.update(call_counts(calls) if has_calls else dict(llm_calls=None, api_calls=None, cache_hits=None))
+        if has_calls:
+            item.update(http_429_counts(calls, calls=True))
         item["cost_unknown"] = any(unknown_cost(r) for r in batch)
         eligible = [c for c in calls if c.get("purpose") in ("generate", "repair", "regenerate") and not c.get("failed") and not c.get("error_category")]
         errors = []
