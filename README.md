@@ -1,5 +1,13 @@
 # alfworld-memory-agent
 
+### A 更新（2026-11-30）
+
+- 基于 `main @ 5ffdcab`（PR #17 `http_429_count`）接入压测 429 汇总、续跑累加与全局停止规则：
+  - `agent/loop.py`（`summarize_call_logs()` 与 `run_episode()`）：M1–M5 统一按顶层调用统计 `http_429_count`、`http_429_unknown`、`http_429_unknown_calls`、`http_429_rate`；缓存命中贡献 `0`，非缓存调用缺 `http_429_count` 或 `attempts` 时判未知、不补零，分母为 `0` 或存在未知时 `http_429_rate` 记 `None`。
+  - `runner/run.py`：成功与失败记录均写 `http_429_*` 到 `summary.jsonl`；`prepare_resume_state()` 续跑时累计各次实际尝试的 `request_attempts`、`http_429_count` 与未知标记；`GuardrailsConfig` / `GuardrailMonitor` 新增 `http_429_rate_limit` 与 `http_429_min_attempts`（默认 `50`），在单档累计窗口内于每局落盘后检查，达到阈值即触发全局停止派发新局、等待在途收尾并在 `pause_events.jsonl` 与 `RunnerReport` 记录原因及已落盘实际费用。
+- `tests/test_loop.py` 与 `tests/test_runner.py` 新增 5 项离线模拟用例（覆盖 429 后成功、429 后失败、缓存命中、缺字段未知、续跑累计及触发停发+落盘），同步更新 [`RUNBOOK.md`](RUNBOOK.md)（429 停止规则及 B 实查 `60 次 / 6 秒`、`1,000,000 TPM` 对照客户端 `8 RPS / 14,000 TPS` 限速说明）。
+- Ubuntu / Python 3.11.18 离线全仓库回归：**1256 passed, 84 subtests passed**（零跳过，耗时 90.05 秒，0 次真实 API 请求）。
+
 ### E 与 C 主线集成更新（2026-11-30）
 
 - 已同步 C 的 `cf3a138`，保留 C 的记忆修复、评分工具和登记说明；PR #16 的任务目录 README 重叠已解决，E 的 32 局生成器与新版审计保留。

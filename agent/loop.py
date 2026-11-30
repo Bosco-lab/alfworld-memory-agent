@@ -85,7 +85,7 @@ def _is_nonbool_int(value: Any) -> bool:
 
 
 def summarize_call_logs(calls: Sequence[dict[str, Any]]) -> dict[str, Any]:
-    """Aggregate token, cost, logical call, and attempt counts across call logs."""
+    """Aggregate token, cost, logical call, attempt, and HTTP 429 counts across call logs."""
     prompt_tokens = 0
     completion_tokens = 0
     cost_nominal = 0.0
@@ -95,11 +95,23 @@ def summarize_call_logs(calls: Sequence[dict[str, Any]]) -> dict[str, Any]:
     cache_hits = 0
     failed_calls = 0
     request_attempts = 0
+    http_429_count = 0
+    http_429_unknown_calls = 0
 
     for call in calls:
+        cached = call.get("cached")
         attempts = call.get("attempts")
         if _is_nonbool_int(attempts) and attempts > 0:
             request_attempts += attempts
+
+        if cached is not True:
+            c429 = call.get("http_429_count")
+            has_429 = _is_nonbool_int(c429) and c429 >= 0
+            has_att = _is_nonbool_int(attempts) and attempts >= 0
+            if has_429:
+                http_429_count += c429
+            if not has_429 or not has_att:
+                http_429_unknown_calls += 1
 
         in_tok = call.get("input_tokens")
         out_tok = call.get("output_tokens")
@@ -129,7 +141,6 @@ def summarize_call_logs(calls: Sequence[dict[str, Any]]) -> dict[str, Any]:
         else:
             unknown_cost_calls += 1
 
-        cached = call.get("cached")
         if cached is True:
             cache_hits += 1
         elif cached is False and not call.get("error_category") and not call.get("failed"):
@@ -137,6 +148,12 @@ def summarize_call_logs(calls: Sequence[dict[str, Any]]) -> dict[str, Any]:
         else:
             failed_calls += 1
 
+    http_429_unknown = http_429_unknown_calls > 0
+    http_429_rate = (
+        None
+        if (request_attempts <= 0 or http_429_unknown)
+        else (http_429_count / request_attempts)
+    )
     return {
         "prompt_tokens": prompt_tokens,
         "completion_tokens": completion_tokens,
@@ -150,6 +167,10 @@ def summarize_call_logs(calls: Sequence[dict[str, Any]]) -> dict[str, Any]:
         "cache_hits": cache_hits,
         "failed_calls": failed_calls,
         "request_attempts": request_attempts,
+        "http_429_count": http_429_count,
+        "http_429_unknown": http_429_unknown,
+        "http_429_unknown_calls": http_429_unknown_calls,
+        "http_429_rate": http_429_rate,
     }
 
 
@@ -437,6 +458,10 @@ def run_episode(
         "cache_hits": ep_acc["cache_hits"],
         "failed_calls": ep_acc["failed_calls"],
         "request_attempts": ep_acc["request_attempts"],
+        "http_429_count": ep_acc["http_429_count"],
+        "http_429_unknown": ep_acc["http_429_unknown"],
+        "http_429_unknown_calls": ep_acc["http_429_unknown_calls"],
+        "http_429_rate": ep_acc["http_429_rate"],
         "prompt_tokens": ep_acc["prompt_tokens"],
         "completion_tokens": ep_acc["completion_tokens"],
         "total_tokens": ep_acc["total_tokens"],

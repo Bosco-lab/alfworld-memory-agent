@@ -1269,3 +1269,285 @@ def test_b08_thinking_and_model_mismatch_pauses_persist_incurred_cost(
     assert rows[0]["failed_calls"] == 1
     assert rows[0]["cost_yuan_actual"] == pytest.approx(expected_cost)
     assert rows[0]["cost_unknown"] is False
+
+
+
+def _make_429_error() -> openai.RateLimitError:
+    resp = httpx.Response(429, request=httpx.Request("POST", "https://example.invalid/v1/chat/completions"))
+    return openai.RateLimitError("rate limited", response=resp, body=None)
+
+
+def test_runner_http_429_mixed_success_failure_cache_and_eval_validate(tmp_path: Path) -> None:
+    from eval.cli import validate as eval_validate
+
+    data_dir, task_file = make_dummy_tasks(tmp_path, 3)
+    cache_dir = tmp_path / "shared_cache"
+    t0 = "pick_and_place_simple-Mug-None-Desk-1/trial_000"
+    t1 = "pick_and_place_simple-Mug-None-Desk-1/trial_001"
+    t2 = "pick_and_place_simple-Mug-None-Desk-1/trial_002"
+
+    # Pre-warm t2 in the shared LLM cache dir using a separate temporary output dir.
+    pre_file = tmp_path / "pre_t2.txt"
+    pre_file.write_text(t2 + "\n", encoding="utf-8")
+    pre_llm = LLMClient(
+        api_key="test-key",
+        cache_dir=cache_dir,
+        client=FakeAPI(lambda _kw: reply(cand_json("look"), pt=100, ct=10)),
+        sleep=lambda _s: None,
+    )
+    pre_rep = run_experiment(
+        RunnerConfig(
+            jobs=[JobSpec(config_id="M1", group="M1", task_file=str(pre_file), phase="must", max_steps=1)],
+            output_dir=tmp_path / "pre_out",
+            workers=1,
+        ),
+        pre_llm,
+        data_dir=data_dir,
+        env_factory=lambda: FakeEnv(),
+        token_counter=word_counter,
+    )
+    assert pre_rep.completed == 1
+
+    # Now run t0 (429->500->ok: attempts=3,429=1), t1 (2x429+3x500->fail: attempts=5,429=2), t2 (cache hit: attempts=0,429=0).
+    s0 = lc.make_seed(t0, 0, 1, "generate")
+    s1 = lc.make_seed(t1, 0, 1, "generate")
+    counts = {s0: 0, s1: 0}
+
+    def mixed_handler(kw: dict) -> SimpleNamespace:
+        sd = kw["seed"]
+        if sd == s0:
+            n = counts[s0]
+            counts[s0] += 1
+            if n == 0:
+                raise _make_429_error()
+            if n == 1:
+                r500 = httpx.Response(500, request=httpx.Request("POST", "https://example.invalid/v1/chat/completions"))
+                raise openai.InternalServerError("500", response=r500, body=None)
+            return reply(cand_json("look"), pt=100, ct=10)
+        if sd == s1:
+            n = counts[s1]
+            counts[s1] += 1
+            if n < 2:
+                raise _make_429_error()
+            r500 = httpx.Response(500, request=httpx.Request("POST", "https://example.invalid/v1/chat/completions"))
+            raise openai.InternalServerError("500", response=r500, body=None)
+        raise AssertionError(f"Unexpected network call for cached task seed={sd}")
+
+    llm = LLMClient(
+        api_key="test-key",
+        cache_dir=cache_dir,
+        client=FakeAPI(mixed_handler),
+        sleep=lambda _s: None,
+    )
+    out_dir = tmp_path / "out_429_mix"
+    report = run_experiment(
+        RunnerConfig(
+            jobs=[JobSpec(config_id="M1", group="M1", task_file=str(task_file), phase="must", max_steps=1)],
+            output_dir=out_dir,
+            workers=1,
+            batch_size=1,
+        ),
+        llm,
+        data_dir=data_dir,
+        env_factory=lambda: FakeEnv(),
+        token_counter=word_counter,
+    )
+    assert report.completed == 2
+    assert report.infra_failures == 1
+    assert report.total_request_attempts == 8
+    assert report.total_http_429_count == 3
+    assert report.http_429_unknown is False
+    assert report.http_429_unknown_calls == 0
+    assert report.http_429_rate == pytest.approx(3 / 8)
+
+    summary_rows = [
+        json.loads(ln)
+        for ln in (out_dir / "summary.jsonl").read_text(encoding="utf-8").splitlines()
+        if ln.strip()
+    ]
+    assert len(summary_rows) == 3
+    assert eval_validate(summary_rows, "summary") == []
+    by_tid = {r["task_id"]: r for r in summary_rows}
+    assert by_tid[t0]["http_429_count"] == 1
+    assert by_tid[t0]["request_attempts"] == 3
+    assert by_tid[t1]["status"] == "infra_failure"
+    assert by_tid[t1]["http_429_count"] == 2
+    assert by_tid[t1]["request_attempts"] == 5
+    assert by_tid[t2]["cache_hits"] == 1
+    assert by_tid[t2]["http_429_count"] == 0
+    assert by_tid[t2]["request_attempts"] == 0
+
+    meta = json.loads((out_dir / "run_meta.json").read_text(encoding="utf-8"))
+    assert meta["report"]["total_request_attempts"] == 8
+    assert meta["report"]["total_http_429_count"] == 3
+    assert meta["report"]["http_429_rate"] == pytest.approx(3 / 8)
+
+
+def test_runner_http_429_missing_field_marked_unknown(tmp_path: Path) -> None:
+    data_dir, task_file = make_dummy_tasks(tmp_path, 1)
+    out_dir = tmp_path / "out_429_unk"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    legacy_line = {
+        "status": "infra_failure",
+        "phase": "must",
+        "run_key": "M1:pick_and_place_simple-Mug-None-Desk-1/trial_000:r0",
+        "config_id": "M1",
+        "task_id": "pick_and_place_simple-Mug-None-Desk-1/trial_000",
+        "repeat_id": 0,
+        "api_calls": 0,
+        "failed_calls": 1,
+        "request_attempts": 5,
+        "cost_yuan_actual": 0.0,
+    }
+    (out_dir / "summary.jsonl").write_text(json.dumps(legacy_line) + "\n", encoding="utf-8")
+
+    llm, _ = make_client(tmp_path / "cli_unk", lambda _kw: reply(cand_json("look"), pt=100, ct=10))
+    report = run_experiment(
+        RunnerConfig(
+            jobs=[JobSpec(config_id="M1", group="M1", task_file=str(task_file), phase="must", max_steps=1)],
+            output_dir=out_dir,
+            workers=1,
+            guardrails=GuardrailsConfig(http_429_rate_limit=0.01, http_429_min_attempts=1),
+        ),
+        llm,
+        data_dir=data_dir,
+        env_factory=lambda: FakeEnv(),
+        token_counter=word_counter,
+    )
+    assert report.completed == 1
+    assert report.global_pause_reason is None
+    assert report.http_429_unknown is True
+    assert report.http_429_unknown_calls >= 1
+    assert report.http_429_rate is None
+
+
+def test_runner_http_429_resume_accumulates_prior_attempts(tmp_path: Path) -> None:
+    data_dir, task_file = make_dummy_tasks(tmp_path, 2)
+    out_dir = tmp_path / "out_429_resume"
+    t0 = "pick_and_place_simple-Mug-None-Desk-1/trial_000"
+    s0 = lc.make_seed(t0, 0, 1, "generate")
+
+    c1 = {"n": 0}
+
+    def handler_run1(kw: dict) -> SimpleNamespace:
+        if kw["seed"] == s0:
+            idx = c1["n"]
+            c1["n"] += 1
+            if idx < 2:
+                raise _make_429_error()
+            resp500 = httpx.Response(500, request=httpx.Request("POST", "https://example.invalid/v1/chat/completions"))
+            raise openai.InternalServerError("500", response=resp500, body=None)
+        return reply(cand_json("look"), pt=100, ct=10)
+
+    llm1, _ = make_client(tmp_path / "cli_r1", handler_run1)
+    cfg = RunnerConfig(
+        jobs=[JobSpec(config_id="M1", group="M1", task_file=str(task_file), phase="must", max_steps=1)],
+        output_dir=out_dir,
+        workers=1,
+        batch_size=1,
+        retry_infra=True,
+    )
+    rep1 = run_experiment(cfg, llm1, data_dir=data_dir, env_factory=lambda: FakeEnv(), token_counter=word_counter)
+    assert rep1.infra_failures == 1 and rep1.completed == 1
+    assert rep1.total_request_attempts == 6
+    assert rep1.total_http_429_count == 2
+
+    c2 = {"n": 0}
+
+    def handler_run2(_kw: dict) -> SimpleNamespace:
+        idx = c2["n"]
+        c2["n"] += 1
+        if idx == 0:
+            raise _make_429_error()
+        return reply(cand_json("look"), pt=100, ct=10)
+
+    llm2, _ = make_client(tmp_path / "cli_r2", handler_run2)
+    rep2 = run_experiment(cfg, llm2, data_dir=data_dir, env_factory=lambda: FakeEnv(), token_counter=word_counter)
+    assert rep2.skipped_completed == 1
+    assert rep2.completed == 1
+    assert rep2.total_request_attempts == 8
+    assert rep2.total_http_429_count == 3
+    assert rep2.http_429_unknown is False
+    assert rep2.http_429_rate == pytest.approx(3 / 8)
+
+
+def test_runner_http_429_rate_limit_stops_dispatch_and_logs_pause(tmp_path: Path) -> None:
+    from agent.loop import EpisodeResult
+
+    data_dir, task_file = make_dummy_tasks(tmp_path, 3)
+    out_dir = tmp_path / "out_429_stop"
+    dispatched: list[str] = []
+
+    def fake_runner(_env, _llm, gamefile, ep_cfg, **_kwargs):
+        tid = Path(gamefile).parent.name
+        dispatched.append(tid)
+        is_first = tid == "trial_000"
+        c429 = 1 if is_first else 0
+        call_rec = {
+            "purpose": "generate",
+            "cached": False,
+            "attempts": 5,
+            "http_429_count": c429,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "cost_yuan": 0.00004,
+            "cost_yuan_nominal": 0.00004,
+        }
+        row = {
+            "step": 1,
+            "llm_calls": [call_rec],
+            "parse_errors": [],
+            "won": False,
+        }
+        summary = {
+            "run_key": f"M1:pick_and_place_simple-Mug-None-Desk-1/{tid}:r0",
+            "config_id": ep_cfg.resolved_config_id,
+            "group": "M1",
+            "split": "train",
+            "task_id": f"pick_and_place_simple-Mug-None-Desk-1/{tid}",
+            "repeat_id": 0,
+            "won": False,
+            "steps": 1,
+            "end_reason": "max_steps",
+            "request_attempts": 5,
+            "http_429_count": c429,
+            "http_429_unknown": False,
+            "http_429_unknown_calls": 0,
+            "http_429_rate": c429 / 5,
+            "cost_yuan_actual": 0.00004,
+            "cost_yuan_nominal": 0.00004,
+            "unknown_cost_calls": 0,
+        }
+        return EpisodeResult(rows=[row], summary=summary)
+
+    llm, _ = make_client(tmp_path / "cli_stop", lambda _kw: reply(cand_json("look")))
+    report = run_experiment(
+        RunnerConfig(
+            jobs=[JobSpec(config_id="M1", group="M1", task_file=str(task_file), phase="must", max_steps=1)],
+            output_dir=out_dir,
+            workers=1,
+            batch_size=1,
+            guardrails=GuardrailsConfig(http_429_rate_limit=0.01, http_429_min_attempts=10),
+        ),
+        llm,
+        data_dir=data_dir,
+        env_factory=lambda: FakeEnv(),
+        episode_runner=fake_runner,
+        token_counter=word_counter,
+    )
+    assert dispatched == ["trial_000", "trial_001"]
+    assert report.completed == 2
+    assert report.total_request_attempts == 10
+    assert report.total_http_429_count == 1
+    assert report.http_429_rate == pytest.approx(0.1)
+    assert report.global_pause_reason is not None
+    assert "http_429_rate_exceeded" in report.global_pause_reason
+    assert "actual_cost=" in report.global_pause_reason
+    pause_events = [
+        json.loads(ln)
+        for ln in (out_dir / "pause_events.jsonl").read_text(encoding="utf-8").splitlines()
+        if ln.strip()
+    ]
+    assert len(pause_events) == 1
+    assert pause_events[0]["scope"] == "global"
+    assert "http_429_rate_exceeded" in pause_events[0]["reason"]

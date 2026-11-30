@@ -112,6 +112,9 @@ python scripts/run_cd_experiment.py --config <FROZEN_YAML> 2>&1 | tee -a logs/ru
 | 规则 ② 格式/截断滑窗 > 2% | 单配置暂停 | 仅暂停该 `config_id`，其余配置继续 | 查该配置对应日志与提示/解析错误，定位后重跑 |
 | 规则 ③ 输入 token 超 `p99.9 * 1.5` | 单配置暂停 | 请求前/后拦截并仅暂停该 `config_id` | 检查该配置历史截断或上下文拼接是否异常 |
 | 规则 ④ 阶段/总预算达上限（硬上限 350 元） | 阶段/全局暂停 | 到达阈值即停止派发，重跑时读取历史累计费用并维持拦截 | 与 B 核账后确认是否允许调整 YAML 预算上限 |
+| 压测 HTTP 429 比例停止规则（`http_429_rate_limit`） | 全局暂停 | 单档累计窗口、每局落盘后检查；当 `request_attempts >= http_429_min_attempts`（默认 50）、覆盖完整且 `http_429_count / request_attempts >= limit` 时，停发新局、等待在途收尾并写 `pause_events.jsonl` 与已落盘费用（缺字段或分母为 0 记未知 `null`，不误停） | 不再升档测更高 `workers`，与 B 核对 429 比例、6 秒窗口吞吐及客户端限速（默认 `8 RPS / 14,000 TPS`，对照账号实查 `60 次 / 6 秒` 与 `1,000,000 TPM`）后定档 |
+
+> **压测限额与客户端限速对照（2026-11-30 B 实查）**：北京业务空间 `qwen3.5-flash-2026-02-23` 账号限额为 **60 次 / 6 秒**（折合 10 QPS / 600 RPM）与 **1,000,000 TPM**（同账号各 Key 共用）；客户端默认单进程限速为 **8 RPS / 14,000 TPS**（自动记录于 `run_meta.json["llm_metadata"]["rate_limit"]`）。三档压测需隔离 `LLM_CACHE_DIR` 与 `output_dir`，并在压测报告中保留 6 秒窗口吞吐与客户端限速说明。
 
 ---
 

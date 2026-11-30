@@ -811,3 +811,34 @@ def test_b08_retry_cache_and_m3_summary_failure_accounting(tmp_path: Path) -> No
     assert evaluated["call_records"] == 3
     assert evaluated["failed_calls"] == 1
     assert aggregate([res_m3.summary])[0]["total_api_calls"] == 2
+
+
+
+def test_summarize_call_logs_http_429_accounting():
+    from agent.loop import summarize_call_logs
+
+    mixed = [
+        {"cached": False, "attempts": 3, "http_429_count": 1, "input_tokens": 100, "output_tokens": 10, "cost_yuan": 0.0001, "cost_yuan_nominal": 0.0001},
+        {"cached": False, "failed": True, "usage_unknown": True, "attempts": 5, "http_429_count": 2},
+        {"cached": True, "attempts": 0, "http_429_count": 0, "input_tokens": 100, "output_tokens": 10, "cost_yuan": 0.0, "cost_yuan_nominal": 0.0001},
+    ]
+    res = summarize_call_logs(mixed)
+    assert res["request_attempts"] == 8
+    assert res["http_429_count"] == 3
+    assert res["http_429_unknown"] is False
+    assert res["http_429_unknown_calls"] == 0
+    assert res["http_429_rate"] == pytest.approx(3 / 8)
+
+    with_missing = mixed + [{"cached": False, "attempts": 1, "input_tokens": 10, "output_tokens": 2, "cost_yuan": 0.0001, "cost_yuan_nominal": 0.0001}]
+    res_unk = summarize_call_logs(with_missing)
+    assert res_unk["http_429_count"] == 3
+    assert res_unk["http_429_unknown"] is True
+    assert res_unk["http_429_unknown_calls"] == 1
+    assert res_unk["http_429_rate"] is None
+
+    cache_only = [{"cached": True, "attempts": 0, "http_429_count": 0, "input_tokens": 10, "output_tokens": 2, "cost_yuan": 0.0, "cost_yuan_nominal": 0.0001}]
+    res_cache = summarize_call_logs(cache_only)
+    assert res_cache["request_attempts"] == 0
+    assert res_cache["http_429_count"] == 0
+    assert res_cache["http_429_unknown"] is False
+    assert res_cache["http_429_rate"] is None

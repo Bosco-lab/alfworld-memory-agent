@@ -104,6 +104,8 @@ class GuardrailsConfig:
     format_error_rate_limit: float = 0.02
     input_token_p999: dict[str, int] = field(default_factory=dict)
     input_token_multiplier: float = 1.5
+    http_429_rate_limit: float | None = None
+    http_429_min_attempts: int = 50
 
 
 @dataclass
@@ -160,6 +162,10 @@ class ResumeState:
     cleaned_tmp_files: int
     cleaned_partial_logs: int
     prior_unknown_cost_calls: int = 0
+    prior_request_attempts: int = 0
+    prior_http_429_count: int = 0
+    prior_http_429_unknown: bool = False
+    prior_http_429_unknown_calls: int = 0
 
 
 @dataclass
@@ -179,6 +185,11 @@ class RunnerReport:
     paused_configs: dict[str, str]
     paused_phases: dict[str, str]
     unknown_cost_calls: int = 0
+    total_request_attempts: int = 0
+    total_http_429_count: int = 0
+    http_429_unknown: bool = False
+    http_429_unknown_calls: int = 0
+    http_429_rate: float | None = None
 
 
 def load_runner_config(path: str | Path) -> RunnerConfig:
@@ -234,7 +245,17 @@ def load_runner_config(path: str | Path) -> RunnerConfig:
             str(k): int(v) for k, v in (raw_gr.get("input_token_p999") or {}).items()
         },
         input_token_multiplier=float(raw_gr.get("input_token_multiplier", 1.5)),
+        http_429_rate_limit=(
+            float(raw_gr["http_429_rate_limit"])
+            if raw_gr.get("http_429_rate_limit") is not None
+            else None
+        ),
+        http_429_min_attempts=int(raw_gr.get("http_429_min_attempts", 50)),
     )
+    if guardrails.http_429_rate_limit is not None and guardrails.http_429_rate_limit <= 0:
+        raise ValueError("guardrails.http_429_rate_limit must be > 0")
+    if guardrails.http_429_min_attempts < 1:
+        raise ValueError("guardrails.http_429_min_attempts must be >= 1")
 
     return RunnerConfig(
         jobs=jobs,
@@ -269,6 +290,10 @@ def prepare_resume_state(
     latest_by_key: dict[str, dict[str, Any]] = {}
     prior_actual_cost = 0.0
     prior_unknown_cost_calls = 0
+    prior_request_attempts = 0
+    prior_http_429_count = 0
+    prior_http_429_unknown = False
+    prior_http_429_unknown_calls = 0
     prior_phase_cost: dict[str, float] = {}
 
     if summary_file.is_file():
@@ -290,6 +315,29 @@ def prepare_resume_state(
                 unknown = rec.get("unknown_cost_calls")
                 if type(unknown) is int and unknown >= 0:
                     prior_unknown_cost_calls += unknown
+
+                att = rec.get("request_attempts")
+                if type(att) is int and att >= 0:
+                    prior_request_attempts += att
+                c429 = rec.get("http_429_count")
+                if type(c429) is int and c429 >= 0:
+                    prior_http_429_count += c429
+                    if rec.get("http_429_unknown") is True:
+                        prior_http_429_unknown = True
+                        unk429 = rec.get("http_429_unknown_calls")
+                        prior_http_429_unknown_calls += (
+                            unk429 if (type(unk429) is int and unk429 > 0) else 1
+                        )
+                else:
+                    all_zero_or_cached = (
+                        type(att) is int
+                        and att == 0
+                        and rec.get("api_calls", 0) == 0
+                        and rec.get("failed_calls", 0) == 0
+                    )
+                    if not all_zero_or_cached:
+                        prior_http_429_unknown = True
+                        prior_http_429_unknown_calls += 1
                 phase = rec.get("phase")
                 if isinstance(phase, str) and phase:
                     prior_phase_cost[phase] = prior_phase_cost.get(phase, 0.0) + actual
@@ -359,6 +407,10 @@ def prepare_resume_state(
         excluded_task_ids=excluded_task_ids,
         prior_actual_cost_yuan=prior_actual_cost,
         prior_unknown_cost_calls=prior_unknown_cost_calls,
+        prior_request_attempts=prior_request_attempts,
+        prior_http_429_count=prior_http_429_count,
+        prior_http_429_unknown=prior_http_429_unknown,
+        prior_http_429_unknown_calls=prior_http_429_unknown_calls,
         prior_phase_actual_cost_yuan=prior_phase_cost,
         cleaned_tmp_files=cleaned_tmp,
         cleaned_partial_logs=cleaned_partial,
@@ -530,6 +582,10 @@ class GuardrailMonitor:
         excluded_tasks: set[str] | None = None,
         prior_actual_cost: float = 0.0,
         prior_unknown_cost_calls: int = 0,
+        prior_request_attempts: int = 0,
+        prior_http_429_count: int = 0,
+        prior_http_429_unknown: bool = False,
+        prior_http_429_unknown_calls: int = 0,
         prior_phase_actual_cost: dict[str, float] | None = None,
         notify_webhook: str | None = None,
     ) -> None:
@@ -548,6 +604,10 @@ class GuardrailMonitor:
         self.total_actual_cost_yuan = float(prior_actual_cost)
         self.total_nominal_cost_yuan = 0.0
         self.unknown_cost_calls = prior_unknown_cost_calls
+        self.total_request_attempts = int(prior_request_attempts)
+        self.total_http_429_count = int(prior_http_429_count)
+        self.http_429_unknown = bool(prior_http_429_unknown)
+        self.http_429_unknown_calls = int(prior_http_429_unknown_calls)
         self.phase_actual_cost_yuan: dict[str, float] = dict(
             prior_phase_actual_cost or {}
         )
@@ -612,12 +672,38 @@ class GuardrailMonitor:
         if emit:
             self._emit_pause("config", config_id, reason)
 
+    def http_429_rate(self) -> float | None:
+        if self.total_request_attempts <= 0 or self.http_429_unknown:
+            return None
+        return self.total_http_429_count / self.total_request_attempts
+
+    def _check_http_429_limit_locked(self) -> str | None:
+        limit = self.guardrails.http_429_rate_limit
+        if limit is None or self.http_429_unknown:
+            return None
+        if self.total_request_attempts < self.guardrails.http_429_min_attempts:
+            return None
+        rate = self.total_http_429_count / self.total_request_attempts
+        if rate >= limit:
+            return (
+                f"http_429_rate_exceeded: {self.total_http_429_count}/{self.total_request_attempts} "
+                f"({rate:.4f}) >= {limit:.4f} "
+                f"(min_attempts={self.guardrails.http_429_min_attempts}, "
+                f"actual_cost={self.total_actual_cost_yuan:.5f} RMB)"
+            )
+        return None
+
     def check_initial_budgets(self, phases: Sequence[str]) -> None:
         total_cap = self.guardrails.total_budget_yuan
         if total_cap is not None and self.total_actual_cost_yuan >= total_cap:
             self.pause_global(
                 f"total_budget_exceeded: {self.total_actual_cost_yuan:.4f} >= {total_cap:.4f}"
             )
+            return
+        with self._lock:
+            trigger_429 = self._check_http_429_limit_locked()
+        if trigger_429 is not None:
+            self.pause_global(trigger_429)
             return
         for phase in phases:
             cap = self.guardrails.phase_budget_yuan.get(phase)
@@ -711,6 +797,29 @@ class GuardrailMonitor:
                     f"phase_budget_exceeded: {phase_spent:.4f} >= {phase_cap:.4f}"
                 )
 
+            if "http_429_count" in result.summary and "request_attempts" in result.summary:
+                self.total_request_attempts += int(result.summary.get("request_attempts") or 0)
+                self.total_http_429_count += int(result.summary.get("http_429_count") or 0)
+                if result.summary.get("http_429_unknown") is True:
+                    self.http_429_unknown = True
+                self.http_429_unknown_calls += int(
+                    result.summary.get("http_429_unknown_calls") or 0
+                )
+            else:
+                row_calls = [
+                    c for row in result.rows for c in (row.get("llm_calls") or ())
+                ]
+                ep_429 = summarize_call_logs(row_calls)
+                self.total_request_attempts += ep_429["request_attempts"]
+                self.total_http_429_count += ep_429["http_429_count"]
+                if ep_429["http_429_unknown"]:
+                    self.http_429_unknown = True
+                self.http_429_unknown_calls += ep_429["http_429_unknown_calls"]
+
+            trigger_429 = self._check_http_429_limit_locked()
+            if trigger_global is None and trigger_429 is not None:
+                trigger_global = trigger_429
+
         if trigger_global is not None:
             self.pause_global(trigger_global)
         if trigger_phase is not None:
@@ -773,12 +882,20 @@ class GuardrailMonitor:
             self.phase_actual_cost_yuan[item.phase] = (
                 self.phase_actual_cost_yuan.get(item.phase, 0.0) + acc["cost_yuan_actual"]
             )
+            self.total_request_attempts += acc["request_attempts"]
+            self.total_http_429_count += acc["http_429_count"]
+            if acc["http_429_unknown"]:
+                self.http_429_unknown = True
+            self.http_429_unknown_calls += acc["http_429_unknown_calls"]
             total_cap = self.guardrails.total_budget_yuan
             if total_cap is not None and self.total_actual_cost_yuan >= total_cap:
                 trigger_global = (
                     f"total_budget_exceeded: "
                     f"{self.total_actual_cost_yuan:.4f} >= {total_cap:.4f}"
                 )
+            trigger_429 = self._check_http_429_limit_locked()
+            if trigger_global is None and trigger_429 is not None:
+                trigger_global = trigger_429
             phase_cap = self.guardrails.phase_budget_yuan.get(item.phase)
             phase_spent = self.phase_actual_cost_yuan[item.phase]
             if phase_cap is not None and phase_spent >= phase_cap:
@@ -809,6 +926,10 @@ class GuardrailMonitor:
             "cache_hits": acc["cache_hits"],
             "failed_calls": acc["failed_calls"],
             "request_attempts": acc["request_attempts"],
+            "http_429_count": acc["http_429_count"],
+            "http_429_unknown": acc["http_429_unknown"],
+            "http_429_unknown_calls": acc["http_429_unknown_calls"],
+            "http_429_rate": acc["http_429_rate"],
             "prompt_tokens": acc["prompt_tokens"],
             "completion_tokens": acc["completion_tokens"],
             "total_tokens": acc["total_tokens"],
@@ -945,6 +1066,10 @@ def run_experiment(
         excluded_tasks=resume.excluded_task_ids,
         prior_actual_cost=resume.prior_actual_cost_yuan,
         prior_unknown_cost_calls=resume.prior_unknown_cost_calls,
+        prior_request_attempts=resume.prior_request_attempts,
+        prior_http_429_count=resume.prior_http_429_count,
+        prior_http_429_unknown=resume.prior_http_429_unknown,
+        prior_http_429_unknown_calls=resume.prior_http_429_unknown_calls,
         prior_phase_actual_cost=resume.prior_phase_actual_cost_yuan,
         notify_webhook=config.notify_webhook,
     )
@@ -1142,6 +1267,11 @@ def run_experiment(
         paused_configs=dict(monitor.paused_configs),
         paused_phases=dict(monitor.paused_phases),
         unknown_cost_calls=monitor.unknown_cost_calls,
+        total_request_attempts=monitor.total_request_attempts,
+        total_http_429_count=monitor.total_http_429_count,
+        http_429_unknown=monitor.http_429_unknown,
+        http_429_unknown_calls=monitor.http_429_unknown_calls,
+        http_429_rate=monitor.http_429_rate(),
     )
     write_run_metadata(
         output_dir,
