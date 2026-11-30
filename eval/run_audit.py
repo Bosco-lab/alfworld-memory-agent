@@ -34,6 +34,18 @@ def metadata_defaults(meta, config_id):
         raise ValueError(f"ambiguous metadata jobs for {config_id}")
     if matches:
         out.update(metadata_defaults(matches[0], config_id))
+    grouped = meta.get("group_memory_versions", {})
+    if not isinstance(grouped, dict):
+        raise ValueError("group_memory_versions must be an object keyed by config_id")
+    if config_id in grouped:
+        if not isinstance(grouped[config_id], dict):
+            raise ValueError(f"invalid memory-version entry for {config_id}")
+        versions = metadata_defaults(grouped[config_id], config_id)
+        for field in ("memory_prompt_version", "memory_render_version"):
+            if field in versions:
+                if field in out and out[field] != versions[field]:
+                    raise ValueError(f"conflicting metadata sources for {config_id}: {field}")
+                out[field] = versions[field]
     return out
 
 
