@@ -1,0 +1,62 @@
+# B 已确定：中档翻转率新增 80 局，停发阈值 7 元。
+output_dir: logs/gate_flip_mid_30pairs_s100
+workers: 8
+batch_size: 20
+retry_infra: true
+guardrails:
+  total_budget_yuan: 7.0
+  phase_budget_yuan:
+    must: 7.0
+  format_error_window: 200
+  format_error_rate_limit: 0.02
+  http_429_rate_limit: 0.01
+  http_429_min_attempts: 50
+jobs:
+- config_id: GateFlip-M2-mid-extra10-r0-s100
+  group: M2
+  task_file: configs/tasks/gate_flip_mid_extra10_20261201.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 0
+  k: 1
+  thought: true
+  max_steps: 100
+  budget_tokens: 1700
+- config_id: GateFlip-M4-mid-extra10-r0-s100
+  group: M4
+  task_file: configs/tasks/gate_flip_mid_extra10_20261201.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 0
+  k: 1
+  thought: true
+  max_steps: 100
+  budget_tokens: 1700
+- config_id: GateFlip-M2-mid-pairs30-r1-s100
+  group: M2
+  task_file: configs/tasks/gate_flip_mid_pairs30_20261201.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 1
+  k: 1
+  thought: true
+  max_steps: 100
+  budget_tokens: 1700
+- config_id: GateFlip-M4-mid-pairs30-r1-s100
+  group: M4
+  task_file: configs/tasks/gate_flip_mid_pairs30_20261201.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 1
+  k: 1
+  thought: true
+  max_steps: 100
+  budget_tokens: 1700

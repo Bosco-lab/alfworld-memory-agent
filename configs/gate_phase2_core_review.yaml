@@ -1,0 +1,170 @@
+# B 已确定 260 局主矩阵的费用上限为 20 元。翻转率复跑另计。
+output_dir: logs/gate_phase2_core_s100
+workers: 8
+batch_size: 20
+retry_infra: true
+guardrails:
+  total_budget_yuan: 20.0
+  phase_budget_yuan:
+    must: 20.0
+  format_error_window: 200
+  format_error_rate_limit: 0.02
+  http_429_rate_limit: 0.01
+  http_429_min_attempts: 50
+jobs:
+- config_id: GateP2-M1-mid-s100
+  group: M1
+  task_file: configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 0
+  k: 1
+  thought: true
+  max_steps: 100
+  budget_tokens: 1700
+- config_id: GateP2-M2-mid-s100
+  group: M2
+  task_file: configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 0
+  k: 1
+  thought: true
+  max_steps: 100
+  budget_tokens: 1700
+- config_id: GateP2-M3-mid-s100
+  group: M3
+  task_file: configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 0
+  k: 1
+  thought: true
+  max_steps: 100
+  budget_tokens: 1700
+- config_id: GateP2-M4-mid-s100
+  group: M4
+  task_file: configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 0
+  k: 1
+  thought: true
+  max_steps: 100
+  budget_tokens: 1700
+- config_id: GateP2-M5-mid-s100
+  group: M5
+  task_file: configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 0
+  k: 1
+  thought: true
+  max_steps: 100
+  budget_tokens: 1700
+- config_id: GateP2-M4-V-mid-s100
+  group: M4-V
+  task_file: configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 0
+  k: 3
+  thought: true
+  max_steps: 100
+  budget_tokens: 1700
+- config_id: GateP2-M5-V-mid-s100
+  group: M5-V
+  task_file: configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 0
+  k: 3
+  thought: true
+  max_steps: 100
+  budget_tokens: 1700
+- config_id: GateP2-M4-SC-mid-s100
+  group: M4-SC
+  task_file: configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 0
+  k: 1
+  thought: true
+  max_steps: 100
+  budget_tokens: 1700
+- config_id: GateP2-M2-tight-s100
+  group: M2
+  task_file: configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 0
+  k: 1
+  thought: true
+  max_steps: 100
+  budget_tokens: 376
+- config_id: GateP2-M3-tight-s100
+  group: M3
+  task_file: configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 0
+  k: 1
+  thought: true
+  max_steps: 100
+  budget_tokens: 376
+- config_id: GateP2-M4-tight-s100
+  group: M4
+  task_file: configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 0
+  k: 1
+  thought: true
+  max_steps: 100
+  budget_tokens: 376
+- config_id: GateP2-M3-wide-s100
+  group: M3
+  task_file: configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 0
+  k: 1
+  thought: true
+  max_steps: 100
+  budget_tokens: null
+- config_id: GateP2-M4-wide-s100
+  group: M4
+  task_file: configs/tasks/e_gate_candidates_20261130_exclude32/gate_phase1_20_train.jsonl
+  phase: must
+  split: train
+  repeats: 1
+  repeat_ids:
+  - 0
+  k: 1
+  thought: true
+  max_steps: 100
+  budget_tokens: null
