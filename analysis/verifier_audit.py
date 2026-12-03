@@ -116,9 +116,10 @@ def audit_penalty(penalty, command, task, memory, replay_prefix, current_truth, 
         if not replay_prefix:
             return result('undetermined', 'missing_history')
         previous = normalize_command(replay_prefix[-1]['command'])
-        if normalize_command(command) == previous:
+        v3 = penalty.get('trigger_version') == 'verifier-v3'
+        if not v3 and normalize_command(command) == previous:
             return result('supported', 'immediate_repeat_pattern', previous_command=previous)
-        if verb in {'look', 'inventory', 'examine'} and parse_action(previous)['verb'] in {'look', 'inventory', 'examine'}:
+        if not v3 and verb in {'look', 'inventory', 'examine'} and parse_action(previous)['verb'] in {'look', 'inventory', 'examine'}:
             return result('supported', 'consecutive_inspection_pattern', previous_command=previous)
         history = next((e['value'] for e in penalty['evidence'] if e['path'] == '/history'), None)
         if not history:
@@ -127,7 +128,7 @@ def audit_penalty(penalty, command, task, memory, replay_prefix, current_truth, 
         # exact interval from the logged signatures, then check independent facts.
         from agent.verifier import memory_signature
         signature = memory_signature(memory)
-        start = next((h['step'] for i, h in enumerate(history)
+        start = penalty.get('interval_start') if v3 else next((h['step'] for i, h in enumerate(history)
                       if normalize_command(h['command']) == normalize_command(command)
                       and all(x['before_signature'] == signature and x['after_signature'] == signature
                               for x in history[i:])), None)

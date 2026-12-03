@@ -1,0 +1,823 @@
+{
+  "schema_version": "d-in-view-audit-v1",
+  "source_index_sha256": "48aba95323332b824fd194cd923801d2f8743de09f11cd7515d9acd490c0f2ec",
+  "source_episodes": 40,
+  "source_steps": 885,
+  "render_and_token_counts_reproduced": 885,
+  "tokenizer": {
+    "repo": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+  },
+  "logged_v1_scores_and_choices_reproduced": true,
+  "eligible_step_count_by_version": {
+    "verifier-v1": 885,
+    "verifier-v3": 885
+  },
+  "excluded_steps": [],
+  "definitions": {
+    "primary": "Budget-truncated declared memory evidence: remove its penalty, hold candidates/history/other scores fixed; denominator all eligible final selection steps.",
+    "secondary": "Also report conditional rate among soft-changed steps and among budget-truncated steps.",
+    "scope": "in_view is visibility of the complete declared evidence field, not the minimal semantic dependency of the rule.",
+    "history": "A five-transition /history scope is not supplied as a whole in the generator prompt, independent of the part-3 budget.",
+    "unknown": "Keep unknown penalties for a displayed choice; bound possible choices with optional removal. Unknown decisions are never silently dropped.",
+    "limits": "Fixed historical candidate pools. V3 is a development counterfactual. No new rollout, future evidence, success claim, or tight-context extrapolation."
+  },
+  "summary": {
+    "verifier-v1": {
+      "M4-V": {
+        "denominators_and_rates": {
+          "all_eligible_steps": {
+            "all_declared_outside": {
+              "steps": 385,
+              "changed": 30,
+              "unchanged": 355,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.07792207792207792,
+              "lower_bound": 0.07792207792207792,
+              "upper_bound": 0.07792207792207792
+            },
+            "budget_memory_outside": {
+              "steps": 385,
+              "changed": 0,
+              "unchanged": 385,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            },
+            "history_scope_outside": {
+              "steps": 385,
+              "changed": 30,
+              "unchanged": 355,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.07792207792207792,
+              "lower_bound": 0.07792207792207792,
+              "upper_bound": 0.07792207792207792
+            }
+          },
+          "soft_changed_steps": {
+            "all_declared_outside": {
+              "steps": 56,
+              "changed": 20,
+              "unchanged": 36,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.35714285714285715,
+              "lower_bound": 0.35714285714285715,
+              "upper_bound": 0.35714285714285715
+            },
+            "budget_memory_outside": {
+              "steps": 56,
+              "changed": 0,
+              "unchanged": 56,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            },
+            "history_scope_outside": {
+              "steps": 56,
+              "changed": 20,
+              "unchanged": 36,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.35714285714285715,
+              "lower_bound": 0.35714285714285715,
+              "upper_bound": 0.35714285714285715
+            }
+          },
+          "truncated_steps": {
+            "all_declared_outside": {
+              "steps": 8,
+              "changed": 0,
+              "unchanged": 8,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            },
+            "budget_memory_outside": {
+              "steps": 8,
+              "changed": 0,
+              "unchanged": 8,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            },
+            "history_scope_outside": {
+              "steps": 8,
+              "changed": 0,
+              "unchanged": 8,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            }
+          }
+        },
+        "penalty_scope_counts": {
+          "R1": {
+            "penalty_events": 19,
+            "in_view_true": 19,
+            "in_view_false": 0,
+            "in_view_unknown": 0,
+            "budget_outside_events": 0,
+            "history_scope_outside_events": 0,
+            "budget_only_rule_changed_steps": 0
+          },
+          "R2": {
+            "penalty_events": 98,
+            "in_view_true": 96,
+            "in_view_false": 2,
+            "in_view_unknown": 0,
+            "budget_outside_events": 2,
+            "history_scope_outside_events": 0,
+            "budget_only_rule_changed_steps": 0
+          },
+          "R3": {
+            "penalty_events": 0,
+            "in_view_true": 0,
+            "in_view_false": 0,
+            "in_view_unknown": 0,
+            "budget_outside_events": 0,
+            "history_scope_outside_events": 0,
+            "budget_only_rule_changed_steps": 0
+          },
+          "R4": {
+            "penalty_events": 174,
+            "in_view_true": 0,
+            "in_view_false": 174,
+            "in_view_unknown": 0,
+            "budget_outside_events": 0,
+            "history_scope_outside_events": 174,
+            "budget_only_rule_changed_steps": 0
+          },
+          "R5": {
+            "penalty_events": 8,
+            "in_view_true": 8,
+            "in_view_false": 0,
+            "in_view_unknown": 0,
+            "budget_outside_events": 0,
+            "history_scope_outside_events": 0,
+            "budget_only_rule_changed_steps": 0
+          }
+        }
+      },
+      "M5-V": {
+        "denominators_and_rates": {
+          "all_eligible_steps": {
+            "all_declared_outside": {
+              "steps": 500,
+              "changed": 11,
+              "unchanged": 489,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.022,
+              "lower_bound": 0.022,
+              "upper_bound": 0.022
+            },
+            "budget_memory_outside": {
+              "steps": 500,
+              "changed": 0,
+              "unchanged": 500,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            },
+            "history_scope_outside": {
+              "steps": 500,
+              "changed": 11,
+              "unchanged": 489,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.022,
+              "lower_bound": 0.022,
+              "upper_bound": 0.022
+            }
+          },
+          "soft_changed_steps": {
+            "all_declared_outside": {
+              "steps": 124,
+              "changed": 2,
+              "unchanged": 122,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.016129032258064516,
+              "lower_bound": 0.016129032258064516,
+              "upper_bound": 0.016129032258064516
+            },
+            "budget_memory_outside": {
+              "steps": 124,
+              "changed": 0,
+              "unchanged": 124,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            },
+            "history_scope_outside": {
+              "steps": 124,
+              "changed": 2,
+              "unchanged": 122,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.016129032258064516,
+              "lower_bound": 0.016129032258064516,
+              "upper_bound": 0.016129032258064516
+            }
+          },
+          "truncated_steps": {
+            "all_declared_outside": {
+              "steps": 16,
+              "changed": 0,
+              "unchanged": 16,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            },
+            "budget_memory_outside": {
+              "steps": 16,
+              "changed": 0,
+              "unchanged": 16,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            },
+            "history_scope_outside": {
+              "steps": 16,
+              "changed": 0,
+              "unchanged": 16,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            }
+          }
+        },
+        "penalty_scope_counts": {
+          "R1": {
+            "penalty_events": 96,
+            "in_view_true": 96,
+            "in_view_false": 0,
+            "in_view_unknown": 0,
+            "budget_outside_events": 0,
+            "history_scope_outside_events": 0,
+            "budget_only_rule_changed_steps": 0
+          },
+          "R2": {
+            "penalty_events": 126,
+            "in_view_true": 124,
+            "in_view_false": 2,
+            "in_view_unknown": 0,
+            "budget_outside_events": 2,
+            "history_scope_outside_events": 0,
+            "budget_only_rule_changed_steps": 0
+          },
+          "R3": {
+            "penalty_events": 0,
+            "in_view_true": 0,
+            "in_view_false": 0,
+            "in_view_unknown": 0,
+            "budget_outside_events": 0,
+            "history_scope_outside_events": 0,
+            "budget_only_rule_changed_steps": 0
+          },
+          "R4": {
+            "penalty_events": 21,
+            "in_view_true": 0,
+            "in_view_false": 21,
+            "in_view_unknown": 0,
+            "budget_outside_events": 0,
+            "history_scope_outside_events": 21,
+            "budget_only_rule_changed_steps": 0
+          },
+          "R5": {
+            "penalty_events": 9,
+            "in_view_true": 9,
+            "in_view_false": 0,
+            "in_view_unknown": 0,
+            "budget_outside_events": 0,
+            "history_scope_outside_events": 0,
+            "budget_only_rule_changed_steps": 0
+          }
+        }
+      }
+    },
+    "verifier-v3": {
+      "M4-V": {
+        "denominators_and_rates": {
+          "all_eligible_steps": {
+            "all_declared_outside": {
+              "steps": 385,
+              "changed": 3,
+              "unchanged": 382,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.007792207792207792,
+              "lower_bound": 0.007792207792207792,
+              "upper_bound": 0.007792207792207792
+            },
+            "budget_memory_outside": {
+              "steps": 385,
+              "changed": 0,
+              "unchanged": 385,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            },
+            "history_scope_outside": {
+              "steps": 385,
+              "changed": 3,
+              "unchanged": 382,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.007792207792207792,
+              "lower_bound": 0.007792207792207792,
+              "upper_bound": 0.007792207792207792
+            }
+          },
+          "soft_changed_steps": {
+            "all_declared_outside": {
+              "steps": 44,
+              "changed": 2,
+              "unchanged": 42,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.045454545454545456,
+              "lower_bound": 0.045454545454545456,
+              "upper_bound": 0.045454545454545456
+            },
+            "budget_memory_outside": {
+              "steps": 44,
+              "changed": 0,
+              "unchanged": 44,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            },
+            "history_scope_outside": {
+              "steps": 44,
+              "changed": 2,
+              "unchanged": 42,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.045454545454545456,
+              "lower_bound": 0.045454545454545456,
+              "upper_bound": 0.045454545454545456
+            }
+          },
+          "truncated_steps": {
+            "all_declared_outside": {
+              "steps": 8,
+              "changed": 0,
+              "unchanged": 8,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            },
+            "budget_memory_outside": {
+              "steps": 8,
+              "changed": 0,
+              "unchanged": 8,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            },
+            "history_scope_outside": {
+              "steps": 8,
+              "changed": 0,
+              "unchanged": 8,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            }
+          }
+        },
+        "penalty_scope_counts": {
+          "R1": {
+            "penalty_events": 19,
+            "in_view_true": 19,
+            "in_view_false": 0,
+            "in_view_unknown": 0,
+            "budget_outside_events": 0,
+            "history_scope_outside_events": 0,
+            "budget_only_rule_changed_steps": 0
+          },
+          "R2": {
+            "penalty_events": 80,
+            "in_view_true": 78,
+            "in_view_false": 2,
+            "in_view_unknown": 0,
+            "budget_outside_events": 2,
+            "history_scope_outside_events": 0,
+            "budget_only_rule_changed_steps": 0
+          },
+          "R3": {
+            "penalty_events": 0,
+            "in_view_true": 0,
+            "in_view_false": 0,
+            "in_view_unknown": 0,
+            "budget_outside_events": 0,
+            "history_scope_outside_events": 0,
+            "budget_only_rule_changed_steps": 0
+          },
+          "R4": {
+            "penalty_events": 22,
+            "in_view_true": 0,
+            "in_view_false": 22,
+            "in_view_unknown": 0,
+            "budget_outside_events": 0,
+            "history_scope_outside_events": 22,
+            "budget_only_rule_changed_steps": 0
+          },
+          "R5": {
+            "penalty_events": 1,
+            "in_view_true": 1,
+            "in_view_false": 0,
+            "in_view_unknown": 0,
+            "budget_outside_events": 0,
+            "history_scope_outside_events": 0,
+            "budget_only_rule_changed_steps": 0
+          }
+        }
+      },
+      "M5-V": {
+        "denominators_and_rates": {
+          "all_eligible_steps": {
+            "all_declared_outside": {
+              "steps": 500,
+              "changed": 1,
+              "unchanged": 499,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.002,
+              "lower_bound": 0.002,
+              "upper_bound": 0.002
+            },
+            "budget_memory_outside": {
+              "steps": 500,
+              "changed": 0,
+              "unchanged": 500,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            },
+            "history_scope_outside": {
+              "steps": 500,
+              "changed": 1,
+              "unchanged": 499,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.002,
+              "lower_bound": 0.002,
+              "upper_bound": 0.002
+            }
+          },
+          "soft_changed_steps": {
+            "all_declared_outside": {
+              "steps": 120,
+              "changed": 1,
+              "unchanged": 119,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.008333333333333333,
+              "lower_bound": 0.008333333333333333,
+              "upper_bound": 0.008333333333333333
+            },
+            "budget_memory_outside": {
+              "steps": 120,
+              "changed": 0,
+              "unchanged": 120,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            },
+            "history_scope_outside": {
+              "steps": 120,
+              "changed": 1,
+              "unchanged": 119,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.008333333333333333,
+              "lower_bound": 0.008333333333333333,
+              "upper_bound": 0.008333333333333333
+            }
+          },
+          "truncated_steps": {
+            "all_declared_outside": {
+              "steps": 16,
+              "changed": 0,
+              "unchanged": 16,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            },
+            "budget_memory_outside": {
+              "steps": 16,
+              "changed": 0,
+              "unchanged": 16,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            },
+            "history_scope_outside": {
+              "steps": 16,
+              "changed": 0,
+              "unchanged": 16,
+              "unknown": 0,
+              "decision_coverage": 1.0,
+              "rate_among_judgeable": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0
+            }
+          }
+        },
+        "penalty_scope_counts": {
+          "R1": {
+            "penalty_events": 96,
+            "in_view_true": 96,
+            "in_view_false": 0,
+            "in_view_unknown": 0,
+            "budget_outside_events": 0,
+            "history_scope_outside_events": 0,
+            "budget_only_rule_changed_steps": 0
+          },
+          "R2": {
+            "penalty_events": 104,
+            "in_view_true": 102,
+            "in_view_false": 2,
+            "in_view_unknown": 0,
+            "budget_outside_events": 2,
+            "history_scope_outside_events": 0,
+            "budget_only_rule_changed_steps": 0
+          },
+          "R3": {
+            "penalty_events": 0,
+            "in_view_true": 0,
+            "in_view_false": 0,
+            "in_view_unknown": 0,
+            "budget_outside_events": 0,
+            "history_scope_outside_events": 0,
+            "budget_only_rule_changed_steps": 0
+          },
+          "R4": {
+            "penalty_events": 5,
+            "in_view_true": 0,
+            "in_view_false": 5,
+            "in_view_unknown": 0,
+            "budget_outside_events": 0,
+            "history_scope_outside_events": 5,
+            "budget_only_rule_changed_steps": 0
+          },
+          "R5": {
+            "penalty_events": 1,
+            "in_view_true": 1,
+            "in_view_false": 0,
+            "in_view_unknown": 0,
+            "budget_outside_events": 0,
+            "history_scope_outside_events": 0,
+            "budget_only_rule_changed_steps": 0
+          }
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_and_place_simple-HandTowel-None-GarbageCan-420__trial_T20190908_153305_392513_r0.jsonl",
+      "sha256": "148fc10e383f0ce973b20e8b2011f032713c3ce7aca7dd09164edc2319810737",
+      "steps": 4
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/look_at_obj_in_light-Newspaper-None-DeskLamp-218__trial_T20190909_045123_249769_r0.jsonl",
+      "sha256": "83426d35b57fc763e704a51a326315828bf25ca3c40b5804ea1e8dd6b5b6b875",
+      "steps": 4
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_clean_then_place_in_recep-Knife-None-Drawer-22__trial_T20190907_224827_746945_r0.jsonl",
+      "sha256": "7b49ed25f47f7eff5eb51795ab9c70c1b6a9e9123394ce3f123b326f1306a78d",
+      "steps": 9
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/look_at_obj_in_light-Pillow-None-DeskLamp-216__trial_T20190907_220638_188496_r0.jsonl",
+      "sha256": "0fc10d2573a5956499dfd44dfa148d4d57fa8c7ded20e3c52d13939df7c4ae81",
+      "steps": 7
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_and_place_simple-SprayBottle-None-Toilet-422__trial_T20190909_124852_071149_r0.jsonl",
+      "sha256": "21bc4cf9da4cf5048a48dedead466c60611744685c0ba2930099e2c499ebfc21",
+      "steps": 12
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_clean_then_place_in_recep-SoapBar-None-CounterTop-414__trial_T20190908_215321_082378_r0.jsonl",
+      "sha256": "608ebc21765cd95fccbf241128d14a48fe43f7231345f69f3466c021d19024da",
+      "steps": 11
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/look_at_obj_in_light-Laptop-None-DeskLamp-301__trial_T20190907_185618_889790_r0.jsonl",
+      "sha256": "b790a25e2d80b4bee79f8d594309a45902cca533d1e1aad9c890f7d3aaaef988",
+      "steps": 16
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_and_place_simple-SprayBottle-None-CounterTop-421__trial_T20190910_010555_858889_r0.jsonl",
+      "sha256": "b882e60a31ffb70b36cd03db7d06d41fa469e16fda748c01cc78ca2820f1063b",
+      "steps": 18
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_heat_then_place_in_recep-Apple-None-DiningTable-24__trial_T20190908_233503_110426_r0.jsonl",
+      "sha256": "680625eaa4680d529d65741491223df6a73c3e4ec3726515255a36d55ffbe94f",
+      "steps": 12
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_cool_then_place_in_recep-Bowl-None-Cabinet-2__trial_T20190907_020952_924463_r0.jsonl",
+      "sha256": "1f574e8229b21af4202bf00631ed9066976f14695f80bca40fd04cdb8a7b51ca",
+      "steps": 9
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_clean_then_place_in_recep-ButterKnife-None-Drawer-2__trial_T20190908_044255_995925_r0.jsonl",
+      "sha256": "3db033c63f3b7e0f27d38fd09ddb671ca8df9baffe5596d4922d04bdee34e49a",
+      "steps": 23
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_cool_then_place_in_recep-Lettuce-None-GarbageCan-16__trial_T20190909_042958_594440_r0.jsonl",
+      "sha256": "545c6268acdfd197a9239e6e4c311709c74df560a6f8c610db13f07d81c3269e",
+      "steps": 8
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/look_at_obj_in_light-Box-None-DeskLamp-224__trial_T20190908_105645_765201_r0.jsonl",
+      "sha256": "83b4206fc0a48c88ec2dfcc2c831c4eb63a0714aa2c424338d64e7a84006091a",
+      "steps": 28
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_heat_then_place_in_recep-Cup-None-Fridge-12__trial_T20190908_095945_179137_r0.jsonl",
+      "sha256": "d45be31da38dffcacedb7f9bd55047b6dd8913f383b0e43e3209eea618e04a85",
+      "steps": 20
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_two_obj_and_place-HandTowel-None-CounterTop-409__trial_T20190909_065339_923435_r0.jsonl",
+      "sha256": "93a8c239113207a186caa1d040880585e7fb0de1a1e56babf0e96e9d57fa5cca",
+      "steps": 8
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_two_obj_and_place-KeyChain-None-Shelf-207__trial_T20190909_131800_907993_r0.jsonl",
+      "sha256": "b47fa7fc19584ceb5e1e6e1a166f03f558c8d284386e2c99413d812cf52cd356",
+      "steps": 9
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_two_obj_and_place-SaltShaker-None-Drawer-5__trial_T20190907_151125_358475_r0.jsonl",
+      "sha256": "a02daa63324a4c0fe24683c6d60c00a5d828a00785bec4b6a03ae5ba52207cb7",
+      "steps": 18
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_cool_then_place_in_recep-Plate-None-Cabinet-27__trial_T20190906_173250_466409_r0.jsonl",
+      "sha256": "3b3d1c5ea46eae1bc9bc9d969298f9ba6ae1e35dac411f584c5a84e25740e5ff",
+      "steps": 31
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_cool_then_place_in_recep-Bowl-None-Microwave-25__trial_T20190906_180204_213411_r0.jsonl",
+      "sha256": "e17ff76aeeb21992ec23cd92d66be61f6e2f7dec9142ea031a4f748e43c5004a",
+      "steps": 38
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M4-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_heat_then_place_in_recep-Cup-None-Cabinet-30__trial_T20190906_200421_362725_r0.jsonl",
+      "sha256": "d1cded2f3d8b674a6267dea952fce27975cb9c71a9d0610e9911a8828d99fd30",
+      "steps": 100
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_and_place_simple-SprayBottle-None-CounterTop-421__trial_T20190910_010555_858889_r0.jsonl",
+      "sha256": "410917e49a9dc6a17cd90f6364e3e140a2bd94038ff32c4914e821047c62a439",
+      "steps": 18
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/look_at_obj_in_light-Pillow-None-DeskLamp-216__trial_T20190907_220638_188496_r0.jsonl",
+      "sha256": "b7ea79c14326acf7a7830f112fb9c7080ac83bf2c0990af2a05f81bd24ade8ff",
+      "steps": 7
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_and_place_simple-HandTowel-None-GarbageCan-420__trial_T20190908_153305_392513_r0.jsonl",
+      "sha256": "0d94cf83f98884d4d9d30d1a1e3914c285bff1b2e08ff77aa05f29d4ef5c219e",
+      "steps": 4
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_and_place_simple-SprayBottle-None-Toilet-422__trial_T20190909_124852_071149_r0.jsonl",
+      "sha256": "ca49f7311e3f56b3b29550712a8112d0e2f24168145fd087ec1912d13d71f01a",
+      "steps": 12
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/look_at_obj_in_light-Newspaper-None-DeskLamp-218__trial_T20190909_045123_249769_r0.jsonl",
+      "sha256": "e7ac7c9ac0f8d842ab09ddbf2b29086a9360f9d9e903e844d40328f470902b5c",
+      "steps": 6
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_clean_then_place_in_recep-Knife-None-Drawer-22__trial_T20190907_224827_746945_r0.jsonl",
+      "sha256": "0dabc3f0f39eebb533d84586b4a8c1b8b156edaacf27f31d3fe72eda7298c842",
+      "steps": 9
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_clean_then_place_in_recep-SoapBar-None-CounterTop-414__trial_T20190908_215321_082378_r0.jsonl",
+      "sha256": "4f496fb19d4064d9879b19fb1b70f7f78e6254132332f7ce160223007037fa27",
+      "steps": 11
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/look_at_obj_in_light-Laptop-None-DeskLamp-301__trial_T20190907_185618_889790_r0.jsonl",
+      "sha256": "542959236e68bfab43887613750ae9b0902389148f5edac97a8598748b910364",
+      "steps": 14
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_heat_then_place_in_recep-Apple-None-DiningTable-24__trial_T20190908_233503_110426_r0.jsonl",
+      "sha256": "0a997c49c6a2b6f9ca881c408cf793758a0dd2b35141dfcfd7607b323a7132c5",
+      "steps": 12
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_cool_then_place_in_recep-Lettuce-None-GarbageCan-16__trial_T20190909_042958_594440_r0.jsonl",
+      "sha256": "fc803bb9b79098af04929e34acc1b78467631634a6fa7cf402d99ed49c678f1a",
+      "steps": 8
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_cool_then_place_in_recep-Bowl-None-Cabinet-2__trial_T20190907_020952_924463_r0.jsonl",
+      "sha256": "dbba6a1cb2d4b5b96e5b87ba67fd5d57039b42c3def8897c079e3be2e044dacb",
+      "steps": 9
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_clean_then_place_in_recep-ButterKnife-None-Drawer-2__trial_T20190908_044255_995925_r0.jsonl",
+      "sha256": "71df029e6cf2ddeae230fa9a74a59e13620dc5a6fa32192cd521f4915f9ba456",
+      "steps": 23
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_cool_then_place_in_recep-Plate-None-Cabinet-27__trial_T20190906_173250_466409_r0.jsonl",
+      "sha256": "9be4e3d7dda1c6ba9817dcee5bb13b7556cea22de28d327b37692da1bb3c3df4",
+      "steps": 31
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/look_at_obj_in_light-Box-None-DeskLamp-224__trial_T20190908_105645_765201_r0.jsonl",
+      "sha256": "03d732473870669007f45044d474e39d23dd45a9164be7e906cdee29c7bc81b4",
+      "steps": 24
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_two_obj_and_place-HandTowel-None-CounterTop-409__trial_T20190909_065339_923435_r0.jsonl",
+      "sha256": "28d3df8cd3edd4ffea36de1f64852d9007a00b2fba16283a2c7e1f9237bb208e",
+      "steps": 8
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_two_obj_and_place-KeyChain-None-Shelf-207__trial_T20190909_131800_907993_r0.jsonl",
+      "sha256": "b6566c518d70230a2eb75772fbbea4e24623996ff26625a323782bdd9621cca8",
+      "steps": 9
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_cool_then_place_in_recep-Bowl-None-Microwave-25__trial_T20190906_180204_213411_r0.jsonl",
+      "sha256": "8686b9b9cc67db4abcb100c28fac6d12c4868ad3c41999fa286e53e71a3a502c",
+      "steps": 44
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_two_obj_and_place-SaltShaker-None-Drawer-5__trial_T20190907_151125_358475_r0.jsonl",
+      "sha256": "03cf91e83608530a58e93f85227a1cc174ab1305cc16e6ae77e598a14c504aeb",
+      "steps": 51
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_heat_then_place_in_recep-Cup-None-Cabinet-30__trial_T20190906_200421_362725_r0.jsonl",
+      "sha256": "1cd8fd0545f8f91ba271df55d607dddca73cd532bbc12b726c9f72402ba69491",
+      "steps": 100
+    },
+    {
+      "source_member": "logs/gate_phase2_core_s100-p3-memory-p3-memory-render-v1/GateP2-M5-V-mid-s100-b1700-p3-memory-p3-memory-render-v1/pick_heat_then_place_in_recep-Cup-None-Fridge-12__trial_T20190908_095945_179137_r0.jsonl",
+      "sha256": "3ca750966591681ca4b24e1ddf4bea947ddcf4ba4323696fc5f456d358bc1e7c",
+      "steps": 100
+    }
+  ],
+  "live_api_requests": 0
+}

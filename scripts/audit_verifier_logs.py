@@ -26,7 +26,8 @@ def audit_episode(rows, records, report, source):
     if len(steps) != len(rows):
         raise ValueError('Incomplete replay')
     initial = records[0]
-    events, supplementary, sensitivity, history, prefix = [], [], [], [], []
+    events, supplementary, sensitivity, prefix = [], [], [], []
+    histories = {'verifier-v1': [], 'verifier-v3': []}
     base = {'source_log': str(source), 'source_log_sha256': report['source_log_sha256'],
             'run_key': rows[0]['run_key'], 'group': rows[0]['group'], 'config_id': rows[0]['config_id'],
             'task_id': rows[0]['task_id'], 'task_type': rows[0]['task_type']}
@@ -40,11 +41,19 @@ def audit_episode(rows, records, report, source):
             raise ValueError('Replay chain mismatch')
         task, memory, truth = TaskSpec(**row['task_spec']), row['memory_before'], fact['truth_before']
         for rnd, selection in enumerate(row['decision']['selection_rounds']):
+            version = selection.get('schema_version', 'verifier-v1')
+            if version not in histories:
+                if not selection.get('scored_candidates'):
+                    continue  # malformed regeneration contains no selector scores
+                raise ValueError('Unknown verifier version in selection log')
+            history = histories[version]
             candidates = selection.get('scored_candidates', [])
             corrected = deepcopy(candidates)
             for cand, fixed in zip(candidates, corrected):
                 expected = score_action(cand['command'], task, memory, history=history,
-                                        enabled_rules=selection.get('enabled_rules', RULES))
+                                        enabled_rules=selection.get('enabled_rules', RULES),
+                                        verifier_version=version,
+                                        admissible_commands=row['admissible_commands_before'])
                 if (expected['rules'] != cand['rules'] or expected['penalty'] != cand['penalty']
                         or [p['reason'] for p in expected['penalties']] != [p['reason'] for p in cand['penalties']]):
                     raise ValueError(f'Logged scores do not reproduce: {source}:{row["step"]}')
@@ -52,6 +61,10 @@ def audit_episode(rows, records, report, source):
                     return [[(e['path'], e['value']) for e in p['evidence']] for p in penalties]
                 if references(expected['penalties']) != references(cand['penalties']):
                     raise ValueError('Logged penalty evidence differs from recomputed before-action evidence')
+                def intervals(penalties):
+                    return [(p.get('trigger_version'), p.get('interval_start')) for p in penalties]
+                if intervals(expected['penalties']) != intervals(cand['penalties']):
+                    raise ValueError('Logged penalty interval differs from recomputed interval')
                 if cand['command'] not in row['admissible_commands_before']:
                     raise ValueError('Scored inadmissible candidate')
                 fixed['penalties'] = []
@@ -75,14 +88,19 @@ def audit_episode(rows, records, report, source):
         # Fill exposure gaps conservatively: these actions were available but
         # not necessarily proposed by the model. Never pool with actual events.
         for command in sorted(set(row['admissible_commands_before']) - {'help'}):
-            scored = score_action(command, task, memory, history=history, enabled_rules=('R3', 'R5'))
+            version = row['decision'].get('verifier_version', 'verifier-v1')
+            scored = score_action(command, task, memory, history=histories[version], enabled_rules=('R3', 'R5'),
+                                  verifier_version=version, admissible_commands=row['admissible_commands_before'])
             for penalty in scored['penalties']:
                 supplementary.append({**base, 'step': row['step'], 'command': command, 'rule': penalty['rule'],
                                       'source_kind': 'admissible_action_probe_not_model_candidate',
                                       'judgment': audit_penalty(penalty, command, task, memory, prefix, truth, initial)})
         prefix.append(fact)
-        history.append(record_transition(row['command'], memory, row['memory_after'], row['step']))
-        history = history[-5:]
+        for version, history in histories.items():
+            public = ({'feedback': row.get('feedback', ''), 'admissible_after': row.get('admissible_commands', [])}
+                      if version == 'verifier-v3' else {})
+            history.append(record_transition(row['command'], memory, row['memory_after'], row['step'], **public))
+            histories[version] = history[-5:]
     return events, supplementary, sensitivity
 
 

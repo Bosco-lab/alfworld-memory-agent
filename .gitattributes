@@ -4,3 +4,13 @@ configs/tasks/e_gate_candidates_20261130_exclude32/* text eol=lf
 configs/tasks/c_memory_p6_pilot3_train_20261129.txt text eol=lf
 configs/tasks/c_memory_capability4_train_20261129.txt text eol=lf
 configs/gate_phase1_registration_candidate_20261130.json text eol=lf
+# Final verifier freeze hashes source bytes consistently on Windows and Linux.
+agent/*.py text eol=lf
+runner/*.py text eol=lf
+eval/*.py text eol=lf
+analysis/*.py text eol=lf
+scripts/run_cd_experiment.py text eol=lf
+scripts/audit_verifier_logs.py text eol=lf
+scripts/compare_verifier_versions.py text eol=lf
+configs/verifier_final_v3_r2.json text eol=lf
+scripts/audit_in_view.py text eol=lf

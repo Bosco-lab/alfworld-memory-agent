@@ -1,0 +1,14 @@
+[
+  {
+    "file": "configs/verifier_final_v3_r2.json",
+    "before_sha256": "bac521300368e54c0fed0a5d76012c8df66b7e076b66fb8be2658632a457bb85",
+    "after_sha256": "59c0ef6cd9f447517fdc49356367b8711eeb321d5bf60eaa4970f5a2dd223ab8",
+    "only_CRLF_to_LF": true
+  },
+  {
+    "file": "docs/verifier_rules_v3.md",
+    "before_sha256": "52f4e6d63b00f58858186939731731a3945bc44c0617865ffd848a30428c27c2",
+    "after_sha256": "9d510a76adbbeac5ba93d22bb40b2b3c62d779e0e9076d1ac22b832871907ea9",
+    "only_CRLF_to_LF": true
+  }
+]

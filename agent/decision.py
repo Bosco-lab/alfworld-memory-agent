@@ -12,7 +12,7 @@ from typing import Any, Sequence
 
 from agent.env import normalize_command
 from agent.generator import GenerationResult, Generator
-from agent.verifier import RULES, choose_fallback, select_action
+from agent.verifier import RULES, VERIFIER_VERSIONS, choose_fallback, select_action
 
 GROUP_K = {"M1": 1, "M2": 1, "M3": 1, "M4": 1, "M5": 1,
            "M4-V": 3, "M5-V": 3, "M4-SC": 1, "M4-SC+V": 1,
@@ -94,7 +94,7 @@ class DecisionResult:
 def decide_step(generator: Generator, messages, *, group, task_id, step,
                 admissible_commands, repeat_id=0, task=None, memory=None,
                 history=(), initial_receptacles=(), visible_paths=None,
-                enabled_rules=RULES) -> DecisionResult:
+                enabled_rules=RULES, verifier_version="verifier-v1") -> DecisionResult:
     """One decision, including at most one verifier regeneration.
 
     C updates memory only AFTER the caller executes this result once. B owns
@@ -103,6 +103,8 @@ def decide_step(generator: Generator, messages, *, group, task_id, step,
     """
     if group not in GROUP_K:
         raise ValueError(f"Unsupported decision group: {group}")
+    if verifier_version not in VERIFIER_VERSIONS:
+        raise ValueError("Unknown verifier version")
     if generator.k != GROUP_K[group]:
         raise ValueError(f"{group} requires Generator(k={GROUP_K[group]})")
     verifier = group.endswith("-V") or group == "M4-SC+V"
@@ -113,11 +115,14 @@ def decide_step(generator: Generator, messages, *, group, task_id, step,
     generations = (generator.sample(messages, **ids) if sc
                    else [generator.generate(messages, **ids)])
     kwargs = dict(history=history, initial_receptacles=initial_receptacles,
-                  visible_paths=visible_paths, enabled_rules=enabled_rules)
+                  visible_paths=visible_paths, enabled_rules=enabled_rules,
+                  verifier_version=verifier_version)
     rounds = []
     audit = {"group": group, "selection_rounds": rounds,
              "regeneration_used": False, "regeneration_blocked": None,
              "fallback_rule": None}
+    if verifier and verifier_version != "verifier-v1":
+        audit["verifier_version"] = verifier_version
 
     if sc:
         vote = vote_samples(generations)
