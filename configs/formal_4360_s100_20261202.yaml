@@ -1,0 +1,340 @@
+# Formal validation matrix, 2026-12-02 (updated 2026-12-03 for verifier-v3 r2). Preflight only until E sign-off.
+# should = the approved 804 repeat episodes. All phases share one total budget.
+output_dir: logs/formal_4360_s100_20261202
+workers: 8
+batch_size: 20
+retry_infra: true
+guardrails:
+  total_budget_yuan: 260.0
+  phase_budget_yuan:
+    must: 220.0
+    should: 40.0
+  format_error_window: 200
+  format_error_rate_limit: 0.02
+  http_429_rate_limit: 0.01
+  http_429_min_attempts: 50
+jobs:
+  - config_id: Formal-M1-mid-valid_seen-s100
+    group: M1
+    task_file: configs/tasks/valid_seen.jsonl
+    split: valid_seen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+  - config_id: Formal-M1-mid-valid_unseen-s100
+    group: M1
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+  - config_id: Formal-M2-mid-valid_seen-s100
+    group: M2
+    task_file: configs/tasks/valid_seen.jsonl
+    split: valid_seen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+  - config_id: Formal-M2-mid-valid_unseen-s100
+    group: M2
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+  - config_id: Formal-M3-mid-valid_seen-s100
+    group: M3
+    task_file: configs/tasks/valid_seen.jsonl
+    split: valid_seen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+  - config_id: Formal-M3-mid-valid_unseen-s100
+    group: M3
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+  - config_id: Formal-M4-mid-valid_seen-s100
+    group: M4
+    task_file: configs/tasks/valid_seen.jsonl
+    split: valid_seen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+  - config_id: Formal-M4-mid-valid_unseen-s100
+    group: M4
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+  - config_id: Formal-M5-mid-valid_seen-s100
+    group: M5
+    task_file: configs/tasks/valid_seen.jsonl
+    split: valid_seen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+  - config_id: Formal-M5-mid-valid_unseen-s100
+    group: M5
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+  - config_id: Formal-M4-V-mid-valid_seen-s100
+    group: M4-V
+    task_file: configs/tasks/valid_seen.jsonl
+    split: valid_seen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 3
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+    enabled_rules: [R1, R2, R3, R4, R5]
+  - config_id: Formal-M4-V-mid-valid_unseen-s100
+    group: M4-V
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 3
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+    enabled_rules: [R1, R2, R3, R4, R5]
+  - config_id: Formal-M5-V-mid-valid_seen-s100
+    group: M5-V
+    task_file: configs/tasks/valid_seen.jsonl
+    split: valid_seen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 3
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+    enabled_rules: [R1, R2, R3, R4, R5]
+  - config_id: Formal-M5-V-mid-valid_unseen-s100
+    group: M5-V
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 3
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+    enabled_rules: [R1, R2, R3, R4, R5]
+  - config_id: Formal-M4-SC-mid-valid_seen-s100
+    group: M4-SC
+    task_file: configs/tasks/valid_seen.jsonl
+    split: valid_seen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+  - config_id: Formal-M4-SC-mid-valid_unseen-s100
+    group: M4-SC
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+  - config_id: Formal-M2-wide-valid_seen-s100
+    group: M2
+    task_file: configs/tasks/valid_seen.jsonl
+    split: valid_seen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: null
+  - config_id: Formal-M2-wide-valid_unseen-s100
+    group: M2
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: null
+  - config_id: Formal-M4-wide-valid_seen-s100
+    group: M4
+    task_file: configs/tasks/valid_seen.jsonl
+    split: valid_seen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: null
+  - config_id: Formal-M4-wide-valid_unseen-s100
+    group: M4
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: null
+  - config_id: Formal-M3-wide-valid_unseen-s100
+    group: M3
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: null
+  - config_id: Formal-M2-tight-valid_seen-s100
+    group: M2
+    task_file: configs/tasks/valid_seen.jsonl
+    split: valid_seen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 376
+  - config_id: Formal-M2-tight-valid_unseen-s100
+    group: M2
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 376
+  - config_id: Formal-M4-tight-valid_seen-s100
+    group: M4
+    task_file: configs/tasks/valid_seen.jsonl
+    split: valid_seen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 376
+  - config_id: Formal-M4-tight-valid_unseen-s100
+    group: M4
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 376
+  - config_id: Formal-M3-tight-valid_unseen-s100
+    group: M3
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: must
+    repeat_ids: [0]
+    repeats: 1
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 376
+  - config_id: Formal-M2-mid-valid_unseen-s100
+    group: M2
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: should
+    repeat_ids: [1, 2]
+    repeats: 2
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+  - config_id: Formal-M4-mid-valid_unseen-s100
+    group: M4
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: should
+    repeat_ids: [1, 2]
+    repeats: 2
+    k: 1
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+  - config_id: Formal-M4-V-mid-valid_unseen-s100
+    group: M4-V
+    task_file: configs/tasks/valid_unseen.jsonl
+    split: valid_unseen
+    phase: should
+    repeat_ids: [1, 2]
+    repeats: 2
+    k: 3
+    thought: true
+    max_steps: 100
+    budget_tokens: 1700
+    enabled_rules: [R1, R2, R3, R4, R5]
