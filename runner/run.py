@@ -62,6 +62,7 @@ from agent.loop import (
     write_jsonl_atomic,
 )
 from agent.prompts import PROMPT_VERSION
+from agent.verifier_settings import normalize_enabled_rules
 
 
 @dataclass
@@ -79,8 +80,10 @@ class JobSpec:
     thought: bool = True
     max_steps: int = DEFAULT_MAX_STEPS
     budget_tokens: int | None = None
+    enabled_rules: tuple[str, ...] | None = None
 
     def __post_init__(self) -> None:
+        self.enabled_rules = normalize_enabled_rules(self.enabled_rules, group=self.group)
         if self.phase not in ("must", "should"):
             raise ValueError(f"Invalid phase {self.phase!r} (expected 'must' or 'should')")
         if self.repeats < 1:
@@ -228,6 +231,7 @@ def load_runner_config(path: str | Path) -> RunnerConfig:
                 thought=bool(entry.get("thought", True)),
                 max_steps=int(entry.get("max_steps", DEFAULT_MAX_STEPS)),
                 budget_tokens=budget_tokens,
+                enabled_rules=entry.get("enabled_rules"),
             )
         )
 
@@ -460,6 +464,7 @@ def build_interleaved_schedule(
                         max_steps=job.max_steps,
                         budget_tokens=job.budget_tokens,
                         repeat_id=rep_id,
+                        enabled_rules=job.enabled_rules,
                     )
                     pending.append(
                         TaskItem(

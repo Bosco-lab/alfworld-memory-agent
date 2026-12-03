@@ -1,0 +1,23 @@
+{
+  "independent_original_archive_reproduction": {
+    "summary.json": true,
+    "step_comparisons.json": true,
+    "penalty_scopes.json": true,
+    "case_studies.json": true
+  },
+  "full_patch_applied_to_clean_baseline": true,
+  "patch_apply_options": [
+    "-c",
+    "core.autocrlf=false"
+  ],
+  "post_apply_frozen_source_hashes_matched": 51,
+  "post_apply_profile_sha256": "59c0ef6cd9f447517fdc49356367b8711eeb321d5bf60eaa4970f5a2dd223ab8",
+  "live_api_requests": 0,
+  "incremental_patch_applied_to_initial_v3": true,
+  "incremental_source_hashes_matched": 51,
+  "incremental_options": [
+    "-c",
+    "core.autocrlf=false",
+    "--ignore-space-change"
+  ]
+}

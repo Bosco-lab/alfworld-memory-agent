@@ -62,8 +62,11 @@ class EpisodeConfig:
     max_steps: int = DEFAULT_MAX_STEPS
     budget_tokens: int | None = None
     repeat_id: int = 0
+    enabled_rules: tuple[str, ...] | None = None
 
     def __post_init__(self) -> None:
+        from agent.verifier_settings import normalize_enabled_rules
+        self.enabled_rules = normalize_enabled_rules(self.enabled_rules, group=self.group)
         if self.budget_tokens is not None and self.budget_tokens <= 0:
             raise ValueError("budget_tokens must be a positive integer or None")
 

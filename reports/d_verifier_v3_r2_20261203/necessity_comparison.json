@@ -1,0 +1,448 @@
+{
+  "schema_version": "verifier-v3-fixed-pool-validation-20261203",
+  "baseline_commit": "bc769a501a283436d3c1339473cf380c3ce50257",
+  "old_version": "verifier-v1",
+  "new_version": "verifier-v3",
+  "enabled_rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "scope": "Development traces reused for rule development; not a held-out success evaluation.",
+  "episodes": 40,
+  "steps": 885,
+  "selection_rounds": 885,
+  "scored_candidates": 2607,
+  "v1_scores_and_selections_reproduced": true,
+  "old_penalty_events": 551,
+  "retained_penalty_events": 328,
+  "removed_penalty_events": 223,
+  "new_penalty_events": 0,
+  "known_necessary_penalties_before": 7,
+  "known_necessary_penalties_after": 0,
+  "unknown_penalties_after": 0,
+  "changed_fixed_pool_choices": {
+    "M4-V": 30,
+    "M5-V": 15
+  },
+  "old_metrics": {
+    "M4-V": {
+      "R1": {
+        "n": 19,
+        "true": 0,
+        "false": 19,
+        "unknown": 0,
+        "conditional_false_penalty_rate": 0.0,
+        "coverage": 1.0,
+        "lower_bound": 0.0,
+        "upper_bound": 0.0
+      },
+      "R2": {
+        "n": 98,
+        "true": 3,
+        "false": 89,
+        "unknown": 6,
+        "conditional_false_penalty_rate": 0.03260869565217391,
+        "coverage": 0.9387755102040817,
+        "lower_bound": 0.030612244897959183,
+        "upper_bound": 0.09183673469387756
+      },
+      "R3": {
+        "n": 0,
+        "true": 0,
+        "false": 0,
+        "unknown": 0,
+        "conditional_false_penalty_rate": null,
+        "coverage": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      "R4": {
+        "n": 174,
+        "true": 0,
+        "false": 137,
+        "unknown": 37,
+        "conditional_false_penalty_rate": 0.0,
+        "coverage": 0.7873563218390804,
+        "lower_bound": 0.0,
+        "upper_bound": 0.21264367816091953
+      },
+      "R5": {
+        "n": 8,
+        "true": 0,
+        "false": 1,
+        "unknown": 7,
+        "conditional_false_penalty_rate": 0.0,
+        "coverage": 0.125,
+        "lower_bound": 0.0,
+        "upper_bound": 0.875
+      }
+    },
+    "M5-V": {
+      "R1": {
+        "n": 96,
+        "true": 0,
+        "false": 96,
+        "unknown": 0,
+        "conditional_false_penalty_rate": 0.0,
+        "coverage": 1.0,
+        "lower_bound": 0.0,
+        "upper_bound": 0.0
+      },
+      "R2": {
+        "n": 126,
+        "true": 2,
+        "false": 120,
+        "unknown": 4,
+        "conditional_false_penalty_rate": 0.01639344262295082,
+        "coverage": 0.9682539682539683,
+        "lower_bound": 0.015873015873015872,
+        "upper_bound": 0.047619047619047616
+      },
+      "R3": {
+        "n": 0,
+        "true": 0,
+        "false": 0,
+        "unknown": 0,
+        "conditional_false_penalty_rate": null,
+        "coverage": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      "R4": {
+        "n": 21,
+        "true": 2,
+        "false": 12,
+        "unknown": 7,
+        "conditional_false_penalty_rate": 0.14285714285714285,
+        "coverage": 0.6666666666666666,
+        "lower_bound": 0.09523809523809523,
+        "upper_bound": 0.42857142857142855
+      },
+      "R5": {
+        "n": 9,
+        "true": 0,
+        "false": 1,
+        "unknown": 8,
+        "conditional_false_penalty_rate": 0.0,
+        "coverage": 0.1111111111111111,
+        "lower_bound": 0.0,
+        "upper_bound": 0.8888888888888888
+      }
+    }
+  },
+  "new_metrics": {
+    "M4-V": {
+      "R1": {
+        "n": 19,
+        "true": 0,
+        "false": 19,
+        "unknown": 0,
+        "conditional_false_penalty_rate": 0.0,
+        "coverage": 1.0,
+        "lower_bound": 0.0,
+        "upper_bound": 0.0
+      },
+      "R2": {
+        "n": 80,
+        "true": 0,
+        "false": 80,
+        "unknown": 0,
+        "conditional_false_penalty_rate": 0.0,
+        "coverage": 1.0,
+        "lower_bound": 0.0,
+        "upper_bound": 0.0
+      },
+      "R3": {
+        "n": 0,
+        "true": 0,
+        "false": 0,
+        "unknown": 0,
+        "conditional_false_penalty_rate": null,
+        "coverage": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      "R4": {
+        "n": 22,
+        "true": 0,
+        "false": 22,
+        "unknown": 0,
+        "conditional_false_penalty_rate": 0.0,
+        "coverage": 1.0,
+        "lower_bound": 0.0,
+        "upper_bound": 0.0
+      },
+      "R5": {
+        "n": 1,
+        "true": 0,
+        "false": 1,
+        "unknown": 0,
+        "conditional_false_penalty_rate": 0.0,
+        "coverage": 1.0,
+        "lower_bound": 0.0,
+        "upper_bound": 0.0
+      }
+    },
+    "M5-V": {
+      "R1": {
+        "n": 96,
+        "true": 0,
+        "false": 96,
+        "unknown": 0,
+        "conditional_false_penalty_rate": 0.0,
+        "coverage": 1.0,
+        "lower_bound": 0.0,
+        "upper_bound": 0.0
+      },
+      "R2": {
+        "n": 104,
+        "true": 0,
+        "false": 104,
+        "unknown": 0,
+        "conditional_false_penalty_rate": 0.0,
+        "coverage": 1.0,
+        "lower_bound": 0.0,
+        "upper_bound": 0.0
+      },
+      "R3": {
+        "n": 0,
+        "true": 0,
+        "false": 0,
+        "unknown": 0,
+        "conditional_false_penalty_rate": null,
+        "coverage": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      "R4": {
+        "n": 5,
+        "true": 0,
+        "false": 5,
+        "unknown": 0,
+        "conditional_false_penalty_rate": 0.0,
+        "coverage": 1.0,
+        "lower_bound": 0.0,
+        "upper_bound": 0.0
+      },
+      "R5": {
+        "n": 1,
+        "true": 0,
+        "false": 1,
+        "unknown": 0,
+        "conditional_false_penalty_rate": 0.0,
+        "coverage": 1.0,
+        "lower_bound": 0.0,
+        "upper_bound": 0.0
+      }
+    }
+  },
+  "success_rate_change": null,
+  "live_api_requests": 0,
+  "labels_sha256": "4a81c93e15caea7c9c26cfe16c088b6b554ad9e3c16fbde98d2aa46eb9cde745",
+  "index_sha256": "48aba95323332b824fd194cd923801d2f8743de09f11cd7515d9acd490c0f2ec",
+  "inputs": [
+    {
+      "file": "episodes/ep_101.jsonl",
+      "sha256": "148fc10e383f0ce973b20e8b2011f032713c3ce7aca7dd09164edc2319810737",
+      "steps": 4
+    },
+    {
+      "file": "episodes/ep_102.jsonl",
+      "sha256": "83426d35b57fc763e704a51a326315828bf25ca3c40b5804ea1e8dd6b5b6b875",
+      "steps": 4
+    },
+    {
+      "file": "episodes/ep_103.jsonl",
+      "sha256": "7b49ed25f47f7eff5eb51795ab9c70c1b6a9e9123394ce3f123b326f1306a78d",
+      "steps": 9
+    },
+    {
+      "file": "episodes/ep_104.jsonl",
+      "sha256": "0fc10d2573a5956499dfd44dfa148d4d57fa8c7ded20e3c52d13939df7c4ae81",
+      "steps": 7
+    },
+    {
+      "file": "episodes/ep_105.jsonl",
+      "sha256": "21bc4cf9da4cf5048a48dedead466c60611744685c0ba2930099e2c499ebfc21",
+      "steps": 12
+    },
+    {
+      "file": "episodes/ep_106.jsonl",
+      "sha256": "608ebc21765cd95fccbf241128d14a48fe43f7231345f69f3466c021d19024da",
+      "steps": 11
+    },
+    {
+      "file": "episodes/ep_107.jsonl",
+      "sha256": "b790a25e2d80b4bee79f8d594309a45902cca533d1e1aad9c890f7d3aaaef988",
+      "steps": 16
+    },
+    {
+      "file": "episodes/ep_108.jsonl",
+      "sha256": "b882e60a31ffb70b36cd03db7d06d41fa469e16fda748c01cc78ca2820f1063b",
+      "steps": 18
+    },
+    {
+      "file": "episodes/ep_109.jsonl",
+      "sha256": "680625eaa4680d529d65741491223df6a73c3e4ec3726515255a36d55ffbe94f",
+      "steps": 12
+    },
+    {
+      "file": "episodes/ep_110.jsonl",
+      "sha256": "1f574e8229b21af4202bf00631ed9066976f14695f80bca40fd04cdb8a7b51ca",
+      "steps": 9
+    },
+    {
+      "file": "episodes/ep_111.jsonl",
+      "sha256": "3db033c63f3b7e0f27d38fd09ddb671ca8df9baffe5596d4922d04bdee34e49a",
+      "steps": 23
+    },
+    {
+      "file": "episodes/ep_112.jsonl",
+      "sha256": "545c6268acdfd197a9239e6e4c311709c74df560a6f8c610db13f07d81c3269e",
+      "steps": 8
+    },
+    {
+      "file": "episodes/ep_113.jsonl",
+      "sha256": "83b4206fc0a48c88ec2dfcc2c831c4eb63a0714aa2c424338d64e7a84006091a",
+      "steps": 28
+    },
+    {
+      "file": "episodes/ep_114.jsonl",
+      "sha256": "d45be31da38dffcacedb7f9bd55047b6dd8913f383b0e43e3209eea618e04a85",
+      "steps": 20
+    },
+    {
+      "file": "episodes/ep_115.jsonl",
+      "sha256": "93a8c239113207a186caa1d040880585e7fb0de1a1e56babf0e96e9d57fa5cca",
+      "steps": 8
+    },
+    {
+      "file": "episodes/ep_116.jsonl",
+      "sha256": "b47fa7fc19584ceb5e1e6e1a166f03f558c8d284386e2c99413d812cf52cd356",
+      "steps": 9
+    },
+    {
+      "file": "episodes/ep_117.jsonl",
+      "sha256": "a02daa63324a4c0fe24683c6d60c00a5d828a00785bec4b6a03ae5ba52207cb7",
+      "steps": 18
+    },
+    {
+      "file": "episodes/ep_118.jsonl",
+      "sha256": "3b3d1c5ea46eae1bc9bc9d969298f9ba6ae1e35dac411f584c5a84e25740e5ff",
+      "steps": 31
+    },
+    {
+      "file": "episodes/ep_119.jsonl",
+      "sha256": "e17ff76aeeb21992ec23cd92d66be61f6e2f7dec9142ea031a4f748e43c5004a",
+      "steps": 38
+    },
+    {
+      "file": "episodes/ep_120.jsonl",
+      "sha256": "d1cded2f3d8b674a6267dea952fce27975cb9c71a9d0610e9911a8828d99fd30",
+      "steps": 100
+    },
+    {
+      "file": "episodes/ep_121.jsonl",
+      "sha256": "410917e49a9dc6a17cd90f6364e3e140a2bd94038ff32c4914e821047c62a439",
+      "steps": 18
+    },
+    {
+      "file": "episodes/ep_122.jsonl",
+      "sha256": "b7ea79c14326acf7a7830f112fb9c7080ac83bf2c0990af2a05f81bd24ade8ff",
+      "steps": 7
+    },
+    {
+      "file": "episodes/ep_123.jsonl",
+      "sha256": "0d94cf83f98884d4d9d30d1a1e3914c285bff1b2e08ff77aa05f29d4ef5c219e",
+      "steps": 4
+    },
+    {
+      "file": "episodes/ep_124.jsonl",
+      "sha256": "ca49f7311e3f56b3b29550712a8112d0e2f24168145fd087ec1912d13d71f01a",
+      "steps": 12
+    },
+    {
+      "file": "episodes/ep_125.jsonl",
+      "sha256": "e7ac7c9ac0f8d842ab09ddbf2b29086a9360f9d9e903e844d40328f470902b5c",
+      "steps": 6
+    },
+    {
+      "file": "episodes/ep_126.jsonl",
+      "sha256": "0dabc3f0f39eebb533d84586b4a8c1b8b156edaacf27f31d3fe72eda7298c842",
+      "steps": 9
+    },
+    {
+      "file": "episodes/ep_127.jsonl",
+      "sha256": "4f496fb19d4064d9879b19fb1b70f7f78e6254132332f7ce160223007037fa27",
+      "steps": 11
+    },
+    {
+      "file": "episodes/ep_128.jsonl",
+      "sha256": "542959236e68bfab43887613750ae9b0902389148f5edac97a8598748b910364",
+      "steps": 14
+    },
+    {
+      "file": "episodes/ep_129.jsonl",
+      "sha256": "0a997c49c6a2b6f9ca881c408cf793758a0dd2b35141dfcfd7607b323a7132c5",
+      "steps": 12
+    },
+    {
+      "file": "episodes/ep_130.jsonl",
+      "sha256": "fc803bb9b79098af04929e34acc1b78467631634a6fa7cf402d99ed49c678f1a",
+      "steps": 8
+    },
+    {
+      "file": "episodes/ep_131.jsonl",
+      "sha256": "dbba6a1cb2d4b5b96e5b87ba67fd5d57039b42c3def8897c079e3be2e044dacb",
+      "steps": 9
+    },
+    {
+      "file": "episodes/ep_132.jsonl",
+      "sha256": "71df029e6cf2ddeae230fa9a74a59e13620dc5a6fa32192cd521f4915f9ba456",
+      "steps": 23
+    },
+    {
+      "file": "episodes/ep_133.jsonl",
+      "sha256": "9be4e3d7dda1c6ba9817dcee5bb13b7556cea22de28d327b37692da1bb3c3df4",
+      "steps": 31
+    },
+    {
+      "file": "episodes/ep_134.jsonl",
+      "sha256": "03d732473870669007f45044d474e39d23dd45a9164be7e906cdee29c7bc81b4",
+      "steps": 24
+    },
+    {
+      "file": "episodes/ep_135.jsonl",
+      "sha256": "28d3df8cd3edd4ffea36de1f64852d9007a00b2fba16283a2c7e1f9237bb208e",
+      "steps": 8
+    },
+    {
+      "file": "episodes/ep_136.jsonl",
+      "sha256": "b6566c518d70230a2eb75772fbbea4e24623996ff26625a323782bdd9621cca8",
+      "steps": 9
+    },
+    {
+      "file": "episodes/ep_137.jsonl",
+      "sha256": "8686b9b9cc67db4abcb100c28fac6d12c4868ad3c41999fa286e53e71a3a502c",
+      "steps": 44
+    },
+    {
+      "file": "episodes/ep_138.jsonl",
+      "sha256": "03cf91e83608530a58e93f85227a1cc174ab1305cc16e6ae77e598a14c504aeb",
+      "steps": 51
+    },
+    {
+      "file": "episodes/ep_139.jsonl",
+      "sha256": "1cd8fd0545f8f91ba271df55d607dddca73cd532bbc12b726c9f72402ba69491",
+      "steps": 100
+    },
+    {
+      "file": "episodes/ep_140.jsonl",
+      "sha256": "3ca750966591681ca4b24e1ddf4bea947ddcf4ba4323696fc5f456d358bc1e7c",
+      "steps": 100
+    }
+  ]
+}

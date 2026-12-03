@@ -121,6 +121,8 @@ def select_first_admissible(
 
 
 RULES = ("R1", "R2", "R3", "R4", "R5")
+# v2 was an unmerged development variant; do not reuse its name for new rules.
+VERIFIER_VERSIONS = ("verifier-v1", "verifier-v3")
 OP_STATE = {"clean": "clean", "heat": "hot", "cool": "cool"}
 OP_RECEPTACLE = {"clean": "sinkbasin", "heat": "microwave", "cool": "fridge"}
 INSPECTION = {"look", "inventory", "examine"}
@@ -159,12 +161,20 @@ def memory_signature(memory: dict[str, Any]) -> dict[str, Any]:
             for s in memory["searched"]], key=lambda s: s["location"])}
 
 
-def record_transition(command: str, before: dict, after: dict, step: int) -> dict:
+def record_transition(command: str, before: dict, after: dict, step: int, *,
+                      feedback=None, admissible_after=None) -> dict:
     """A/runner appends this AFTER env.step and C's memory update, keeping 5."""
     if type(step) is not int or step < 1:
         raise ValueError("Transition step must be a positive environment step")
-    return {"step": step, "command": normalize_command(command),
-            "before_signature": memory_signature(before), "after_signature": memory_signature(after)}
+    result = {"step": step, "command": normalize_command(command),
+              "before_signature": memory_signature(before), "after_signature": memory_signature(after)}
+    if feedback is not None:
+        if not isinstance(feedback, str):
+            raise TypeError("feedback must be public observation text")
+        result["feedback"] = feedback
+    if admissible_after is not None:
+        result["admissible_after"] = filter_candidates([], admissible_after)["admissible_commands"]
+    return result
 
 
 def _history(history):
@@ -359,7 +369,125 @@ def _score(command, task, memory, history, enabled, visible_paths):
             "penalties": penalties}
 
 
-def score_action(command, task: TaskSpec, memory, *, history=(), enabled_rules=RULES, visible_paths=None):
+def _navigation_purpose(destination, task, memory, history):
+    """Exempt plausible task preparation, using C memory and <=5 public steps.
+
+    This is an exemption, not a new positive score or a hidden geometry map.
+    Public open/examine commands establish local access to a closed neighbor.
+    The field only covers neighbors observed within the existing history window.
+    """
+    if memory["holding"] is not None:
+        return "Navigation while carrying an object may support placement or freeing the hand."
+    operation = TASK_OPERATIONS[task.task_type]
+    if entity_type(destination) in {task.receptacle_type, OP_RECEPTACLE.get(operation)}:
+        return "Navigation may prepare the task's destination or processing station."
+    if task.lamp_type and any(entity_type(name) == task.lamp_type and obj["location"] == destination
+                              for name, obj in memory["objects"].items()):
+        return "The destination contains a known task lamp."
+    for entry in history:
+        allowed = entry.get("admissible_after", [])
+        if f"examine {destination}" not in allowed:
+            continue
+        for command in allowed:
+            action = parse_action(command)
+            if action["verb"] != "open" or action["object"] == destination:
+                continue
+            _, neighbor = _search(memory, action["object"])
+            if neighbor is None or not neighbor["observed_inside"]:
+                return "A recent public command list shows access to an unsearched closed neighbor."
+    return None
+
+
+def _r4_v3_reason(command, task, memory, history, admissible):
+    """Require repeated evidence and no progress; different inspections are allowed."""
+    if not history:
+        return None
+    action = parse_action(command)
+    verb, dest = action["verb"], action["destination"]
+    signature = memory_signature(memory)
+    matches = [i for i, entry in enumerate(history) if entry["command"] == command]
+    if not matches:
+        return None
+
+    def stagnant(entries):
+        return all(entry["before_signature"] == signature == entry["after_signature"]
+                   and isinstance(entry.get("feedback"), str) and entry["feedback"].strip()
+                   and (parse_action(entry["command"])["verb"] in INSPECTION | {"go"}
+                        or entry["feedback"].strip().lower() == "nothing happens.")
+                   for entry in entries)
+
+    def same_access(entry):
+        return "admissible_after" in entry and set(entry["admissible_after"]) == set(admissible)
+
+    if verb in INSPECTION:
+        # A stale belief is not proof that asking again is redundant.
+        if any(v is True for v in detect_inconsistency(memory, admissible).values()):
+            return None
+        start = matches[-1]
+        if stagnant(history[start:]) and same_access(history[start]):
+            return "Repeating the same inspection with unchanged memory and public access, without intervening progress."
+    elif verb == "go":
+        _, searched = _search(memory, dest)
+        if searched is None or not searched["observed_inside"]:
+            return None
+        if _navigation_purpose(dest, task, memory, history):
+            return None
+        if len(matches) >= 2:
+            first, last = history[matches[-2]], history[matches[-1]]
+            if (stagnant(history[matches[-2]:])
+                    and first["feedback"].strip() == last["feedback"].strip()
+                    and "admissible_after" in first and "admissible_after" in last
+                    and set(first["admissible_after"]) == set(last["admissible_after"])):
+                return "Returning after two identical public visits to a searched location with no intervening progress."
+    elif matches[-1] == len(history) - 1:
+        last = history[-1]
+        if (stagnant([last]) and last["feedback"].strip().lower() == "nothing happens."
+                and same_access(last)):
+            return "Repeating an explicitly ineffective command with unchanged memory and public access."
+    return None
+
+
+def _score_versioned(command, task, memory, history, enabled, visible_paths, version, admissible):
+    # v3 only narrows v1 triggers: old annotated candidates remain comparable.
+    # Future model trajectories may of course propose different candidates.
+    result = _score(command, task, memory, history, enabled, visible_paths)
+    if version == "verifier-v1":
+        return result
+    action = parse_action(command)
+    retained, suppressed = [], []
+    for penalty in result["penalties"]:
+        rule, exemption = penalty["rule"], None
+        if rule == "R2":
+            exemption = _navigation_purpose(action["destination"], task, memory, history)
+        elif rule == "R4":
+            reason = _r4_v3_reason(command, task, memory, history, admissible)
+            if reason is None:
+                exemption = "Repeated public evidence without progress is not established, or preparation/search remains justified."
+            else:
+                penalty["reason"] = reason
+                matches = [entry["step"] for entry in history if entry["command"] == command]
+                penalty["trigger_version"] = "verifier-v3"
+                penalty["interval_start"] = matches[-2] if action["verb"] == "go" else matches[-1]
+                # The generator may not see the whole five-step history.
+                # Keep its visibility distinct from the current admissible list.
+                penalty["evidence"].append({"path": "/admissible_commands_before",
+                                            "value": list(admissible), "in_view": True})
+        elif rule == "R5":
+            if action["verb"] != "move":
+                exemption = "Navigation is not premature final placement."
+            else:
+                penalty["reason"] = "Placing the held target in its final receptacle while required processing is still pending."
+        if exemption is not None:
+            suppressed.append({"rule": rule, "reason": exemption})
+        else:
+            retained.append(penalty)
+    result.update(penalties=retained, rules=[p["rule"] for p in retained],
+                  penalty=len(retained), suppressed_penalties=suppressed)
+    return result
+
+
+def score_action(command, task: TaskSpec, memory, *, history=(), enabled_rules=RULES, visible_paths=None,
+                 verifier_version="verifier-v1", admissible_commands=None):
     """Score one command (for diagnostics); does not assert it is executable."""
     validate_memory(memory)
     history = _history(history)
@@ -367,7 +495,13 @@ def score_action(command, task: TaskSpec, memory, *, history=(), enabled_rules=R
     visible_paths = _visibility_paths(visible_paths)
     if not set(enabled_rules) <= set(RULES):
         raise ValueError("Unknown enabled rule")
-    return _score(normalize_command(command), task, memory, history, enabled_rules, visible_paths)
+    if verifier_version not in VERIFIER_VERSIONS:
+        raise ValueError("Unknown verifier version")
+    if verifier_version == "verifier-v3" and admissible_commands is None:
+        raise ValueError("verifier-v3 requires the current public admissible_commands")
+    admissible = filter_candidates([], admissible_commands or [])["admissible_commands"]
+    return _score_versioned(normalize_command(command), task, memory, history, enabled_rules,
+                            visible_paths, verifier_version, admissible)
 
 
 def detect_inconsistency(memory, admissible_commands):
@@ -474,7 +608,7 @@ def choose_fallback(task: TaskSpec, memory, admissible_commands, *, initial_rece
 
 def select_action(candidates, admissible_commands, task: TaskSpec, memory, *, history=(),
                   initial_receptacles=(), enabled_rules=RULES, visible_paths=None,
-                  regeneration_attempt=0):
+                  regeneration_attempt=0, verifier_version="verifier-v1"):
     """Filter, score, and select. On empty candidate pool request ONE retry.
 
     Pass regeneration_attempt=1 only for the regenerated response. A second
@@ -491,14 +625,17 @@ def select_action(candidates, admissible_commands, task: TaskSpec, memory, *, hi
     visible_paths = _visibility_paths(visible_paths)
     if not set(enabled) <= set(RULES):
         raise ValueError("Unknown enabled rule")
+    if verifier_version not in VERIFIER_VERSIONS:
+        raise ValueError("Unknown verifier version")
     result = select_first_admissible(candidates, admissible_commands)
-    result.update({"schema_version": "verifier-v1", "scored_candidates": [],
+    result.update({"schema_version": verifier_version, "scored_candidates": [],
                    "inconsistency": detect_inconsistency(memory, admissible_commands),
                    "memory_warnings": memory_warnings(task, memory),
                    "regeneration_attempt": regeneration_attempt, "regeneration_requested": False,
                    "fallback_rule": None, "fallback_reason": None, "enabled_rules": list(enabled)})
     for candidate in result["kept"]:
-        score = _score(candidate["command"], task, memory, recent, enabled, visible_paths)
+        score = _score_versioned(candidate["command"], task, memory, recent, enabled,
+                                visible_paths, verifier_version, result["admissible_commands"])
         score["candidate_index"] = candidate["candidate_index"]
         result["scored_candidates"].append(score)
     if result["scored_candidates"]:

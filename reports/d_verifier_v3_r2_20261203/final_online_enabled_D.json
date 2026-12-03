@@ -1,0 +1,40 @@
+{
+  "schema_version": "D-final-enablement-v3-r2",
+  "owner": "D",
+  "status": "D_complete_pending_group_freeze",
+  "verifier_version": "verifier-v3",
+  "integration_release": "v3-r2",
+  "max_steps": 100,
+  "final_online_enabled": {
+    "M4-V": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "M5-V": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ]
+  },
+  "rule_weights": {
+    "R1": 1,
+    "R2": 1,
+    "R3": 1,
+    "R4": 1,
+    "R5": 1
+  },
+  "profile_sha256": "59c0ef6cd9f447517fdc49356367b8711eeb321d5bf60eaa4970f5a2dd223ab8",
+  "additional_paid_truncated_view_condition_recommended": false,
+  "additional_paid_role_condition_recommended": false,
+  "scope": "Recommendation from this mid-budget development visibility audit; does not cancel separately registered research conditions.",
+  "tight_budget_V_evidence": "not present in this batch",
+  "E_independent_signoff_claimed": false,
+  "A_VM_formal_preflight_claimed": false,
+  "formal_experiment_started": false,
+  "live_api_requests": 0
+}

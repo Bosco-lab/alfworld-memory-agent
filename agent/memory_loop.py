@@ -18,17 +18,19 @@ from agent.loop import EpisodeResult, summarize_call_logs
 from agent.memory_contract import validate_memory
 from agent.memory_ports import MemoryUpdate, PlanResult, checked_update, render_checked
 from agent.prompts import Round, split_initial_observation
-from agent.verifier import RULES, detect_inconsistency, record_transition
+from agent.verifier import RULES, VERIFIER_VERSIONS, detect_inconsistency, record_transition
 
 
 def run_memory_episode(env, llm, gamefile, config, *, data_dir=None,
                        plan_fn, memory_factory, budget_tokens=None, counter=None,
-                       enabled_rules=RULES, before_llm_call=None):
+                       enabled_rules=RULES, before_llm_call=None, verifier_version="verifier-v1"):
     """Compatible with runner.run.run_experiment(episode_runner=partial(...)).
 
     C provides build_plan(task)->PlanResult and create_memory_backend(mode,llm).
     counter=None uses B's pinned tokenizer. Injected counters are tests only.
     """
+    if verifier_version not in VERIFIER_VERSIONS:
+        raise ValueError("Unknown verifier version")
     if config.group not in {"M4", "M5", "M4-V", "M5-V", "M4-SC", "M4-SC+V", "M4-NL", "M5-NL", "M4-K3"}:
         raise ValueError(f"Memory loop does not support {config.group}")
     if config.k != GROUP_K[config.group] or config.max_steps <= 0:
@@ -83,7 +85,7 @@ def run_memory_episode(env, llm, gamefile, config, *, data_dir=None,
                                admissible_commands=admissible, task=plan.task_spec, memory=before,
                                history=transitions, initial_receptacles=receptacles,
                                visible_paths=(context.memory_info or {}).get("visible_paths"),
-                               enabled_rules=enabled_rules)
+                               enabled_rules=enabled_rules, verifier_version=verifier_version)
         if decision.command is None:
             raise RuntimeError("No executable fallback; refusing to send None to environment")
         out = env.step(decision.command)
@@ -96,7 +98,9 @@ def run_memory_episode(env, llm, gamefile, config, *, data_dir=None,
                                     command=out["command"], feedback=out["feedback"], step=step,
                                     task_id=meta["task_id"], repeat_id=config.repeat_id)
         memory = update.memory
-        transitions.append(record_transition(out["command"], before, memory, step))
+        public_evidence = ({"feedback": out["feedback"], "admissible_after": out["admissible_commands"]}
+                           if verifier_version == "verifier-v3" else {})
+        transitions.append(record_transition(out["command"], before, memory, step, **public_evidence))
         transitions = transitions[-5:]
         history.append(Round(step, out["command"], out["feedback"], decision.thought))
         calls = decision.calls + deepcopy(update.calls)
