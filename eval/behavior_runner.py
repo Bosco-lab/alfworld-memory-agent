@@ -17,6 +17,7 @@ WORKER = {}
 # Exact hashes of the one local v1 producer whose immutable replay results may
 # be reused. Its metric path is identical when no valid examine occurs.
 LEGACY_CODE_HASH = '2a6004595a0809b66ef0146a0a0d1beab86c04cf6ea58ec7db4b20d72ffbd7c9'
+V2_CODE_HASH = '1d2e4ec5b6b1045870fc701370ddd74012751afef795d3ef6d8467d5ac5b89c0'
 
 
 def digest(path):
@@ -29,13 +30,15 @@ def save(path, data):
     temp.replace(path)
 
 
-def initialize(data_dir, run_dir, output_dir, code_hash, reuse_v1=None):
+def initialize(data_dir, run_dir, output_dir, code_hash, reuse_v1=None,reuse_v2=None):
     for key in list(os.environ):
         if 'API_KEY' in key:os.environ.pop(key, None)
     os.environ.update(PYTHON_DOTENV_DISABLED='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',ALFWORLD_DATA=data_dir)
     def guard(event,args):
         if event=='socket.connect' and isinstance(args[1],tuple):raise RuntimeError('E offline behavior analysis forbids IP connections')
     sys.addaudithook(guard)
+    from eval.replay_parse_cache import install
+    install()
     from agent.replay import ReplaySlotEnv
     class SameGameReplay(ReplaySlotEnv):
         def reset_task(self,gamefile):
@@ -47,7 +50,21 @@ def initialize(data_dir, run_dir, output_dir, code_hash, reuse_v1=None):
                 return self._pack_state(self._env.reset(),done=False)
             return super().reset_task(gamefile)
     WORKER.update(data=Path(data_dir),run=Path(run_dir),out=Path(output_dir),code_hash=code_hash,
-                  reuse_v1=Path(reuse_v1) if reuse_v1 else None,env=SameGameReplay())
+                  reuse_v1=Path(reuse_v1) if reuse_v1 else None,
+                  reuse_v2=Path(reuse_v2) if reuse_v2 else None,env=SameGameReplay())
+
+
+def reusable_v2(path,source_hash,game_hash,run_key):
+    """Same v2 metric algorithm; retain the actual original replay producer."""
+    if not path.exists():return None
+    result=json.loads(path.read_text(encoding='utf8'))
+    if (result['source_sha256'],result['game_sha256'],result['run_key'],result['code_hash'],
+            result['schema_version'],result['replay_matched'])!=(source_hash,game_hash,run_key,
+                V2_CODE_HASH,VERSION,True):
+        raise ValueError('Previous v2 result provenance mismatch')
+    assert result.get('replay_producer_code_hash')
+    result.update(previous_v2_result_reused=True,metrics_reused_from_code_hash=V2_CODE_HASH)
+    return result
 
 
 def reusable_v1(path,rows,source_hash,game_hash,run_key):
@@ -101,7 +118,9 @@ def calculate(job):
         result.pop('step_records',None);return result
     rows=[json.loads(line) for line in path.read_text(encoding='utf8').splitlines() if line.strip()]
     gamefile=WORKER['data']/s['gamefile'];assert digest(gamefile)==job['game_sha256']
-    result=reusable_v1(WORKER['reuse_v1']/'episodes'/f'{key}.json',rows,h,job['game_sha256'],s['run_key']) if WORKER['reuse_v1'] else None
+    result=reusable_v2(WORKER['reuse_v2']/'episodes'/f'{key}.json',h,job['game_sha256'],s['run_key']) if WORKER['reuse_v2'] else None
+    if result is None:
+        result=reusable_v1(WORKER['reuse_v1']/'episodes'/f'{key}.json',rows,h,job['game_sha256'],s['run_key']) if WORKER['reuse_v1'] else None
     if result is None:
         records=replay_behavior(rows,WORKER['env'],gamefile)
         _,task=split_initial_observation(rows[0]['observation'])
@@ -150,6 +169,7 @@ def main():
     parser.add_argument('--run-dir',type=Path,required=True);parser.add_argument('--data-dir',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True);parser.add_argument('--workers',type=int,default=4)
     parser.add_argument('--reuse-v1',type=Path,help='Optional exact-hash v1 cache; traces with valid examine always replay again')
+    parser.add_argument('--reuse-v2',type=Path,help='Optional exact-hash original v2 results; preserves original replay producer')
     args=parser.parse_args();started=time.monotonic()
     source=Path(__file__).resolve().parents[1]
     profile=json.loads((source/'configs/verifier_final_v3_r2.json').read_text(encoding='utf8'))
@@ -163,15 +183,21 @@ def main():
     for split in ('valid_seen','valid_unseen'):
         for line in (source/f'configs/tasks/{split}.jsonl').read_text(encoding='utf8').splitlines():
             r=json.loads(line);games[r['gamefile']]=r['sha256']
-    code_hash=hashlib.sha256(''.join(digest(source/p) for p in ['eval/behavior_metrics.py','eval/behavior_runner.py']).encode()).hexdigest()
+    code_hash=hashlib.sha256(''.join(digest(source/p) for p in ['eval/behavior_metrics.py','eval/behavior_runner.py','eval/replay_parse_cache.py']).encode()).hexdigest()
     args.out.mkdir(parents=True,exist_ok=True);(args.out/'episodes').mkdir(exist_ok=True)
     receipt=dict(schema_version=VERSION,code_hash=code_hash,summary_sha256=digest(args.run_dir/'summary.jsonl'),
                  metadata_sha256=digest(args.run_dir/'run_meta.json'),expected_episodes=4360,api_requests=0,
-                 legacy_cache_producer_code_hash=LEGACY_CODE_HASH if args.reuse_v1 else None)
+                 legacy_cache_producer_code_hash=LEGACY_CODE_HASH if args.reuse_v1 else None,
+                 previous_v2_producer_code_hash=V2_CODE_HASH if args.reuse_v2 else None,
+                 worker_optimization='Deep-copied pure parse trees only; no facts, state, feedback or transitions cached')
     if args.reuse_v1:
         legacy=json.loads((args.reuse_v1/'input_receipt.json').read_text(encoding='utf8'))
         assert legacy['schema_version']=='e-behavior-v1' and legacy['code_hash']==LEGACY_CODE_HASH
         assert all(legacy[k]==receipt[k] for k in ('summary_sha256','metadata_sha256','expected_episodes','api_requests'))
+    if args.reuse_v2:
+        previous=json.loads((args.reuse_v2/'input_receipt.json').read_text(encoding='utf8'))
+        assert previous['schema_version']==VERSION and previous['code_hash']==V2_CODE_HASH
+        assert all(previous[k]==receipt[k] for k in ('summary_sha256','metadata_sha256','expected_episodes','api_requests'))
     header=args.out/'input_receipt.json'
     if header.exists():assert json.loads(header.read_text(encoding='utf8'))==receipt
     else:save(header,receipt)
@@ -182,7 +208,8 @@ def main():
     results=[];failures=[]
     with ProcessPoolExecutor(max_workers=args.workers,mp_context=multiprocessing.get_context('spawn'),initializer=initialize,
             initargs=(str(args.data_dir.resolve()),str(args.run_dir.resolve()),str(args.out.resolve()),code_hash,
-                      str(args.reuse_v1.resolve()) if args.reuse_v1 else None)) as pool:
+                      str(args.reuse_v1.resolve()) if args.reuse_v1 else None,
+                      str(args.reuse_v2.resolve()) if args.reuse_v2 else None)) as pool:
         futures={pool.submit(calculate_game,b):game for game,b in game_batches.items()}
         for f in as_completed(futures):
             completed_results,completed_errors=f.result()
@@ -199,7 +226,8 @@ def main():
                   unresolved_external_inputs=['D progress-rate results','C formal memory-error scores'],
                   frozen_runtime_modified=False,
                   replay_producer_counts=dict(Counter(e['replay_producer_code_hash'] for e in results)),
-                  v1_exact_replays_reused=sum(e['v1_exact_replay_reused'] for e in results))
+                  v1_exact_replays_reused=sum(e['v1_exact_replay_reused'] for e in results),
+                  previous_v2_results_reused=sum(e.get('previous_v2_result_reused',False) for e in results))
     assert sum(g['steps'] for g in result['groups'])==132344
     save(args.out/'aggregate.json',result)
     # Task-level labels remain local and are not repository artifacts.

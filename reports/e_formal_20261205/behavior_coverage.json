@@ -1,0 +1,18 @@
+{
+  "schema_version": "e-behavior-v2",
+  "episodes": 4360,
+  "input_receipt": {
+    "schema_version": "e-behavior-v2",
+    "code_hash": "d8e47094019039764694bf84ffc71ad30153c3686a851527f8e0ded0ec759dc1",
+    "summary_sha256": "16f182a604a364a1cafad6e7bfb38acecf1509fc1ab63920a7cc3d44656de05c",
+    "metadata_sha256": "ef89ab0e234b0bc9cb9d662ea21af906813bd07fddd5d2b919f2a1193ae11cc9",
+    "expected_episodes": 4360,
+    "api_requests": 0,
+    "legacy_cache_producer_code_hash": "2a6004595a0809b66ef0146a0a0d1beab86c04cf6ea58ec7db4b20d72ffbd7c9",
+    "previous_v2_producer_code_hash": "1d2e4ec5b6b1045870fc701370ddd74012751afef795d3ef6d8467d5ac5b89c0",
+    "worker_optimization": "Deep-copied pure parse trees only; no facts, state, feedback or transitions cached"
+  },
+  "scope": "Full recorded <=100-step episodes. Each go/open is an action opportunity, not a deduplicated visit count. r0 and repeats remain separate.",
+  "progress_rate": "pending_D_progress_result",
+  "memory_first_error": "pending_C_formal_memory_scoring"
+}

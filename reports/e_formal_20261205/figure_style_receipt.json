@@ -1,6 +1,6 @@
 {
   "schema_version": "e-figure-style-v1",
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "specification": {
     "filename": "全组统一绘图视觉规范_A_20261205.md",
     "sha256": "87e0306e987137749b43c19b5fe169b94d1619413f20d37e29492edfec5e6a1f"
@@ -29,9 +29,9 @@
       "ascii_visible_text": true,
       "pdf_pages": 1,
       "sha256": {
-        "png": "7458092d7193b06c09b9d088315d1187f82b92da5b37a57fb29418e9376a90fa",
-        "svg": "db7b999b13be75325d7532b2288010126ad44277762c3d8222babb8cb7f57bf8",
-        "pdf": "eeac5f209e13c61938d06799ed65c78530fdab987f0cc253c0b864cdb52ce546"
+        "png": "97a257abcfd0f2ec7f55bdaddb66982931b696d0501f4c68fa03d49c67b5047c",
+        "svg": "3870ddb8e4f8831b5776a7ce0ed6be77496dec0da29e5f89abc7c38b887bb855",
+        "pdf": "c1dcee068379ee43bd9dcf3456749fe44031a54ea1ad4696ff43e3b18ac799cd"
       }
     },
     {

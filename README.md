@@ -130,13 +130,25 @@ python -m eval.formal_tables "$RUN_DIR/summary.jsonl" \
 
 Verify outputs in `work/repro_formal_stats/` (`table1_main_mid_r0.csv`, `table2_primary_SR30.csv`, `table6_stability_SR100.csv`, `budget_effects.csv`, `primary_SR30.png`, `cost_success.png`, `budget_effects.png`) against `reports/e_formal_20261205/`.
 
-### E figures and offline behavior tools (2026-12-05)
+### E behavior metrics and common figure style (2026-12-06)
 
-The three E statistical supplement figures (`primary_SR30`, `cost_success`, `budget_effects`) now follow A's common visual specification: DejaVu Sans, the exact eight-group palette, 300 DPI PNG + editable-text SVG + PDF. Numerical results are unchanged. Future E figures use `eval.paper_style`; see [style checks](reports/e_formal_20261205/figure_style_receipt.json). Other members' Figure 1-6 files are untouched.
+E completed exact offline replay evidence for all 4,360 episodes / 132,344 steps, including repeated-search and loop metrics. The eight mid-budget r0 groups each contain 274 tasks; 32 condition/repeat cells stay separate. All 565 final failures have nonexclusive symptom labels, consistent with the existing triage queue. D progress and C formal memory-error scores remain pending (null). See [behavior aggregates](reports/e_behavior_20261205/README.md) and [E14 methods](docs/E14_行为指标与绘图规范.md).
 
-E added `eval/behavior_metrics.py`, `behavior_runner.py`, `behavior_tables.py`, `behavior_reports.py`, `paper_style.py`, `formal_plotting.py`, and four behavior test files. See [E14](docs/E14_行为指标与绘图规范.md) for complete-trace repeated-search/loop definitions, exact replay checks, failure-symptom boundaries and the optional `eval.formal_tables --behavior` interface. The full 4,360-episode behavior run is in progress; its final aggregates are not certified or published in this update, and existing behavioral table placeholders remain explicit. D progress and C memory-error results remain separate inputs.
+To reproduce the behavioral columns, run this before Step 3.3 and add `--behavior work/repro_e_behavior/aggregate.json` to its `eval.formal_tables` command. Without this argument the semantic columns remain explicitly pending.
 
-Offline regression on the new E tools: **1,387 passed, 84 subtests passed**. The 51 frozen source hashes and YAML/profile/tag are unchanged; additional model requests: 0.
+```bash
+PYTHON_DOTENV_DISABLED=1 HF_HUB_OFFLINE=1 python -m eval.behavior_runner \
+  --run-dir "$RUN_DIR" --data-dir "$ALFWORLD_DATA" \
+  --out work/repro_e_behavior --workers 4
+```
+
+The three E supplement figures (`primary_SR30`, `cost_success`, `budget_effects`) now follow A's common visual specification: DejaVu Sans, the exact eight-group palette, 300 DPI PNG + editable SVG + PDF. Statistical values are unchanged; future E figures use `eval.paper_style`. Other members' Figure 1-6 files are untouched. See [style checks](reports/e_formal_20261205/figure_style_receipt.json).
+
+E's [manuscript content draft](reports/e_paper_20261206/E_sections_draft.md) and [verified bibliography](reports/e_paper_20261206/references.bib) cover the E-owned abstract, introduction, related work and overall results/discussion, with E-side AI-use/contribution wording. The draft does not replace other contributors' sections or infer the missing C/D scores.
+
+Worker-local pure parse-tree caching (`eval/replay_parse_cache.py`, tested in `tests/test_replay_parse_cache.py`) accelerates offline replays; every caller receives a deep copy. Environment states, facts, feedback and transitions are never cached. Original replay-producer hashes remain explicit when verified results are resumed.
+
+Final offline regression: 1394 passed, 84 subtests passed. The 51 frozen source hashes, YAML/profile/tag remain unchanged; additional model requests: 0.
 
 ### Step 3.4: Reproduce offline counterfactual verifier analysis (`M4-V` and `M5-V`)
 
