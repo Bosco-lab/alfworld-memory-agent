@@ -1,0 +1,13 @@
+{
+  "source_archive_sha256": "9c6effee8016ac3384aca457e82b695dcdbd5a507e855ce3f781aa3af4d2cd4e",
+  "core_archive_sha256": "523cfdab097dc1b460dd34e6b2ce6e48c240bae4f52eb81c452ef4097af446c2",
+  "episodes": 1090,
+  "groups": {
+    "M4-V": 542,
+    "M5-V": 274,
+    "M4-SC": 274
+  },
+  "steps": 30316,
+  "bytes": 821051350,
+  "index_sha256": "bf7123299b1a7d2e37c62546585283ba4a78f0139d51cf8cc997c63e5231c690"
+}

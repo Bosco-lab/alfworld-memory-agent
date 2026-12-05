@@ -1,0 +1,25 @@
+{
+  "all_pages_visually_inspected": true,
+  "issues": [],
+  "pdfs": [
+    {
+      "file": "docs/给A_正式集验证器与SC审计交接_D_20261205.pdf",
+      "pages": 2,
+      "sha256": "125c81dc0dd1a1b1b22309c77733fd19db4ee060e9f40df61f7da3d9c53a6321"
+    },
+    {
+      "file": "docs/给E_正式集D独立审计与复算交接_20261205.pdf",
+      "pages": 3,
+      "sha256": "99d64df349ded6188be3f6428d920003f504dfd86782f64fca0ba925e34dda1b"
+    }
+  ],
+  "rendered_pages_checked": 5,
+  "renderer": "bundled Poppler, 120 dpi",
+  "checks": [
+    "Chinese glyphs readable",
+    "Tables and text have no clipping or overlap",
+    "Page breaks and footers checked",
+    "Metric labels and denominators retained"
+  ],
+  "review_date": "2026-12-05"
+}

@@ -1,0 +1,3244 @@
+{
+  "scope": "Examples selected after completing audit; narrative outcomes never used for premise judgments",
+  "cases": [
+    {
+      "title": "SC 多数票可能覆盖合法首样本",
+      "description": "sample0 提议“examine desk 1”，当时合法；另外两个样本把多数票推向“use desklamp 1”，该动作当时非法，执行反馈为“Nothing happens.”。这证明局部合法性会退化，不能单凭这一处断言整局失败由它造成。",
+      "episode_id": "ep_0296",
+      "group": "M4-SC",
+      "run_key": "Formal-M4-SC-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:look_at_obj_in_light-KeyChain-None-DeskLamp-327/trial_T20190906_202601_548273:r0",
+      "task_id": "look_at_obj_in_light-KeyChain-None-DeskLamp-327/trial_T20190906_202601_548273",
+      "step": 31,
+      "source_member": "formal_4360_s100_20261202-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/Formal-M4-SC-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/look_at_obj_in_light-KeyChain-None-DeskLamp-327__trial_T20190906_202601_548273_r0.jsonl",
+      "source_sha256": "6fdba3c12ddf093e7428c2f01777daf2eb94241a52bc4a2d7f3fad3e02b3d659",
+      "prior_steps": [
+        {
+          "step": 27,
+          "command": "look",
+          "feedback": "You are facing the desk 1. Next to it, you see nothing.",
+          "is_invalid_action": false,
+          "won": false
+        },
+        {
+          "step": 28,
+          "command": "go to shelf 1",
+          "feedback": "You arrive at shelf 1. On the shelf 1, you see a bowl 1, and a pen 1.",
+          "is_invalid_action": false,
+          "won": false
+        },
+        {
+          "step": 29,
+          "command": "go to desk 1",
+          "feedback": "You arrive at desk 1. On the desk 1, you see a book 1, and a laptop 1.",
+          "is_invalid_action": false,
+          "won": false
+        },
+        {
+          "step": 30,
+          "command": "look",
+          "feedback": "You are facing the desk 1. Next to it, you see nothing.",
+          "is_invalid_action": false,
+          "won": false
+        }
+      ],
+      "observation_before": "You are facing the desk 1. Next to it, you see nothing.",
+      "admissible_commands_before": [
+        "examine desk 1",
+        "examine keychain 2",
+        "go to bed 1",
+        "go to drawer 1",
+        "go to drawer 2",
+        "go to drawer 3",
+        "go to drawer 4",
+        "go to drawer 5",
+        "go to drawer 6",
+        "go to drawer 7",
+        "go to drawer 8",
+        "go to dresser 1",
+        "go to garbagecan 1",
+        "go to shelf 1",
+        "go to shelf 2",
+        "go to shelf 3",
+        "go to shelf 4",
+        "go to shelf 5",
+        "inventory",
+        "look",
+        "move keychain 2 to desk 1"
+      ],
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "desk 1",
+        "holding": "keychain 2",
+        "objects": {
+          "book 1": {
+            "location": "desk 1",
+            "states": [],
+            "last_seen": 29,
+            "source": "feedback"
+          },
+          "laptop 1": {
+            "location": "desk 1",
+            "states": [],
+            "last_seen": 29,
+            "source": "feedback"
+          },
+          "cd 1": {
+            "location": "drawer 2",
+            "states": [],
+            "last_seen": 5,
+            "source": "feedback"
+          },
+          "creditcard 2": {
+            "location": "drawer 4",
+            "states": [],
+            "last_seen": 10,
+            "source": "feedback"
+          },
+          "creditcard 3": {
+            "location": "drawer 5",
+            "states": [],
+            "last_seen": 12,
+            "source": "feedback"
+          },
+          "keychain 2": {
+            "location": "hand",
+            "states": [],
+            "last_seen": 14,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "desk 1",
+            "step": 29,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "book 1",
+              "laptop 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "drawer 1",
+            "step": 3,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          },
+          {
+            "location": "drawer 2",
+            "step": 5,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "cd 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "drawer 3",
+            "step": 8,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          },
+          {
+            "location": "drawer 4",
+            "step": 10,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "creditcard 2"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "drawer 5",
+            "step": 12,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "creditcard 3"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "shelf 1",
+            "step": 28,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "bowl 1",
+              "pen 1"
+            ],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find keychain",
+            "status": "done",
+            "object": "keychain 2",
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take keychain",
+            "status": "done",
+            "object": "keychain 2",
+            "instance": null
+          },
+          {
+            "id": "inspect_light1",
+            "kind": "inspect_light",
+            "name": "Object 1: examine keychain with desklamp",
+            "status": "done",
+            "object": "keychain 2",
+            "instance": null
+          }
+        ],
+        "failures": [
+          {
+            "command": "use desklamp 1",
+            "step": 20,
+            "condition": "Nothing happens."
+          }
+        ]
+      },
+      "decision_summary": {
+        "run_key": "Formal-M4-SC-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:look_at_obj_in_light-KeyChain-None-DeskLamp-327/trial_T20190906_202601_548273:r0",
+        "group": "M4-SC",
+        "config_id": "Formal-M4-SC-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+        "task_id": "look_at_obj_in_light-KeyChain-None-DeskLamp-327/trial_T20190906_202601_548273",
+        "task_type": "look_at_obj_in_light",
+        "split": "valid_seen",
+        "repeat_id": 0,
+        "step": 31,
+        "episode_id": "ep_0296",
+        "phase": "must",
+        "command": "use desklamp 1",
+        "feedback": "Nothing happens.",
+        "won_after": false,
+        "is_invalid_action": true,
+        "format_error": false,
+        "context_truncated": false,
+        "memory_update_failed": false,
+        "illegal_memory_operations": 0,
+        "logical_calls": 4,
+        "actual_request_attempts": 4,
+        "actual_cost_yuan": 0.00245,
+        "calls_by_purpose": {
+          "generate": 3,
+          "memory_update": 1
+        },
+        "regeneration_used": false,
+        "regeneration_blocked": null,
+        "fallback_rule": null,
+        "sc": {
+          "schema_version": "sc-v1",
+          "command": "use desklamp 1",
+          "status": "selected",
+          "votes": [
+            {
+              "sample_idx": 0,
+              "command": "examine desk 1"
+            },
+            {
+              "sample_idx": 1,
+              "command": "use desklamp 1"
+            },
+            {
+              "sample_idx": 2,
+              "command": "use desklamp 1"
+            }
+          ],
+          "vote_counts": {
+            "examine desk 1": 1,
+            "use desklamp 1": 2
+          },
+          "majority": true,
+          "unanimous": false,
+          "failed_sample_indices": [],
+          "selected_sample_idx": 1,
+          "changed_from_sample0": true
+        },
+        "first_sample_command": "examine desk 1",
+        "first_sample_admissible": true,
+        "selected_admissible": false
+      },
+      "executed_feedback_after_action_for_description": "Nothing happens.",
+      "episode_outcome_for_description": {
+        "won": false,
+        "steps": 100
+      },
+      "future_outcome_used_for_penalty_judgment": false,
+      "extra": null
+    },
+    {
+      "title": "软评分在合法候选之间改变选择",
+      "description": "末轮首个合法候选为“go to shelf 1”，评分后执行“go to shelf 2”。该任务属于 M4 在 30 步内未完成、M4-V 完成的配对任务。组间收益是实测结果；这一次局部改选是否单独造成收益，现有日志不能识别。",
+      "episode_id": "ep_0238",
+      "group": "M4-V",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_144951_587345:r0",
+      "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_144951_587345",
+      "step": 12,
+      "source_member": "formal_4360_s100_20261202-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/look_at_obj_in_light-Book-None-DeskLamp-308__trial_T20190908_144951_587345_r0.jsonl",
+      "source_sha256": "025b298836ba28c168ad74bfc76732d23b565897d3168065b17f1b0bccdd40d0",
+      "prior_steps": [
+        {
+          "step": 8,
+          "command": "open drawer 4",
+          "feedback": "You open the drawer 4. The drawer 4 is open. In it, you see nothing.",
+          "is_invalid_action": false,
+          "won": false
+        },
+        {
+          "step": 9,
+          "command": "go to drawer 3",
+          "feedback": "You arrive at drawer 3. On the drawer 3, you see nothing.",
+          "is_invalid_action": false,
+          "won": false
+        },
+        {
+          "step": 10,
+          "command": "go to drawer 5",
+          "feedback": "You arrive at drawer 5. On the drawer 5, you see nothing.",
+          "is_invalid_action": false,
+          "won": false
+        },
+        {
+          "step": 11,
+          "command": "go to desk 1",
+          "feedback": "You arrive at desk 1. On the desk 1, you see a alarmclock 1, a creditcard 1, a desklamp 1, a laptop 3, and a mug 1.",
+          "is_invalid_action": false,
+          "won": false
+        }
+      ],
+      "observation_before": "You arrive at desk 1. On the desk 1, you see a alarmclock 1, a creditcard 1, a desklamp 1, a laptop 3, and a mug 1.",
+      "admissible_commands_before": [
+        "examine desk 1",
+        "go to bed 1",
+        "go to desk 2",
+        "go to drawer 1",
+        "go to drawer 2",
+        "go to drawer 3",
+        "go to drawer 4",
+        "go to drawer 5",
+        "go to drawer 6",
+        "go to garbagecan 1",
+        "go to laundryhamper 1",
+        "go to safe 1",
+        "go to shelf 1",
+        "go to shelf 2",
+        "go to shelf 3",
+        "go to shelf 4",
+        "go to shelf 5",
+        "go to shelf 6",
+        "inventory",
+        "look",
+        "take alarmclock 1 from desk 1",
+        "take creditcard 1 from desk 1",
+        "take laptop 3 from desk 1",
+        "take mug 1 from desk 1",
+        "use desklamp 1"
+      ],
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "desk 1",
+        "holding": null,
+        "objects": {
+          "alarmclock 1": {
+            "location": "desk 1",
+            "states": [],
+            "last_seen": 11,
+            "source": "feedback"
+          },
+          "creditcard 1": {
+            "location": "desk 1",
+            "states": [],
+            "last_seen": 11,
+            "source": "feedback"
+          },
+          "desklamp 1": {
+            "location": "desk 1",
+            "states": [],
+            "last_seen": 11,
+            "source": "feedback"
+          },
+          "laptop 3": {
+            "location": "desk 1",
+            "states": [],
+            "last_seen": 11,
+            "source": "feedback"
+          },
+          "mug 1": {
+            "location": "desk 1",
+            "states": [],
+            "last_seen": 11,
+            "source": "feedback"
+          },
+          "bowl 1": {
+            "location": "shelf 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "keychain 2": {
+            "location": "drawer 1",
+            "states": [],
+            "last_seen": 5,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "desk 1",
+            "step": 11,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "alarmclock 1",
+              "creditcard 1",
+              "desklamp 1",
+              "laptop 3",
+              "mug 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "shelf 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "bowl 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "drawer 1",
+            "step": 5,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "keychain 2"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "drawer 2",
+            "step": 6,
+            "observed_inside": true,
+            "opened": null,
+            "found": [],
+            "last_placed_step": null
+          },
+          {
+            "location": "drawer 4",
+            "step": 8,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          },
+          {
+            "location": "drawer 3",
+            "step": 9,
+            "observed_inside": true,
+            "opened": null,
+            "found": [],
+            "last_placed_step": null
+          },
+          {
+            "location": "drawer 5",
+            "step": 10,
+            "observed_inside": true,
+            "opened": null,
+            "found": [],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find book",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take book",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "inspect_light1",
+            "kind": "inspect_light",
+            "name": "Object 1: examine book with desklamp",
+            "status": "todo",
+            "object": null,
+            "instance": "desklamp 1"
+          }
+        ],
+        "failures": []
+      },
+      "decision_summary": {
+        "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_144951_587345:r0",
+        "group": "M4-V",
+        "config_id": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+        "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_144951_587345",
+        "task_type": "look_at_obj_in_light",
+        "split": "valid_unseen",
+        "repeat_id": 0,
+        "step": 12,
+        "episode_id": "ep_0238",
+        "phase": "must",
+        "command": "go to shelf 2",
+        "feedback": "You arrive at shelf 2. On the shelf 2, you see a pen 1.",
+        "won_after": false,
+        "is_invalid_action": false,
+        "format_error": false,
+        "context_truncated": false,
+        "memory_update_failed": false,
+        "illegal_memory_operations": 0,
+        "logical_calls": 2,
+        "actual_request_attempts": 2,
+        "actual_cost_yuan": 0.0018000000000000002,
+        "calls_by_purpose": {
+          "generate": 1,
+          "memory_update": 1
+        },
+        "regeneration_used": false,
+        "regeneration_blocked": null,
+        "fallback_rule": null,
+        "changed_from_initial_first": true,
+        "final_status": "selected",
+        "initial_first_admissible": true,
+        "soft_changed": true,
+        "soft_eligible": true,
+        "scored_candidates": 3,
+        "filtered_candidates": 0,
+        "penalty_events": 2,
+        "selected_penalized": false,
+        "triggered_rules": [
+          "R2"
+        ],
+        "first_admissible": "go to shelf 1",
+        "final_candidates": [
+          {
+            "command": "go to shelf 1",
+            "candidate_index": 0,
+            "penalty": 1,
+            "rules": [
+              "R2"
+            ]
+          },
+          {
+            "command": "go to shelf 2",
+            "candidate_index": 1,
+            "penalty": 0,
+            "rules": []
+          },
+          {
+            "command": "go to drawer 1",
+            "candidate_index": 2,
+            "penalty": 1,
+            "rules": [
+              "R2"
+            ]
+          }
+        ],
+        "choice_without_refuted_premises": "go to shelf 2",
+        "leave_one_rule_out": {
+          "R1": "go to shelf 2",
+          "R2": "go to shelf 1",
+          "R3": "go to shelf 2",
+          "R4": "go to shelf 2",
+          "R5": "go to shelf 2"
+        },
+        "legacy_choice_without_refuted_premises": "go to shelf 2"
+      },
+      "executed_feedback_after_action_for_description": "You arrive at shelf 2. On the shelf 2, you see a pen 1.",
+      "episode_outcome_for_description": {
+        "won": true,
+        "steps": 29
+      },
+      "future_outcome_used_for_penalty_judgment": false,
+      "extra": [
+        {
+          "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_144951_587345:r0",
+          "group": "M4-V",
+          "config_id": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_144951_587345",
+          "task_type": "look_at_obj_in_light",
+          "split": "valid_unseen",
+          "repeat_id": 0,
+          "step": 12,
+          "episode_id": "ep_0238",
+          "phase": "must",
+          "round": 0,
+          "candidate_index": 0,
+          "command": "go to shelf 1",
+          "rule": "R2",
+          "penalty": 1,
+          "logged_reason": "Searching again in an observed target-free receptacle with no later placement.",
+          "in_view": true,
+          "policy_flags": {
+            "all_declared_outside": false,
+            "budget_memory_outside": false,
+            "history_scope_outside": false
+          },
+          "judgment": {
+            "verdict": "supported",
+            "reason_code": "verified_target_free_revisit",
+            "evidence": {
+              "held_objects": [],
+              "destination": "shelf 1",
+              "search_step": 2,
+              "original_search_feedback": "You arrive at shelf 1. On the shelf 1, you see a bowl 1."
+            },
+            "necessary_action": null
+          },
+          "executed": false,
+          "outside_paths": [],
+          "logged_evidence": [
+            {
+              "path": "/task",
+              "value": {
+                "task_type": "look_at_obj_in_light",
+                "object_type": "book",
+                "receptacle_type": null,
+                "lamp_type": "desklamp"
+              },
+              "in_view": true
+            },
+            {
+              "path": "/memory/holding",
+              "value": null,
+              "in_view": true
+            },
+            {
+              "path": "/memory/searched/1",
+              "value": {
+                "location": "shelf 1",
+                "step": 2,
+                "observed_inside": true,
+                "opened": null,
+                "found": [
+                  "bowl 1"
+                ],
+                "last_placed_step": null
+              },
+              "in_view": true
+            },
+            {
+              "path": "/memory/objects",
+              "value": {
+                "alarmclock 1": {
+                  "location": "desk 1",
+                  "states": [],
+                  "last_seen": 11,
+                  "source": "feedback"
+                },
+                "creditcard 1": {
+                  "location": "desk 1",
+                  "states": [],
+                  "last_seen": 11,
+                  "source": "feedback"
+                },
+                "desklamp 1": {
+                  "location": "desk 1",
+                  "states": [],
+                  "last_seen": 11,
+                  "source": "feedback"
+                },
+                "laptop 3": {
+                  "location": "desk 1",
+                  "states": [],
+                  "last_seen": 11,
+                  "source": "feedback"
+                },
+                "mug 1": {
+                  "location": "desk 1",
+                  "states": [],
+                  "last_seen": 11,
+                  "source": "feedback"
+                },
+                "bowl 1": {
+                  "location": "shelf 1",
+                  "states": [],
+                  "last_seen": 2,
+                  "source": "feedback"
+                },
+                "keychain 2": {
+                  "location": "drawer 1",
+                  "states": [],
+                  "last_seen": 5,
+                  "source": "feedback"
+                }
+              },
+              "in_view": true
+            }
+          ]
+        },
+        {
+          "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_144951_587345:r0",
+          "group": "M4-V",
+          "config_id": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_144951_587345",
+          "task_type": "look_at_obj_in_light",
+          "split": "valid_unseen",
+          "repeat_id": 0,
+          "step": 12,
+          "episode_id": "ep_0238",
+          "phase": "must",
+          "round": 0,
+          "candidate_index": 2,
+          "command": "go to drawer 1",
+          "rule": "R2",
+          "penalty": 1,
+          "logged_reason": "Searching again in an observed target-free receptacle with no later placement.",
+          "in_view": true,
+          "policy_flags": {
+            "all_declared_outside": false,
+            "budget_memory_outside": false,
+            "history_scope_outside": false
+          },
+          "judgment": {
+            "verdict": "supported",
+            "reason_code": "verified_target_free_revisit",
+            "evidence": {
+              "held_objects": [],
+              "destination": "drawer 1",
+              "search_step": 5,
+              "original_search_feedback": "You open the drawer 1. The drawer 1 is open. In it, you see a keychain 2."
+            },
+            "necessary_action": null
+          },
+          "executed": false,
+          "outside_paths": [],
+          "logged_evidence": [
+            {
+              "path": "/task",
+              "value": {
+                "task_type": "look_at_obj_in_light",
+                "object_type": "book",
+                "receptacle_type": null,
+                "lamp_type": "desklamp"
+              },
+              "in_view": true
+            },
+            {
+              "path": "/memory/holding",
+              "value": null,
+              "in_view": true
+            },
+            {
+              "path": "/memory/searched/2",
+              "value": {
+                "location": "drawer 1",
+                "step": 5,
+                "observed_inside": true,
+                "opened": true,
+                "found": [
+                  "keychain 2"
+                ],
+                "last_placed_step": null
+              },
+              "in_view": true
+            },
+            {
+              "path": "/memory/objects",
+              "value": {
+                "alarmclock 1": {
+                  "location": "desk 1",
+                  "states": [],
+                  "last_seen": 11,
+                  "source": "feedback"
+                },
+                "creditcard 1": {
+                  "location": "desk 1",
+                  "states": [],
+                  "last_seen": 11,
+                  "source": "feedback"
+                },
+                "desklamp 1": {
+                  "location": "desk 1",
+                  "states": [],
+                  "last_seen": 11,
+                  "source": "feedback"
+                },
+                "laptop 3": {
+                  "location": "desk 1",
+                  "states": [],
+                  "last_seen": 11,
+                  "source": "feedback"
+                },
+                "mug 1": {
+                  "location": "desk 1",
+                  "states": [],
+                  "last_seen": 11,
+                  "source": "feedback"
+                },
+                "bowl 1": {
+                  "location": "shelf 1",
+                  "states": [],
+                  "last_seen": 2,
+                  "source": "feedback"
+                },
+                "keychain 2": {
+                  "location": "drawer 1",
+                  "states": [],
+                  "last_seen": 5,
+                  "source": "feedback"
+                }
+              },
+              "in_view": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "搜索时间戳与更早完整观察要分开核对",
+      "description": "R2 候选“go to coffeetable 1”对应的记忆搜索时间戳为 step 16，严格关联无法确认完整搜索；动作前完整前缀在 step 12 提供了相关容器的完整、无目标物观察。主表保留未定，补核单列；不能把时间戳问题直接叫作必要动作误罚。",
+      "episode_id": "ep_0216",
+      "group": "M4-V",
+      "run_key": "Formal-M4-V-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_and_place_simple-Book-None-Sofa-229/trial_T20190907_042856_259139:r0",
+      "task_id": "pick_and_place_simple-Book-None-Sofa-229/trial_T20190907_042856_259139",
+      "step": 19,
+      "source_member": "formal_4360_s100_20261202-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/Formal-M4-V-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/pick_and_place_simple-Book-None-Sofa-229__trial_T20190907_042856_259139_r0.jsonl",
+      "source_sha256": "e82dddca781fddd0e117d019b9a8fbc13d154610bbceefe08284a0b1409b0ea2",
+      "prior_steps": [
+        {
+          "step": 15,
+          "command": "go to drawer 2",
+          "feedback": "You arrive at drawer 2. The drawer 2 is open. In it, you see a cellphone 1.",
+          "is_invalid_action": false,
+          "won": false
+        },
+        {
+          "step": 16,
+          "command": "go to drawer 1",
+          "feedback": "You arrive at drawer 1. The drawer 1 is open. In it, you see nothing.",
+          "is_invalid_action": false,
+          "won": false
+        },
+        {
+          "step": 17,
+          "command": "go to drawer 2",
+          "feedback": "You arrive at drawer 2. The drawer 2 is open. In it, you see a cellphone 1.",
+          "is_invalid_action": false,
+          "won": false
+        },
+        {
+          "step": 18,
+          "command": "go to sidetable 2",
+          "feedback": "You arrive at sidetable 2. On the sidetable 2, you see a laptop 1, a pencil 3, and a statue 3.",
+          "is_invalid_action": false,
+          "won": false
+        }
+      ],
+      "observation_before": "You arrive at sidetable 2. On the sidetable 2, you see a laptop 1, a pencil 3, and a statue 3.",
+      "admissible_commands_before": [
+        "examine sidetable 2",
+        "go to armchair 1",
+        "go to coffeetable 1",
+        "go to drawer 1",
+        "go to drawer 2",
+        "go to drawer 3",
+        "go to drawer 4",
+        "go to dresser 1",
+        "go to garbagecan 1",
+        "go to sidetable 1",
+        "go to sidetable 3",
+        "go to sofa 1",
+        "inventory",
+        "look",
+        "take laptop 1 from sidetable 2",
+        "take pencil 3 from sidetable 2",
+        "take statue 3 from sidetable 2"
+      ],
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "sidetable 2",
+        "holding": null,
+        "objects": {
+          "box 1": {
+            "location": "coffeetable 1",
+            "states": [],
+            "last_seen": 1,
+            "source": "feedback"
+          },
+          "keychain 1": {
+            "location": "coffeetable 1",
+            "states": [],
+            "last_seen": 1,
+            "source": "feedback"
+          },
+          "pencil 2": {
+            "location": "coffeetable 1",
+            "states": [],
+            "last_seen": 1,
+            "source": "feedback"
+          },
+          "statue 2": {
+            "location": "coffeetable 1",
+            "states": [],
+            "last_seen": 1,
+            "source": "feedback"
+          },
+          "tissuebox 1": {
+            "location": "coffeetable 1",
+            "states": [],
+            "last_seen": 1,
+            "source": "feedback"
+          },
+          "creditcard 1": {
+            "location": "dresser 1",
+            "states": [],
+            "last_seen": 13,
+            "source": "feedback"
+          },
+          "remotecontrol 3": {
+            "location": "dresser 1",
+            "states": [],
+            "last_seen": 13,
+            "source": "feedback"
+          },
+          "remotecontrol 1": {
+            "location": "dresser 1",
+            "states": [],
+            "last_seen": 13,
+            "source": "feedback"
+          },
+          "statue 1": {
+            "location": "dresser 1",
+            "states": [],
+            "last_seen": 13,
+            "source": "feedback"
+          },
+          "television 1": {
+            "location": "dresser 1",
+            "states": [],
+            "last_seen": 13,
+            "source": "feedback"
+          },
+          "cellphone 1": {
+            "location": "drawer 2",
+            "states": [],
+            "last_seen": 17,
+            "source": "feedback"
+          },
+          "houseplant 1": {
+            "location": "sidetable 1",
+            "states": [],
+            "last_seen": 11,
+            "source": "feedback"
+          },
+          "pen 2": {
+            "location": "sidetable 1",
+            "states": [],
+            "last_seen": 11,
+            "source": "feedback"
+          },
+          "pen 1": {
+            "location": "sidetable 1",
+            "states": [],
+            "last_seen": 11,
+            "source": "feedback"
+          },
+          "pencil 1": {
+            "location": "sidetable 1",
+            "states": [],
+            "last_seen": 11,
+            "source": "feedback"
+          },
+          "remotecontrol 2": {
+            "location": "sidetable 1",
+            "states": [],
+            "last_seen": 11,
+            "source": "feedback"
+          },
+          "laptop 1": {
+            "location": "sidetable 2",
+            "states": [],
+            "last_seen": 18,
+            "source": "feedback"
+          },
+          "pencil 3": {
+            "location": "sidetable 2",
+            "states": [],
+            "last_seen": 18,
+            "source": "feedback"
+          },
+          "statue 3": {
+            "location": "sidetable 2",
+            "states": [],
+            "last_seen": 18,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "coffeetable 1",
+            "step": 16,
+            "observed_inside": true,
+            "opened": null,
+            "found": [],
+            "last_placed_step": null
+          },
+          {
+            "location": "dresser 1",
+            "step": 13,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "creditcard 1",
+              "remotecontrol 3",
+              "remotecontrol 1",
+              "statue 1",
+              "television 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "drawer 1",
+            "step": 4,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          },
+          {
+            "location": "drawer 2",
+            "step": 17,
+            "observed_inside": true,
+            "opened": true,
+            "found": [
+              "cellphone 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "drawer 3",
+            "step": 8,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          },
+          {
+            "location": "drawer 4",
+            "step": 10,
+            "observed_inside": true,
+            "opened": true,
+            "found": [],
+            "last_placed_step": null
+          },
+          {
+            "location": "sidetable 1",
+            "step": 11,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "houseplant 1",
+              "pen 2",
+              "pen 1",
+              "pencil 1",
+              "remotecontrol 2"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "sidetable 2",
+            "step": 18,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "laptop 1",
+              "pencil 3",
+              "statue 3"
+            ],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find book",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take book",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place book in/on sofa",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "decision_summary": {
+        "run_key": "Formal-M4-V-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_and_place_simple-Book-None-Sofa-229/trial_T20190907_042856_259139:r0",
+        "group": "M4-V",
+        "config_id": "Formal-M4-V-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+        "task_id": "pick_and_place_simple-Book-None-Sofa-229/trial_T20190907_042856_259139",
+        "task_type": "pick_and_place_simple",
+        "split": "valid_seen",
+        "repeat_id": 0,
+        "step": 19,
+        "episode_id": "ep_0216",
+        "phase": "must",
+        "command": "go to coffeetable 1",
+        "feedback": "You arrive at coffeetable 1. On the coffeetable 1, you see a box 1, a keychain 1, a pencil 2, a statue 2, and a tissuebox 1.",
+        "won_after": false,
+        "is_invalid_action": false,
+        "format_error": false,
+        "context_truncated": false,
+        "memory_update_failed": false,
+        "illegal_memory_operations": 0,
+        "logical_calls": 2,
+        "actual_request_attempts": 2,
+        "actual_cost_yuan": 0.0027248000000000003,
+        "calls_by_purpose": {
+          "generate": 1,
+          "memory_update": 1
+        },
+        "regeneration_used": false,
+        "regeneration_blocked": null,
+        "fallback_rule": null,
+        "changed_from_initial_first": false,
+        "final_status": "selected",
+        "initial_first_admissible": true,
+        "soft_changed": false,
+        "soft_eligible": true,
+        "scored_candidates": 3,
+        "filtered_candidates": 0,
+        "penalty_events": 3,
+        "selected_penalized": true,
+        "triggered_rules": [
+          "R2"
+        ],
+        "first_admissible": "go to coffeetable 1",
+        "final_candidates": [
+          {
+            "command": "go to coffeetable 1",
+            "candidate_index": 0,
+            "penalty": 1,
+            "rules": [
+              "R2"
+            ]
+          },
+          {
+            "command": "go to dresser 1",
+            "candidate_index": 1,
+            "penalty": 1,
+            "rules": [
+              "R2"
+            ]
+          },
+          {
+            "command": "go to sidetable 1",
+            "candidate_index": 2,
+            "penalty": 1,
+            "rules": [
+              "R2"
+            ]
+          }
+        ],
+        "choice_without_refuted_premises": "go to coffeetable 1",
+        "leave_one_rule_out": {
+          "R1": "go to coffeetable 1",
+          "R2": "go to coffeetable 1",
+          "R3": "go to coffeetable 1",
+          "R4": "go to coffeetable 1",
+          "R5": "go to coffeetable 1"
+        },
+        "legacy_choice_without_refuted_premises": "go to coffeetable 1"
+      },
+      "executed_feedback_after_action_for_description": "You arrive at coffeetable 1. On the coffeetable 1, you see a box 1, a keychain 1, a pencil 2, a statue 2, and a tissuebox 1.",
+      "episode_outcome_for_description": {
+        "won": true,
+        "steps": 26
+      },
+      "future_outcome_used_for_penalty_judgment": false,
+      "extra": {
+        "episode_id": "ep_0216",
+        "run_key": "Formal-M4-V-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_and_place_simple-Book-None-Sofa-229/trial_T20190907_042856_259139:r0",
+        "group": "M4-V",
+        "step": 19,
+        "round": 0,
+        "candidate_index": 0,
+        "command": "go to coffeetable 1",
+        "rule": "R2",
+        "strict_verdict": "undetermined",
+        "strict_reason": "full_search_not_independently_verified",
+        "memory_search_step": 16,
+        "complete_prior_prefix_through_step": 18,
+        "last_verified_public_listing": {
+          "step": 12,
+          "feedback": "You arrive at coffeetable 1. On the coffeetable 1, you see a box 1, a keychain 1, a pencil 2, a statue 2, and a tissuebox 1.",
+          "observed_entities": [
+            "box 1",
+            "keychain 1",
+            "pencil 2",
+            "statue 2",
+            "tissuebox 1"
+          ]
+        },
+        "later_successful_placements": [],
+        "supplementary_premise_supported": true,
+        "necessary_action": null,
+        "main_verdict_modified": false,
+        "future_evidence_used": false
+      }
+    },
+    {
+      "title": "扣分前提被动作前事实反证",
+      "description": "R4 对“go to shelf 1”扣分，动作前事实核验给出 real_progress_omitted_from_memory。此处记录事实前提错误，仍不把它自动升级为必要动作标签或整局反事实成功。",
+      "episode_id": "ep_2415",
+      "group": "M4-V",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021200_669381:r0",
+      "task_id": "pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021200_669381",
+      "step": 13,
+      "source_member": "formal_4360_s100_20261202-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/pick_heat_then_place_in_recep-Mug-None-Cabinet-10__trial_T20190909_021200_669381_r0.jsonl",
+      "source_sha256": "247232ed49ee6b84f9898149f65693996caed90cd9b1df927da36b7e8b253689",
+      "prior_steps": [
+        {
+          "step": 9,
+          "command": "go to shelf 1",
+          "feedback": "You arrive at shelf 1. On the shelf 1, you see nothing.",
+          "is_invalid_action": false,
+          "won": false
+        },
+        {
+          "step": 10,
+          "command": "go to countertop 3",
+          "feedback": "You arrive at countertop 3. On the countertop 3, you see a butterknife 3, a butterknife 2, a cellphone 2, a creditcard 2, a dishsponge 3, a glassbottle 3, a houseplant 1, a knife 3, a knife 2, a pan 2, a saltshaker 2, a soapbottle 3, a spoon 3, a statue 1, and a tomato 2.",
+          "is_invalid_action": false,
+          "won": false
+        },
+        {
+          "step": 11,
+          "command": "go to shelf 1",
+          "feedback": "You arrive at shelf 1. On the shelf 1, you see nothing.",
+          "is_invalid_action": false,
+          "won": false
+        },
+        {
+          "step": 12,
+          "command": "go to countertop 3",
+          "feedback": "You arrive at countertop 3. On the countertop 3, you see a butterknife 3, a butterknife 2, a cellphone 2, a creditcard 2, a dishsponge 3, a glassbottle 3, a houseplant 1, a knife 3, a knife 2, a pan 2, a saltshaker 2, a soapbottle 3, a spoon 3, a statue 1, and a tomato 2.",
+          "is_invalid_action": false,
+          "won": false
+        }
+      ],
+      "observation_before": "You arrive at countertop 3. On the countertop 3, you see a butterknife 3, a butterknife 2, a cellphone 2, a creditcard 2, a dishsponge 3, a glassbottle 3, a houseplant 1, a knife 3, a knife 2, a pan 2, a saltshaker 2, a soapbottle 3, a spoon 3, a statue 1, and a tomato 2.",
+      "admissible_commands_before": [
+        "examine countertop 3",
+        "go to cabinet 1",
+        "go to cabinet 2",
+        "go to cabinet 3",
+        "go to cabinet 4",
+        "go to cabinet 5",
+        "go to cabinet 6",
+        "go to coffeemachine 1",
+        "go to countertop 1",
+        "go to countertop 2",
+        "go to drawer 1",
+        "go to drawer 2",
+        "go to drawer 3",
+        "go to fridge 1",
+        "go to garbagecan 1",
+        "go to microwave 1",
+        "go to shelf 1",
+        "go to shelf 2",
+        "go to shelf 3",
+        "go to sinkbasin 1",
+        "go to stoveburner 1",
+        "go to stoveburner 2",
+        "go to stoveburner 3",
+        "go to stoveburner 4",
+        "go to toaster 1",
+        "inventory",
+        "look",
+        "take butterknife 2 from countertop 3",
+        "take butterknife 3 from countertop 3",
+        "take cellphone 2 from countertop 3",
+        "take creditcard 2 from countertop 3",
+        "take dishsponge 3 from countertop 3",
+        "take glassbottle 3 from countertop 3",
+        "take knife 2 from countertop 3",
+        "take knife 3 from countertop 3",
+        "take pan 2 from countertop 3",
+        "take saltshaker 2 from countertop 3",
+        "take soapbottle 3 from countertop 3",
+        "take spoon 3 from countertop 3",
+        "take statue 1 from countertop 3",
+        "take tomato 2 from countertop 3"
+      ],
+      "memory_before": {
+        "schema_version": "memory-v1",
+        "at": "shelf 1",
+        "holding": null,
+        "objects": {
+          "creditcard 1": {
+            "location": "countertop 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "potato 2": {
+            "location": "countertop 1",
+            "states": [],
+            "last_seen": 2,
+            "source": "feedback"
+          },
+          "vase 1": {
+            "location": "cabinet 1",
+            "states": [],
+            "last_seen": 6,
+            "source": "feedback"
+          },
+          "dishsponge 2": {
+            "location": "shelf 2",
+            "states": [],
+            "last_seen": 5,
+            "source": "feedback"
+          },
+          "papertowelroll 1": {
+            "location": "shelf 2",
+            "states": [],
+            "last_seen": 5,
+            "source": "feedback"
+          },
+          "plate 1": {
+            "location": "shelf 2",
+            "states": [],
+            "last_seen": 5,
+            "source": "feedback"
+          },
+          "butterknife 1": {
+            "location": "countertop 2",
+            "states": [],
+            "last_seen": 8,
+            "source": "feedback"
+          },
+          "knife 1": {
+            "location": "countertop 2",
+            "states": [],
+            "last_seen": 8,
+            "source": "feedback"
+          },
+          "peppershaker 2": {
+            "location": "countertop 2",
+            "states": [],
+            "last_seen": 8,
+            "source": "feedback"
+          },
+          "spoon 1": {
+            "location": "countertop 2",
+            "states": [],
+            "last_seen": 8,
+            "source": "feedback"
+          },
+          "tomato 1": {
+            "location": "countertop 2",
+            "states": [],
+            "last_seen": 8,
+            "source": "feedback"
+          },
+          "vase 3": {
+            "location": "countertop 2",
+            "states": [],
+            "last_seen": 8,
+            "source": "feedback"
+          },
+          "vase 2": {
+            "location": "countertop 2",
+            "states": [],
+            "last_seen": 8,
+            "source": "feedback"
+          }
+        },
+        "searched": [
+          {
+            "location": "shelf 1",
+            "step": 11,
+            "observed_inside": true,
+            "opened": null,
+            "found": [],
+            "last_placed_step": null
+          },
+          {
+            "location": "countertop 1",
+            "step": 2,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "creditcard 1",
+              "potato 2"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "drawer 1",
+            "step": 3,
+            "observed_inside": false,
+            "opened": false,
+            "found": [],
+            "last_placed_step": null
+          },
+          {
+            "location": "cabinet 1",
+            "step": 6,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "vase 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "shelf 2",
+            "step": 5,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "dishsponge 2",
+              "papertowelroll 1",
+              "plate 1"
+            ],
+            "last_placed_step": null
+          },
+          {
+            "location": "shelf 3",
+            "step": 7,
+            "observed_inside": true,
+            "opened": null,
+            "found": [],
+            "last_placed_step": null
+          },
+          {
+            "location": "countertop 2",
+            "step": 8,
+            "observed_inside": true,
+            "opened": null,
+            "found": [
+              "butterknife 1",
+              "knife 1",
+              "peppershaker 2",
+              "spoon 1",
+              "tomato 1",
+              "vase 3",
+              "vase 2"
+            ],
+            "last_placed_step": null
+          }
+        ],
+        "subgoals": [
+          {
+            "id": "find1",
+            "kind": "find",
+            "name": "Object 1: find mug",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "take1",
+            "kind": "take",
+            "name": "Object 1: take mug",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "heat1",
+            "kind": "heat",
+            "name": "Object 1: heat mug",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          },
+          {
+            "id": "place1",
+            "kind": "place",
+            "name": "Object 1: place mug in/on cabinet",
+            "status": "todo",
+            "object": null,
+            "instance": null
+          }
+        ],
+        "failures": []
+      },
+      "decision_summary": {
+        "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021200_669381:r0",
+        "group": "M4-V",
+        "config_id": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+        "task_id": "pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021200_669381",
+        "task_type": "pick_heat_then_place_in_recep",
+        "split": "valid_unseen",
+        "repeat_id": 0,
+        "step": 13,
+        "episode_id": "ep_2415",
+        "phase": "must",
+        "command": "go to countertop 1",
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a creditcard 1, and a potato 2.",
+        "won_after": false,
+        "is_invalid_action": false,
+        "format_error": false,
+        "context_truncated": false,
+        "memory_update_failed": false,
+        "illegal_memory_operations": 0,
+        "logical_calls": 2,
+        "actual_request_attempts": 2,
+        "actual_cost_yuan": 0.001872,
+        "calls_by_purpose": {
+          "generate": 1,
+          "memory_update": 1
+        },
+        "regeneration_used": false,
+        "regeneration_blocked": null,
+        "fallback_rule": null,
+        "changed_from_initial_first": true,
+        "final_status": "selected",
+        "initial_first_admissible": true,
+        "soft_changed": true,
+        "soft_eligible": true,
+        "scored_candidates": 3,
+        "filtered_candidates": 0,
+        "penalty_events": 4,
+        "selected_penalized": true,
+        "triggered_rules": [
+          "R2",
+          "R4"
+        ],
+        "first_admissible": "go to shelf 1",
+        "final_candidates": [
+          {
+            "command": "go to shelf 1",
+            "candidate_index": 0,
+            "penalty": 2,
+            "rules": [
+              "R2",
+              "R4"
+            ]
+          },
+          {
+            "command": "go to countertop 1",
+            "candidate_index": 1,
+            "penalty": 1,
+            "rules": [
+              "R2"
+            ]
+          },
+          {
+            "command": "go to countertop 2",
+            "candidate_index": 2,
+            "penalty": 1,
+            "rules": [
+              "R2"
+            ]
+          }
+        ],
+        "choice_without_refuted_premises": "go to shelf 1",
+        "leave_one_rule_out": {
+          "R1": "go to countertop 1",
+          "R2": "go to countertop 1",
+          "R3": "go to countertop 1",
+          "R4": "go to shelf 1",
+          "R5": "go to countertop 1"
+        },
+        "legacy_choice_without_refuted_premises": "go to shelf 1"
+      },
+      "executed_feedback_after_action_for_description": "You arrive at countertop 1. On the countertop 1, you see a creditcard 1, and a potato 2.",
+      "episode_outcome_for_description": {
+        "won": false,
+        "steps": 100
+      },
+      "future_outcome_used_for_penalty_judgment": false,
+      "extra": {
+        "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021200_669381:r0",
+        "group": "M4-V",
+        "config_id": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+        "task_id": "pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021200_669381",
+        "task_type": "pick_heat_then_place_in_recep",
+        "split": "valid_unseen",
+        "repeat_id": 0,
+        "step": 13,
+        "episode_id": "ep_2415",
+        "phase": "must",
+        "round": 0,
+        "candidate_index": 0,
+        "command": "go to shelf 1",
+        "rule": "R4",
+        "penalty": 1,
+        "logged_reason": "Returning after two identical public visits to a searched location with no intervening progress.",
+        "in_view": false,
+        "policy_flags": {
+          "all_declared_outside": true,
+          "budget_memory_outside": false,
+          "history_scope_outside": true
+        },
+        "judgment": {
+          "verdict": "refuted",
+          "reason_code": "real_progress_omitted_from_memory",
+          "evidence": {
+            "held_objects": [],
+            "interval_start": 9,
+            "changed_steps": [],
+            "new_information": [
+              {
+                "step": 10,
+                "new_entities": [
+                  "butterknife 2",
+                  "butterknife 3",
+                  "cellphone 2",
+                  "creditcard 2",
+                  "dishsponge 3",
+                  "glassbottle 3",
+                  "houseplant 1",
+                  "knife 2",
+                  "knife 3",
+                  "pan 2",
+                  "saltshaker 2",
+                  "soapbottle 3",
+                  "spoon 3",
+                  "statue 1",
+                  "tomato 2"
+                ]
+              }
+            ]
+          },
+          "necessary_action": null
+        },
+        "executed": false,
+        "outside_paths": [
+          "/history"
+        ],
+        "logged_evidence": [
+          {
+            "path": "/history",
+            "value": [
+              {
+                "step": 8,
+                "command": "go to countertop 2",
+                "before_signature": {
+                  "holding": null,
+                  "objects": {
+                    "creditcard 1": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "dishsponge 2": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "papertowelroll 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "plate 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "potato 2": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "vase 1": {
+                      "location": "cabinet 1",
+                      "states": []
+                    }
+                  },
+                  "searched": [
+                    {
+                      "location": "cabinet 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "vase 1"
+                      ]
+                    },
+                    {
+                      "location": "countertop 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "creditcard 1",
+                        "potato 2"
+                      ]
+                    },
+                    {
+                      "location": "drawer 1",
+                      "observed_inside": false,
+                      "opened": false,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "dishsponge 2",
+                        "papertowelroll 1",
+                        "plate 1"
+                      ]
+                    },
+                    {
+                      "location": "shelf 3",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    }
+                  ]
+                },
+                "after_signature": {
+                  "holding": null,
+                  "objects": {
+                    "butterknife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "creditcard 1": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "dishsponge 2": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "knife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "papertowelroll 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "peppershaker 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "plate 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "potato 2": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "spoon 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "tomato 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 1": {
+                      "location": "cabinet 1",
+                      "states": []
+                    },
+                    "vase 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 3": {
+                      "location": "countertop 2",
+                      "states": []
+                    }
+                  },
+                  "searched": [
+                    {
+                      "location": "cabinet 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "vase 1"
+                      ]
+                    },
+                    {
+                      "location": "countertop 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "creditcard 1",
+                        "potato 2"
+                      ]
+                    },
+                    {
+                      "location": "countertop 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "butterknife 1",
+                        "knife 1",
+                        "peppershaker 2",
+                        "spoon 1",
+                        "tomato 1",
+                        "vase 2",
+                        "vase 3"
+                      ]
+                    },
+                    {
+                      "location": "drawer 1",
+                      "observed_inside": false,
+                      "opened": false,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "dishsponge 2",
+                        "papertowelroll 1",
+                        "plate 1"
+                      ]
+                    },
+                    {
+                      "location": "shelf 3",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    }
+                  ]
+                },
+                "feedback": "You arrive at countertop 2. On the countertop 2, you see a butterknife 1, a knife 1, a peppershaker 2, a spoon 1, a tomato 1, a vase 3, and a vase 2.",
+                "admissible_after": [
+                  "examine countertop 2",
+                  "go to cabinet 1",
+                  "go to cabinet 2",
+                  "go to cabinet 3",
+                  "go to cabinet 4",
+                  "go to cabinet 5",
+                  "go to cabinet 6",
+                  "go to coffeemachine 1",
+                  "go to countertop 1",
+                  "go to countertop 3",
+                  "go to drawer 1",
+                  "go to drawer 2",
+                  "go to drawer 3",
+                  "go to fridge 1",
+                  "go to garbagecan 1",
+                  "go to microwave 1",
+                  "go to shelf 1",
+                  "go to shelf 2",
+                  "go to shelf 3",
+                  "go to sinkbasin 1",
+                  "go to stoveburner 1",
+                  "go to stoveburner 2",
+                  "go to stoveburner 3",
+                  "go to stoveburner 4",
+                  "go to toaster 1",
+                  "inventory",
+                  "look",
+                  "take butterknife 1 from countertop 2",
+                  "take knife 1 from countertop 2",
+                  "take peppershaker 2 from countertop 2",
+                  "take spoon 1 from countertop 2",
+                  "take tomato 1 from countertop 2",
+                  "take vase 2 from countertop 2",
+                  "take vase 3 from countertop 2"
+                ]
+              },
+              {
+                "step": 9,
+                "command": "go to shelf 1",
+                "before_signature": {
+                  "holding": null,
+                  "objects": {
+                    "butterknife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "creditcard 1": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "dishsponge 2": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "knife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "papertowelroll 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "peppershaker 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "plate 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "potato 2": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "spoon 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "tomato 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 1": {
+                      "location": "cabinet 1",
+                      "states": []
+                    },
+                    "vase 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 3": {
+                      "location": "countertop 2",
+                      "states": []
+                    }
+                  },
+                  "searched": [
+                    {
+                      "location": "cabinet 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "vase 1"
+                      ]
+                    },
+                    {
+                      "location": "countertop 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "creditcard 1",
+                        "potato 2"
+                      ]
+                    },
+                    {
+                      "location": "countertop 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "butterknife 1",
+                        "knife 1",
+                        "peppershaker 2",
+                        "spoon 1",
+                        "tomato 1",
+                        "vase 2",
+                        "vase 3"
+                      ]
+                    },
+                    {
+                      "location": "drawer 1",
+                      "observed_inside": false,
+                      "opened": false,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "dishsponge 2",
+                        "papertowelroll 1",
+                        "plate 1"
+                      ]
+                    },
+                    {
+                      "location": "shelf 3",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    }
+                  ]
+                },
+                "after_signature": {
+                  "holding": null,
+                  "objects": {
+                    "butterknife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "creditcard 1": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "dishsponge 2": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "knife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "papertowelroll 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "peppershaker 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "plate 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "potato 2": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "spoon 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "tomato 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 1": {
+                      "location": "cabinet 1",
+                      "states": []
+                    },
+                    "vase 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 3": {
+                      "location": "countertop 2",
+                      "states": []
+                    }
+                  },
+                  "searched": [
+                    {
+                      "location": "cabinet 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "vase 1"
+                      ]
+                    },
+                    {
+                      "location": "countertop 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "creditcard 1",
+                        "potato 2"
+                      ]
+                    },
+                    {
+                      "location": "countertop 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "butterknife 1",
+                        "knife 1",
+                        "peppershaker 2",
+                        "spoon 1",
+                        "tomato 1",
+                        "vase 2",
+                        "vase 3"
+                      ]
+                    },
+                    {
+                      "location": "drawer 1",
+                      "observed_inside": false,
+                      "opened": false,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "dishsponge 2",
+                        "papertowelroll 1",
+                        "plate 1"
+                      ]
+                    },
+                    {
+                      "location": "shelf 3",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    }
+                  ]
+                },
+                "feedback": "You arrive at shelf 1. On the shelf 1, you see nothing.",
+                "admissible_after": [
+                  "examine shelf 1",
+                  "go to cabinet 1",
+                  "go to cabinet 2",
+                  "go to cabinet 3",
+                  "go to cabinet 4",
+                  "go to cabinet 5",
+                  "go to cabinet 6",
+                  "go to coffeemachine 1",
+                  "go to countertop 1",
+                  "go to countertop 2",
+                  "go to countertop 3",
+                  "go to drawer 1",
+                  "go to drawer 2",
+                  "go to drawer 3",
+                  "go to fridge 1",
+                  "go to garbagecan 1",
+                  "go to microwave 1",
+                  "go to shelf 2",
+                  "go to shelf 3",
+                  "go to sinkbasin 1",
+                  "go to stoveburner 1",
+                  "go to stoveburner 2",
+                  "go to stoveburner 3",
+                  "go to stoveburner 4",
+                  "go to toaster 1",
+                  "inventory",
+                  "look"
+                ]
+              },
+              {
+                "step": 10,
+                "command": "go to countertop 3",
+                "before_signature": {
+                  "holding": null,
+                  "objects": {
+                    "butterknife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "creditcard 1": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "dishsponge 2": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "knife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "papertowelroll 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "peppershaker 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "plate 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "potato 2": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "spoon 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "tomato 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 1": {
+                      "location": "cabinet 1",
+                      "states": []
+                    },
+                    "vase 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 3": {
+                      "location": "countertop 2",
+                      "states": []
+                    }
+                  },
+                  "searched": [
+                    {
+                      "location": "cabinet 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "vase 1"
+                      ]
+                    },
+                    {
+                      "location": "countertop 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "creditcard 1",
+                        "potato 2"
+                      ]
+                    },
+                    {
+                      "location": "countertop 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "butterknife 1",
+                        "knife 1",
+                        "peppershaker 2",
+                        "spoon 1",
+                        "tomato 1",
+                        "vase 2",
+                        "vase 3"
+                      ]
+                    },
+                    {
+                      "location": "drawer 1",
+                      "observed_inside": false,
+                      "opened": false,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "dishsponge 2",
+                        "papertowelroll 1",
+                        "plate 1"
+                      ]
+                    },
+                    {
+                      "location": "shelf 3",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    }
+                  ]
+                },
+                "after_signature": {
+                  "holding": null,
+                  "objects": {
+                    "butterknife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "creditcard 1": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "dishsponge 2": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "knife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "papertowelroll 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "peppershaker 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "plate 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "potato 2": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "spoon 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "tomato 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 1": {
+                      "location": "cabinet 1",
+                      "states": []
+                    },
+                    "vase 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 3": {
+                      "location": "countertop 2",
+                      "states": []
+                    }
+                  },
+                  "searched": [
+                    {
+                      "location": "cabinet 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "vase 1"
+                      ]
+                    },
+                    {
+                      "location": "countertop 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "creditcard 1",
+                        "potato 2"
+                      ]
+                    },
+                    {
+                      "location": "countertop 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "butterknife 1",
+                        "knife 1",
+                        "peppershaker 2",
+                        "spoon 1",
+                        "tomato 1",
+                        "vase 2",
+                        "vase 3"
+                      ]
+                    },
+                    {
+                      "location": "drawer 1",
+                      "observed_inside": false,
+                      "opened": false,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "dishsponge 2",
+                        "papertowelroll 1",
+                        "plate 1"
+                      ]
+                    },
+                    {
+                      "location": "shelf 3",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    }
+                  ]
+                },
+                "feedback": "You arrive at countertop 3. On the countertop 3, you see a butterknife 3, a butterknife 2, a cellphone 2, a creditcard 2, a dishsponge 3, a glassbottle 3, a houseplant 1, a knife 3, a knife 2, a pan 2, a saltshaker 2, a soapbottle 3, a spoon 3, a statue 1, and a tomato 2.",
+                "admissible_after": [
+                  "examine countertop 3",
+                  "go to cabinet 1",
+                  "go to cabinet 2",
+                  "go to cabinet 3",
+                  "go to cabinet 4",
+                  "go to cabinet 5",
+                  "go to cabinet 6",
+                  "go to coffeemachine 1",
+                  "go to countertop 1",
+                  "go to countertop 2",
+                  "go to drawer 1",
+                  "go to drawer 2",
+                  "go to drawer 3",
+                  "go to fridge 1",
+                  "go to garbagecan 1",
+                  "go to microwave 1",
+                  "go to shelf 1",
+                  "go to shelf 2",
+                  "go to shelf 3",
+                  "go to sinkbasin 1",
+                  "go to stoveburner 1",
+                  "go to stoveburner 2",
+                  "go to stoveburner 3",
+                  "go to stoveburner 4",
+                  "go to toaster 1",
+                  "inventory",
+                  "look",
+                  "take butterknife 2 from countertop 3",
+                  "take butterknife 3 from countertop 3",
+                  "take cellphone 2 from countertop 3",
+                  "take creditcard 2 from countertop 3",
+                  "take dishsponge 3 from countertop 3",
+                  "take glassbottle 3 from countertop 3",
+                  "take knife 2 from countertop 3",
+                  "take knife 3 from countertop 3",
+                  "take pan 2 from countertop 3",
+                  "take saltshaker 2 from countertop 3",
+                  "take soapbottle 3 from countertop 3",
+                  "take spoon 3 from countertop 3",
+                  "take statue 1 from countertop 3",
+                  "take tomato 2 from countertop 3"
+                ]
+              },
+              {
+                "step": 11,
+                "command": "go to shelf 1",
+                "before_signature": {
+                  "holding": null,
+                  "objects": {
+                    "butterknife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "creditcard 1": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "dishsponge 2": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "knife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "papertowelroll 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "peppershaker 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "plate 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "potato 2": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "spoon 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "tomato 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 1": {
+                      "location": "cabinet 1",
+                      "states": []
+                    },
+                    "vase 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 3": {
+                      "location": "countertop 2",
+                      "states": []
+                    }
+                  },
+                  "searched": [
+                    {
+                      "location": "cabinet 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "vase 1"
+                      ]
+                    },
+                    {
+                      "location": "countertop 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "creditcard 1",
+                        "potato 2"
+                      ]
+                    },
+                    {
+                      "location": "countertop 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "butterknife 1",
+                        "knife 1",
+                        "peppershaker 2",
+                        "spoon 1",
+                        "tomato 1",
+                        "vase 2",
+                        "vase 3"
+                      ]
+                    },
+                    {
+                      "location": "drawer 1",
+                      "observed_inside": false,
+                      "opened": false,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "dishsponge 2",
+                        "papertowelroll 1",
+                        "plate 1"
+                      ]
+                    },
+                    {
+                      "location": "shelf 3",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    }
+                  ]
+                },
+                "after_signature": {
+                  "holding": null,
+                  "objects": {
+                    "butterknife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "creditcard 1": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "dishsponge 2": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "knife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "papertowelroll 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "peppershaker 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "plate 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "potato 2": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "spoon 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "tomato 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 1": {
+                      "location": "cabinet 1",
+                      "states": []
+                    },
+                    "vase 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 3": {
+                      "location": "countertop 2",
+                      "states": []
+                    }
+                  },
+                  "searched": [
+                    {
+                      "location": "cabinet 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "vase 1"
+                      ]
+                    },
+                    {
+                      "location": "countertop 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "creditcard 1",
+                        "potato 2"
+                      ]
+                    },
+                    {
+                      "location": "countertop 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "butterknife 1",
+                        "knife 1",
+                        "peppershaker 2",
+                        "spoon 1",
+                        "tomato 1",
+                        "vase 2",
+                        "vase 3"
+                      ]
+                    },
+                    {
+                      "location": "drawer 1",
+                      "observed_inside": false,
+                      "opened": false,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "dishsponge 2",
+                        "papertowelroll 1",
+                        "plate 1"
+                      ]
+                    },
+                    {
+                      "location": "shelf 3",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    }
+                  ]
+                },
+                "feedback": "You arrive at shelf 1. On the shelf 1, you see nothing.",
+                "admissible_after": [
+                  "examine shelf 1",
+                  "go to cabinet 1",
+                  "go to cabinet 2",
+                  "go to cabinet 3",
+                  "go to cabinet 4",
+                  "go to cabinet 5",
+                  "go to cabinet 6",
+                  "go to coffeemachine 1",
+                  "go to countertop 1",
+                  "go to countertop 2",
+                  "go to countertop 3",
+                  "go to drawer 1",
+                  "go to drawer 2",
+                  "go to drawer 3",
+                  "go to fridge 1",
+                  "go to garbagecan 1",
+                  "go to microwave 1",
+                  "go to shelf 2",
+                  "go to shelf 3",
+                  "go to sinkbasin 1",
+                  "go to stoveburner 1",
+                  "go to stoveburner 2",
+                  "go to stoveburner 3",
+                  "go to stoveburner 4",
+                  "go to toaster 1",
+                  "inventory",
+                  "look"
+                ]
+              },
+              {
+                "step": 12,
+                "command": "go to countertop 3",
+                "before_signature": {
+                  "holding": null,
+                  "objects": {
+                    "butterknife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "creditcard 1": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "dishsponge 2": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "knife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "papertowelroll 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "peppershaker 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "plate 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "potato 2": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "spoon 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "tomato 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 1": {
+                      "location": "cabinet 1",
+                      "states": []
+                    },
+                    "vase 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 3": {
+                      "location": "countertop 2",
+                      "states": []
+                    }
+                  },
+                  "searched": [
+                    {
+                      "location": "cabinet 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "vase 1"
+                      ]
+                    },
+                    {
+                      "location": "countertop 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "creditcard 1",
+                        "potato 2"
+                      ]
+                    },
+                    {
+                      "location": "countertop 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "butterknife 1",
+                        "knife 1",
+                        "peppershaker 2",
+                        "spoon 1",
+                        "tomato 1",
+                        "vase 2",
+                        "vase 3"
+                      ]
+                    },
+                    {
+                      "location": "drawer 1",
+                      "observed_inside": false,
+                      "opened": false,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "dishsponge 2",
+                        "papertowelroll 1",
+                        "plate 1"
+                      ]
+                    },
+                    {
+                      "location": "shelf 3",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    }
+                  ]
+                },
+                "after_signature": {
+                  "holding": null,
+                  "objects": {
+                    "butterknife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "creditcard 1": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "dishsponge 2": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "knife 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "papertowelroll 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "peppershaker 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "plate 1": {
+                      "location": "shelf 2",
+                      "states": []
+                    },
+                    "potato 2": {
+                      "location": "countertop 1",
+                      "states": []
+                    },
+                    "spoon 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "tomato 1": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 1": {
+                      "location": "cabinet 1",
+                      "states": []
+                    },
+                    "vase 2": {
+                      "location": "countertop 2",
+                      "states": []
+                    },
+                    "vase 3": {
+                      "location": "countertop 2",
+                      "states": []
+                    }
+                  },
+                  "searched": [
+                    {
+                      "location": "cabinet 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "vase 1"
+                      ]
+                    },
+                    {
+                      "location": "countertop 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "creditcard 1",
+                        "potato 2"
+                      ]
+                    },
+                    {
+                      "location": "countertop 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "butterknife 1",
+                        "knife 1",
+                        "peppershaker 2",
+                        "spoon 1",
+                        "tomato 1",
+                        "vase 2",
+                        "vase 3"
+                      ]
+                    },
+                    {
+                      "location": "drawer 1",
+                      "observed_inside": false,
+                      "opened": false,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 1",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    },
+                    {
+                      "location": "shelf 2",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": [
+                        "dishsponge 2",
+                        "papertowelroll 1",
+                        "plate 1"
+                      ]
+                    },
+                    {
+                      "location": "shelf 3",
+                      "observed_inside": true,
+                      "opened": null,
+                      "found": []
+                    }
+                  ]
+                },
+                "feedback": "You arrive at countertop 3. On the countertop 3, you see a butterknife 3, a butterknife 2, a cellphone 2, a creditcard 2, a dishsponge 3, a glassbottle 3, a houseplant 1, a knife 3, a knife 2, a pan 2, a saltshaker 2, a soapbottle 3, a spoon 3, a statue 1, and a tomato 2.",
+                "admissible_after": [
+                  "examine countertop 3",
+                  "go to cabinet 1",
+                  "go to cabinet 2",
+                  "go to cabinet 3",
+                  "go to cabinet 4",
+                  "go to cabinet 5",
+                  "go to cabinet 6",
+                  "go to coffeemachine 1",
+                  "go to countertop 1",
+                  "go to countertop 2",
+                  "go to drawer 1",
+                  "go to drawer 2",
+                  "go to drawer 3",
+                  "go to fridge 1",
+                  "go to garbagecan 1",
+                  "go to microwave 1",
+                  "go to shelf 1",
+                  "go to shelf 2",
+                  "go to shelf 3",
+                  "go to sinkbasin 1",
+                  "go to stoveburner 1",
+                  "go to stoveburner 2",
+                  "go to stoveburner 3",
+                  "go to stoveburner 4",
+                  "go to toaster 1",
+                  "inventory",
+                  "look",
+                  "take butterknife 2 from countertop 3",
+                  "take butterknife 3 from countertop 3",
+                  "take cellphone 2 from countertop 3",
+                  "take creditcard 2 from countertop 3",
+                  "take dishsponge 3 from countertop 3",
+                  "take glassbottle 3 from countertop 3",
+                  "take knife 2 from countertop 3",
+                  "take knife 3 from countertop 3",
+                  "take pan 2 from countertop 3",
+                  "take saltshaker 2 from countertop 3",
+                  "take soapbottle 3 from countertop 3",
+                  "take spoon 3 from countertop 3",
+                  "take statue 1 from countertop 3",
+                  "take tomato 2 from countertop 3"
+                ]
+              }
+            ],
+            "in_view": false
+          },
+          {
+            "path": "/memory",
+            "value": {
+              "schema_version": "memory-v1",
+              "at": "shelf 1",
+              "holding": null,
+              "objects": {
+                "creditcard 1": {
+                  "location": "countertop 1",
+                  "states": [],
+                  "last_seen": 2,
+                  "source": "feedback"
+                },
+                "potato 2": {
+                  "location": "countertop 1",
+                  "states": [],
+                  "last_seen": 2,
+                  "source": "feedback"
+                },
+                "vase 1": {
+                  "location": "cabinet 1",
+                  "states": [],
+                  "last_seen": 6,
+                  "source": "feedback"
+                },
+                "dishsponge 2": {
+                  "location": "shelf 2",
+                  "states": [],
+                  "last_seen": 5,
+                  "source": "feedback"
+                },
+                "papertowelroll 1": {
+                  "location": "shelf 2",
+                  "states": [],
+                  "last_seen": 5,
+                  "source": "feedback"
+                },
+                "plate 1": {
+                  "location": "shelf 2",
+                  "states": [],
+                  "last_seen": 5,
+                  "source": "feedback"
+                },
+                "butterknife 1": {
+                  "location": "countertop 2",
+                  "states": [],
+                  "last_seen": 8,
+                  "source": "feedback"
+                },
+                "knife 1": {
+                  "location": "countertop 2",
+                  "states": [],
+                  "last_seen": 8,
+                  "source": "feedback"
+                },
+                "peppershaker 2": {
+                  "location": "countertop 2",
+                  "states": [],
+                  "last_seen": 8,
+                  "source": "feedback"
+                },
+                "spoon 1": {
+                  "location": "countertop 2",
+                  "states": [],
+                  "last_seen": 8,
+                  "source": "feedback"
+                },
+                "tomato 1": {
+                  "location": "countertop 2",
+                  "states": [],
+                  "last_seen": 8,
+                  "source": "feedback"
+                },
+                "vase 3": {
+                  "location": "countertop 2",
+                  "states": [],
+                  "last_seen": 8,
+                  "source": "feedback"
+                },
+                "vase 2": {
+                  "location": "countertop 2",
+                  "states": [],
+                  "last_seen": 8,
+                  "source": "feedback"
+                }
+              },
+              "searched": [
+                {
+                  "location": "shelf 1",
+                  "step": 11,
+                  "observed_inside": true,
+                  "opened": null,
+                  "found": [],
+                  "last_placed_step": null
+                },
+                {
+                  "location": "countertop 1",
+                  "step": 2,
+                  "observed_inside": true,
+                  "opened": null,
+                  "found": [
+                    "creditcard 1",
+                    "potato 2"
+                  ],
+                  "last_placed_step": null
+                },
+                {
+                  "location": "drawer 1",
+                  "step": 3,
+                  "observed_inside": false,
+                  "opened": false,
+                  "found": [],
+                  "last_placed_step": null
+                },
+                {
+                  "location": "cabinet 1",
+                  "step": 6,
+                  "observed_inside": true,
+                  "opened": null,
+                  "found": [
+                    "vase 1"
+                  ],
+                  "last_placed_step": null
+                },
+                {
+                  "location": "shelf 2",
+                  "step": 5,
+                  "observed_inside": true,
+                  "opened": null,
+                  "found": [
+                    "dishsponge 2",
+                    "papertowelroll 1",
+                    "plate 1"
+                  ],
+                  "last_placed_step": null
+                },
+                {
+                  "location": "shelf 3",
+                  "step": 7,
+                  "observed_inside": true,
+                  "opened": null,
+                  "found": [],
+                  "last_placed_step": null
+                },
+                {
+                  "location": "countertop 2",
+                  "step": 8,
+                  "observed_inside": true,
+                  "opened": null,
+                  "found": [
+                    "butterknife 1",
+                    "knife 1",
+                    "peppershaker 2",
+                    "spoon 1",
+                    "tomato 1",
+                    "vase 3",
+                    "vase 2"
+                  ],
+                  "last_placed_step": null
+                }
+              ],
+              "subgoals": [
+                {
+                  "id": "find1",
+                  "kind": "find",
+                  "name": "Object 1: find mug",
+                  "status": "todo",
+                  "object": null,
+                  "instance": null
+                },
+                {
+                  "id": "take1",
+                  "kind": "take",
+                  "name": "Object 1: take mug",
+                  "status": "todo",
+                  "object": null,
+                  "instance": null
+                },
+                {
+                  "id": "heat1",
+                  "kind": "heat",
+                  "name": "Object 1: heat mug",
+                  "status": "todo",
+                  "object": null,
+                  "instance": null
+                },
+                {
+                  "id": "place1",
+                  "kind": "place",
+                  "name": "Object 1: place mug in/on cabinet",
+                  "status": "todo",
+                  "object": null,
+                  "instance": null
+                }
+              ],
+              "failures": []
+            },
+            "in_view": true
+          },
+          {
+            "path": "/admissible_commands_before",
+            "value": [
+              "examine countertop 3",
+              "go to cabinet 1",
+              "go to cabinet 2",
+              "go to cabinet 3",
+              "go to cabinet 4",
+              "go to cabinet 5",
+              "go to cabinet 6",
+              "go to coffeemachine 1",
+              "go to countertop 1",
+              "go to countertop 2",
+              "go to drawer 1",
+              "go to drawer 2",
+              "go to drawer 3",
+              "go to fridge 1",
+              "go to garbagecan 1",
+              "go to microwave 1",
+              "go to shelf 1",
+              "go to shelf 2",
+              "go to shelf 3",
+              "go to sinkbasin 1",
+              "go to stoveburner 1",
+              "go to stoveburner 2",
+              "go to stoveburner 3",
+              "go to stoveburner 4",
+              "go to toaster 1",
+              "inventory",
+              "look",
+              "take butterknife 2 from countertop 3",
+              "take butterknife 3 from countertop 3",
+              "take cellphone 2 from countertop 3",
+              "take creditcard 2 from countertop 3",
+              "take dishsponge 3 from countertop 3",
+              "take glassbottle 3 from countertop 3",
+              "take knife 2 from countertop 3",
+              "take knife 3 from countertop 3",
+              "take pan 2 from countertop 3",
+              "take saltshaker 2 from countertop 3",
+              "take soapbottle 3 from countertop 3",
+              "take spoon 3 from countertop 3",
+              "take statue 1 from countertop 3",
+              "take tomato 2 from countertop 3"
+            ],
+            "in_view": true
+          }
+        ]
+      }
+    }
+  ],
+  "source": "analysis"
+}

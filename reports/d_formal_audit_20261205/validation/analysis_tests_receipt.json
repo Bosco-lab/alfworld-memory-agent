@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "python": "3.11.18",
+  "tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "test_file": "test_formal_analysis.py",
+  "scope": [
+    "vote consistency and tamper detection",
+    "unknown bounds",
+    "zero exposure",
+    "exclusive change decomposition",
+    "r0 paired-task inclusion"
+  ],
+  "live_model_requests": 0
+}

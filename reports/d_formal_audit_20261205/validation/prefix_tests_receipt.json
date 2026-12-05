@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "python": "3.11.18",
+  "tests": 3,
+  "failures": 0,
+  "errors": 0,
+  "test_file": "test_prefix_review.py",
+  "scope": [
+    "exclude future observations",
+    "preserve unknown after intervening placement",
+    "preserve unknown without earlier listing"
+  ],
+  "live_model_requests": 0
+}

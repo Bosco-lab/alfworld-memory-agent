@@ -1,0 +1,1516 @@
+{
+  "summary": {
+    "scope": "Supplement of strict R2 search-timestamp unknowns; primary audit results remain unchanged",
+    "events": 53,
+    "supported_from_other_prior_evidence": 53,
+    "still_unresolved": 0,
+    "by_group": {
+      "M4-V": {
+        "events": 53,
+        "supported": 53
+      },
+      "M5-V": {
+        "events": 0,
+        "supported": 0
+      }
+    },
+    "main_verdicts_modified": false,
+    "necessary_action_labels_created": 0,
+    "live_model_requests": 0
+  },
+  "events": [
+    {
+      "episode_id": "ep_0216",
+      "run_key": "Formal-M4-V-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_and_place_simple-Book-None-Sofa-229/trial_T20190907_042856_259139:r0",
+      "group": "M4-V",
+      "step": 19,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to coffeetable 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 16,
+      "complete_prior_prefix_through_step": 18,
+      "last_verified_public_listing": {
+        "step": 12,
+        "feedback": "You arrive at coffeetable 1. On the coffeetable 1, you see a box 1, a keychain 1, a pencil 2, a statue 2, and a tissuebox 1.",
+        "observed_entities": [
+          "box 1",
+          "keychain 1",
+          "pencil 2",
+          "statue 2",
+          "tissuebox 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_1454",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_cool_then_place_in_recep-Lettuce-None-CounterTop-10/trial_T20190909_123133_763972:r0",
+      "group": "M4-V",
+      "step": 28,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to cabinet 6",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 14,
+      "complete_prior_prefix_through_step": 27,
+      "last_verified_public_listing": {
+        "step": 15,
+        "feedback": "You open the cabinet 6. The cabinet 6 is open. In it, you see a bowl 1.",
+        "observed_entities": [
+          "bowl 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_1454",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_cool_then_place_in_recep-Lettuce-None-CounterTop-10/trial_T20190909_123133_763972:r0",
+      "group": "M4-V",
+      "step": 29,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to cabinet 6",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 14,
+      "complete_prior_prefix_through_step": 28,
+      "last_verified_public_listing": {
+        "step": 15,
+        "feedback": "You open the cabinet 6. The cabinet 6 is open. In it, you see a bowl 1.",
+        "observed_entities": [
+          "bowl 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_1454",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_cool_then_place_in_recep-Lettuce-None-CounterTop-10/trial_T20190909_123133_763972:r0",
+      "group": "M4-V",
+      "step": 32,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to cabinet 6",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 14,
+      "complete_prior_prefix_through_step": 31,
+      "last_verified_public_listing": {
+        "step": 15,
+        "feedback": "You open the cabinet 6. The cabinet 6 is open. In it, you see a bowl 1.",
+        "observed_entities": [
+          "bowl 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_1459",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_cool_then_place_in_recep-Bread-None-CounterTop-10/trial_T20190908_091747_866951:r0",
+      "group": "M4-V",
+      "step": 39,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to cabinet 6",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 20,
+      "complete_prior_prefix_through_step": 38,
+      "last_verified_public_listing": {
+        "step": 21,
+        "feedback": "You open the cabinet 6. The cabinet 6 is open. In it, you see a dishsponge 1, and a soapbottle 2.",
+        "observed_entities": [
+          "dishsponge 1",
+          "soapbottle 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_1459",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_cool_then_place_in_recep-Bread-None-CounterTop-10/trial_T20190908_091747_866951:r0",
+      "group": "M4-V",
+      "step": 65,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to cabinet 6",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 20,
+      "complete_prior_prefix_through_step": 64,
+      "last_verified_public_listing": {
+        "step": 21,
+        "feedback": "You open the cabinet 6. The cabinet 6 is open. In it, you see a dishsponge 1, and a soapbottle 2.",
+        "observed_entities": [
+          "dishsponge 1",
+          "soapbottle 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_1459",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_cool_then_place_in_recep-Bread-None-CounterTop-10/trial_T20190908_091747_866951:r0",
+      "group": "M4-V",
+      "step": 87,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to cabinet 6",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 20,
+      "complete_prior_prefix_through_step": 86,
+      "last_verified_public_listing": {
+        "step": 21,
+        "feedback": "You open the cabinet 6. The cabinet 6 is open. In it, you see a dishsponge 1, and a soapbottle 2.",
+        "observed_entities": [
+          "dishsponge 1",
+          "soapbottle 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_1459",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_cool_then_place_in_recep-Bread-None-CounterTop-10/trial_T20190908_091747_866951:r0",
+      "group": "M4-V",
+      "step": 93,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to cabinet 6",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 20,
+      "complete_prior_prefix_through_step": 92,
+      "last_verified_public_listing": {
+        "step": 21,
+        "feedback": "You open the cabinet 6. The cabinet 6 is open. In it, you see a dishsponge 1, and a soapbottle 2.",
+        "observed_entities": [
+          "dishsponge 1",
+          "soapbottle 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_1735",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_cool_then_place_in_recep-Potato-None-Microwave-10/trial_T20190907_033306_962974:r0",
+      "group": "M4-V",
+      "step": 19,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to cabinet 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 16,
+      "complete_prior_prefix_through_step": 18,
+      "last_verified_public_listing": {
+        "step": 15,
+        "feedback": "You arrive at cabinet 1. On the cabinet 1, you see a bowl 1.",
+        "observed_entities": [
+          "bowl 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_2704",
+      "run_key": "Formal-M4-V-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-Ladle-None-DiningTable-16/trial_T20190909_183724_205399:r0",
+      "group": "M4-V",
+      "step": 91,
+      "round": 0,
+      "candidate_index": 1,
+      "command": "go to cabinet 18",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 58,
+      "complete_prior_prefix_through_step": 90,
+      "last_verified_public_listing": {
+        "step": 59,
+        "feedback": "You open the cabinet 18. The cabinet 18 is open. In it, you see a mug 1.",
+        "observed_entities": [
+          "mug 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3302",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_and_place_simple-PepperShaker-None-Drawer-10/trial_T20190906_184021_215264:r1",
+      "group": "M4-V",
+      "step": 26,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to cabinet 5",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 10,
+      "complete_prior_prefix_through_step": 25,
+      "last_verified_public_listing": {
+        "step": 11,
+        "feedback": "You open the cabinet 5. The cabinet 5 is open. In it, you see a glassbottle 2.",
+        "observed_entities": [
+          "glassbottle 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3361",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-Knife-None-CounterTop-10/trial_T20190909_110531_148235:r1",
+      "group": "M4-V",
+      "step": 48,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to cabinet 6",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 14,
+      "complete_prior_prefix_through_step": 47,
+      "last_verified_public_listing": {
+        "step": 15,
+        "feedback": "You open the cabinet 6. The cabinet 6 is open. In it, you see a glassbottle 2, and a vase 2.",
+        "observed_entities": [
+          "glassbottle 2",
+          "vase 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3388",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032543_712058:r1",
+      "group": "M4-V",
+      "step": 13,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to drawer 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 10,
+      "complete_prior_prefix_through_step": 12,
+      "last_verified_public_listing": {
+        "step": 11,
+        "feedback": "You open the drawer 1. The drawer 1 is open. In it, you see a fork 1, and a spatula 1.",
+        "observed_entities": [
+          "fork 1",
+          "spatula 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3388",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032543_712058:r1",
+      "group": "M4-V",
+      "step": 14,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to drawer 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 10,
+      "complete_prior_prefix_through_step": 13,
+      "last_verified_public_listing": {
+        "step": 11,
+        "feedback": "You open the drawer 1. The drawer 1 is open. In it, you see a fork 1, and a spatula 1.",
+        "observed_entities": [
+          "fork 1",
+          "spatula 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3388",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032543_712058:r1",
+      "group": "M4-V",
+      "step": 15,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to drawer 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 10,
+      "complete_prior_prefix_through_step": 14,
+      "last_verified_public_listing": {
+        "step": 11,
+        "feedback": "You open the drawer 1. The drawer 1 is open. In it, you see a fork 1, and a spatula 1.",
+        "observed_entities": [
+          "fork 1",
+          "spatula 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3388",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032543_712058:r1",
+      "group": "M4-V",
+      "step": 17,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to drawer 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 10,
+      "complete_prior_prefix_through_step": 16,
+      "last_verified_public_listing": {
+        "step": 11,
+        "feedback": "You open the drawer 1. The drawer 1 is open. In it, you see a fork 1, and a spatula 1.",
+        "observed_entities": [
+          "fork 1",
+          "spatula 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3388",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032543_712058:r1",
+      "group": "M4-V",
+      "step": 18,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to drawer 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 10,
+      "complete_prior_prefix_through_step": 17,
+      "last_verified_public_listing": {
+        "step": 11,
+        "feedback": "You open the drawer 1. The drawer 1 is open. In it, you see a fork 1, and a spatula 1.",
+        "observed_entities": [
+          "fork 1",
+          "spatula 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3401",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_cool_then_place_in_recep-Bread-None-CounterTop-10/trial_T20190908_091747_866951:r1",
+      "group": "M4-V",
+      "step": 73,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to cabinet 6",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 12,
+      "complete_prior_prefix_through_step": 72,
+      "last_verified_public_listing": {
+        "step": 13,
+        "feedback": "You open the cabinet 6. The cabinet 6 is open. In it, you see a dishsponge 1, and a soapbottle 2.",
+        "observed_entities": [
+          "dishsponge 1",
+          "soapbottle 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3401",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_cool_then_place_in_recep-Bread-None-CounterTop-10/trial_T20190908_091747_866951:r1",
+      "group": "M4-V",
+      "step": 93,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to cabinet 6",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 12,
+      "complete_prior_prefix_through_step": 92,
+      "last_verified_public_listing": {
+        "step": 13,
+        "feedback": "You open the cabinet 6. The cabinet 6 is open. In it, you see a dishsponge 1, and a soapbottle 2.",
+        "observed_entities": [
+          "dishsponge 1",
+          "soapbottle 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3441",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Apple-None-Fridge-10/trial_T20190906_182435_622538:r1",
+      "group": "M4-V",
+      "step": 45,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to cabinet 6",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 21,
+      "complete_prior_prefix_through_step": 44,
+      "last_verified_public_listing": {
+        "step": 22,
+        "feedback": "You open the cabinet 6. The cabinet 6 is open. In it, you see a glassbottle 1.",
+        "observed_entities": [
+          "glassbottle 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3442",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145356_918528:r1",
+      "group": "M4-V",
+      "step": 17,
+      "round": 0,
+      "candidate_index": 1,
+      "command": "go to cabinet 2",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 5,
+      "complete_prior_prefix_through_step": 16,
+      "last_verified_public_listing": {
+        "step": 6,
+        "feedback": "You open the cabinet 2. The cabinet 2 is open. In it, you see a plate 1.",
+        "observed_entities": [
+          "plate 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3442",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145356_918528:r1",
+      "group": "M4-V",
+      "step": 18,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to fridge 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 17,
+      "complete_prior_prefix_through_step": 17,
+      "last_verified_public_listing": {
+        "step": 16,
+        "feedback": "You arrive at fridge 1. The fridge 1 is open. In it, you see a bowl 1, a bread 1, a cup 1, a lettuce 2, and a potato 1.",
+        "observed_entities": [
+          "bowl 1",
+          "bread 1",
+          "cup 1",
+          "lettuce 2",
+          "potato 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3442",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145356_918528:r1",
+      "group": "M4-V",
+      "step": 19,
+      "round": 0,
+      "candidate_index": 1,
+      "command": "go to fridge 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 17,
+      "complete_prior_prefix_through_step": 18,
+      "last_verified_public_listing": {
+        "step": 16,
+        "feedback": "You arrive at fridge 1. The fridge 1 is open. In it, you see a bowl 1, a bread 1, a cup 1, a lettuce 2, and a potato 1.",
+        "observed_entities": [
+          "bowl 1",
+          "bread 1",
+          "cup 1",
+          "lettuce 2",
+          "potato 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3442",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145356_918528:r1",
+      "group": "M4-V",
+      "step": 20,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to fridge 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 17,
+      "complete_prior_prefix_through_step": 19,
+      "last_verified_public_listing": {
+        "step": 16,
+        "feedback": "You arrive at fridge 1. The fridge 1 is open. In it, you see a bowl 1, a bread 1, a cup 1, a lettuce 2, and a potato 1.",
+        "observed_entities": [
+          "bowl 1",
+          "bread 1",
+          "cup 1",
+          "lettuce 2",
+          "potato 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3442",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145356_918528:r1",
+      "group": "M4-V",
+      "step": 21,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to fridge 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 17,
+      "complete_prior_prefix_through_step": 20,
+      "last_verified_public_listing": {
+        "step": 16,
+        "feedback": "You arrive at fridge 1. The fridge 1 is open. In it, you see a bowl 1, a bread 1, a cup 1, a lettuce 2, and a potato 1.",
+        "observed_entities": [
+          "bowl 1",
+          "bread 1",
+          "cup 1",
+          "lettuce 2",
+          "potato 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3442",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145356_918528:r1",
+      "group": "M4-V",
+      "step": 25,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to fridge 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 17,
+      "complete_prior_prefix_through_step": 24,
+      "last_verified_public_listing": {
+        "step": 16,
+        "feedback": "You arrive at fridge 1. The fridge 1 is open. In it, you see a bowl 1, a bread 1, a cup 1, a lettuce 2, and a potato 1.",
+        "observed_entities": [
+          "bowl 1",
+          "bread 1",
+          "cup 1",
+          "lettuce 2",
+          "potato 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3442",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145356_918528:r1",
+      "group": "M4-V",
+      "step": 26,
+      "round": 0,
+      "candidate_index": 1,
+      "command": "go to fridge 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 17,
+      "complete_prior_prefix_through_step": 25,
+      "last_verified_public_listing": {
+        "step": 16,
+        "feedback": "You arrive at fridge 1. The fridge 1 is open. In it, you see a bowl 1, a bread 1, a cup 1, a lettuce 2, and a potato 1.",
+        "observed_entities": [
+          "bowl 1",
+          "bread 1",
+          "cup 1",
+          "lettuce 2",
+          "potato 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3442",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145356_918528:r1",
+      "group": "M4-V",
+      "step": 27,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to fridge 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 17,
+      "complete_prior_prefix_through_step": 26,
+      "last_verified_public_listing": {
+        "step": 16,
+        "feedback": "You arrive at fridge 1. The fridge 1 is open. In it, you see a bowl 1, a bread 1, a cup 1, a lettuce 2, and a potato 1.",
+        "observed_entities": [
+          "bowl 1",
+          "bread 1",
+          "cup 1",
+          "lettuce 2",
+          "potato 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3442",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145356_918528:r1",
+      "group": "M4-V",
+      "step": 34,
+      "round": 0,
+      "candidate_index": 1,
+      "command": "go to cabinet 2",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 5,
+      "complete_prior_prefix_through_step": 33,
+      "last_verified_public_listing": {
+        "step": 6,
+        "feedback": "You open the cabinet 2. The cabinet 2 is open. In it, you see a plate 1.",
+        "observed_entities": [
+          "plate 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3442",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145356_918528:r1",
+      "group": "M4-V",
+      "step": 36,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to cabinet 2",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 5,
+      "complete_prior_prefix_through_step": 35,
+      "last_verified_public_listing": {
+        "step": 6,
+        "feedback": "You open the cabinet 2. The cabinet 2 is open. In it, you see a plate 1.",
+        "observed_entities": [
+          "plate 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3442",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145356_918528:r1",
+      "group": "M4-V",
+      "step": 40,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to countertop 3",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 38,
+      "complete_prior_prefix_through_step": 39,
+      "last_verified_public_listing": {
+        "step": 37,
+        "feedback": "You arrive at countertop 3. On the countertop 3, you see a bread 2, a butterknife 2, a butterknife 1, a egg 1, a glassbottle 3, a houseplant 1, a knife 1, a peppershaker 3, a pot 1, a spoon 1, a statue 1, and a vase 3.",
+        "observed_entities": [
+          "bread 2",
+          "butterknife 2",
+          "butterknife 1",
+          "egg 1",
+          "glassbottle 3",
+          "houseplant 1",
+          "knife 1",
+          "peppershaker 3",
+          "pot 1",
+          "spoon 1",
+          "statue 1",
+          "vase 3"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3561",
+      "run_key": "Formal-M4-V-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Egg-None-CounterTop-2/trial_T20190908_122951_021026:r0",
+      "group": "M4-V",
+      "step": 90,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to drawer 7",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 89,
+      "complete_prior_prefix_through_step": 89,
+      "last_verified_public_listing": {
+        "step": 21,
+        "feedback": "You arrive at drawer 7. On the drawer 7, you see nothing.",
+        "observed_entities": []
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_3767",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Cup-None-Cabinet-10/trial_T20190907_083346_800823:r1",
+      "group": "M4-V",
+      "step": 79,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to countertop 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 72,
+      "complete_prior_prefix_through_step": 78,
+      "last_verified_public_listing": {
+        "step": 71,
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a cellphone 2, a egg 2, and a lettuce 1.",
+        "observed_entities": [
+          "cellphone 2",
+          "egg 2",
+          "lettuce 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4083",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022321_380927:r2",
+      "group": "M4-V",
+      "step": 54,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to towelholder 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 53,
+      "complete_prior_prefix_through_step": 53,
+      "last_verified_public_listing": {
+        "step": 52,
+        "feedback": "On the towelholder 1, you see a towel 1.",
+        "observed_entities": [
+          "towel 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4083",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022321_380927:r2",
+      "group": "M4-V",
+      "step": 55,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to towelholder 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 53,
+      "complete_prior_prefix_through_step": 54,
+      "last_verified_public_listing": {
+        "step": 52,
+        "feedback": "On the towelholder 1, you see a towel 1.",
+        "observed_entities": [
+          "towel 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4083",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022321_380927:r2",
+      "group": "M4-V",
+      "step": 56,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to towelholder 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 53,
+      "complete_prior_prefix_through_step": 55,
+      "last_verified_public_listing": {
+        "step": 52,
+        "feedback": "On the towelholder 1, you see a towel 1.",
+        "observed_entities": [
+          "towel 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4083",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022321_380927:r2",
+      "group": "M4-V",
+      "step": 57,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to towelholder 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 53,
+      "complete_prior_prefix_through_step": 56,
+      "last_verified_public_listing": {
+        "step": 52,
+        "feedback": "On the towelholder 1, you see a towel 1.",
+        "observed_entities": [
+          "towel 1"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4114",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_cool_then_place_in_recep-Lettuce-None-CounterTop-10/trial_T20190909_123133_763972:r2",
+      "group": "M4-V",
+      "step": 17,
+      "round": 0,
+      "candidate_index": 1,
+      "command": "go to cabinet 5",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 14,
+      "complete_prior_prefix_through_step": 16,
+      "last_verified_public_listing": {
+        "step": 15,
+        "feedback": "You open the cabinet 5. The cabinet 5 is open. In it, you see a peppershaker 2.",
+        "observed_entities": [
+          "peppershaker 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4123",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873:r2",
+      "group": "M4-V",
+      "step": 80,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to countertop 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 79,
+      "complete_prior_prefix_through_step": 79,
+      "last_verified_public_listing": {
+        "step": 3,
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 3, a candle 1, a soapbottle 1, a spraybottle 2, and a toiletpaper 2.",
+        "observed_entities": [
+          "candle 3",
+          "candle 1",
+          "soapbottle 1",
+          "spraybottle 2",
+          "toiletpaper 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4123",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873:r2",
+      "group": "M4-V",
+      "step": 81,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to countertop 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 79,
+      "complete_prior_prefix_through_step": 80,
+      "last_verified_public_listing": {
+        "step": 3,
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 3, a candle 1, a soapbottle 1, a spraybottle 2, and a toiletpaper 2.",
+        "observed_entities": [
+          "candle 3",
+          "candle 1",
+          "soapbottle 1",
+          "spraybottle 2",
+          "toiletpaper 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4123",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873:r2",
+      "group": "M4-V",
+      "step": 82,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to countertop 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 79,
+      "complete_prior_prefix_through_step": 81,
+      "last_verified_public_listing": {
+        "step": 3,
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 3, a candle 1, a soapbottle 1, a spraybottle 2, and a toiletpaper 2.",
+        "observed_entities": [
+          "candle 3",
+          "candle 1",
+          "soapbottle 1",
+          "spraybottle 2",
+          "toiletpaper 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4123",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873:r2",
+      "group": "M4-V",
+      "step": 83,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to countertop 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 79,
+      "complete_prior_prefix_through_step": 82,
+      "last_verified_public_listing": {
+        "step": 3,
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 3, a candle 1, a soapbottle 1, a spraybottle 2, and a toiletpaper 2.",
+        "observed_entities": [
+          "candle 3",
+          "candle 1",
+          "soapbottle 1",
+          "spraybottle 2",
+          "toiletpaper 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4123",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873:r2",
+      "group": "M4-V",
+      "step": 84,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to countertop 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 79,
+      "complete_prior_prefix_through_step": 83,
+      "last_verified_public_listing": {
+        "step": 3,
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 3, a candle 1, a soapbottle 1, a spraybottle 2, and a toiletpaper 2.",
+        "observed_entities": [
+          "candle 3",
+          "candle 1",
+          "soapbottle 1",
+          "spraybottle 2",
+          "toiletpaper 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4123",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873:r2",
+      "group": "M4-V",
+      "step": 85,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to countertop 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 79,
+      "complete_prior_prefix_through_step": 84,
+      "last_verified_public_listing": {
+        "step": 3,
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 3, a candle 1, a soapbottle 1, a spraybottle 2, and a toiletpaper 2.",
+        "observed_entities": [
+          "candle 3",
+          "candle 1",
+          "soapbottle 1",
+          "spraybottle 2",
+          "toiletpaper 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4123",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873:r2",
+      "group": "M4-V",
+      "step": 86,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to countertop 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 79,
+      "complete_prior_prefix_through_step": 85,
+      "last_verified_public_listing": {
+        "step": 3,
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 3, a candle 1, a soapbottle 1, a spraybottle 2, and a toiletpaper 2.",
+        "observed_entities": [
+          "candle 3",
+          "candle 1",
+          "soapbottle 1",
+          "spraybottle 2",
+          "toiletpaper 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4123",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873:r2",
+      "group": "M4-V",
+      "step": 87,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to countertop 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 79,
+      "complete_prior_prefix_through_step": 86,
+      "last_verified_public_listing": {
+        "step": 3,
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 3, a candle 1, a soapbottle 1, a spraybottle 2, and a toiletpaper 2.",
+        "observed_entities": [
+          "candle 3",
+          "candle 1",
+          "soapbottle 1",
+          "spraybottle 2",
+          "toiletpaper 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4123",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873:r2",
+      "group": "M4-V",
+      "step": 88,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to countertop 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 79,
+      "complete_prior_prefix_through_step": 87,
+      "last_verified_public_listing": {
+        "step": 3,
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 3, a candle 1, a soapbottle 1, a spraybottle 2, and a toiletpaper 2.",
+        "observed_entities": [
+          "candle 3",
+          "candle 1",
+          "soapbottle 1",
+          "spraybottle 2",
+          "toiletpaper 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4123",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873:r2",
+      "group": "M4-V",
+      "step": 90,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to countertop 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 79,
+      "complete_prior_prefix_through_step": 89,
+      "last_verified_public_listing": {
+        "step": 3,
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 3, a candle 1, a soapbottle 1, a spraybottle 2, and a toiletpaper 2.",
+        "observed_entities": [
+          "candle 3",
+          "candle 1",
+          "soapbottle 1",
+          "spraybottle 2",
+          "toiletpaper 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4123",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873:r2",
+      "group": "M4-V",
+      "step": 91,
+      "round": 0,
+      "candidate_index": 1,
+      "command": "go to countertop 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 79,
+      "complete_prior_prefix_through_step": 90,
+      "last_verified_public_listing": {
+        "step": 3,
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 3, a candle 1, a soapbottle 1, a spraybottle 2, and a toiletpaper 2.",
+        "observed_entities": [
+          "candle 3",
+          "candle 1",
+          "soapbottle 1",
+          "spraybottle 2",
+          "toiletpaper 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4123",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873:r2",
+      "group": "M4-V",
+      "step": 92,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to countertop 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 79,
+      "complete_prior_prefix_through_step": 91,
+      "last_verified_public_listing": {
+        "step": 3,
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 3, a candle 1, a soapbottle 1, a spraybottle 2, and a toiletpaper 2.",
+        "observed_entities": [
+          "candle 3",
+          "candle 1",
+          "soapbottle 1",
+          "spraybottle 2",
+          "toiletpaper 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4123",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873:r2",
+      "group": "M4-V",
+      "step": 93,
+      "round": 0,
+      "candidate_index": 0,
+      "command": "go to countertop 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 79,
+      "complete_prior_prefix_through_step": 92,
+      "last_verified_public_listing": {
+        "step": 3,
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 3, a candle 1, a soapbottle 1, a spraybottle 2, and a toiletpaper 2.",
+        "observed_entities": [
+          "candle 3",
+          "candle 1",
+          "soapbottle 1",
+          "spraybottle 2",
+          "toiletpaper 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4123",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873:r2",
+      "group": "M4-V",
+      "step": 95,
+      "round": 0,
+      "candidate_index": 1,
+      "command": "go to countertop 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 79,
+      "complete_prior_prefix_through_step": 94,
+      "last_verified_public_listing": {
+        "step": 3,
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 3, a candle 1, a soapbottle 1, a spraybottle 2, and a toiletpaper 2.",
+        "observed_entities": [
+          "candle 3",
+          "candle 1",
+          "soapbottle 1",
+          "spraybottle 2",
+          "toiletpaper 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    },
+    {
+      "episode_id": "ep_4123",
+      "run_key": "Formal-M4-V-mid-valid_unseen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873:r2",
+      "group": "M4-V",
+      "step": 96,
+      "round": 0,
+      "candidate_index": 2,
+      "command": "go to countertop 1",
+      "rule": "R2",
+      "strict_verdict": "undetermined",
+      "strict_reason": "full_search_not_independently_verified",
+      "memory_search_step": 79,
+      "complete_prior_prefix_through_step": 95,
+      "last_verified_public_listing": {
+        "step": 3,
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 3, a candle 1, a soapbottle 1, a spraybottle 2, and a toiletpaper 2.",
+        "observed_entities": [
+          "candle 3",
+          "candle 1",
+          "soapbottle 1",
+          "spraybottle 2",
+          "toiletpaper 2"
+        ]
+      },
+      "later_successful_placements": [],
+      "supplementary_premise_supported": true,
+      "necessary_action": null,
+      "main_verdict_modified": false,
+      "future_evidence_used": false
+    }
+  ]
+}
