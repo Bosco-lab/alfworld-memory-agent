@@ -24,14 +24,24 @@ def csv_rows(path, rows):
         writer.writerows({k: json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v for k, v in row.items()} for row in rows)
 
 
-def generate(rows, out):
+def generate(rows, out, behavior=None):
     if out.exists():
         raise ValueError('Output directory already exists')
     result = analyze(rows); out.mkdir(parents=True)
     (out/'statistics.json').write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)+'\n', encoding='utf8')
     main = sorted([r for r in result['descriptive'] if r['split']=='all_available' and r['budget_tokens']==1700], key=lambda r: GROUPS.index(r['group']))
-    csv_rows(out/'table1_main_mid_r0.csv', [dict(r, progress_rate='pending semantic evaluation', repeat_search='pending facts-based evaluation') for r in main])
-    csv_rows(out/'table1_all_conditions_r0.csv', result['descriptive'])
+    if behavior is None:
+        main_output=[dict(r,progress_rate='pending semantic evaluation',repeat_search='pending facts-based evaluation') for r in main]
+        all_output=result['descriptive']
+    else:
+        from eval.behavior_tables import add_behavior
+        main_output=add_behavior(main,behavior);all_output=add_behavior(result['descriptive'],behavior)
+        (out/'behavior_coverage.json').write_text(json.dumps(dict(
+            schema_version=behavior['schema_version'],episodes=behavior['episodes'],
+            input_receipt=behavior['input_receipt'],scope=behavior['scope'],
+            progress_rate='pending_D_progress_result',memory_first_error='pending_C_formal_memory_scoring'),indent=2)+'\n',encoding='utf8')
+    csv_rows(out/'table1_main_mid_r0.csv',main_output)
+    csv_rows(out/'table1_all_conditions_r0.csv',all_output)
     csv_rows(out/'table2_primary_SR30.csv', [dict(r, planning_MDE_pp=15 if r['comparison']=='P1b' else 10.5,
         MDE_note='v7 approximate planning values; not observed power or exact sensitivity') for r in result['primary']['comparisons']])
     csv_rows(out/'secondary_effects.csv', [r for endpoint in result['secondary'] for r in endpoint['comparisons']])
@@ -60,62 +70,33 @@ def generate(rows, out):
                     scope='pooled seen+unseen' if baseline=='M2' else 'unseen',n_tasks=len(tasks),endpoint=endpoint,
                     difference=float(values[:,index].mean()),ci95_unadjusted=np.quantile(draws[:,index],[.025,.975]).tolist()))
     csv_rows(out/'budget_effects.csv', curves)
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
-    plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
-    comparisons=result['primary']['comparisons']
-    fig,ax=plt.subplots(figsize=(8.2,4.4),layout='constrained')
-    names=['P1a: M4 - M2 (wide)','P1b: tight gap - wide gap','P2: M5 - M4 (mid)',
-           'P3: M4 - M3 (mid)','P4: M4-V - M4 (mid)','P5: M4-V - M4-SC (mid)']
-    for i,r in enumerate(comparisons):
-        value=100*r['difference'];lo,hi=[100*x for x in r['ci95_unadjusted']]
-        ax.errorbar(value,i,xerr=[[value-lo],[hi-value]],fmt='o',capsize=4,color='#216e80' if r['significant_holm_05'] else '#777777')
-        ax.text(18,i,f"Holm p={r['p_holm']:.4g}",va='center',fontsize=9)
-    ax.axvline(0,color='#999999',ls='--',lw=1);ax.set(yticks=range(6),yticklabels=names,xlim=(-25,36),xlabel='SR@30 difference (percentage points)',title='Six preregistered comparisons | r0, 274 paired tasks')
-    ax.invert_yaxis();ax.text(.01,-.22,'Unadjusted 95% split x task-type stratified paired bootstrap CIs; 10,000 resamples.\nTeal: six-test Holm p <= .05. Direction is treatment minus baseline.',transform=ax.transAxes,fontsize=9)
-    fig.savefig(out/'primary_SR30.png',dpi=180);fig.savefig(out/'primary_SR30.pdf');plt.close(fig)
-    fig,axes=plt.subplots(1,2,figsize=(10,4.3),layout='constrained')
-    for ax, endpoint in zip(axes,(30,100)):
-        for i,r in enumerate(main):
-            x=r['mean_cost_nominal'];y=r[f'SR{endpoint}'];lo,hi=r[f'SR{endpoint}_wilson95'];xl,xh=r['mean_cost_nominal_ci95']
-            ax.errorbar(x,100*y,xerr=[[x-xl],[xh-x]],yerr=[[100*(y-lo)],[100*(hi-y)]],fmt='o',capsize=2,color=plt.cm.tab10(i))
-            offsets100={'M1':(-8,-22),'M2':(-7,-37),'M5':(-5,24),'M5-V':(9,10)}
-            offsets30={'M1':(4,10),'M2':(4,-14),'M5-V':(6,12)}
-            offset=(offsets100 if endpoint==100 else offsets30).get(r['group'],(5,8))
-            ax.annotate(r['group'],(x,100*y),xytext=offset,textcoords='offset points',fontsize=8,
-                        arrowprops=dict(arrowstyle='-',color='#888',lw=.5) if r['group'] in offsets100 else None)
-        ax.set(xlabel='Nominal usage cost / episode (CNY)',ylabel=f'SR@{endpoint} (%)',title=f'Mid budget | r0 | n=274 | SR@{endpoint}',ylim=(50,101))
-        ax.grid(alpha=.15)
-    fig.savefig(out/'cost_success.png',dpi=180);fig.savefig(out/'cost_success.pdf');plt.close(fig)
-    fig,axes=plt.subplots(1,2,figsize=(9.5,4),layout='constrained')
-    for ax,base in zip(axes,('M2','M3')):
-        for endpoint,color in ((30,'#216e80'),(100,'#ba7638')):
-            chosen=[r for r in curves if r['baseline']==base and r['endpoint']==endpoint]
-            values=np.array([r['difference'] for r in chosen])*100
-            ci=np.array([r['ci95_unadjusted'] for r in chosen])*100
-            ax.errorbar(range(3),values,yerr=np.array([values-ci[:,0],ci[:,1]-values]),fmt='o-',capsize=4,label=f'SR@{endpoint}',color=color)
-        ax.axhline(0,color='#999',ls='--',lw=1)
-        ax.set(xticks=range(3),xticklabels=['wide','mid (1700)','tight (376)'],ylabel='M4 minus baseline (pp)',title=f'M4 - {base} | '+('274 pooled tasks' if base=='M2' else '134 unseen tasks'))
-        ax.legend(frameon=False);ax.grid(alpha=.15)
-    fig.savefig(out/'budget_effects.png',dpi=180);fig.savefig(out/'budget_effects.pdf');plt.close(fig)
+    from eval.formal_plotting import render
+    render(out, result, curves, main)
     return result
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('summary',type=Path);parser.add_argument('--metadata',type=Path,required=True)
-    parser.add_argument('--out',type=Path,required=True);args=parser.parse_args()
+    parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--behavior',type=Path,help='Complete matching E aggregate.json; adds search/loop columns only')
+    args=parser.parse_args()
     rows,issues=read_jsonl(args.summary)
     if issues or validate(rows,'summary'):
         parser.error('Invalid summary')
     meta,_=canonical_metadata(json.loads(args.metadata.read_text(encoding='utf-8-sig')))
     jobs={j['config_id']:j for j in meta['config']['jobs']}
     for row in rows:row['budget_tokens']=jobs[row['config_id']]['budget_tokens']
-    generate(rows,args.out)
+    behavior=json.loads(args.behavior.read_text(encoding='utf8')) if args.behavior else None
+    if behavior is not None:
+        from eval.behavior_tables import validate_provenance
+        validate_provenance(behavior,hashlib.sha256(args.summary.read_bytes()).hexdigest())
+        for group in behavior['groups']:
+            group['budget_tokens']=jobs[group['config_id']]['budget_tokens']
+    generate(rows,args.out,behavior=behavior)
     hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (args.summary,args.metadata)}
     (args.out/'provenance.json').write_text(json.dumps(dict(input_sha256=hashes,api_requests=0,
-        note='Aggregate output only; raw trajectories remain private. Progress/repeated-search await facts-based scoring. No unrun ablations inferred.'),indent=2)+'\n',encoding='utf8')
+        note='Aggregate output only; raw trajectories remain private. Behavior columns use supplied matching E replay output; D progress and C memory scores remain separate. No unrun ablations inferred.'),indent=2)+'\n',encoding='utf8')
     print('Formal aggregate tables and plots generated; no model calls')
 
 

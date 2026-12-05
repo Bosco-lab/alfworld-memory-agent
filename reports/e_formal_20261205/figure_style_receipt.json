@@ -1,0 +1,80 @@
+{
+  "schema_version": "e-figure-style-v1",
+  "date": "2026-12-05",
+  "specification": {
+    "filename": "全组统一绘图视觉规范_A_20261205.md",
+    "sha256": "87e0306e987137749b43c19b5fe169b94d1619413f20d37e29492edfec5e6a1f"
+  },
+  "scope": "Three E formal-analysis figures only; A/B/C/D figures untouched.",
+  "source_canvas_width_inches": 13.6,
+  "palette": "A eight-group exact palette",
+  "statistical_results_unchanged": true,
+  "statistics_sha256": "e2a328a4b1a02f106dc1e1ace647b73cd21e12c330814175738017bce9f13353",
+  "no_model_calls": true,
+  "visual_review": "All three PNGs reviewed: no clipped text or legend/caption overlap.",
+  "figures": [
+    {
+      "stem": "primary_SR30",
+      "png_pixels": [
+        4114,
+        1564
+      ],
+      "png_dpi": [
+        299.9994,
+        299.9994
+      ],
+      "minimum_text_size_pt": 8.6,
+      "font": "DejaVu Sans",
+      "svg_editable_text": true,
+      "ascii_visible_text": true,
+      "pdf_pages": 1,
+      "sha256": {
+        "png": "7458092d7193b06c09b9d088315d1187f82b92da5b37a57fb29418e9376a90fa",
+        "svg": "db7b999b13be75325d7532b2288010126ad44277762c3d8222babb8cb7f57bf8",
+        "pdf": "eeac5f209e13c61938d06799ed65c78530fdab987f0cc253c0b864cdb52ce546"
+      }
+    },
+    {
+      "stem": "cost_success",
+      "png_pixels": [
+        4114,
+        1714
+      ],
+      "png_dpi": [
+        299.9994,
+        299.9994
+      ],
+      "minimum_text_size_pt": 8.6,
+      "font": "DejaVu Sans",
+      "svg_editable_text": true,
+      "ascii_visible_text": true,
+      "pdf_pages": 1,
+      "sha256": {
+        "png": "db04b4d0d62d33b0d98f25c9a1eae3477da9eeb9dc93477129c3381ad1de0a92",
+        "svg": "eae1ddb3e2a81e91e70ec3ba4e2fb6212d7d084283addf227cc52fc163eba8b9",
+        "pdf": "3653867c8219bd5390c29c5fe494a832e5a2cbcdd13ce3401684f434ddfcccb4"
+      }
+    },
+    {
+      "stem": "budget_effects",
+      "png_pixels": [
+        4114,
+        1564
+      ],
+      "png_dpi": [
+        299.9994,
+        299.9994
+      ],
+      "minimum_text_size_pt": 8.6,
+      "font": "DejaVu Sans",
+      "svg_editable_text": true,
+      "ascii_visible_text": true,
+      "pdf_pages": 1,
+      "sha256": {
+        "png": "fff74fcc3cc318d463304c5aed90ed79f8e5cd7304d130148a173892dd34df8f",
+        "svg": "f5d2a4d15f521b3df7ac7b07cabf8f941dfbaf966285d3ea380682b307354319",
+        "pdf": "5370fdc5e53d352662efb87198209f992ab24c1b6f23da2840a5211edf9a5712"
+      }
+    }
+  ]
+}
