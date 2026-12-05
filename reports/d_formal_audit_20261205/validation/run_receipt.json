@@ -1,0 +1,15 @@
+{
+  "schema_version": "d-formal-run-receipt-v1",
+  "expected_episodes": 1090,
+  "completed_episodes": 1090,
+  "failures": [],
+  "verified_steps": 30316,
+  "profile_sha256": "59c0ef6cd9f447517fdc49356367b8711eeb321d5bf60eaa4970f5a2dd223ab8",
+  "frozen_sources_verified": 51,
+  "audit_script_sha256": "2e6f7fb888f9b7fb0f6184bd14d1af6b909c316421c8632fb00f039a47204f9d",
+  "input_index_sha256": "bf7123299b1a7d2e37c62546585283ba4a78f0139d51cf8cc997c63e5231c690",
+  "python": "3.11.18",
+  "workers": 4,
+  "duration_seconds": 1392.02,
+  "live_model_requests": 0
+}

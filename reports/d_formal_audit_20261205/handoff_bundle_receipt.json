@@ -1,0 +1,9 @@
+{
+  "zip_name": "D_正式集验证器与SC审计_AE交接包_20261205.zip",
+  "sha256": "157e53b424a60f4bcf061d96e69409f6115003b7f85f4268adf8d50fd6e4f765",
+  "bytes": 4523674,
+  "payload_hashes_verified": 36,
+  "privacy_issues": 0,
+  "formal_source_unchanged": true,
+  "live_model_requests": 0
+}
