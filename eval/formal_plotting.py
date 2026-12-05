@@ -22,11 +22,11 @@ def render(out,result,curves,main):
         significant=r['significant_holm_05']
         ax.errorbar(value,i,xerr=[[value-lo],[hi-value]],fmt='o' if significant else 's',capsize=4,
             color=color,markerfacecolor=color if significant else '#FFFFFF',markeredgecolor=color,markersize=6,lw=1.5)
-        values_ax.text(.0,i,f"{value:+.2f} pp",va='center',fontsize=9.2)
-        values_ax.text(.55,i,f"{r['p_holm']:.4g}",va='center',fontsize=9.2)
+        values_ax.text(.0,i,f"{value:+.2f} pp",va='center',fontsize=8.6)
+        values_ax.text(.55,i,f"{r['p_holm']:.4g}",va='center',fontsize=8.6)
     ax.axvline(0,color=AXIS,ls='--',lw=1)
     ax.set(yticks=range(6),yticklabels=names,xlim=(-23,18),ylim=(5.6,-.6),xlabel='SR@30 difference (percentage points)')
-    ax.tick_params(axis='y',labelsize=9.2)
+    ax.tick_params(axis='y',labelsize=8.6)
     ax.set_title('Repeat 0; 274 paired tasks (140 seen + 134 unseen)',pad=10)
     values_ax.set(xlim=(0,1),ylim=(5.6,-.6));values_ax.axis('off')
     values_ax.text(0,1.02,'Difference',transform=values_ax.transAxes,fontweight='bold',fontsize=9.5)

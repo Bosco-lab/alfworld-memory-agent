@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from eval.behavior_runner import replay_behavior,reusable_v1,LEGACY_CODE_HASH
+from eval.behavior_runner import replay_behavior,reusable_v1,reusable_v2,LEGACY_CODE_HASH,V2_CODE_HASH
 
 
 class ReplayEnv:
@@ -76,3 +76,24 @@ def test_legacy_cache_with_changed_input_or_producer_is_rejected(tmp_path):
     with pytest.raises(ValueError,match='provenance'):reusable_v1(path,[source],'different','game','fixture')
     value['code_hash']='different';path.write_text(json.dumps(value))
     with pytest.raises(ValueError,match='provenance'):reusable_v1(path,[source],'source','game','fixture')
+
+
+def test_previous_v2_result_preserves_actual_replay_producer(tmp_path):
+    path=tmp_path/'episode.json'
+    value=dict(source_sha256='source',game_sha256='game',run_key='fixture',code_hash=V2_CODE_HASH,
+               schema_version='e-behavior-v2',replay_matched=True,replay_producer_code_hash=LEGACY_CODE_HASH)
+    path.write_text(json.dumps(value))
+    result=reusable_v2(path,'source','game','fixture')
+    assert result['replay_producer_code_hash']==LEGACY_CODE_HASH
+    assert result['metrics_reused_from_code_hash']==V2_CODE_HASH and result['previous_v2_result_reused']
+    assert json.loads(path.read_text())==value
+
+
+def test_previous_v2_cache_rejects_changed_source_or_producer(tmp_path):
+    path=tmp_path/'episode.json'
+    value=dict(source_sha256='source',game_sha256='game',run_key='fixture',code_hash=V2_CODE_HASH,
+               schema_version='e-behavior-v2',replay_matched=True,replay_producer_code_hash=V2_CODE_HASH)
+    path.write_text(json.dumps(value))
+    with pytest.raises(ValueError,match='provenance'):reusable_v2(path,'different','game','fixture')
+    value['code_hash']='unverified';path.write_text(json.dumps(value))
+    with pytest.raises(ValueError,match='provenance'):reusable_v2(path,'source','game','fixture')
