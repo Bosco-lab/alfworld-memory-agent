@@ -1,0 +1,8 @@
+{
+  "input_sha256": {
+    "summary.jsonl": "16f182a604a364a1cafad6e7bfb38acecf1509fc1ab63920a7cc3d44656de05c",
+    "run_meta.json": "ef89ab0e234b0bc9cb9d662ea21af906813bd07fddd5d2b919f2a1193ae11cc9"
+  },
+  "api_requests": 0,
+  "note": "Aggregate output only; raw trajectories remain private. Progress/repeated-search await facts-based scoring. No unrun ablations inferred."
+}
