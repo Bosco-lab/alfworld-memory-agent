@@ -1,0 +1,3347 @@
+{
+  "schema_version": "counterfactual-verifier-v3-r2-v1",
+  "generated_at": "2026-12-05T20:07:29+08:00",
+  "verifier_version": "verifier-v3",
+  "release_id": "v3-r2",
+  "verifier_profile_sha256": "59c0ef6cd9f447517fdc49356367b8711eeb321d5bf60eaa4970f5a2dd223ab8",
+  "live_api_requests": 0,
+  "total_episodes": 816,
+  "total_steps": 21348,
+  "total_scored_rounds": 21356,
+  "m5v_episodes": 274,
+  "m5v_replay_matched": 274,
+  "m5v_nested_null_location_count": 0,
+  "elapsed_seconds": 342.27,
+  "cohorts": {
+    "M4-V_must": {
+      "episodes": 274,
+      "episodes_won": 247,
+      "decision_steps": 7289,
+      "skipped_malformed_rounds": 0,
+      "total_scored_rounds": 7290,
+      "non_empty_pool_rounds": 7288,
+      "multi_candidate_rounds": 7276,
+      "selection_changed_rounds": 83,
+      "selection_flip_rate": 0.011385,
+      "selection_changed_multi_cand_rounds": 83,
+      "selection_flip_rate_multi_cand": 0.011407,
+      "episodes_with_any_flip": 17,
+      "episode_flip_rate": 0.062044,
+      "orig_changed_from_first_rounds": 1831,
+      "cf_changed_from_first_rounds": 1858,
+      "both_fired_penalties": 5651,
+      "orig_only_false_penalties": 11,
+      "cf_only_missed_penalties": 215,
+      "orig_total_penalties": 5662,
+      "cf_total_penalties": 5866,
+      "false_penalty_rate_overall": 0.001943,
+      "missed_penalty_rate_overall": 0.036652,
+      "fp_from_memory_wrong_strict": 0,
+      "fp_from_memory_wrong_incl_both": 8,
+      "fp_wrong_over_orig_penalties_strict": 0.0,
+      "fp_wrong_over_orig_penalties_incl_both": 0.001413,
+      "fp_wrong_share_of_fp_strict": 0.0,
+      "fp_wrong_share_of_fp_incl_both": 0.727273,
+      "fn_from_memory_missing_strict": 82,
+      "fn_from_memory_missing_incl_both": 137,
+      "fn_missing_over_cf_penalties_strict": 0.013979,
+      "fn_missing_over_cf_penalties_incl_both": 0.023355,
+      "fn_missing_share_of_fn_strict": 0.381395,
+      "fn_missing_share_of_fn_incl_both": 0.637209,
+      "fp_causes": {
+        "both": 8,
+        "memory_missing": 3
+      },
+      "fn_causes": {
+        "both": 55,
+        "memory_wrong": 78,
+        "memory_missing": 82
+      },
+      "fp_details": {
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_missed_change": 4,
+        "r4_cur_sig_wrong+r4_hist_missed_change": 4,
+        "r4_cur_sig_missing+r4_hist_missed_change": 2,
+        "r2_missing_lamp_location": 1
+      },
+      "fn_details": {
+        "r2_missing_searched": 80,
+        "r4_cur_sig_wrong+r4_false_inconsistency_exempt": 49,
+        "r4_cur_sig_missing+r4_false_inconsistency_exempt": 24,
+        "r4_hist_spurious_change": 24,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_missing_searched_go": 13,
+        "r4_cur_sig_missing+r4_hist_spurious_change": 10,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change": 5,
+        "r4_cur_sig_wrong+r4_hist_spurious_change": 2,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_false_inconsistency_exempt": 2,
+        "r1_missing_two_obj_binding": 2,
+        "r2_false_lamp_location": 2,
+        "r4_false_inconsistency_exempt+r4_hist_spurious_change": 1,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_false_inconsistency_exempt+r4_hist_spurious_change": 1
+      },
+      "per_rule": {
+        "R1": {
+          "both_fired": 558,
+          "orig_only_fp": 0,
+          "cf_only_fn": 2,
+          "orig_total_penalties": 558,
+          "cf_total_penalties": 560,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.003571,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 2,
+          "fn_from_memory_missing_incl_both": 2,
+          "fn_missing_over_cf_penalties_strict": 0.003571,
+          "fn_missing_over_cf_penalties_incl_both": 0.003571,
+          "fn_missing_share_of_fn_strict": 1.0,
+          "fp_causes": {},
+          "fn_causes": {
+            "memory_missing": 2
+          }
+        },
+        "R2": {
+          "both_fired": 4057,
+          "orig_only_fp": 1,
+          "cf_only_fn": 82,
+          "orig_total_penalties": 4058,
+          "cf_total_penalties": 4139,
+          "false_penalty_rate": 0.000246,
+          "missed_penalty_rate": 0.019812,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": 0.0,
+          "fn_from_memory_missing_strict": 80,
+          "fn_from_memory_missing_incl_both": 80,
+          "fn_missing_over_cf_penalties_strict": 0.019328,
+          "fn_missing_over_cf_penalties_incl_both": 0.019328,
+          "fn_missing_share_of_fn_strict": 0.97561,
+          "fp_causes": {
+            "memory_missing": 1
+          },
+          "fn_causes": {
+            "memory_missing": 80,
+            "memory_wrong": 2
+          }
+        },
+        "R3": {
+          "both_fired": 0,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 0,
+          "cf_total_penalties": 0,
+          "false_penalty_rate": null,
+          "missed_penalty_rate": null,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": null,
+          "fp_wrong_over_orig_penalties_incl_both": null,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": null,
+          "fn_missing_over_cf_penalties_incl_both": null,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R4": {
+          "both_fired": 1028,
+          "orig_only_fp": 10,
+          "cf_only_fn": 131,
+          "orig_total_penalties": 1038,
+          "cf_total_penalties": 1159,
+          "false_penalty_rate": 0.009634,
+          "missed_penalty_rate": 0.113028,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 8,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.007707,
+          "fp_wrong_share_of_fp_strict": 0.0,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 55,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.047455,
+          "fn_missing_share_of_fn_strict": 0.0,
+          "fp_causes": {
+            "both": 8,
+            "memory_missing": 2
+          },
+          "fn_causes": {
+            "both": 55,
+            "memory_wrong": 76
+          }
+        },
+        "R5": {
+          "both_fired": 8,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 8,
+          "cf_total_penalties": 8,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        }
+      },
+      "examples": [
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 15,
+          "round": 0,
+          "orig_cmd": "inventory",
+          "cf_cmd": "inventory",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 16,
+          "round": 0,
+          "orig_cmd": "examine bowl 1",
+          "cf_cmd": "examine bowl 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine bowl 1",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 17,
+          "round": 0,
+          "orig_cmd": "look",
+          "cf_cmd": "examine desk 1",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 0,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 19,
+          "round": 0,
+          "orig_cmd": "examine desk 1",
+          "cf_cmd": "examine desk 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine desk 1",
+              "cand_idx": 0,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            },
+            {
+              "rule": "R4",
+              "command": "inventory",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 20,
+          "round": 0,
+          "orig_cmd": "examine bowl 1",
+          "cf_cmd": "move bowl 1 to desk 1",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine bowl 1",
+              "cand_idx": 0,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 21,
+          "round": 0,
+          "orig_cmd": "look",
+          "cf_cmd": "go to bed 1",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 0,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 34,
+          "round": 0,
+          "orig_cmd": "look",
+          "cf_cmd": "look",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "inventory",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "examine desk 1",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 35,
+          "round": 0,
+          "orig_cmd": "examine pillow 1",
+          "cf_cmd": "examine pillow 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "inventory",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 36,
+          "round": 0,
+          "orig_cmd": "inventory",
+          "cf_cmd": "inventory",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "inventory",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 37,
+          "round": 0,
+          "orig_cmd": "examine pillow 1",
+          "cf_cmd": "examine pillow 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine pillow 1",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 38,
+          "round": 0,
+          "orig_cmd": "inventory",
+          "cf_cmd": "inventory",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "inventory",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 39,
+          "round": 0,
+          "orig_cmd": "examine pillow 1",
+          "cf_cmd": "examine pillow 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine pillow 1",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        }
+      ]
+    },
+    "M4-V_should": {
+      "episodes": 268,
+      "episodes_won": 243,
+      "decision_steps": 6878,
+      "skipped_malformed_rounds": 0,
+      "total_scored_rounds": 6879,
+      "non_empty_pool_rounds": 6877,
+      "multi_candidate_rounds": 6863,
+      "selection_changed_rounds": 116,
+      "selection_flip_rate": 0.016863,
+      "selection_changed_multi_cand_rounds": 116,
+      "selection_flip_rate_multi_cand": 0.016902,
+      "episodes_with_any_flip": 26,
+      "episode_flip_rate": 0.097015,
+      "orig_changed_from_first_rounds": 1922,
+      "cf_changed_from_first_rounds": 1925,
+      "both_fired_penalties": 6214,
+      "orig_only_false_penalties": 29,
+      "cf_only_missed_penalties": 248,
+      "orig_total_penalties": 6243,
+      "cf_total_penalties": 6462,
+      "false_penalty_rate_overall": 0.004645,
+      "missed_penalty_rate_overall": 0.038378,
+      "fp_from_memory_wrong_strict": 0,
+      "fp_from_memory_wrong_incl_both": 7,
+      "fp_wrong_over_orig_penalties_strict": 0.0,
+      "fp_wrong_over_orig_penalties_incl_both": 0.001121,
+      "fp_wrong_share_of_fp_strict": 0.0,
+      "fp_wrong_share_of_fp_incl_both": 0.241379,
+      "fn_from_memory_missing_strict": 114,
+      "fn_from_memory_missing_incl_both": 138,
+      "fn_missing_over_cf_penalties_strict": 0.017642,
+      "fn_missing_over_cf_penalties_incl_both": 0.021356,
+      "fn_missing_share_of_fn_strict": 0.459677,
+      "fn_missing_share_of_fn_incl_both": 0.556452,
+      "fp_causes": {
+        "memory_missing": 22,
+        "both": 7
+      },
+      "fn_causes": {
+        "memory_wrong": 110,
+        "memory_missing": 114,
+        "both": 24
+      },
+      "fp_details": {
+        "r2_missing_lamp_location": 22,
+        "r4_cur_sig_wrong+r4_hist_missed_change+r4_missing_nav_purpose": 3,
+        "r4_cur_sig_wrong+r4_hist_missed_change": 2,
+        "r4_cur_sig_wrong+r4_missing_nav_purpose": 1,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_missed_change": 1
+      },
+      "fn_details": {
+        "r2_missing_searched": 94,
+        "r4_cur_sig_wrong+r4_false_inconsistency_exempt": 42,
+        "r4_cur_sig_wrong+r4_hist_spurious_change": 29,
+        "r4_hist_spurious_change": 23,
+        "r4_cur_sig_missing+r4_missing_searched_go": 18,
+        "r2_false_lamp_location": 15,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_false_inconsistency_exempt": 11,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_missing_searched_go": 9,
+        "r4_cur_sig_missing+r4_hist_spurious_change": 2,
+        "r1_missing_two_obj_binding": 2,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change": 1,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change+r4_missing_searched_go": 1,
+        "r4_cur_sig_wrong+r4_false_inconsistency_exempt+r4_hist_spurious_change": 1
+      },
+      "per_rule": {
+        "R1": {
+          "both_fired": 663,
+          "orig_only_fp": 0,
+          "cf_only_fn": 2,
+          "orig_total_penalties": 663,
+          "cf_total_penalties": 665,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.003008,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 2,
+          "fn_from_memory_missing_incl_both": 2,
+          "fn_missing_over_cf_penalties_strict": 0.003008,
+          "fn_missing_over_cf_penalties_incl_both": 0.003008,
+          "fn_missing_share_of_fn_strict": 1.0,
+          "fp_causes": {},
+          "fn_causes": {
+            "memory_missing": 2
+          }
+        },
+        "R2": {
+          "both_fired": 4412,
+          "orig_only_fp": 22,
+          "cf_only_fn": 109,
+          "orig_total_penalties": 4434,
+          "cf_total_penalties": 4521,
+          "false_penalty_rate": 0.004962,
+          "missed_penalty_rate": 0.02411,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": 0.0,
+          "fn_from_memory_missing_strict": 94,
+          "fn_from_memory_missing_incl_both": 94,
+          "fn_missing_over_cf_penalties_strict": 0.020792,
+          "fn_missing_over_cf_penalties_incl_both": 0.020792,
+          "fn_missing_share_of_fn_strict": 0.862385,
+          "fp_causes": {
+            "memory_missing": 22
+          },
+          "fn_causes": {
+            "memory_wrong": 15,
+            "memory_missing": 94
+          }
+        },
+        "R3": {
+          "both_fired": 0,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 0,
+          "cf_total_penalties": 0,
+          "false_penalty_rate": null,
+          "missed_penalty_rate": null,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": null,
+          "fp_wrong_over_orig_penalties_incl_both": null,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": null,
+          "fn_missing_over_cf_penalties_incl_both": null,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R4": {
+          "both_fired": 1136,
+          "orig_only_fp": 7,
+          "cf_only_fn": 137,
+          "orig_total_penalties": 1143,
+          "cf_total_penalties": 1273,
+          "false_penalty_rate": 0.006124,
+          "missed_penalty_rate": 0.10762,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 7,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.006124,
+          "fp_wrong_share_of_fp_strict": 0.0,
+          "fn_from_memory_missing_strict": 18,
+          "fn_from_memory_missing_incl_both": 42,
+          "fn_missing_over_cf_penalties_strict": 0.01414,
+          "fn_missing_over_cf_penalties_incl_both": 0.032993,
+          "fn_missing_share_of_fn_strict": 0.131387,
+          "fp_causes": {
+            "both": 7
+          },
+          "fn_causes": {
+            "memory_wrong": 95,
+            "both": 24,
+            "memory_missing": 18
+          }
+        },
+        "R5": {
+          "both_fired": 3,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 3,
+          "cf_total_penalties": 3,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        }
+      },
+      "examples": [
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 1,
+          "won": true,
+          "step": 13,
+          "round": 0,
+          "orig_cmd": "go to shelf 5",
+          "cf_cmd": "go to shelf 5",
+          "selection_flipped": false,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 2,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 1,
+          "won": true,
+          "step": 14,
+          "round": 0,
+          "orig_cmd": "go to shelf 6",
+          "cf_cmd": "go to shelf 6",
+          "selection_flipped": false,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 1,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 1,
+          "won": true,
+          "step": 15,
+          "round": 0,
+          "orig_cmd": "go to shelf 5",
+          "cf_cmd": "go to desk 1",
+          "selection_flipped": true,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 1,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 1,
+          "won": true,
+          "step": 16,
+          "round": 0,
+          "orig_cmd": "go to desk 2",
+          "cf_cmd": "go to desk 1",
+          "selection_flipped": true,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 2,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 1,
+          "won": true,
+          "step": 17,
+          "round": 0,
+          "orig_cmd": "go to shelf 3",
+          "cf_cmd": "go to desk 1",
+          "selection_flipped": true,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 0,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": [
+            {
+              "rule": "R2",
+              "command": "go to shelf 3",
+              "cand_idx": 1,
+              "cause": "memory_wrong",
+              "detail": "r2_false_lamp_location"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 1,
+          "won": true,
+          "step": 30,
+          "round": 0,
+          "orig_cmd": "take book 1 from bed 1",
+          "cf_cmd": "take book 1 from bed 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R2",
+              "command": "go to shelf 3",
+              "cand_idx": 2,
+              "cause": "memory_wrong",
+              "detail": "r2_false_lamp_location"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 2,
+          "won": true,
+          "step": 15,
+          "round": 0,
+          "orig_cmd": "go to shelf 3",
+          "cf_cmd": "go to shelf 1",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R2",
+              "command": "go to shelf 3",
+              "cand_idx": 2,
+              "cause": "memory_wrong",
+              "detail": "r2_false_lamp_location"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 2,
+          "won": true,
+          "step": 24,
+          "round": 0,
+          "orig_cmd": "go to shelf 6",
+          "cf_cmd": "go to shelf 6",
+          "selection_flipped": false,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 1,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 2,
+          "won": true,
+          "step": 26,
+          "round": 0,
+          "orig_cmd": "go to shelf 1",
+          "cf_cmd": "go to desk 1",
+          "selection_flipped": true,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 1,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 2,
+          "won": true,
+          "step": 27,
+          "round": 0,
+          "orig_cmd": "go to desk 1",
+          "cf_cmd": "go to desk 1",
+          "selection_flipped": false,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 0,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 2,
+          "won": true,
+          "step": 29,
+          "round": 0,
+          "orig_cmd": "go to desk 1",
+          "cf_cmd": "go to desk 1",
+          "selection_flipped": false,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 0,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 2,
+          "won": true,
+          "step": 31,
+          "round": 0,
+          "orig_cmd": "go to shelf 3",
+          "cf_cmd": "go to desk 1",
+          "selection_flipped": true,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 1,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            },
+            {
+              "rule": "R4",
+              "command": "go to desk 1",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_wrong+r4_missing_nav_purpose"
+            }
+          ],
+          "fn_events": [
+            {
+              "rule": "R2",
+              "command": "go to shelf 3",
+              "cand_idx": 0,
+              "cause": "memory_wrong",
+              "detail": "r2_false_lamp_location"
+            }
+          ]
+        }
+      ]
+    },
+    "M4-V_all": {
+      "episodes": 542,
+      "episodes_won": 490,
+      "decision_steps": 14167,
+      "skipped_malformed_rounds": 0,
+      "total_scored_rounds": 14169,
+      "non_empty_pool_rounds": 14165,
+      "multi_candidate_rounds": 14139,
+      "selection_changed_rounds": 199,
+      "selection_flip_rate": 0.014045,
+      "selection_changed_multi_cand_rounds": 199,
+      "selection_flip_rate_multi_cand": 0.014075,
+      "episodes_with_any_flip": 43,
+      "episode_flip_rate": 0.079336,
+      "orig_changed_from_first_rounds": 3753,
+      "cf_changed_from_first_rounds": 3783,
+      "both_fired_penalties": 11865,
+      "orig_only_false_penalties": 40,
+      "cf_only_missed_penalties": 463,
+      "orig_total_penalties": 11905,
+      "cf_total_penalties": 12328,
+      "false_penalty_rate_overall": 0.00336,
+      "missed_penalty_rate_overall": 0.037557,
+      "fp_from_memory_wrong_strict": 0,
+      "fp_from_memory_wrong_incl_both": 15,
+      "fp_wrong_over_orig_penalties_strict": 0.0,
+      "fp_wrong_over_orig_penalties_incl_both": 0.00126,
+      "fp_wrong_share_of_fp_strict": 0.0,
+      "fp_wrong_share_of_fp_incl_both": 0.375,
+      "fn_from_memory_missing_strict": 196,
+      "fn_from_memory_missing_incl_both": 275,
+      "fn_missing_over_cf_penalties_strict": 0.015899,
+      "fn_missing_over_cf_penalties_incl_both": 0.022307,
+      "fn_missing_share_of_fn_strict": 0.423326,
+      "fn_missing_share_of_fn_incl_both": 0.593952,
+      "fp_causes": {
+        "both": 15,
+        "memory_missing": 25
+      },
+      "fn_causes": {
+        "both": 79,
+        "memory_wrong": 188,
+        "memory_missing": 196
+      },
+      "fp_details": {
+        "r2_missing_lamp_location": 23,
+        "r4_cur_sig_wrong+r4_hist_missed_change": 6,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_missed_change": 5,
+        "r4_cur_sig_wrong+r4_hist_missed_change+r4_missing_nav_purpose": 3,
+        "r4_cur_sig_missing+r4_hist_missed_change": 2,
+        "r4_cur_sig_wrong+r4_missing_nav_purpose": 1
+      },
+      "fn_details": {
+        "r2_missing_searched": 174,
+        "r4_cur_sig_wrong+r4_false_inconsistency_exempt": 91,
+        "r4_hist_spurious_change": 47,
+        "r4_cur_sig_wrong+r4_hist_spurious_change": 31,
+        "r4_cur_sig_missing+r4_false_inconsistency_exempt": 24,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_missing_searched_go": 22,
+        "r4_cur_sig_missing+r4_missing_searched_go": 18,
+        "r2_false_lamp_location": 17,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_false_inconsistency_exempt": 13,
+        "r4_cur_sig_missing+r4_hist_spurious_change": 12,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change": 6,
+        "r1_missing_two_obj_binding": 4,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change+r4_missing_searched_go": 1,
+        "r4_false_inconsistency_exempt+r4_hist_spurious_change": 1,
+        "r4_cur_sig_wrong+r4_false_inconsistency_exempt+r4_hist_spurious_change": 1,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_false_inconsistency_exempt+r4_hist_spurious_change": 1
+      },
+      "per_rule": {
+        "R1": {
+          "both_fired": 1221,
+          "orig_only_fp": 0,
+          "cf_only_fn": 4,
+          "orig_total_penalties": 1221,
+          "cf_total_penalties": 1225,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.003265,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 4,
+          "fn_from_memory_missing_incl_both": 4,
+          "fn_missing_over_cf_penalties_strict": 0.003265,
+          "fn_missing_over_cf_penalties_incl_both": 0.003265,
+          "fn_missing_share_of_fn_strict": 1.0,
+          "fp_causes": {},
+          "fn_causes": {
+            "memory_missing": 4
+          }
+        },
+        "R2": {
+          "both_fired": 8469,
+          "orig_only_fp": 23,
+          "cf_only_fn": 191,
+          "orig_total_penalties": 8492,
+          "cf_total_penalties": 8660,
+          "false_penalty_rate": 0.002708,
+          "missed_penalty_rate": 0.022055,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": 0.0,
+          "fn_from_memory_missing_strict": 174,
+          "fn_from_memory_missing_incl_both": 174,
+          "fn_missing_over_cf_penalties_strict": 0.020092,
+          "fn_missing_over_cf_penalties_incl_both": 0.020092,
+          "fn_missing_share_of_fn_strict": 0.910995,
+          "fp_causes": {
+            "memory_missing": 23
+          },
+          "fn_causes": {
+            "memory_missing": 174,
+            "memory_wrong": 17
+          }
+        },
+        "R3": {
+          "both_fired": 0,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 0,
+          "cf_total_penalties": 0,
+          "false_penalty_rate": null,
+          "missed_penalty_rate": null,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": null,
+          "fp_wrong_over_orig_penalties_incl_both": null,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": null,
+          "fn_missing_over_cf_penalties_incl_both": null,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R4": {
+          "both_fired": 2164,
+          "orig_only_fp": 17,
+          "cf_only_fn": 268,
+          "orig_total_penalties": 2181,
+          "cf_total_penalties": 2432,
+          "false_penalty_rate": 0.007795,
+          "missed_penalty_rate": 0.110197,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 15,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.006878,
+          "fp_wrong_share_of_fp_strict": 0.0,
+          "fn_from_memory_missing_strict": 18,
+          "fn_from_memory_missing_incl_both": 97,
+          "fn_missing_over_cf_penalties_strict": 0.007401,
+          "fn_missing_over_cf_penalties_incl_both": 0.039885,
+          "fn_missing_share_of_fn_strict": 0.067164,
+          "fp_causes": {
+            "both": 15,
+            "memory_missing": 2
+          },
+          "fn_causes": {
+            "both": 79,
+            "memory_wrong": 171,
+            "memory_missing": 18
+          }
+        },
+        "R5": {
+          "both_fired": 11,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 11,
+          "cf_total_penalties": 11,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        }
+      },
+      "examples": [
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 15,
+          "round": 0,
+          "orig_cmd": "inventory",
+          "cf_cmd": "inventory",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 16,
+          "round": 0,
+          "orig_cmd": "examine bowl 1",
+          "cf_cmd": "examine bowl 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine bowl 1",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 17,
+          "round": 0,
+          "orig_cmd": "look",
+          "cf_cmd": "examine desk 1",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 0,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 19,
+          "round": 0,
+          "orig_cmd": "examine desk 1",
+          "cf_cmd": "examine desk 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine desk 1",
+              "cand_idx": 0,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            },
+            {
+              "rule": "R4",
+              "command": "inventory",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 20,
+          "round": 0,
+          "orig_cmd": "examine bowl 1",
+          "cf_cmd": "move bowl 1 to desk 1",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine bowl 1",
+              "cand_idx": 0,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 21,
+          "round": 0,
+          "orig_cmd": "look",
+          "cf_cmd": "go to bed 1",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 0,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 34,
+          "round": 0,
+          "orig_cmd": "look",
+          "cf_cmd": "look",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "inventory",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "examine desk 1",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 35,
+          "round": 0,
+          "orig_cmd": "examine pillow 1",
+          "cf_cmd": "examine pillow 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "inventory",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 36,
+          "round": 0,
+          "orig_cmd": "inventory",
+          "cf_cmd": "inventory",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "inventory",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 37,
+          "round": 0,
+          "orig_cmd": "examine pillow 1",
+          "cf_cmd": "examine pillow 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine pillow 1",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 38,
+          "round": 0,
+          "orig_cmd": "inventory",
+          "cf_cmd": "inventory",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "inventory",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 39,
+          "round": 0,
+          "orig_cmd": "examine pillow 1",
+          "cf_cmd": "examine pillow 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine pillow 1",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        }
+      ]
+    },
+    "M5-V_must": {
+      "episodes": 274,
+      "episodes_won": 248,
+      "decision_steps": 7181,
+      "skipped_malformed_rounds": 0,
+      "total_scored_rounds": 7187,
+      "non_empty_pool_rounds": 7180,
+      "multi_candidate_rounds": 7152,
+      "selection_changed_rounds": 0,
+      "selection_flip_rate": 0.0,
+      "selection_changed_multi_cand_rounds": 0,
+      "selection_flip_rate_multi_cand": 0.0,
+      "episodes_with_any_flip": 0,
+      "episode_flip_rate": 0.0,
+      "orig_changed_from_first_rounds": 1478,
+      "cf_changed_from_first_rounds": 1478,
+      "both_fired_penalties": 5333,
+      "orig_only_false_penalties": 0,
+      "cf_only_missed_penalties": 0,
+      "orig_total_penalties": 5333,
+      "cf_total_penalties": 5333,
+      "false_penalty_rate_overall": 0.0,
+      "missed_penalty_rate_overall": 0.0,
+      "fp_from_memory_wrong_strict": 0,
+      "fp_from_memory_wrong_incl_both": 0,
+      "fp_wrong_over_orig_penalties_strict": 0.0,
+      "fp_wrong_over_orig_penalties_incl_both": 0.0,
+      "fp_wrong_share_of_fp_strict": null,
+      "fp_wrong_share_of_fp_incl_both": null,
+      "fn_from_memory_missing_strict": 0,
+      "fn_from_memory_missing_incl_both": 0,
+      "fn_missing_over_cf_penalties_strict": 0.0,
+      "fn_missing_over_cf_penalties_incl_both": 0.0,
+      "fn_missing_share_of_fn_strict": null,
+      "fn_missing_share_of_fn_incl_both": null,
+      "fp_causes": {},
+      "fn_causes": {},
+      "fp_details": {},
+      "fn_details": {},
+      "per_rule": {
+        "R1": {
+          "both_fired": 552,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 552,
+          "cf_total_penalties": 552,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R2": {
+          "both_fired": 4026,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 4026,
+          "cf_total_penalties": 4026,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R3": {
+          "both_fired": 0,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 0,
+          "cf_total_penalties": 0,
+          "false_penalty_rate": null,
+          "missed_penalty_rate": null,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": null,
+          "fp_wrong_over_orig_penalties_incl_both": null,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": null,
+          "fn_missing_over_cf_penalties_incl_both": null,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R4": {
+          "both_fired": 749,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 749,
+          "cf_total_penalties": 749,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R5": {
+          "both_fired": 6,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 6,
+          "cf_total_penalties": 6,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        }
+      },
+      "examples": []
+    }
+  },
+  "by_cohort_split": {
+    "M4-V_must_valid_seen": {
+      "episodes": 140,
+      "episodes_won": 127,
+      "decision_steps": 3803,
+      "skipped_malformed_rounds": 0,
+      "total_scored_rounds": 3803,
+      "non_empty_pool_rounds": 3803,
+      "multi_candidate_rounds": 3794,
+      "selection_changed_rounds": 28,
+      "selection_flip_rate": 0.007363,
+      "selection_changed_multi_cand_rounds": 28,
+      "selection_flip_rate_multi_cand": 0.00738,
+      "episodes_with_any_flip": 9,
+      "episode_flip_rate": 0.064286,
+      "orig_changed_from_first_rounds": 889,
+      "cf_changed_from_first_rounds": 900,
+      "both_fired_penalties": 2902,
+      "orig_only_false_penalties": 4,
+      "cf_only_missed_penalties": 107,
+      "orig_total_penalties": 2906,
+      "cf_total_penalties": 3009,
+      "false_penalty_rate_overall": 0.001376,
+      "missed_penalty_rate_overall": 0.03556,
+      "fp_from_memory_wrong_strict": 0,
+      "fp_from_memory_wrong_incl_both": 4,
+      "fp_wrong_over_orig_penalties_strict": 0.0,
+      "fp_wrong_over_orig_penalties_incl_both": 0.001376,
+      "fp_wrong_share_of_fp_strict": 0.0,
+      "fp_wrong_share_of_fp_incl_both": 1.0,
+      "fn_from_memory_missing_strict": 32,
+      "fn_from_memory_missing_incl_both": 73,
+      "fn_missing_over_cf_penalties_strict": 0.010635,
+      "fn_missing_over_cf_penalties_incl_both": 0.024261,
+      "fn_missing_share_of_fn_strict": 0.299065,
+      "fn_missing_share_of_fn_incl_both": 0.682243,
+      "fp_causes": {
+        "both": 4
+      },
+      "fn_causes": {
+        "both": 41,
+        "memory_wrong": 34,
+        "memory_missing": 32
+      },
+      "fp_details": {
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_missed_change": 4
+      },
+      "fn_details": {
+        "r2_missing_searched": 30,
+        "r4_cur_sig_wrong+r4_false_inconsistency_exempt": 26,
+        "r4_cur_sig_missing+r4_false_inconsistency_exempt": 24,
+        "r4_cur_sig_missing+r4_hist_spurious_change": 10,
+        "r4_hist_spurious_change": 7,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change": 5,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_false_inconsistency_exempt": 2,
+        "r1_missing_two_obj_binding": 2,
+        "r4_cur_sig_wrong+r4_hist_spurious_change": 1
+      },
+      "per_rule": {
+        "R1": {
+          "both_fired": 203,
+          "orig_only_fp": 0,
+          "cf_only_fn": 2,
+          "orig_total_penalties": 203,
+          "cf_total_penalties": 205,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.009756,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 2,
+          "fn_from_memory_missing_incl_both": 2,
+          "fn_missing_over_cf_penalties_strict": 0.009756,
+          "fn_missing_over_cf_penalties_incl_both": 0.009756,
+          "fn_missing_share_of_fn_strict": 1.0,
+          "fp_causes": {},
+          "fn_causes": {
+            "memory_missing": 2
+          }
+        },
+        "R2": {
+          "both_fired": 2114,
+          "orig_only_fp": 0,
+          "cf_only_fn": 30,
+          "orig_total_penalties": 2114,
+          "cf_total_penalties": 2144,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.013993,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 30,
+          "fn_from_memory_missing_incl_both": 30,
+          "fn_missing_over_cf_penalties_strict": 0.013993,
+          "fn_missing_over_cf_penalties_incl_both": 0.013993,
+          "fn_missing_share_of_fn_strict": 1.0,
+          "fp_causes": {},
+          "fn_causes": {
+            "memory_missing": 30
+          }
+        },
+        "R3": {
+          "both_fired": 0,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 0,
+          "cf_total_penalties": 0,
+          "false_penalty_rate": null,
+          "missed_penalty_rate": null,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": null,
+          "fp_wrong_over_orig_penalties_incl_both": null,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": null,
+          "fn_missing_over_cf_penalties_incl_both": null,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R4": {
+          "both_fired": 579,
+          "orig_only_fp": 4,
+          "cf_only_fn": 75,
+          "orig_total_penalties": 583,
+          "cf_total_penalties": 654,
+          "false_penalty_rate": 0.006861,
+          "missed_penalty_rate": 0.114679,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 4,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.006861,
+          "fp_wrong_share_of_fp_strict": 0.0,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 41,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.062691,
+          "fn_missing_share_of_fn_strict": 0.0,
+          "fp_causes": {
+            "both": 4
+          },
+          "fn_causes": {
+            "both": 41,
+            "memory_wrong": 34
+          }
+        },
+        "R5": {
+          "both_fired": 6,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 6,
+          "cf_total_penalties": 6,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        }
+      },
+      "examples": [
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 15,
+          "round": 0,
+          "orig_cmd": "inventory",
+          "cf_cmd": "inventory",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 16,
+          "round": 0,
+          "orig_cmd": "examine bowl 1",
+          "cf_cmd": "examine bowl 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine bowl 1",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 17,
+          "round": 0,
+          "orig_cmd": "look",
+          "cf_cmd": "examine desk 1",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 0,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 19,
+          "round": 0,
+          "orig_cmd": "examine desk 1",
+          "cf_cmd": "examine desk 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine desk 1",
+              "cand_idx": 0,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            },
+            {
+              "rule": "R4",
+              "command": "inventory",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 20,
+          "round": 0,
+          "orig_cmd": "examine bowl 1",
+          "cf_cmd": "move bowl 1 to desk 1",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine bowl 1",
+              "cand_idx": 0,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150719_492274",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 21,
+          "round": 0,
+          "orig_cmd": "look",
+          "cf_cmd": "go to bed 1",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 0,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_hist_spurious_change"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 34,
+          "round": 0,
+          "orig_cmd": "look",
+          "cf_cmd": "look",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "inventory",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "examine desk 1",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 35,
+          "round": 0,
+          "orig_cmd": "examine pillow 1",
+          "cf_cmd": "examine pillow 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "inventory",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 36,
+          "round": 0,
+          "orig_cmd": "inventory",
+          "cf_cmd": "inventory",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "inventory",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 37,
+          "round": 0,
+          "orig_cmd": "examine pillow 1",
+          "cf_cmd": "examine pillow 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine pillow 1",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 38,
+          "round": 0,
+          "orig_cmd": "inventory",
+          "cf_cmd": "inventory",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "inventory",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150916_682139",
+          "split": "valid_seen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 39,
+          "round": 0,
+          "orig_cmd": "examine pillow 1",
+          "cf_cmd": "examine pillow 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine pillow 1",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            },
+            {
+              "rule": "R4",
+              "command": "look",
+              "cand_idx": 2,
+              "cause": "both",
+              "detail": "r4_cur_sig_missing+r4_false_inconsistency_exempt"
+            }
+          ]
+        }
+      ]
+    },
+    "M4-V_must_valid_unseen": {
+      "episodes": 134,
+      "episodes_won": 120,
+      "decision_steps": 3486,
+      "skipped_malformed_rounds": 0,
+      "total_scored_rounds": 3487,
+      "non_empty_pool_rounds": 3485,
+      "multi_candidate_rounds": 3482,
+      "selection_changed_rounds": 55,
+      "selection_flip_rate": 0.015773,
+      "selection_changed_multi_cand_rounds": 55,
+      "selection_flip_rate_multi_cand": 0.015796,
+      "episodes_with_any_flip": 8,
+      "episode_flip_rate": 0.059701,
+      "orig_changed_from_first_rounds": 942,
+      "cf_changed_from_first_rounds": 958,
+      "both_fired_penalties": 2749,
+      "orig_only_false_penalties": 7,
+      "cf_only_missed_penalties": 108,
+      "orig_total_penalties": 2756,
+      "cf_total_penalties": 2857,
+      "false_penalty_rate_overall": 0.00254,
+      "missed_penalty_rate_overall": 0.037802,
+      "fp_from_memory_wrong_strict": 0,
+      "fp_from_memory_wrong_incl_both": 4,
+      "fp_wrong_over_orig_penalties_strict": 0.0,
+      "fp_wrong_over_orig_penalties_incl_both": 0.001451,
+      "fp_wrong_share_of_fp_strict": 0.0,
+      "fp_wrong_share_of_fp_incl_both": 0.571429,
+      "fn_from_memory_missing_strict": 50,
+      "fn_from_memory_missing_incl_both": 64,
+      "fn_missing_over_cf_penalties_strict": 0.017501,
+      "fn_missing_over_cf_penalties_incl_both": 0.022401,
+      "fn_missing_share_of_fn_strict": 0.462963,
+      "fn_missing_share_of_fn_incl_both": 0.592593,
+      "fp_causes": {
+        "memory_missing": 3,
+        "both": 4
+      },
+      "fn_causes": {
+        "memory_wrong": 44,
+        "memory_missing": 50,
+        "both": 14
+      },
+      "fp_details": {
+        "r4_cur_sig_wrong+r4_hist_missed_change": 4,
+        "r4_cur_sig_missing+r4_hist_missed_change": 2,
+        "r2_missing_lamp_location": 1
+      },
+      "fn_details": {
+        "r2_missing_searched": 50,
+        "r4_cur_sig_wrong+r4_false_inconsistency_exempt": 23,
+        "r4_hist_spurious_change": 17,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_missing_searched_go": 13,
+        "r2_false_lamp_location": 2,
+        "r4_cur_sig_wrong+r4_hist_spurious_change": 1,
+        "r4_false_inconsistency_exempt+r4_hist_spurious_change": 1,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_false_inconsistency_exempt+r4_hist_spurious_change": 1
+      },
+      "per_rule": {
+        "R1": {
+          "both_fired": 355,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 355,
+          "cf_total_penalties": 355,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R2": {
+          "both_fired": 1943,
+          "orig_only_fp": 1,
+          "cf_only_fn": 52,
+          "orig_total_penalties": 1944,
+          "cf_total_penalties": 1995,
+          "false_penalty_rate": 0.000514,
+          "missed_penalty_rate": 0.026065,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": 0.0,
+          "fn_from_memory_missing_strict": 50,
+          "fn_from_memory_missing_incl_both": 50,
+          "fn_missing_over_cf_penalties_strict": 0.025063,
+          "fn_missing_over_cf_penalties_incl_both": 0.025063,
+          "fn_missing_share_of_fn_strict": 0.961538,
+          "fp_causes": {
+            "memory_missing": 1
+          },
+          "fn_causes": {
+            "memory_wrong": 2,
+            "memory_missing": 50
+          }
+        },
+        "R3": {
+          "both_fired": 0,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 0,
+          "cf_total_penalties": 0,
+          "false_penalty_rate": null,
+          "missed_penalty_rate": null,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": null,
+          "fp_wrong_over_orig_penalties_incl_both": null,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": null,
+          "fn_missing_over_cf_penalties_incl_both": null,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R4": {
+          "both_fired": 449,
+          "orig_only_fp": 6,
+          "cf_only_fn": 56,
+          "orig_total_penalties": 455,
+          "cf_total_penalties": 505,
+          "false_penalty_rate": 0.013187,
+          "missed_penalty_rate": 0.110891,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 4,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.008791,
+          "fp_wrong_share_of_fp_strict": 0.0,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 14,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.027723,
+          "fn_missing_share_of_fn_strict": 0.0,
+          "fp_causes": {
+            "both": 4,
+            "memory_missing": 2
+          },
+          "fn_causes": {
+            "memory_wrong": 42,
+            "both": 14
+          }
+        },
+        "R5": {
+          "both_fired": 2,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 2,
+          "cf_total_penalties": 2,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        }
+      },
+      "examples": [
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020048_814402",
+          "split": "valid_unseen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 11,
+          "round": 0,
+          "orig_cmd": "open drawer 1",
+          "cf_cmd": "open drawer 1",
+          "selection_flipped": false,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 1,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_144951_587345",
+          "split": "valid_unseen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 18,
+          "round": 0,
+          "orig_cmd": "go to shelf 3",
+          "cf_cmd": "go to shelf 1",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R2",
+              "command": "go to shelf 3",
+              "cand_idx": 2,
+              "cause": "memory_wrong",
+              "detail": "r2_false_lamp_location"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_144951_587345",
+          "split": "valid_unseen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 20,
+          "round": 0,
+          "orig_cmd": "go to shelf 3",
+          "cf_cmd": "go to shelf 1",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R2",
+              "command": "go to shelf 3",
+              "cand_idx": 2,
+              "cause": "memory_wrong",
+              "detail": "r2_false_lamp_location"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_144951_587345",
+          "split": "valid_unseen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 21,
+          "round": 0,
+          "orig_cmd": "go to desk 2",
+          "cf_cmd": "go to desk 1",
+          "selection_flipped": true,
+          "fp_events": [
+            {
+              "rule": "R4",
+              "command": "go to desk 1",
+              "cand_idx": 0,
+              "cause": "both",
+              "detail": "r4_cur_sig_wrong+r4_hist_missed_change"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_144951_587345",
+          "split": "valid_unseen",
+          "repeat_id": 0,
+          "won": true,
+          "step": 22,
+          "round": 0,
+          "orig_cmd": "examine desk 2",
+          "cf_cmd": "examine desk 2",
+          "selection_flipped": false,
+          "fp_events": [
+            {
+              "rule": "R4",
+              "command": "go to desk 1",
+              "cand_idx": 0,
+              "cause": "both",
+              "detail": "r4_cur_sig_wrong+r4_hist_missed_change"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022321_380927",
+          "split": "valid_unseen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 15,
+          "round": 0,
+          "orig_cmd": "examine cabinet 1",
+          "cf_cmd": "open cabinet 1",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine cabinet 1",
+              "cand_idx": 1,
+              "cause": "memory_wrong",
+              "detail": "r4_cur_sig_wrong+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022321_380927",
+          "split": "valid_unseen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 16,
+          "round": 0,
+          "orig_cmd": "examine cabinet 1",
+          "cf_cmd": "look",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine cabinet 1",
+              "cand_idx": 1,
+              "cause": "memory_wrong",
+              "detail": "r4_cur_sig_wrong+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022321_380927",
+          "split": "valid_unseen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 17,
+          "round": 0,
+          "orig_cmd": "examine cabinet 1",
+          "cf_cmd": "look",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine cabinet 1",
+              "cand_idx": 1,
+              "cause": "memory_wrong",
+              "detail": "r4_cur_sig_wrong+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022321_380927",
+          "split": "valid_unseen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 18,
+          "round": 0,
+          "orig_cmd": "examine cabinet 1",
+          "cf_cmd": "look",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine cabinet 1",
+              "cand_idx": 1,
+              "cause": "memory_wrong",
+              "detail": "r4_cur_sig_wrong+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022321_380927",
+          "split": "valid_unseen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 19,
+          "round": 0,
+          "orig_cmd": "examine cabinet 1",
+          "cf_cmd": "look",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine cabinet 1",
+              "cand_idx": 1,
+              "cause": "memory_wrong",
+              "detail": "r4_cur_sig_wrong+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022321_380927",
+          "split": "valid_unseen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 20,
+          "round": 0,
+          "orig_cmd": "examine cabinet 1",
+          "cf_cmd": "open cabinet 1",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine cabinet 1",
+              "cand_idx": 1,
+              "cause": "memory_wrong",
+              "detail": "r4_cur_sig_wrong+r4_false_inconsistency_exempt"
+            }
+          ]
+        },
+        {
+          "task_id": "pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022321_380927",
+          "split": "valid_unseen",
+          "repeat_id": 0,
+          "won": false,
+          "step": 21,
+          "round": 0,
+          "orig_cmd": "examine cabinet 1",
+          "cf_cmd": "look",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R4",
+              "command": "examine cabinet 1",
+              "cand_idx": 1,
+              "cause": "memory_wrong",
+              "detail": "r4_cur_sig_wrong+r4_false_inconsistency_exempt"
+            }
+          ]
+        }
+      ]
+    },
+    "M4-V_should_valid_unseen": {
+      "episodes": 268,
+      "episodes_won": 243,
+      "decision_steps": 6878,
+      "skipped_malformed_rounds": 0,
+      "total_scored_rounds": 6879,
+      "non_empty_pool_rounds": 6877,
+      "multi_candidate_rounds": 6863,
+      "selection_changed_rounds": 116,
+      "selection_flip_rate": 0.016863,
+      "selection_changed_multi_cand_rounds": 116,
+      "selection_flip_rate_multi_cand": 0.016902,
+      "episodes_with_any_flip": 26,
+      "episode_flip_rate": 0.097015,
+      "orig_changed_from_first_rounds": 1922,
+      "cf_changed_from_first_rounds": 1925,
+      "both_fired_penalties": 6214,
+      "orig_only_false_penalties": 29,
+      "cf_only_missed_penalties": 248,
+      "orig_total_penalties": 6243,
+      "cf_total_penalties": 6462,
+      "false_penalty_rate_overall": 0.004645,
+      "missed_penalty_rate_overall": 0.038378,
+      "fp_from_memory_wrong_strict": 0,
+      "fp_from_memory_wrong_incl_both": 7,
+      "fp_wrong_over_orig_penalties_strict": 0.0,
+      "fp_wrong_over_orig_penalties_incl_both": 0.001121,
+      "fp_wrong_share_of_fp_strict": 0.0,
+      "fp_wrong_share_of_fp_incl_both": 0.241379,
+      "fn_from_memory_missing_strict": 114,
+      "fn_from_memory_missing_incl_both": 138,
+      "fn_missing_over_cf_penalties_strict": 0.017642,
+      "fn_missing_over_cf_penalties_incl_both": 0.021356,
+      "fn_missing_share_of_fn_strict": 0.459677,
+      "fn_missing_share_of_fn_incl_both": 0.556452,
+      "fp_causes": {
+        "memory_missing": 22,
+        "both": 7
+      },
+      "fn_causes": {
+        "memory_wrong": 110,
+        "memory_missing": 114,
+        "both": 24
+      },
+      "fp_details": {
+        "r2_missing_lamp_location": 22,
+        "r4_cur_sig_wrong+r4_hist_missed_change+r4_missing_nav_purpose": 3,
+        "r4_cur_sig_wrong+r4_hist_missed_change": 2,
+        "r4_cur_sig_wrong+r4_missing_nav_purpose": 1,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_missed_change": 1
+      },
+      "fn_details": {
+        "r2_missing_searched": 94,
+        "r4_cur_sig_wrong+r4_false_inconsistency_exempt": 42,
+        "r4_cur_sig_wrong+r4_hist_spurious_change": 29,
+        "r4_hist_spurious_change": 23,
+        "r4_cur_sig_missing+r4_missing_searched_go": 18,
+        "r2_false_lamp_location": 15,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_false_inconsistency_exempt": 11,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_missing_searched_go": 9,
+        "r4_cur_sig_missing+r4_hist_spurious_change": 2,
+        "r1_missing_two_obj_binding": 2,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change": 1,
+        "r4_cur_sig_missing+r4_cur_sig_wrong+r4_hist_spurious_change+r4_missing_searched_go": 1,
+        "r4_cur_sig_wrong+r4_false_inconsistency_exempt+r4_hist_spurious_change": 1
+      },
+      "per_rule": {
+        "R1": {
+          "both_fired": 663,
+          "orig_only_fp": 0,
+          "cf_only_fn": 2,
+          "orig_total_penalties": 663,
+          "cf_total_penalties": 665,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.003008,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 2,
+          "fn_from_memory_missing_incl_both": 2,
+          "fn_missing_over_cf_penalties_strict": 0.003008,
+          "fn_missing_over_cf_penalties_incl_both": 0.003008,
+          "fn_missing_share_of_fn_strict": 1.0,
+          "fp_causes": {},
+          "fn_causes": {
+            "memory_missing": 2
+          }
+        },
+        "R2": {
+          "both_fired": 4412,
+          "orig_only_fp": 22,
+          "cf_only_fn": 109,
+          "orig_total_penalties": 4434,
+          "cf_total_penalties": 4521,
+          "false_penalty_rate": 0.004962,
+          "missed_penalty_rate": 0.02411,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": 0.0,
+          "fn_from_memory_missing_strict": 94,
+          "fn_from_memory_missing_incl_both": 94,
+          "fn_missing_over_cf_penalties_strict": 0.020792,
+          "fn_missing_over_cf_penalties_incl_both": 0.020792,
+          "fn_missing_share_of_fn_strict": 0.862385,
+          "fp_causes": {
+            "memory_missing": 22
+          },
+          "fn_causes": {
+            "memory_wrong": 15,
+            "memory_missing": 94
+          }
+        },
+        "R3": {
+          "both_fired": 0,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 0,
+          "cf_total_penalties": 0,
+          "false_penalty_rate": null,
+          "missed_penalty_rate": null,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": null,
+          "fp_wrong_over_orig_penalties_incl_both": null,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": null,
+          "fn_missing_over_cf_penalties_incl_both": null,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R4": {
+          "both_fired": 1136,
+          "orig_only_fp": 7,
+          "cf_only_fn": 137,
+          "orig_total_penalties": 1143,
+          "cf_total_penalties": 1273,
+          "false_penalty_rate": 0.006124,
+          "missed_penalty_rate": 0.10762,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 7,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.006124,
+          "fp_wrong_share_of_fp_strict": 0.0,
+          "fn_from_memory_missing_strict": 18,
+          "fn_from_memory_missing_incl_both": 42,
+          "fn_missing_over_cf_penalties_strict": 0.01414,
+          "fn_missing_over_cf_penalties_incl_both": 0.032993,
+          "fn_missing_share_of_fn_strict": 0.131387,
+          "fp_causes": {
+            "both": 7
+          },
+          "fn_causes": {
+            "memory_wrong": 95,
+            "both": 24,
+            "memory_missing": 18
+          }
+        },
+        "R5": {
+          "both_fired": 3,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 3,
+          "cf_total_penalties": 3,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        }
+      },
+      "examples": [
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 1,
+          "won": true,
+          "step": 13,
+          "round": 0,
+          "orig_cmd": "go to shelf 5",
+          "cf_cmd": "go to shelf 5",
+          "selection_flipped": false,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 2,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 1,
+          "won": true,
+          "step": 14,
+          "round": 0,
+          "orig_cmd": "go to shelf 6",
+          "cf_cmd": "go to shelf 6",
+          "selection_flipped": false,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 1,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 1,
+          "won": true,
+          "step": 15,
+          "round": 0,
+          "orig_cmd": "go to shelf 5",
+          "cf_cmd": "go to desk 1",
+          "selection_flipped": true,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 1,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 1,
+          "won": true,
+          "step": 16,
+          "round": 0,
+          "orig_cmd": "go to desk 2",
+          "cf_cmd": "go to desk 1",
+          "selection_flipped": true,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 2,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 1,
+          "won": true,
+          "step": 17,
+          "round": 0,
+          "orig_cmd": "go to shelf 3",
+          "cf_cmd": "go to desk 1",
+          "selection_flipped": true,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 0,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": [
+            {
+              "rule": "R2",
+              "command": "go to shelf 3",
+              "cand_idx": 1,
+              "cause": "memory_wrong",
+              "detail": "r2_false_lamp_location"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 1,
+          "won": true,
+          "step": 30,
+          "round": 0,
+          "orig_cmd": "take book 1 from bed 1",
+          "cf_cmd": "take book 1 from bed 1",
+          "selection_flipped": false,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R2",
+              "command": "go to shelf 3",
+              "cand_idx": 2,
+              "cause": "memory_wrong",
+              "detail": "r2_false_lamp_location"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 2,
+          "won": true,
+          "step": 15,
+          "round": 0,
+          "orig_cmd": "go to shelf 3",
+          "cf_cmd": "go to shelf 1",
+          "selection_flipped": true,
+          "fp_events": [],
+          "fn_events": [
+            {
+              "rule": "R2",
+              "command": "go to shelf 3",
+              "cand_idx": 2,
+              "cause": "memory_wrong",
+              "detail": "r2_false_lamp_location"
+            }
+          ]
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 2,
+          "won": true,
+          "step": 24,
+          "round": 0,
+          "orig_cmd": "go to shelf 6",
+          "cf_cmd": "go to shelf 6",
+          "selection_flipped": false,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 1,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 2,
+          "won": true,
+          "step": 26,
+          "round": 0,
+          "orig_cmd": "go to shelf 1",
+          "cf_cmd": "go to desk 1",
+          "selection_flipped": true,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 1,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 2,
+          "won": true,
+          "step": 27,
+          "round": 0,
+          "orig_cmd": "go to desk 1",
+          "cf_cmd": "go to desk 1",
+          "selection_flipped": false,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 0,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 2,
+          "won": true,
+          "step": 29,
+          "round": 0,
+          "orig_cmd": "go to desk 1",
+          "cf_cmd": "go to desk 1",
+          "selection_flipped": false,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 0,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            }
+          ],
+          "fn_events": []
+        },
+        {
+          "task_id": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+          "split": "valid_unseen",
+          "repeat_id": 2,
+          "won": true,
+          "step": 31,
+          "round": 0,
+          "orig_cmd": "go to shelf 3",
+          "cf_cmd": "go to desk 1",
+          "selection_flipped": true,
+          "fp_events": [
+            {
+              "rule": "R2",
+              "command": "go to desk 1",
+              "cand_idx": 1,
+              "cause": "memory_missing",
+              "detail": "r2_missing_lamp_location"
+            },
+            {
+              "rule": "R4",
+              "command": "go to desk 1",
+              "cand_idx": 1,
+              "cause": "both",
+              "detail": "r4_cur_sig_wrong+r4_missing_nav_purpose"
+            }
+          ],
+          "fn_events": [
+            {
+              "rule": "R2",
+              "command": "go to shelf 3",
+              "cand_idx": 0,
+              "cause": "memory_wrong",
+              "detail": "r2_false_lamp_location"
+            }
+          ]
+        }
+      ]
+    },
+    "M5-V_must_valid_seen": {
+      "episodes": 140,
+      "episodes_won": 126,
+      "decision_steps": 3884,
+      "skipped_malformed_rounds": 0,
+      "total_scored_rounds": 3883,
+      "non_empty_pool_rounds": 3883,
+      "multi_candidate_rounds": 3873,
+      "selection_changed_rounds": 0,
+      "selection_flip_rate": 0.0,
+      "selection_changed_multi_cand_rounds": 0,
+      "selection_flip_rate_multi_cand": 0.0,
+      "episodes_with_any_flip": 0,
+      "episode_flip_rate": 0.0,
+      "orig_changed_from_first_rounds": 665,
+      "cf_changed_from_first_rounds": 665,
+      "both_fired_penalties": 2626,
+      "orig_only_false_penalties": 0,
+      "cf_only_missed_penalties": 0,
+      "orig_total_penalties": 2626,
+      "cf_total_penalties": 2626,
+      "false_penalty_rate_overall": 0.0,
+      "missed_penalty_rate_overall": 0.0,
+      "fp_from_memory_wrong_strict": 0,
+      "fp_from_memory_wrong_incl_both": 0,
+      "fp_wrong_over_orig_penalties_strict": 0.0,
+      "fp_wrong_over_orig_penalties_incl_both": 0.0,
+      "fp_wrong_share_of_fp_strict": null,
+      "fp_wrong_share_of_fp_incl_both": null,
+      "fn_from_memory_missing_strict": 0,
+      "fn_from_memory_missing_incl_both": 0,
+      "fn_missing_over_cf_penalties_strict": 0.0,
+      "fn_missing_over_cf_penalties_incl_both": 0.0,
+      "fn_missing_share_of_fn_strict": null,
+      "fn_missing_share_of_fn_incl_both": null,
+      "fp_causes": {},
+      "fn_causes": {},
+      "fp_details": {},
+      "fn_details": {},
+      "per_rule": {
+        "R1": {
+          "both_fired": 186,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 186,
+          "cf_total_penalties": 186,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R2": {
+          "both_fired": 2075,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 2075,
+          "cf_total_penalties": 2075,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R3": {
+          "both_fired": 0,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 0,
+          "cf_total_penalties": 0,
+          "false_penalty_rate": null,
+          "missed_penalty_rate": null,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": null,
+          "fp_wrong_over_orig_penalties_incl_both": null,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": null,
+          "fn_missing_over_cf_penalties_incl_both": null,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R4": {
+          "both_fired": 360,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 360,
+          "cf_total_penalties": 360,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R5": {
+          "both_fired": 5,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 5,
+          "cf_total_penalties": 5,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        }
+      },
+      "examples": []
+    },
+    "M5-V_must_valid_unseen": {
+      "episodes": 134,
+      "episodes_won": 122,
+      "decision_steps": 3297,
+      "skipped_malformed_rounds": 0,
+      "total_scored_rounds": 3304,
+      "non_empty_pool_rounds": 3297,
+      "multi_candidate_rounds": 3279,
+      "selection_changed_rounds": 0,
+      "selection_flip_rate": 0.0,
+      "selection_changed_multi_cand_rounds": 0,
+      "selection_flip_rate_multi_cand": 0.0,
+      "episodes_with_any_flip": 0,
+      "episode_flip_rate": 0.0,
+      "orig_changed_from_first_rounds": 813,
+      "cf_changed_from_first_rounds": 813,
+      "both_fired_penalties": 2707,
+      "orig_only_false_penalties": 0,
+      "cf_only_missed_penalties": 0,
+      "orig_total_penalties": 2707,
+      "cf_total_penalties": 2707,
+      "false_penalty_rate_overall": 0.0,
+      "missed_penalty_rate_overall": 0.0,
+      "fp_from_memory_wrong_strict": 0,
+      "fp_from_memory_wrong_incl_both": 0,
+      "fp_wrong_over_orig_penalties_strict": 0.0,
+      "fp_wrong_over_orig_penalties_incl_both": 0.0,
+      "fp_wrong_share_of_fp_strict": null,
+      "fp_wrong_share_of_fp_incl_both": null,
+      "fn_from_memory_missing_strict": 0,
+      "fn_from_memory_missing_incl_both": 0,
+      "fn_missing_over_cf_penalties_strict": 0.0,
+      "fn_missing_over_cf_penalties_incl_both": 0.0,
+      "fn_missing_share_of_fn_strict": null,
+      "fn_missing_share_of_fn_incl_both": null,
+      "fp_causes": {},
+      "fn_causes": {},
+      "fp_details": {},
+      "fn_details": {},
+      "per_rule": {
+        "R1": {
+          "both_fired": 366,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 366,
+          "cf_total_penalties": 366,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R2": {
+          "both_fired": 1951,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 1951,
+          "cf_total_penalties": 1951,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R3": {
+          "both_fired": 0,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 0,
+          "cf_total_penalties": 0,
+          "false_penalty_rate": null,
+          "missed_penalty_rate": null,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": null,
+          "fp_wrong_over_orig_penalties_incl_both": null,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": null,
+          "fn_missing_over_cf_penalties_incl_both": null,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R4": {
+          "both_fired": 389,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 389,
+          "cf_total_penalties": 389,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        },
+        "R5": {
+          "both_fired": 1,
+          "orig_only_fp": 0,
+          "cf_only_fn": 0,
+          "orig_total_penalties": 1,
+          "cf_total_penalties": 1,
+          "false_penalty_rate": 0.0,
+          "missed_penalty_rate": 0.0,
+          "fp_from_memory_wrong_strict": 0,
+          "fp_from_memory_wrong_incl_both": 0,
+          "fp_wrong_over_orig_penalties_strict": 0.0,
+          "fp_wrong_over_orig_penalties_incl_both": 0.0,
+          "fp_wrong_share_of_fp_strict": null,
+          "fn_from_memory_missing_strict": 0,
+          "fn_from_memory_missing_incl_both": 0,
+          "fn_missing_over_cf_penalties_strict": 0.0,
+          "fn_missing_over_cf_penalties_incl_both": 0.0,
+          "fn_missing_share_of_fn_strict": null,
+          "fp_causes": {},
+          "fn_causes": {}
+        }
+      },
+      "examples": []
+    }
+  }
+}
