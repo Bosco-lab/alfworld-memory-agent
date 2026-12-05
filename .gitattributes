@@ -14,3 +14,5 @@ scripts/audit_verifier_logs.py text eol=lf
 scripts/compare_verifier_versions.py text eol=lf
 configs/verifier_final_v3_r2.json text eol=lf
 scripts/audit_in_view.py text eol=lf
+# E figure SVG hashes match the downloadable artifacts on every platform.
+reports/e_formal_20261205/*.svg text eol=lf

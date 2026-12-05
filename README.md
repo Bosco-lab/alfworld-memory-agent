@@ -130,6 +130,14 @@ python -m eval.formal_tables "$RUN_DIR/summary.jsonl" \
 
 Verify outputs in `work/repro_formal_stats/` (`table1_main_mid_r0.csv`, `table2_primary_SR30.csv`, `table6_stability_SR100.csv`, `budget_effects.csv`, `primary_SR30.png`, `cost_success.png`, `budget_effects.png`) against `reports/e_formal_20261205/`.
 
+### E figures and offline behavior tools (2026-12-05)
+
+The three E statistical supplement figures (`primary_SR30`, `cost_success`, `budget_effects`) now follow A's common visual specification: DejaVu Sans, the exact eight-group palette, 300 DPI PNG + editable-text SVG + PDF. Numerical results are unchanged. Future E figures use `eval.paper_style`; see [style checks](reports/e_formal_20261205/figure_style_receipt.json). Other members' Figure 1-6 files are untouched.
+
+E added `eval/behavior_metrics.py`, `behavior_runner.py`, `behavior_tables.py`, `behavior_reports.py`, `paper_style.py`, `formal_plotting.py`, and four behavior test files. See [E14](docs/E14_行为指标与绘图规范.md) for complete-trace repeated-search/loop definitions, exact replay checks, failure-symptom boundaries and the optional `eval.formal_tables --behavior` interface. The full 4,360-episode behavior run is in progress; its final aggregates are not certified or published in this update, and existing behavioral table placeholders remain explicit. D progress and C memory-error results remain separate inputs.
+
+Offline regression on the new E tools: **1,387 passed, 84 subtests passed**. The 51 frozen source hashes and YAML/profile/tag are unchanged; additional model requests: 0.
+
 ### Step 3.4: Reproduce offline counterfactual verifier analysis (`M4-V` and `M5-V`)
 
 ```bash
