@@ -1,0 +1,702 @@
+{
+  "schema_version": "fig6_failure_data_v1",
+  "source": "formal_4360_s100_20261202-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+  "repeat_id": 0,
+  "priority_order": [
+    "format_fallback",
+    "heavy_truncation",
+    "action_loop",
+    "invalid_action",
+    "step_limit"
+  ],
+  "methodology_note": "Mutually exclusive observed failure-mode symptoms on SR@100 non-winning episodes (repeat_id=0); not causal root-cause labels.",
+  "arms": [
+    {
+      "arm_id": "mid/M1",
+      "tier": "mid",
+      "group": "M1",
+      "splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "total": 274,
+      "won_sr100": 246,
+      "won_sr30": 192,
+      "failed_sr100": 28,
+      "failure_rate_sr100_pct": 10.219,
+      "non_win_sr30": 82,
+      "won_after_30": 54,
+      "symptoms": {
+        "format_fallback": 2,
+        "heavy_truncation": 0,
+        "action_loop": 9,
+        "invalid_action": 9,
+        "step_limit": 8
+      },
+      "symptom_pct_of_total": {
+        "format_fallback": 0.7299,
+        "heavy_truncation": 0.0,
+        "action_loop": 3.2847,
+        "invalid_action": 3.2847,
+        "step_limit": 2.9197
+      },
+      "by_split": {
+        "valid_seen": {
+          "total": 140,
+          "won_sr100": 127,
+          "won_sr30": 103,
+          "failed_sr100": 13,
+          "failure_rate_sr100_pct": 9.2857,
+          "non_win_sr30": 37,
+          "won_after_30": 24,
+          "symptoms": {
+            "format_fallback": 1,
+            "heavy_truncation": 0,
+            "action_loop": 3,
+            "invalid_action": 7,
+            "step_limit": 2
+          }
+        },
+        "valid_unseen": {
+          "total": 134,
+          "won_sr100": 119,
+          "won_sr30": 89,
+          "failed_sr100": 15,
+          "failure_rate_sr100_pct": 11.194,
+          "non_win_sr30": 45,
+          "won_after_30": 30,
+          "symptoms": {
+            "format_fallback": 1,
+            "heavy_truncation": 0,
+            "action_loop": 6,
+            "invalid_action": 2,
+            "step_limit": 6
+          }
+        }
+      }
+    },
+    {
+      "arm_id": "mid/M2",
+      "tier": "mid",
+      "group": "M2",
+      "splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "total": 274,
+      "won_sr100": 248,
+      "won_sr30": 204,
+      "failed_sr100": 26,
+      "failure_rate_sr100_pct": 9.4891,
+      "non_win_sr30": 70,
+      "won_after_30": 44,
+      "symptoms": {
+        "format_fallback": 5,
+        "heavy_truncation": 21,
+        "action_loop": 0,
+        "invalid_action": 0,
+        "step_limit": 0
+      },
+      "symptom_pct_of_total": {
+        "format_fallback": 1.8248,
+        "heavy_truncation": 7.6642,
+        "action_loop": 0.0,
+        "invalid_action": 0.0,
+        "step_limit": 0.0
+      },
+      "by_split": {
+        "valid_seen": {
+          "total": 140,
+          "won_sr100": 126,
+          "won_sr30": 99,
+          "failed_sr100": 14,
+          "failure_rate_sr100_pct": 10.0,
+          "non_win_sr30": 41,
+          "won_after_30": 27,
+          "symptoms": {
+            "format_fallback": 2,
+            "heavy_truncation": 12,
+            "action_loop": 0,
+            "invalid_action": 0,
+            "step_limit": 0
+          }
+        },
+        "valid_unseen": {
+          "total": 134,
+          "won_sr100": 122,
+          "won_sr30": 105,
+          "failed_sr100": 12,
+          "failure_rate_sr100_pct": 8.9552,
+          "non_win_sr30": 29,
+          "won_after_30": 17,
+          "symptoms": {
+            "format_fallback": 3,
+            "heavy_truncation": 9,
+            "action_loop": 0,
+            "invalid_action": 0,
+            "step_limit": 0
+          }
+        }
+      }
+    },
+    {
+      "arm_id": "mid/M3",
+      "tier": "mid",
+      "group": "M3",
+      "splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "total": 274,
+      "won_sr100": 246,
+      "won_sr30": 198,
+      "failed_sr100": 28,
+      "failure_rate_sr100_pct": 10.219,
+      "non_win_sr30": 76,
+      "won_after_30": 48,
+      "symptoms": {
+        "format_fallback": 6,
+        "heavy_truncation": 8,
+        "action_loop": 14,
+        "invalid_action": 0,
+        "step_limit": 0
+      },
+      "symptom_pct_of_total": {
+        "format_fallback": 2.1898,
+        "heavy_truncation": 2.9197,
+        "action_loop": 5.1095,
+        "invalid_action": 0.0,
+        "step_limit": 0.0
+      },
+      "by_split": {
+        "valid_seen": {
+          "total": 140,
+          "won_sr100": 128,
+          "won_sr30": 111,
+          "failed_sr100": 12,
+          "failure_rate_sr100_pct": 8.5714,
+          "non_win_sr30": 29,
+          "won_after_30": 17,
+          "symptoms": {
+            "format_fallback": 2,
+            "heavy_truncation": 4,
+            "action_loop": 6,
+            "invalid_action": 0,
+            "step_limit": 0
+          }
+        },
+        "valid_unseen": {
+          "total": 134,
+          "won_sr100": 118,
+          "won_sr30": 87,
+          "failed_sr100": 16,
+          "failure_rate_sr100_pct": 11.9403,
+          "non_win_sr30": 47,
+          "won_after_30": 31,
+          "symptoms": {
+            "format_fallback": 4,
+            "heavy_truncation": 4,
+            "action_loop": 8,
+            "invalid_action": 0,
+            "step_limit": 0
+          }
+        }
+      }
+    },
+    {
+      "arm_id": "mid/M4",
+      "tier": "mid",
+      "group": "M4",
+      "splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "total": 274,
+      "won_sr100": 234,
+      "won_sr30": 174,
+      "failed_sr100": 40,
+      "failure_rate_sr100_pct": 14.5985,
+      "non_win_sr30": 100,
+      "won_after_30": 60,
+      "symptoms": {
+        "format_fallback": 2,
+        "heavy_truncation": 2,
+        "action_loop": 32,
+        "invalid_action": 3,
+        "step_limit": 1
+      },
+      "symptom_pct_of_total": {
+        "format_fallback": 0.7299,
+        "heavy_truncation": 0.7299,
+        "action_loop": 11.6788,
+        "invalid_action": 1.0949,
+        "step_limit": 0.365
+      },
+      "by_split": {
+        "valid_seen": {
+          "total": 140,
+          "won_sr100": 121,
+          "won_sr30": 88,
+          "failed_sr100": 19,
+          "failure_rate_sr100_pct": 13.5714,
+          "non_win_sr30": 52,
+          "won_after_30": 33,
+          "symptoms": {
+            "format_fallback": 1,
+            "heavy_truncation": 0,
+            "action_loop": 16,
+            "invalid_action": 1,
+            "step_limit": 1
+          }
+        },
+        "valid_unseen": {
+          "total": 134,
+          "won_sr100": 113,
+          "won_sr30": 86,
+          "failed_sr100": 21,
+          "failure_rate_sr100_pct": 15.6716,
+          "non_win_sr30": 48,
+          "won_after_30": 27,
+          "symptoms": {
+            "format_fallback": 1,
+            "heavy_truncation": 2,
+            "action_loop": 16,
+            "invalid_action": 2,
+            "step_limit": 0
+          }
+        }
+      }
+    },
+    {
+      "arm_id": "mid/M5",
+      "tier": "mid",
+      "group": "M5",
+      "splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "total": 274,
+      "won_sr100": 247,
+      "won_sr30": 181,
+      "failed_sr100": 27,
+      "failure_rate_sr100_pct": 9.854,
+      "non_win_sr30": 93,
+      "won_after_30": 66,
+      "symptoms": {
+        "format_fallback": 0,
+        "heavy_truncation": 2,
+        "action_loop": 20,
+        "invalid_action": 4,
+        "step_limit": 1
+      },
+      "symptom_pct_of_total": {
+        "format_fallback": 0.0,
+        "heavy_truncation": 0.7299,
+        "action_loop": 7.2993,
+        "invalid_action": 1.4599,
+        "step_limit": 0.365
+      },
+      "by_split": {
+        "valid_seen": {
+          "total": 140,
+          "won_sr100": 127,
+          "won_sr30": 89,
+          "failed_sr100": 13,
+          "failure_rate_sr100_pct": 9.2857,
+          "non_win_sr30": 51,
+          "won_after_30": 38,
+          "symptoms": {
+            "format_fallback": 0,
+            "heavy_truncation": 1,
+            "action_loop": 9,
+            "invalid_action": 3,
+            "step_limit": 0
+          }
+        },
+        "valid_unseen": {
+          "total": 134,
+          "won_sr100": 120,
+          "won_sr30": 92,
+          "failed_sr100": 14,
+          "failure_rate_sr100_pct": 10.4478,
+          "non_win_sr30": 42,
+          "won_after_30": 28,
+          "symptoms": {
+            "format_fallback": 0,
+            "heavy_truncation": 1,
+            "action_loop": 11,
+            "invalid_action": 1,
+            "step_limit": 1
+          }
+        }
+      }
+    },
+    {
+      "arm_id": "mid/M4-V",
+      "tier": "mid",
+      "group": "M4-V",
+      "splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "total": 274,
+      "won_sr100": 247,
+      "won_sr30": 204,
+      "failed_sr100": 27,
+      "failure_rate_sr100_pct": 9.854,
+      "non_win_sr30": 70,
+      "won_after_30": 43,
+      "symptoms": {
+        "format_fallback": 0,
+        "heavy_truncation": 0,
+        "action_loop": 12,
+        "invalid_action": 0,
+        "step_limit": 15
+      },
+      "symptom_pct_of_total": {
+        "format_fallback": 0.0,
+        "heavy_truncation": 0.0,
+        "action_loop": 4.3796,
+        "invalid_action": 0.0,
+        "step_limit": 5.4745
+      },
+      "by_split": {
+        "valid_seen": {
+          "total": 140,
+          "won_sr100": 127,
+          "won_sr30": 101,
+          "failed_sr100": 13,
+          "failure_rate_sr100_pct": 9.2857,
+          "non_win_sr30": 39,
+          "won_after_30": 26,
+          "symptoms": {
+            "format_fallback": 0,
+            "heavy_truncation": 0,
+            "action_loop": 4,
+            "invalid_action": 0,
+            "step_limit": 9
+          }
+        },
+        "valid_unseen": {
+          "total": 134,
+          "won_sr100": 120,
+          "won_sr30": 103,
+          "failed_sr100": 14,
+          "failure_rate_sr100_pct": 10.4478,
+          "non_win_sr30": 31,
+          "won_after_30": 17,
+          "symptoms": {
+            "format_fallback": 0,
+            "heavy_truncation": 0,
+            "action_loop": 8,
+            "invalid_action": 0,
+            "step_limit": 6
+          }
+        }
+      }
+    },
+    {
+      "arm_id": "mid/M5-V",
+      "tier": "mid",
+      "group": "M5-V",
+      "splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "total": 274,
+      "won_sr100": 248,
+      "won_sr30": 205,
+      "failed_sr100": 26,
+      "failure_rate_sr100_pct": 9.4891,
+      "non_win_sr30": 69,
+      "won_after_30": 43,
+      "symptoms": {
+        "format_fallback": 0,
+        "heavy_truncation": 6,
+        "action_loop": 13,
+        "invalid_action": 0,
+        "step_limit": 7
+      },
+      "symptom_pct_of_total": {
+        "format_fallback": 0.0,
+        "heavy_truncation": 2.1898,
+        "action_loop": 4.7445,
+        "invalid_action": 0.0,
+        "step_limit": 2.5547
+      },
+      "by_split": {
+        "valid_seen": {
+          "total": 140,
+          "won_sr100": 126,
+          "won_sr30": 99,
+          "failed_sr100": 14,
+          "failure_rate_sr100_pct": 10.0,
+          "non_win_sr30": 41,
+          "won_after_30": 27,
+          "symptoms": {
+            "format_fallback": 0,
+            "heavy_truncation": 4,
+            "action_loop": 7,
+            "invalid_action": 0,
+            "step_limit": 3
+          }
+        },
+        "valid_unseen": {
+          "total": 134,
+          "won_sr100": 122,
+          "won_sr30": 106,
+          "failed_sr100": 12,
+          "failure_rate_sr100_pct": 8.9552,
+          "non_win_sr30": 28,
+          "won_after_30": 16,
+          "symptoms": {
+            "format_fallback": 0,
+            "heavy_truncation": 2,
+            "action_loop": 6,
+            "invalid_action": 0,
+            "step_limit": 4
+          }
+        }
+      }
+    },
+    {
+      "arm_id": "mid/M4-SC",
+      "tier": "mid",
+      "group": "M4-SC",
+      "splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "total": 274,
+      "won_sr100": 235,
+      "won_sr30": 183,
+      "failed_sr100": 39,
+      "failure_rate_sr100_pct": 14.2336,
+      "non_win_sr30": 91,
+      "won_after_30": 52,
+      "symptoms": {
+        "format_fallback": 0,
+        "heavy_truncation": 1,
+        "action_loop": 35,
+        "invalid_action": 2,
+        "step_limit": 1
+      },
+      "symptom_pct_of_total": {
+        "format_fallback": 0.0,
+        "heavy_truncation": 0.365,
+        "action_loop": 12.7737,
+        "invalid_action": 0.7299,
+        "step_limit": 0.365
+      },
+      "by_split": {
+        "valid_seen": {
+          "total": 140,
+          "won_sr100": 120,
+          "won_sr30": 91,
+          "failed_sr100": 20,
+          "failure_rate_sr100_pct": 14.2857,
+          "non_win_sr30": 49,
+          "won_after_30": 29,
+          "symptoms": {
+            "format_fallback": 0,
+            "heavy_truncation": 0,
+            "action_loop": 19,
+            "invalid_action": 1,
+            "step_limit": 0
+          }
+        },
+        "valid_unseen": {
+          "total": 134,
+          "won_sr100": 115,
+          "won_sr30": 92,
+          "failed_sr100": 19,
+          "failure_rate_sr100_pct": 14.1791,
+          "non_win_sr30": 42,
+          "won_after_30": 23,
+          "symptoms": {
+            "format_fallback": 0,
+            "heavy_truncation": 1,
+            "action_loop": 16,
+            "invalid_action": 1,
+            "step_limit": 1
+          }
+        }
+      }
+    },
+    {
+      "arm_id": "tight/M2",
+      "tier": "tight",
+      "group": "M2",
+      "splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "total": 274,
+      "won_sr100": 244,
+      "won_sr30": 190,
+      "failed_sr100": 30,
+      "failure_rate_sr100_pct": 10.9489,
+      "non_win_sr30": 84,
+      "won_after_30": 54,
+      "symptoms": {
+        "format_fallback": 2,
+        "heavy_truncation": 28,
+        "action_loop": 0,
+        "invalid_action": 0,
+        "step_limit": 0
+      },
+      "symptom_pct_of_total": {
+        "format_fallback": 0.7299,
+        "heavy_truncation": 10.219,
+        "action_loop": 0.0,
+        "invalid_action": 0.0,
+        "step_limit": 0.0
+      },
+      "by_split": {
+        "valid_seen": {
+          "total": 140,
+          "won_sr100": 127,
+          "won_sr30": 98,
+          "failed_sr100": 13,
+          "failure_rate_sr100_pct": 9.2857,
+          "non_win_sr30": 42,
+          "won_after_30": 29,
+          "symptoms": {
+            "format_fallback": 0,
+            "heavy_truncation": 13,
+            "action_loop": 0,
+            "invalid_action": 0,
+            "step_limit": 0
+          }
+        },
+        "valid_unseen": {
+          "total": 134,
+          "won_sr100": 117,
+          "won_sr30": 92,
+          "failed_sr100": 17,
+          "failure_rate_sr100_pct": 12.6866,
+          "non_win_sr30": 42,
+          "won_after_30": 25,
+          "symptoms": {
+            "format_fallback": 2,
+            "heavy_truncation": 15,
+            "action_loop": 0,
+            "invalid_action": 0,
+            "step_limit": 0
+          }
+        }
+      }
+    },
+    {
+      "arm_id": "tight/M3",
+      "tier": "tight",
+      "group": "M3",
+      "splits": [
+        "valid_unseen"
+      ],
+      "total": 134,
+      "won_sr100": 112,
+      "won_sr30": 97,
+      "failed_sr100": 22,
+      "failure_rate_sr100_pct": 16.4179,
+      "non_win_sr30": 37,
+      "won_after_30": 15,
+      "symptoms": {
+        "format_fallback": 1,
+        "heavy_truncation": 13,
+        "action_loop": 8,
+        "invalid_action": 0,
+        "step_limit": 0
+      },
+      "symptom_pct_of_total": {
+        "format_fallback": 0.7463,
+        "heavy_truncation": 9.7015,
+        "action_loop": 5.9701,
+        "invalid_action": 0.0,
+        "step_limit": 0.0
+      },
+      "by_split": {
+        "valid_unseen": {
+          "total": 134,
+          "won_sr100": 112,
+          "won_sr30": 97,
+          "failed_sr100": 22,
+          "failure_rate_sr100_pct": 16.4179,
+          "non_win_sr30": 37,
+          "won_after_30": 15,
+          "symptoms": {
+            "format_fallback": 1,
+            "heavy_truncation": 13,
+            "action_loop": 8,
+            "invalid_action": 0,
+            "step_limit": 0
+          }
+        }
+      }
+    },
+    {
+      "arm_id": "tight/M4",
+      "tier": "tight",
+      "group": "M4",
+      "splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "total": 274,
+      "won_sr100": 190,
+      "won_sr30": 161,
+      "failed_sr100": 84,
+      "failure_rate_sr100_pct": 30.6569,
+      "non_win_sr30": 113,
+      "won_after_30": 29,
+      "symptoms": {
+        "format_fallback": 1,
+        "heavy_truncation": 83,
+        "action_loop": 0,
+        "invalid_action": 0,
+        "step_limit": 0
+      },
+      "symptom_pct_of_total": {
+        "format_fallback": 0.365,
+        "heavy_truncation": 30.292,
+        "action_loop": 0.0,
+        "invalid_action": 0.0,
+        "step_limit": 0.0
+      },
+      "by_split": {
+        "valid_seen": {
+          "total": 140,
+          "won_sr100": 101,
+          "won_sr30": 83,
+          "failed_sr100": 39,
+          "failure_rate_sr100_pct": 27.8571,
+          "non_win_sr30": 57,
+          "won_after_30": 18,
+          "symptoms": {
+            "format_fallback": 1,
+            "heavy_truncation": 38,
+            "action_loop": 0,
+            "invalid_action": 0,
+            "step_limit": 0
+          }
+        },
+        "valid_unseen": {
+          "total": 134,
+          "won_sr100": 89,
+          "won_sr30": 78,
+          "failed_sr100": 45,
+          "failure_rate_sr100_pct": 33.5821,
+          "non_win_sr30": 56,
+          "won_after_30": 11,
+          "symptoms": {
+            "format_fallback": 0,
+            "heavy_truncation": 45,
+            "action_loop": 0,
+            "invalid_action": 0,
+            "step_limit": 0
+          }
+        }
+      }
+    }
+  ]
+}

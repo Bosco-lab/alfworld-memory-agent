@@ -1,0 +1,1168 @@
+{
+  "schema_version": "fig5_task_type_data_v1",
+  "budget_tier": "mid",
+  "budget_tokens": 1700,
+  "repeat_id": 0,
+  "groups": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M4-V",
+    "M5-V",
+    "M4-SC"
+  ],
+  "splits": {
+    "valid_seen": {
+      "total_episodes_per_group": 140,
+      "categories": [
+        {
+          "task_type": "pick_and_place_simple",
+          "label": "Simple Place",
+          "episodes_per_group": 35,
+          "groups": {
+            "M1": {
+              "episodes": 35,
+              "sr30_wins": 33,
+              "sr30_pct": 94.29,
+              "wilson_low_pct": 81.39,
+              "wilson_high_pct": 98.42,
+              "sr100_wins": 35,
+              "sr100_pct": 100.0,
+              "sr20_wins": 30,
+              "sr20_pct": 85.71
+            },
+            "M2": {
+              "episodes": 35,
+              "sr30_wins": 33,
+              "sr30_pct": 94.29,
+              "wilson_low_pct": 81.39,
+              "wilson_high_pct": 98.42,
+              "sr100_wins": 35,
+              "sr100_pct": 100.0,
+              "sr20_wins": 29,
+              "sr20_pct": 82.86
+            },
+            "M3": {
+              "episodes": 35,
+              "sr30_wins": 32,
+              "sr30_pct": 91.43,
+              "wilson_low_pct": 77.62,
+              "wilson_high_pct": 97.04,
+              "sr100_wins": 35,
+              "sr100_pct": 100.0,
+              "sr20_wins": 31,
+              "sr20_pct": 88.57
+            },
+            "M4": {
+              "episodes": 35,
+              "sr30_wins": 30,
+              "sr30_pct": 85.71,
+              "wilson_low_pct": 70.62,
+              "wilson_high_pct": 93.74,
+              "sr100_wins": 34,
+              "sr100_pct": 97.14,
+              "sr20_wins": 28,
+              "sr20_pct": 80.0
+            },
+            "M5": {
+              "episodes": 35,
+              "sr30_wins": 30,
+              "sr30_pct": 85.71,
+              "wilson_low_pct": 70.62,
+              "wilson_high_pct": 93.74,
+              "sr100_wins": 35,
+              "sr100_pct": 100.0,
+              "sr20_wins": 26,
+              "sr20_pct": 74.29
+            },
+            "M4-V": {
+              "episodes": 35,
+              "sr30_wins": 31,
+              "sr30_pct": 88.57,
+              "wilson_low_pct": 74.05,
+              "wilson_high_pct": 95.46,
+              "sr100_wins": 35,
+              "sr100_pct": 100.0,
+              "sr20_wins": 28,
+              "sr20_pct": 80.0
+            },
+            "M5-V": {
+              "episodes": 35,
+              "sr30_wins": 32,
+              "sr30_pct": 91.43,
+              "wilson_low_pct": 77.62,
+              "wilson_high_pct": 97.04,
+              "sr100_wins": 35,
+              "sr100_pct": 100.0,
+              "sr20_wins": 30,
+              "sr20_pct": 85.71
+            },
+            "M4-SC": {
+              "episodes": 35,
+              "sr30_wins": 29,
+              "sr30_pct": 82.86,
+              "wilson_low_pct": 67.32,
+              "wilson_high_pct": 91.9,
+              "sr100_wins": 34,
+              "sr100_pct": 97.14,
+              "sr20_wins": 27,
+              "sr20_pct": 77.14
+            }
+          }
+        },
+        {
+          "task_type": "look_at_obj_in_light",
+          "label": "Look in Light",
+          "episodes_per_group": 13,
+          "groups": {
+            "M1": {
+              "episodes": 13,
+              "sr30_wins": 12,
+              "sr30_pct": 92.31,
+              "wilson_low_pct": 66.69,
+              "wilson_high_pct": 98.63,
+              "sr100_wins": 13,
+              "sr100_pct": 100.0,
+              "sr20_wins": 9,
+              "sr20_pct": 69.23
+            },
+            "M2": {
+              "episodes": 13,
+              "sr30_wins": 10,
+              "sr30_pct": 76.92,
+              "wilson_low_pct": 49.74,
+              "wilson_high_pct": 91.82,
+              "sr100_wins": 11,
+              "sr100_pct": 84.62,
+              "sr20_wins": 10,
+              "sr20_pct": 76.92
+            },
+            "M3": {
+              "episodes": 13,
+              "sr30_wins": 13,
+              "sr30_pct": 100.0,
+              "wilson_low_pct": 77.19,
+              "wilson_high_pct": 100.0,
+              "sr100_wins": 13,
+              "sr100_pct": 100.0,
+              "sr20_wins": 13,
+              "sr20_pct": 100.0
+            },
+            "M4": {
+              "episodes": 13,
+              "sr30_wins": 9,
+              "sr30_pct": 69.23,
+              "wilson_low_pct": 42.37,
+              "wilson_high_pct": 87.32,
+              "sr100_wins": 10,
+              "sr100_pct": 76.92,
+              "sr20_wins": 8,
+              "sr20_pct": 61.54
+            },
+            "M5": {
+              "episodes": 13,
+              "sr30_wins": 9,
+              "sr30_pct": 69.23,
+              "wilson_low_pct": 42.37,
+              "wilson_high_pct": 87.32,
+              "sr100_wins": 12,
+              "sr100_pct": 92.31,
+              "sr20_wins": 7,
+              "sr20_pct": 53.85
+            },
+            "M4-V": {
+              "episodes": 13,
+              "sr30_wins": 10,
+              "sr30_pct": 76.92,
+              "wilson_low_pct": 49.74,
+              "wilson_high_pct": 91.82,
+              "sr100_wins": 12,
+              "sr100_pct": 92.31,
+              "sr20_wins": 9,
+              "sr20_pct": 69.23
+            },
+            "M5-V": {
+              "episodes": 13,
+              "sr30_wins": 10,
+              "sr30_pct": 76.92,
+              "wilson_low_pct": 49.74,
+              "wilson_high_pct": 91.82,
+              "sr100_wins": 11,
+              "sr100_pct": 84.62,
+              "sr20_wins": 9,
+              "sr20_pct": 69.23
+            },
+            "M4-SC": {
+              "episodes": 13,
+              "sr30_wins": 8,
+              "sr30_pct": 61.54,
+              "wilson_low_pct": 35.52,
+              "wilson_high_pct": 82.29,
+              "sr100_wins": 9,
+              "sr100_pct": 69.23,
+              "sr20_wins": 8,
+              "sr20_pct": 61.54
+            }
+          }
+        },
+        {
+          "task_type": "pick_clean_then_place_in_recep",
+          "label": "Clean & Place",
+          "episodes_per_group": 27,
+          "groups": {
+            "M1": {
+              "episodes": 27,
+              "sr30_wins": 16,
+              "sr30_pct": 59.26,
+              "wilson_low_pct": 40.73,
+              "wilson_high_pct": 75.49,
+              "sr100_wins": 23,
+              "sr100_pct": 85.19,
+              "sr20_wins": 12,
+              "sr20_pct": 44.44
+            },
+            "M2": {
+              "episodes": 27,
+              "sr30_wins": 15,
+              "sr30_pct": 55.56,
+              "wilson_low_pct": 37.31,
+              "wilson_high_pct": 72.41,
+              "sr100_wins": 25,
+              "sr100_pct": 92.59,
+              "sr20_wins": 10,
+              "sr20_pct": 37.04
+            },
+            "M3": {
+              "episodes": 27,
+              "sr30_wins": 24,
+              "sr30_pct": 88.89,
+              "wilson_low_pct": 71.94,
+              "wilson_high_pct": 96.15,
+              "sr100_wins": 25,
+              "sr100_pct": 92.59,
+              "sr20_wins": 22,
+              "sr20_pct": 81.48
+            },
+            "M4": {
+              "episodes": 27,
+              "sr30_wins": 15,
+              "sr30_pct": 55.56,
+              "wilson_low_pct": 37.31,
+              "wilson_high_pct": 72.41,
+              "sr100_wins": 23,
+              "sr100_pct": 85.19,
+              "sr20_wins": 13,
+              "sr20_pct": 48.15
+            },
+            "M5": {
+              "episodes": 27,
+              "sr30_wins": 14,
+              "sr30_pct": 51.85,
+              "wilson_low_pct": 33.99,
+              "wilson_high_pct": 69.26,
+              "sr100_wins": 23,
+              "sr100_pct": 85.19,
+              "sr20_wins": 13,
+              "sr20_pct": 48.15
+            },
+            "M4-V": {
+              "episodes": 27,
+              "sr30_wins": 18,
+              "sr30_pct": 66.67,
+              "wilson_low_pct": 47.82,
+              "wilson_high_pct": 81.36,
+              "sr100_wins": 24,
+              "sr100_pct": 88.89,
+              "sr20_wins": 13,
+              "sr20_pct": 48.15
+            },
+            "M5-V": {
+              "episodes": 27,
+              "sr30_wins": 18,
+              "sr30_pct": 66.67,
+              "wilson_low_pct": 47.82,
+              "wilson_high_pct": 81.36,
+              "sr100_wins": 24,
+              "sr100_pct": 88.89,
+              "sr20_wins": 12,
+              "sr20_pct": 44.44
+            },
+            "M4-SC": {
+              "episodes": 27,
+              "sr30_wins": 15,
+              "sr30_pct": 55.56,
+              "wilson_low_pct": 37.31,
+              "wilson_high_pct": 72.41,
+              "sr100_wins": 23,
+              "sr100_pct": 85.19,
+              "sr20_wins": 12,
+              "sr20_pct": 44.44
+            }
+          }
+        },
+        {
+          "task_type": "pick_heat_then_place_in_recep",
+          "label": "Heat & Place",
+          "episodes_per_group": 16,
+          "groups": {
+            "M1": {
+              "episodes": 16,
+              "sr30_wins": 10,
+              "sr30_pct": 62.5,
+              "wilson_low_pct": 38.64,
+              "wilson_high_pct": 81.52,
+              "sr100_wins": 14,
+              "sr100_pct": 87.5,
+              "sr20_wins": 4,
+              "sr20_pct": 25.0
+            },
+            "M2": {
+              "episodes": 16,
+              "sr30_wins": 6,
+              "sr30_pct": 37.5,
+              "wilson_low_pct": 18.48,
+              "wilson_high_pct": 61.36,
+              "sr100_wins": 10,
+              "sr100_pct": 62.5,
+              "sr20_wins": 5,
+              "sr20_pct": 31.25
+            },
+            "M3": {
+              "episodes": 16,
+              "sr30_wins": 5,
+              "sr30_pct": 31.25,
+              "wilson_low_pct": 14.16,
+              "wilson_high_pct": 55.6,
+              "sr100_wins": 12,
+              "sr100_pct": 75.0,
+              "sr20_wins": 2,
+              "sr20_pct": 12.5
+            },
+            "M4": {
+              "episodes": 16,
+              "sr30_wins": 8,
+              "sr30_pct": 50.0,
+              "wilson_low_pct": 28.0,
+              "wilson_high_pct": 72.0,
+              "sr100_wins": 13,
+              "sr100_pct": 81.25,
+              "sr20_wins": 6,
+              "sr20_pct": 37.5
+            },
+            "M5": {
+              "episodes": 16,
+              "sr30_wins": 8,
+              "sr30_pct": 50.0,
+              "wilson_low_pct": 28.0,
+              "wilson_high_pct": 72.0,
+              "sr100_wins": 13,
+              "sr100_pct": 81.25,
+              "sr20_wins": 5,
+              "sr20_pct": 31.25
+            },
+            "M4-V": {
+              "episodes": 16,
+              "sr30_wins": 11,
+              "sr30_pct": 68.75,
+              "wilson_low_pct": 44.4,
+              "wilson_high_pct": 85.84,
+              "sr100_wins": 13,
+              "sr100_pct": 81.25,
+              "sr20_wins": 8,
+              "sr20_pct": 50.0
+            },
+            "M5-V": {
+              "episodes": 16,
+              "sr30_wins": 8,
+              "sr30_pct": 50.0,
+              "wilson_low_pct": 28.0,
+              "wilson_high_pct": 72.0,
+              "sr100_wins": 13,
+              "sr100_pct": 81.25,
+              "sr20_wins": 8,
+              "sr20_pct": 50.0
+            },
+            "M4-SC": {
+              "episodes": 16,
+              "sr30_wins": 9,
+              "sr30_pct": 56.25,
+              "wilson_low_pct": 33.18,
+              "wilson_high_pct": 76.9,
+              "sr100_wins": 13,
+              "sr100_pct": 81.25,
+              "sr20_wins": 6,
+              "sr20_pct": 37.5
+            }
+          }
+        },
+        {
+          "task_type": "pick_cool_then_place_in_recep",
+          "label": "Cool & Place",
+          "episodes_per_group": 25,
+          "groups": {
+            "M1": {
+              "episodes": 25,
+              "sr30_wins": 14,
+              "sr30_pct": 56.0,
+              "wilson_low_pct": 37.07,
+              "wilson_high_pct": 73.33,
+              "sr100_wins": 19,
+              "sr100_pct": 76.0,
+              "sr20_wins": 12,
+              "sr20_pct": 48.0
+            },
+            "M2": {
+              "episodes": 25,
+              "sr30_wins": 14,
+              "sr30_pct": 56.0,
+              "wilson_low_pct": 37.07,
+              "wilson_high_pct": 73.33,
+              "sr100_wins": 22,
+              "sr100_pct": 88.0,
+              "sr20_wins": 10,
+              "sr20_pct": 40.0
+            },
+            "M3": {
+              "episodes": 25,
+              "sr30_wins": 15,
+              "sr30_pct": 60.0,
+              "wilson_low_pct": 40.74,
+              "wilson_high_pct": 76.6,
+              "sr100_wins": 21,
+              "sr100_pct": 84.0,
+              "sr20_wins": 11,
+              "sr20_pct": 44.0
+            },
+            "M4": {
+              "episodes": 25,
+              "sr30_wins": 9,
+              "sr30_pct": 36.0,
+              "wilson_low_pct": 20.25,
+              "wilson_high_pct": 55.48,
+              "sr100_wins": 18,
+              "sr100_pct": 72.0,
+              "sr20_wins": 8,
+              "sr20_pct": 32.0
+            },
+            "M5": {
+              "episodes": 25,
+              "sr30_wins": 12,
+              "sr30_pct": 48.0,
+              "wilson_low_pct": 30.03,
+              "wilson_high_pct": 66.5,
+              "sr100_wins": 21,
+              "sr100_pct": 84.0,
+              "sr20_wins": 9,
+              "sr20_pct": 36.0
+            },
+            "M4-V": {
+              "episodes": 25,
+              "sr30_wins": 12,
+              "sr30_pct": 48.0,
+              "wilson_low_pct": 30.03,
+              "wilson_high_pct": 66.5,
+              "sr100_wins": 20,
+              "sr100_pct": 80.0,
+              "sr20_wins": 11,
+              "sr20_pct": 44.0
+            },
+            "M5-V": {
+              "episodes": 25,
+              "sr30_wins": 11,
+              "sr30_pct": 44.0,
+              "wilson_low_pct": 26.67,
+              "wilson_high_pct": 62.93,
+              "sr100_wins": 19,
+              "sr100_pct": 76.0,
+              "sr20_wins": 8,
+              "sr20_pct": 32.0
+            },
+            "M4-SC": {
+              "episodes": 25,
+              "sr30_wins": 13,
+              "sr30_pct": 52.0,
+              "wilson_low_pct": 33.5,
+              "wilson_high_pct": 69.97,
+              "sr100_wins": 18,
+              "sr100_pct": 72.0,
+              "sr20_wins": 10,
+              "sr20_pct": 40.0
+            }
+          }
+        },
+        {
+          "task_type": "pick_two_obj_and_place",
+          "label": "Two Objects",
+          "episodes_per_group": 24,
+          "groups": {
+            "M1": {
+              "episodes": 24,
+              "sr30_wins": 18,
+              "sr30_pct": 75.0,
+              "wilson_low_pct": 55.1,
+              "wilson_high_pct": 88.0,
+              "sr100_wins": 23,
+              "sr100_pct": 95.83,
+              "sr20_wins": 13,
+              "sr20_pct": 54.17
+            },
+            "M2": {
+              "episodes": 24,
+              "sr30_wins": 21,
+              "sr30_pct": 87.5,
+              "wilson_low_pct": 69.0,
+              "wilson_high_pct": 95.66,
+              "sr100_wins": 23,
+              "sr100_pct": 95.83,
+              "sr20_wins": 16,
+              "sr20_pct": 66.67
+            },
+            "M3": {
+              "episodes": 24,
+              "sr30_wins": 22,
+              "sr30_pct": 91.67,
+              "wilson_low_pct": 74.15,
+              "wilson_high_pct": 97.68,
+              "sr100_wins": 22,
+              "sr100_pct": 91.67,
+              "sr20_wins": 15,
+              "sr20_pct": 62.5
+            },
+            "M4": {
+              "episodes": 24,
+              "sr30_wins": 17,
+              "sr30_pct": 70.83,
+              "wilson_low_pct": 50.83,
+              "wilson_high_pct": 85.09,
+              "sr100_wins": 23,
+              "sr100_pct": 95.83,
+              "sr20_wins": 14,
+              "sr20_pct": 58.33
+            },
+            "M5": {
+              "episodes": 24,
+              "sr30_wins": 16,
+              "sr30_pct": 66.67,
+              "wilson_low_pct": 46.71,
+              "wilson_high_pct": 82.03,
+              "sr100_wins": 23,
+              "sr100_pct": 95.83,
+              "sr20_wins": 12,
+              "sr20_pct": 50.0
+            },
+            "M4-V": {
+              "episodes": 24,
+              "sr30_wins": 19,
+              "sr30_pct": 79.17,
+              "wilson_low_pct": 59.53,
+              "wilson_high_pct": 90.76,
+              "sr100_wins": 23,
+              "sr100_pct": 95.83,
+              "sr20_wins": 14,
+              "sr20_pct": 58.33
+            },
+            "M5-V": {
+              "episodes": 24,
+              "sr30_wins": 20,
+              "sr30_pct": 83.33,
+              "wilson_low_pct": 64.15,
+              "wilson_high_pct": 93.32,
+              "sr100_wins": 24,
+              "sr100_pct": 100.0,
+              "sr20_wins": 14,
+              "sr20_pct": 58.33
+            },
+            "M4-SC": {
+              "episodes": 24,
+              "sr30_wins": 17,
+              "sr30_pct": 70.83,
+              "wilson_low_pct": 50.83,
+              "wilson_high_pct": 85.09,
+              "sr100_wins": 23,
+              "sr100_pct": 95.83,
+              "sr20_wins": 14,
+              "sr20_pct": 58.33
+            }
+          }
+        }
+      ]
+    },
+    "valid_unseen": {
+      "total_episodes_per_group": 134,
+      "categories": [
+        {
+          "task_type": "pick_and_place_simple",
+          "label": "Simple Place",
+          "episodes_per_group": 24,
+          "groups": {
+            "M1": {
+              "episodes": 24,
+              "sr30_wins": 23,
+              "sr30_pct": 95.83,
+              "wilson_low_pct": 79.76,
+              "wilson_high_pct": 99.26,
+              "sr100_wins": 24,
+              "sr100_pct": 100.0,
+              "sr20_wins": 22,
+              "sr20_pct": 91.67
+            },
+            "M2": {
+              "episodes": 24,
+              "sr30_wins": 22,
+              "sr30_pct": 91.67,
+              "wilson_low_pct": 74.15,
+              "wilson_high_pct": 97.68,
+              "sr100_wins": 24,
+              "sr100_pct": 100.0,
+              "sr20_wins": 21,
+              "sr20_pct": 87.5
+            },
+            "M3": {
+              "episodes": 24,
+              "sr30_wins": 21,
+              "sr30_pct": 87.5,
+              "wilson_low_pct": 69.0,
+              "wilson_high_pct": 95.66,
+              "sr100_wins": 24,
+              "sr100_pct": 100.0,
+              "sr20_wins": 20,
+              "sr20_pct": 83.33
+            },
+            "M4": {
+              "episodes": 24,
+              "sr30_wins": 22,
+              "sr30_pct": 91.67,
+              "wilson_low_pct": 74.15,
+              "wilson_high_pct": 97.68,
+              "sr100_wins": 24,
+              "sr100_pct": 100.0,
+              "sr20_wins": 21,
+              "sr20_pct": 87.5
+            },
+            "M5": {
+              "episodes": 24,
+              "sr30_wins": 22,
+              "sr30_pct": 91.67,
+              "wilson_low_pct": 74.15,
+              "wilson_high_pct": 97.68,
+              "sr100_wins": 24,
+              "sr100_pct": 100.0,
+              "sr20_wins": 21,
+              "sr20_pct": 87.5
+            },
+            "M4-V": {
+              "episodes": 24,
+              "sr30_wins": 23,
+              "sr30_pct": 95.83,
+              "wilson_low_pct": 79.76,
+              "wilson_high_pct": 99.26,
+              "sr100_wins": 24,
+              "sr100_pct": 100.0,
+              "sr20_wins": 18,
+              "sr20_pct": 75.0
+            },
+            "M5-V": {
+              "episodes": 24,
+              "sr30_wins": 22,
+              "sr30_pct": 91.67,
+              "wilson_low_pct": 74.15,
+              "wilson_high_pct": 97.68,
+              "sr100_wins": 24,
+              "sr100_pct": 100.0,
+              "sr20_wins": 17,
+              "sr20_pct": 70.83
+            },
+            "M4-SC": {
+              "episodes": 24,
+              "sr30_wins": 22,
+              "sr30_pct": 91.67,
+              "wilson_low_pct": 74.15,
+              "wilson_high_pct": 97.68,
+              "sr100_wins": 23,
+              "sr100_pct": 95.83,
+              "sr20_wins": 17,
+              "sr20_pct": 70.83
+            }
+          }
+        },
+        {
+          "task_type": "look_at_obj_in_light",
+          "label": "Look in Light",
+          "episodes_per_group": 18,
+          "groups": {
+            "M1": {
+              "episodes": 18,
+              "sr30_wins": 13,
+              "sr30_pct": 72.22,
+              "wilson_low_pct": 49.13,
+              "wilson_high_pct": 87.5,
+              "sr100_wins": 17,
+              "sr100_pct": 94.44,
+              "sr20_wins": 11,
+              "sr20_pct": 61.11
+            },
+            "M2": {
+              "episodes": 18,
+              "sr30_wins": 17,
+              "sr30_pct": 94.44,
+              "wilson_low_pct": 74.24,
+              "wilson_high_pct": 99.01,
+              "sr100_wins": 17,
+              "sr100_pct": 94.44,
+              "sr20_wins": 14,
+              "sr20_pct": 77.78
+            },
+            "M3": {
+              "episodes": 18,
+              "sr30_wins": 13,
+              "sr30_pct": 72.22,
+              "wilson_low_pct": 49.13,
+              "wilson_high_pct": 87.5,
+              "sr100_wins": 16,
+              "sr100_pct": 88.89,
+              "sr20_wins": 11,
+              "sr20_pct": 61.11
+            },
+            "M4": {
+              "episodes": 18,
+              "sr30_wins": 15,
+              "sr30_pct": 83.33,
+              "wilson_low_pct": 60.78,
+              "wilson_high_pct": 94.16,
+              "sr100_wins": 18,
+              "sr100_pct": 100.0,
+              "sr20_wins": 14,
+              "sr20_pct": 77.78
+            },
+            "M5": {
+              "episodes": 18,
+              "sr30_wins": 17,
+              "sr30_pct": 94.44,
+              "wilson_low_pct": 74.24,
+              "wilson_high_pct": 99.01,
+              "sr100_wins": 18,
+              "sr100_pct": 100.0,
+              "sr20_wins": 14,
+              "sr20_pct": 77.78
+            },
+            "M4-V": {
+              "episodes": 18,
+              "sr30_wins": 18,
+              "sr30_pct": 100.0,
+              "wilson_low_pct": 82.41,
+              "wilson_high_pct": 100.0,
+              "sr100_wins": 18,
+              "sr100_pct": 100.0,
+              "sr20_wins": 16,
+              "sr20_pct": 88.89
+            },
+            "M5-V": {
+              "episodes": 18,
+              "sr30_wins": 18,
+              "sr30_pct": 100.0,
+              "wilson_low_pct": 82.41,
+              "wilson_high_pct": 100.0,
+              "sr100_wins": 18,
+              "sr100_pct": 100.0,
+              "sr20_wins": 13,
+              "sr20_pct": 72.22
+            },
+            "M4-SC": {
+              "episodes": 18,
+              "sr30_wins": 16,
+              "sr30_pct": 88.89,
+              "wilson_low_pct": 67.2,
+              "wilson_high_pct": 96.9,
+              "sr100_wins": 18,
+              "sr100_pct": 100.0,
+              "sr20_wins": 14,
+              "sr20_pct": 77.78
+            }
+          }
+        },
+        {
+          "task_type": "pick_clean_then_place_in_recep",
+          "label": "Clean & Place",
+          "episodes_per_group": 31,
+          "groups": {
+            "M1": {
+              "episodes": 31,
+              "sr30_wins": 21,
+              "sr30_pct": 67.74,
+              "wilson_low_pct": 50.14,
+              "wilson_high_pct": 81.43,
+              "sr100_wins": 29,
+              "sr100_pct": 93.55,
+              "sr20_wins": 20,
+              "sr20_pct": 64.52
+            },
+            "M2": {
+              "episodes": 31,
+              "sr30_wins": 24,
+              "sr30_pct": 77.42,
+              "wilson_low_pct": 60.19,
+              "wilson_high_pct": 88.6,
+              "sr100_wins": 26,
+              "sr100_pct": 83.87,
+              "sr20_wins": 17,
+              "sr20_pct": 54.84
+            },
+            "M3": {
+              "episodes": 31,
+              "sr30_wins": 24,
+              "sr30_pct": 77.42,
+              "wilson_low_pct": 60.19,
+              "wilson_high_pct": 88.6,
+              "sr100_wins": 27,
+              "sr100_pct": 87.1,
+              "sr20_wins": 18,
+              "sr20_pct": 58.06
+            },
+            "M4": {
+              "episodes": 31,
+              "sr30_wins": 17,
+              "sr30_pct": 54.84,
+              "wilson_low_pct": 37.77,
+              "wilson_high_pct": 70.84,
+              "sr100_wins": 21,
+              "sr100_pct": 67.74,
+              "sr20_wins": 14,
+              "sr20_pct": 45.16
+            },
+            "M5": {
+              "episodes": 31,
+              "sr30_wins": 19,
+              "sr30_pct": 61.29,
+              "wilson_low_pct": 43.82,
+              "wilson_high_pct": 76.27,
+              "sr100_wins": 24,
+              "sr100_pct": 77.42,
+              "sr20_wins": 14,
+              "sr20_pct": 45.16
+            },
+            "M4-V": {
+              "episodes": 31,
+              "sr30_wins": 22,
+              "sr30_pct": 70.97,
+              "wilson_low_pct": 53.41,
+              "wilson_high_pct": 83.9,
+              "sr100_wins": 23,
+              "sr100_pct": 74.19,
+              "sr20_wins": 18,
+              "sr20_pct": 58.06
+            },
+            "M5-V": {
+              "episodes": 31,
+              "sr30_wins": 22,
+              "sr30_pct": 70.97,
+              "wilson_low_pct": 53.41,
+              "wilson_high_pct": 83.9,
+              "sr100_wins": 26,
+              "sr100_pct": 83.87,
+              "sr20_wins": 18,
+              "sr20_pct": 58.06
+            },
+            "M4-SC": {
+              "episodes": 31,
+              "sr30_wins": 19,
+              "sr30_pct": 61.29,
+              "wilson_low_pct": 43.82,
+              "wilson_high_pct": 76.27,
+              "sr100_wins": 23,
+              "sr100_pct": 74.19,
+              "sr20_wins": 15,
+              "sr20_pct": 48.39
+            }
+          }
+        },
+        {
+          "task_type": "pick_heat_then_place_in_recep",
+          "label": "Heat & Place",
+          "episodes_per_group": 23,
+          "groups": {
+            "M1": {
+              "episodes": 23,
+              "sr30_wins": 9,
+              "sr30_pct": 39.13,
+              "wilson_low_pct": 22.16,
+              "wilson_high_pct": 59.21,
+              "sr100_wins": 16,
+              "sr100_pct": 69.57,
+              "sr20_wins": 8,
+              "sr20_pct": 34.78
+            },
+            "M2": {
+              "episodes": 23,
+              "sr30_wins": 14,
+              "sr30_pct": 60.87,
+              "wilson_low_pct": 40.79,
+              "wilson_high_pct": 77.84,
+              "sr100_wins": 18,
+              "sr100_pct": 78.26,
+              "sr20_wins": 11,
+              "sr20_pct": 47.83
+            },
+            "M3": {
+              "episodes": 23,
+              "sr30_wins": 6,
+              "sr30_pct": 26.09,
+              "wilson_low_pct": 12.55,
+              "wilson_high_pct": 46.47,
+              "sr100_wins": 15,
+              "sr100_pct": 65.22,
+              "sr20_wins": 1,
+              "sr20_pct": 4.35
+            },
+            "M4": {
+              "episodes": 23,
+              "sr30_wins": 11,
+              "sr30_pct": 47.83,
+              "wilson_low_pct": 29.24,
+              "wilson_high_pct": 67.04,
+              "sr100_wins": 16,
+              "sr100_pct": 69.57,
+              "sr20_wins": 6,
+              "sr20_pct": 26.09
+            },
+            "M5": {
+              "episodes": 23,
+              "sr30_wins": 13,
+              "sr30_pct": 56.52,
+              "wilson_low_pct": 36.81,
+              "wilson_high_pct": 74.37,
+              "sr100_wins": 21,
+              "sr100_pct": 91.3,
+              "sr20_wins": 9,
+              "sr20_pct": 39.13
+            },
+            "M4-V": {
+              "episodes": 23,
+              "sr30_wins": 15,
+              "sr30_pct": 65.22,
+              "wilson_low_pct": 44.89,
+              "wilson_high_pct": 81.19,
+              "sr100_wins": 19,
+              "sr100_pct": 82.61,
+              "sr20_wins": 12,
+              "sr20_pct": 52.17
+            },
+            "M5-V": {
+              "episodes": 23,
+              "sr30_wins": 15,
+              "sr30_pct": 65.22,
+              "wilson_low_pct": 44.89,
+              "wilson_high_pct": 81.19,
+              "sr100_wins": 18,
+              "sr100_pct": 78.26,
+              "sr20_wins": 12,
+              "sr20_pct": 52.17
+            },
+            "M4-SC": {
+              "episodes": 23,
+              "sr30_wins": 11,
+              "sr30_pct": 47.83,
+              "wilson_low_pct": 29.24,
+              "wilson_high_pct": 67.04,
+              "sr100_wins": 17,
+              "sr100_pct": 73.91,
+              "sr20_wins": 7,
+              "sr20_pct": 30.43
+            }
+          }
+        },
+        {
+          "task_type": "pick_cool_then_place_in_recep",
+          "label": "Cool & Place",
+          "episodes_per_group": 21,
+          "groups": {
+            "M1": {
+              "episodes": 21,
+              "sr30_wins": 13,
+              "sr30_pct": 61.9,
+              "wilson_low_pct": 40.88,
+              "wilson_high_pct": 79.25,
+              "sr100_wins": 16,
+              "sr100_pct": 76.19,
+              "sr20_wins": 11,
+              "sr20_pct": 52.38
+            },
+            "M2": {
+              "episodes": 21,
+              "sr30_wins": 17,
+              "sr30_pct": 80.95,
+              "wilson_low_pct": 60.0,
+              "wilson_high_pct": 92.33,
+              "sr100_wins": 20,
+              "sr100_pct": 95.24,
+              "sr20_wins": 10,
+              "sr20_pct": 47.62
+            },
+            "M3": {
+              "episodes": 21,
+              "sr30_wins": 12,
+              "sr30_pct": 57.14,
+              "wilson_low_pct": 36.55,
+              "wilson_high_pct": 75.53,
+              "sr100_wins": 20,
+              "sr100_pct": 95.24,
+              "sr20_wins": 10,
+              "sr20_pct": 47.62
+            },
+            "M4": {
+              "episodes": 21,
+              "sr30_wins": 11,
+              "sr30_pct": 52.38,
+              "wilson_low_pct": 32.37,
+              "wilson_high_pct": 71.66,
+              "sr100_wins": 17,
+              "sr100_pct": 80.95,
+              "sr20_wins": 8,
+              "sr20_pct": 38.1
+            },
+            "M5": {
+              "episodes": 21,
+              "sr30_wins": 10,
+              "sr30_pct": 47.62,
+              "wilson_low_pct": 28.34,
+              "wilson_high_pct": 67.63,
+              "sr100_wins": 16,
+              "sr100_pct": 76.19,
+              "sr20_wins": 8,
+              "sr20_pct": 38.1
+            },
+            "M4-V": {
+              "episodes": 21,
+              "sr30_wins": 12,
+              "sr30_pct": 57.14,
+              "wilson_low_pct": 36.55,
+              "wilson_high_pct": 75.53,
+              "sr100_wins": 19,
+              "sr100_pct": 90.48,
+              "sr20_wins": 10,
+              "sr20_pct": 47.62
+            },
+            "M5-V": {
+              "episodes": 21,
+              "sr30_wins": 13,
+              "sr30_pct": 61.9,
+              "wilson_low_pct": 40.88,
+              "wilson_high_pct": 79.25,
+              "sr100_wins": 19,
+              "sr100_pct": 90.48,
+              "sr20_wins": 11,
+              "sr20_pct": 52.38
+            },
+            "M4-SC": {
+              "episodes": 21,
+              "sr30_wins": 12,
+              "sr30_pct": 57.14,
+              "wilson_low_pct": 36.55,
+              "wilson_high_pct": 75.53,
+              "sr100_wins": 17,
+              "sr100_pct": 80.95,
+              "sr20_wins": 7,
+              "sr20_pct": 33.33
+            }
+          }
+        },
+        {
+          "task_type": "pick_two_obj_and_place",
+          "label": "Two Objects",
+          "episodes_per_group": 17,
+          "groups": {
+            "M1": {
+              "episodes": 17,
+              "sr30_wins": 10,
+              "sr30_pct": 58.82,
+              "wilson_low_pct": 36.01,
+              "wilson_high_pct": 78.39,
+              "sr100_wins": 17,
+              "sr100_pct": 100.0,
+              "sr20_wins": 7,
+              "sr20_pct": 41.18
+            },
+            "M2": {
+              "episodes": 17,
+              "sr30_wins": 11,
+              "sr30_pct": 64.71,
+              "wilson_low_pct": 41.3,
+              "wilson_high_pct": 82.69,
+              "sr100_wins": 17,
+              "sr100_pct": 100.0,
+              "sr20_wins": 9,
+              "sr20_pct": 52.94
+            },
+            "M3": {
+              "episodes": 17,
+              "sr30_wins": 11,
+              "sr30_pct": 64.71,
+              "wilson_low_pct": 41.3,
+              "wilson_high_pct": 82.69,
+              "sr100_wins": 16,
+              "sr100_pct": 94.12,
+              "sr20_wins": 10,
+              "sr20_pct": 58.82
+            },
+            "M4": {
+              "episodes": 17,
+              "sr30_wins": 10,
+              "sr30_pct": 58.82,
+              "wilson_low_pct": 36.01,
+              "wilson_high_pct": 78.39,
+              "sr100_wins": 17,
+              "sr100_pct": 100.0,
+              "sr20_wins": 8,
+              "sr20_pct": 47.06
+            },
+            "M5": {
+              "episodes": 17,
+              "sr30_wins": 11,
+              "sr30_pct": 64.71,
+              "wilson_low_pct": 41.3,
+              "wilson_high_pct": 82.69,
+              "sr100_wins": 17,
+              "sr100_pct": 100.0,
+              "sr20_wins": 7,
+              "sr20_pct": 41.18
+            },
+            "M4-V": {
+              "episodes": 17,
+              "sr30_wins": 13,
+              "sr30_pct": 76.47,
+              "wilson_low_pct": 52.74,
+              "wilson_high_pct": 90.44,
+              "sr100_wins": 17,
+              "sr100_pct": 100.0,
+              "sr20_wins": 9,
+              "sr20_pct": 52.94
+            },
+            "M5-V": {
+              "episodes": 17,
+              "sr30_wins": 16,
+              "sr30_pct": 94.12,
+              "wilson_low_pct": 73.02,
+              "wilson_high_pct": 98.95,
+              "sr100_wins": 17,
+              "sr100_pct": 100.0,
+              "sr20_wins": 10,
+              "sr20_pct": 58.82
+            },
+            "M4-SC": {
+              "episodes": 17,
+              "sr30_wins": 12,
+              "sr30_pct": 70.59,
+              "wilson_low_pct": 46.87,
+              "wilson_high_pct": 86.72,
+              "sr100_wins": 17,
+              "sr100_pct": 100.0,
+              "sr20_wins": 9,
+              "sr20_pct": 52.94
+            }
+          }
+        }
+      ]
+    }
+  }
+}
