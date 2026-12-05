@@ -1,0 +1,3178 @@
+{
+  "schema_version": "e-formal-statistics-v1",
+  "primary": {
+    "endpoint": 30,
+    "comparisons": [
+      {
+        "comparison": "P1a",
+        "baseline": [
+          "M2",
+          null
+        ],
+        "treatment": [
+          "M4",
+          null
+        ],
+        "baseline_wins": 204,
+        "treatment_wins": 174,
+        "baseline_sr": 0.7445255474452555,
+        "treatment_sr": 0.635036496350365,
+        "gains": 17,
+        "losses": 47,
+        "test": "two-sided exact McNemar",
+        "p_raw": 0.0002268823828832806,
+        "both_success_step_difference": {
+          "n_tasks": 157,
+          "median": 0.0,
+          "mean": 0.19745222929936307,
+          "note": "Descriptive conditional on both arms succeeding by this endpoint; not a causal speed effect."
+        },
+        "n_tasks": 274,
+        "endpoint": 30,
+        "difference": -0.10948905109489052,
+        "split_effects": {
+          "valid_seen": -0.07857142857142857,
+          "valid_unseen": -0.1417910447761194
+        },
+        "ci95_unadjusted": [
+          -0.16423357664233576,
+          -0.05474452554744526
+        ],
+        "p_holm": 0.001134411914416403,
+        "significant_holm_05": true
+      },
+      {
+        "comparison": "P1b",
+        "description": "(M4-M2) tight - (M4-M2) wide",
+        "test": "two-sided exact paired sign-flip",
+        "p_raw": 1.0,
+        "contrast_counts": {
+          "-2": 3,
+          "-1": 28,
+          "0": 211,
+          "1": 29,
+          "2": 3
+        },
+        "n_tasks": 274,
+        "endpoint": 30,
+        "difference": 0.0036496350364963502,
+        "split_effects": {
+          "valid_seen": -0.02857142857142857,
+          "valid_unseen": 0.03731343283582089
+        },
+        "ci95_unadjusted": [
+          -0.06204379562043795,
+          0.06569343065693431
+        ],
+        "p_holm": 1.0,
+        "significant_holm_05": false
+      },
+      {
+        "comparison": "P2",
+        "baseline": [
+          "M4",
+          1700
+        ],
+        "treatment": [
+          "M5",
+          1700
+        ],
+        "baseline_wins": 174,
+        "treatment_wins": 181,
+        "baseline_sr": 0.635036496350365,
+        "treatment_sr": 0.6605839416058394,
+        "gains": 17,
+        "losses": 10,
+        "test": "two-sided exact McNemar",
+        "p_raw": 0.24778856337070465,
+        "both_success_step_difference": {
+          "n_tasks": 164,
+          "median": 0.0,
+          "mean": 0.16463414634146342,
+          "note": "Descriptive conditional on both arms succeeding by this endpoint; not a causal speed effect."
+        },
+        "n_tasks": 274,
+        "endpoint": 30,
+        "difference": 0.025547445255474453,
+        "split_effects": {
+          "valid_seen": 0.007142857142857143,
+          "valid_unseen": 0.04477611940298507
+        },
+        "ci95_unadjusted": [
+          -0.01094890510948905,
+          0.06204379562043796
+        ],
+        "p_holm": 0.4955771267414093,
+        "significant_holm_05": false
+      },
+      {
+        "comparison": "P3",
+        "baseline": [
+          "M3",
+          1700
+        ],
+        "treatment": [
+          "M4",
+          1700
+        ],
+        "baseline_wins": 198,
+        "treatment_wins": 174,
+        "baseline_sr": 0.7226277372262774,
+        "treatment_sr": 0.635036496350365,
+        "gains": 23,
+        "losses": 47,
+        "test": "two-sided exact McNemar",
+        "p_raw": 0.005582667351023373,
+        "both_success_step_difference": {
+          "n_tasks": 151,
+          "median": 0.0,
+          "mean": 0.8741721854304636,
+          "note": "Descriptive conditional on both arms succeeding by this endpoint; not a causal speed effect."
+        },
+        "n_tasks": 274,
+        "endpoint": 30,
+        "difference": -0.08759124087591241,
+        "split_effects": {
+          "valid_seen": -0.16428571428571428,
+          "valid_unseen": -0.007462686567164179
+        },
+        "ci95_unadjusted": [
+          -0.14233576642335766,
+          -0.032846715328467155
+        ],
+        "p_holm": 0.01674800205307012,
+        "significant_holm_05": true
+      },
+      {
+        "comparison": "P4",
+        "baseline": [
+          "M4",
+          1700
+        ],
+        "treatment": [
+          "M4-V",
+          1700
+        ],
+        "baseline_wins": 174,
+        "treatment_wins": 204,
+        "baseline_sr": 0.635036496350365,
+        "treatment_sr": 0.7445255474452555,
+        "gains": 35,
+        "losses": 5,
+        "test": "two-sided exact McNemar",
+        "p_raw": 1.382612026645802e-06,
+        "both_success_step_difference": {
+          "n_tasks": 169,
+          "median": 0.0,
+          "mean": -1.1005917159763314,
+          "note": "Descriptive conditional on both arms succeeding by this endpoint; not a causal speed effect."
+        },
+        "n_tasks": 274,
+        "endpoint": 30,
+        "difference": 0.10948905109489052,
+        "split_effects": {
+          "valid_seen": 0.09285714285714286,
+          "valid_unseen": 0.12686567164179105
+        },
+        "ci95_unadjusted": [
+          0.06934306569343066,
+          0.15328467153284672
+        ],
+        "p_holm": 8.295672159874812e-06,
+        "significant_holm_05": true
+      },
+      {
+        "comparison": "P5",
+        "baseline": [
+          "M4-SC",
+          1700
+        ],
+        "treatment": [
+          "M4-V",
+          1700
+        ],
+        "baseline_wins": 183,
+        "treatment_wins": 204,
+        "baseline_sr": 0.6678832116788321,
+        "treatment_sr": 0.7445255474452555,
+        "gains": 29,
+        "losses": 8,
+        "test": "two-sided exact McNemar",
+        "p_raw": 0.0007528970600105822,
+        "both_success_step_difference": {
+          "n_tasks": 175,
+          "median": 0.0,
+          "mean": -1.8971428571428572,
+          "note": "Descriptive conditional on both arms succeeding by this endpoint; not a causal speed effect."
+        },
+        "n_tasks": 274,
+        "endpoint": 30,
+        "difference": 0.07664233576642336,
+        "split_effects": {
+          "valid_seen": 0.07142857142857142,
+          "valid_unseen": 0.08208955223880597
+        },
+        "ci95_unadjusted": [
+          0.0364963503649635,
+          0.12043795620437955
+        ],
+        "p_holm": 0.003011588240042329,
+        "significant_holm_05": true
+      }
+    ],
+    "strata": {
+      "valid_seen/look_at_obj_in_light": 13,
+      "valid_seen/pick_and_place_simple": 35,
+      "valid_seen/pick_clean_then_place_in_recep": 27,
+      "valid_seen/pick_cool_then_place_in_recep": 25,
+      "valid_seen/pick_heat_then_place_in_recep": 16,
+      "valid_seen/pick_two_obj_and_place": 24,
+      "valid_unseen/look_at_obj_in_light": 18,
+      "valid_unseen/pick_and_place_simple": 24,
+      "valid_unseen/pick_clean_then_place_in_recep": 31,
+      "valid_unseen/pick_cool_then_place_in_recep": 21,
+      "valid_unseen/pick_heat_then_place_in_recep": 23,
+      "valid_unseen/pick_two_obj_and_place": 17
+    },
+    "seed": 20261124,
+    "resamples": 10000,
+    "ci_method": "paired task percentile; split x task-type stratified",
+    "noninferiority": {
+      "margin": -0.05,
+      "method": "Conservative one-sided Bonferroni .05/6 stratified percentile lower bound",
+      "lower_bound": -0.17518248175182483,
+      "sufficient_for_noninferiority": false,
+      "note": "Sufficient conservative bound, not a claimed implementation of an unspecified step-down NI test; failure does not prove inferiority."
+    }
+  },
+  "secondary": [
+    {
+      "endpoint": 20,
+      "comparisons": [
+        {
+          "comparison": "P1a",
+          "baseline": [
+            "M2",
+            null
+          ],
+          "treatment": [
+            "M4",
+            null
+          ],
+          "baseline_wins": 162,
+          "treatment_wins": 148,
+          "baseline_sr": 0.5912408759124088,
+          "treatment_sr": 0.5401459854014599,
+          "gains": 24,
+          "losses": 38,
+          "both_success_step_difference": {
+            "n_tasks": 124,
+            "median": 0.0,
+            "mean": -0.016129032258064516,
+            "note": "Descriptive conditional on both arms succeeding by this endpoint; not a causal speed effect."
+          },
+          "n_tasks": 274,
+          "endpoint": 20,
+          "difference": -0.051094890510948905,
+          "split_effects": {
+            "valid_seen": -0.02142857142857143,
+            "valid_unseen": -0.08208955223880597
+          },
+          "ci95_unadjusted": [
+            -0.10583941605839416,
+            0.0036496350364963502
+          ]
+        },
+        {
+          "comparison": "P1b",
+          "description": "(M4-M2) tight - (M4-M2) wide",
+          "contrast_counts": {
+            "-2": 1,
+            "-1": 22,
+            "0": 224,
+            "1": 25,
+            "2": 2
+          },
+          "n_tasks": 274,
+          "endpoint": 20,
+          "difference": 0.01824817518248175,
+          "split_effects": {
+            "valid_seen": -0.02142857142857143,
+            "valid_unseen": 0.05970149253731343
+          },
+          "ci95_unadjusted": [
+            -0.036496350364963494,
+            0.072992700729927
+          ]
+        },
+        {
+          "comparison": "P2",
+          "baseline": [
+            "M4",
+            1700
+          ],
+          "treatment": [
+            "M5",
+            1700
+          ],
+          "baseline_wins": 148,
+          "treatment_wins": 145,
+          "baseline_sr": 0.5401459854014599,
+          "treatment_sr": 0.5291970802919708,
+          "gains": 12,
+          "losses": 15,
+          "both_success_step_difference": {
+            "n_tasks": 133,
+            "median": 0.0,
+            "mean": 0.08270676691729323,
+            "note": "Descriptive conditional on both arms succeeding by this endpoint; not a causal speed effect."
+          },
+          "n_tasks": 274,
+          "endpoint": 20,
+          "difference": -0.010948905109489052,
+          "split_effects": {
+            "valid_seen": -0.03571428571428571,
+            "valid_unseen": 0.014925373134328358
+          },
+          "ci95_unadjusted": [
+            -0.04744525547445255,
+            0.025547445255474453
+          ]
+        },
+        {
+          "comparison": "P3",
+          "baseline": [
+            "M3",
+            1700
+          ],
+          "treatment": [
+            "M4",
+            1700
+          ],
+          "baseline_wins": 164,
+          "treatment_wins": 148,
+          "baseline_sr": 0.5985401459854015,
+          "treatment_sr": 0.5401459854014599,
+          "gains": 24,
+          "losses": 40,
+          "both_success_step_difference": {
+            "n_tasks": 124,
+            "median": 0.0,
+            "mean": 0.8145161290322581,
+            "note": "Descriptive conditional on both arms succeeding by this endpoint; not a causal speed effect."
+          },
+          "n_tasks": 274,
+          "endpoint": 20,
+          "difference": -0.058394160583941604,
+          "split_effects": {
+            "valid_seen": -0.12142857142857143,
+            "valid_unseen": 0.007462686567164179
+          },
+          "ci95_unadjusted": [
+            -0.10948905109489053,
+            -0.0036496350364963546
+          ]
+        },
+        {
+          "comparison": "P4",
+          "baseline": [
+            "M4",
+            1700
+          ],
+          "treatment": [
+            "M4-V",
+            1700
+          ],
+          "baseline_wins": 148,
+          "treatment_wins": 166,
+          "baseline_sr": 0.5401459854014599,
+          "treatment_sr": 0.6058394160583942,
+          "gains": 33,
+          "losses": 15,
+          "both_success_step_difference": {
+            "n_tasks": 133,
+            "median": 0.0,
+            "mean": -0.8646616541353384,
+            "note": "Descriptive conditional on both arms succeeding by this endpoint; not a causal speed effect."
+          },
+          "n_tasks": 274,
+          "endpoint": 20,
+          "difference": 0.06569343065693431,
+          "split_effects": {
+            "valid_seen": 0.04285714285714286,
+            "valid_unseen": 0.08955223880597014
+          },
+          "ci95_unadjusted": [
+            0.018248175182481757,
+            0.11313868613138686
+          ]
+        },
+        {
+          "comparison": "P5",
+          "baseline": [
+            "M4-SC",
+            1700
+          ],
+          "treatment": [
+            "M4-V",
+            1700
+          ],
+          "baseline_wins": 146,
+          "treatment_wins": 166,
+          "baseline_sr": 0.5328467153284672,
+          "treatment_sr": 0.6058394160583942,
+          "gains": 32,
+          "losses": 12,
+          "both_success_step_difference": {
+            "n_tasks": 134,
+            "median": 0.0,
+            "mean": -1.0895522388059702,
+            "note": "Descriptive conditional on both arms succeeding by this endpoint; not a causal speed effect."
+          },
+          "n_tasks": 274,
+          "endpoint": 20,
+          "difference": 0.072992700729927,
+          "split_effects": {
+            "valid_seen": 0.04285714285714286,
+            "valid_unseen": 0.1044776119402985
+          },
+          "ci95_unadjusted": [
+            0.025547445255474456,
+            0.12043795620437955
+          ]
+        }
+      ],
+      "strata": {
+        "valid_seen/look_at_obj_in_light": 13,
+        "valid_seen/pick_and_place_simple": 35,
+        "valid_seen/pick_clean_then_place_in_recep": 27,
+        "valid_seen/pick_cool_then_place_in_recep": 25,
+        "valid_seen/pick_heat_then_place_in_recep": 16,
+        "valid_seen/pick_two_obj_and_place": 24,
+        "valid_unseen/look_at_obj_in_light": 18,
+        "valid_unseen/pick_and_place_simple": 24,
+        "valid_unseen/pick_clean_then_place_in_recep": 31,
+        "valid_unseen/pick_cool_then_place_in_recep": 21,
+        "valid_unseen/pick_heat_then_place_in_recep": 23,
+        "valid_unseen/pick_two_obj_and_place": 17
+      },
+      "seed": 20261124,
+      "resamples": 10000,
+      "ci_method": "paired task percentile; split x task-type stratified",
+      "noninferiority": null
+    },
+    {
+      "endpoint": 100,
+      "comparisons": [
+        {
+          "comparison": "P1a",
+          "baseline": [
+            "M2",
+            null
+          ],
+          "treatment": [
+            "M4",
+            null
+          ],
+          "baseline_wins": 240,
+          "treatment_wins": 234,
+          "baseline_sr": 0.8759124087591241,
+          "treatment_sr": 0.8540145985401459,
+          "gains": 13,
+          "losses": 19,
+          "both_success_step_difference": {
+            "n_tasks": 221,
+            "median": 0.0,
+            "mean": 5.280542986425339,
+            "note": "Descriptive conditional on both arms succeeding by this endpoint; not a causal speed effect."
+          },
+          "n_tasks": 274,
+          "endpoint": 100,
+          "difference": -0.021897810218978103,
+          "split_effects": {
+            "valid_seen": -0.02142857142857143,
+            "valid_unseen": -0.022388059701492536
+          },
+          "ci95_unadjusted": [
+            -0.06204379562043795,
+            0.014598540145985404
+          ]
+        },
+        {
+          "comparison": "P1b",
+          "description": "(M4-M2) tight - (M4-M2) wide",
+          "contrast_counts": {
+            "-2": 6,
+            "-1": 47,
+            "0": 210,
+            "1": 11
+          },
+          "n_tasks": 274,
+          "endpoint": 100,
+          "difference": -0.17518248175182483,
+          "split_effects": {
+            "valid_seen": -0.16428571428571428,
+            "valid_unseen": -0.1865671641791045
+          },
+          "ci95_unadjusted": [
+            -0.23722627737226276,
+            -0.11678832116788321
+          ]
+        },
+        {
+          "comparison": "P2",
+          "baseline": [
+            "M4",
+            1700
+          ],
+          "treatment": [
+            "M5",
+            1700
+          ],
+          "baseline_wins": 234,
+          "treatment_wins": 247,
+          "baseline_sr": 0.8540145985401459,
+          "treatment_sr": 0.9014598540145985,
+          "gains": 17,
+          "losses": 4,
+          "both_success_step_difference": {
+            "n_tasks": 230,
+            "median": 0.0,
+            "mean": -1.1782608695652175,
+            "note": "Descriptive conditional on both arms succeeding by this endpoint; not a causal speed effect."
+          },
+          "n_tasks": 274,
+          "endpoint": 100,
+          "difference": 0.04744525547445255,
+          "split_effects": {
+            "valid_seen": 0.04285714285714286,
+            "valid_unseen": 0.05223880597014925
+          },
+          "ci95_unadjusted": [
+            0.01824817518248175,
+            0.08029197080291971
+          ]
+        },
+        {
+          "comparison": "P3",
+          "baseline": [
+            "M3",
+            1700
+          ],
+          "treatment": [
+            "M4",
+            1700
+          ],
+          "baseline_wins": 246,
+          "treatment_wins": 234,
+          "baseline_sr": 0.8978102189781022,
+          "treatment_sr": 0.8540145985401459,
+          "gains": 14,
+          "losses": 26,
+          "both_success_step_difference": {
+            "n_tasks": 220,
+            "median": 0.0,
+            "mean": 3.190909090909091,
+            "note": "Descriptive conditional on both arms succeeding by this endpoint; not a causal speed effect."
+          },
+          "n_tasks": 274,
+          "endpoint": 100,
+          "difference": -0.043795620437956206,
+          "split_effects": {
+            "valid_seen": -0.05,
+            "valid_unseen": -0.03731343283582089
+          },
+          "ci95_unadjusted": [
+            -0.08759124087591241,
+            0.0
+          ]
+        },
+        {
+          "comparison": "P4",
+          "baseline": [
+            "M4",
+            1700
+          ],
+          "treatment": [
+            "M4-V",
+            1700
+          ],
+          "baseline_wins": 234,
+          "treatment_wins": 247,
+          "baseline_sr": 0.8540145985401459,
+          "treatment_sr": 0.9014598540145985,
+          "gains": 15,
+          "losses": 2,
+          "both_success_step_difference": {
+            "n_tasks": 232,
+            "median": 0.0,
+            "mean": -5.267241379310345,
+            "note": "Descriptive conditional on both arms succeeding by this endpoint; not a causal speed effect."
+          },
+          "n_tasks": 274,
+          "endpoint": 100,
+          "difference": 0.04744525547445255,
+          "split_effects": {
+            "valid_seen": 0.04285714285714286,
+            "valid_unseen": 0.05223880597014925
+          },
+          "ci95_unadjusted": [
+            0.021806569343065775,
+            0.07664233576642335
+          ]
+        },
+        {
+          "comparison": "P5",
+          "baseline": [
+            "M4-SC",
+            1700
+          ],
+          "treatment": [
+            "M4-V",
+            1700
+          ],
+          "baseline_wins": 235,
+          "treatment_wins": 247,
+          "baseline_sr": 0.8576642335766423,
+          "treatment_sr": 0.9014598540145985,
+          "gains": 16,
+          "losses": 4,
+          "both_success_step_difference": {
+            "n_tasks": 231,
+            "median": -1.0,
+            "mean": -4.6147186147186146,
+            "note": "Descriptive conditional on both arms succeeding by this endpoint; not a causal speed effect."
+          },
+          "n_tasks": 274,
+          "endpoint": 100,
+          "difference": 0.043795620437956206,
+          "split_effects": {
+            "valid_seen": 0.05,
+            "valid_unseen": 0.03731343283582089
+          },
+          "ci95_unadjusted": [
+            0.014598540145985401,
+            0.07664233576642335
+          ]
+        }
+      ],
+      "strata": {
+        "valid_seen/look_at_obj_in_light": 13,
+        "valid_seen/pick_and_place_simple": 35,
+        "valid_seen/pick_clean_then_place_in_recep": 27,
+        "valid_seen/pick_cool_then_place_in_recep": 25,
+        "valid_seen/pick_heat_then_place_in_recep": 16,
+        "valid_seen/pick_two_obj_and_place": 24,
+        "valid_unseen/look_at_obj_in_light": 18,
+        "valid_unseen/pick_and_place_simple": 24,
+        "valid_unseen/pick_clean_then_place_in_recep": 31,
+        "valid_unseen/pick_cool_then_place_in_recep": 21,
+        "valid_unseen/pick_heat_then_place_in_recep": 23,
+        "valid_unseen/pick_two_obj_and_place": 17
+      },
+      "seed": 20261124,
+      "resamples": 10000,
+      "ci_method": "paired task percentile; split x task-type stratified",
+      "noninferiority": null
+    }
+  ],
+  "stability_SR100": [
+    {
+      "group": "M2",
+      "endpoint": 100,
+      "n_tasks": 134,
+      "repeat_ids": [
+        0,
+        1,
+        2
+      ],
+      "repeat_wins": [
+        122,
+        119,
+        120
+      ],
+      "repeat_sr": [
+        0.9104477611940298,
+        0.8880597014925373,
+        0.8955223880597015
+      ],
+      "mean_sr": 0.8980099502487562,
+      "between_run_sample_sd": 0.011399442027253306,
+      "pass_power_3": 0.835820895522388,
+      "pass_at_3": 0.9552238805970149,
+      "all_three_success_tasks": 112,
+      "any_success_tasks": 128,
+      "any_disagreement_tasks": 16,
+      "pairwise_flips": [
+        {
+          "repeats": [
+            0,
+            1
+          ],
+          "flips": 9,
+          "rate": 0.06716417910447761,
+          "loss_to_win": 3,
+          "win_to_loss": 6
+        },
+        {
+          "repeats": [
+            0,
+            2
+          ],
+          "flips": 12,
+          "rate": 0.08955223880597014,
+          "loss_to_win": 5,
+          "win_to_loss": 7
+        },
+        {
+          "repeats": [
+            1,
+            2
+          ],
+          "flips": 11,
+          "rate": 0.08208955223880597,
+          "loss_to_win": 6,
+          "win_to_loss": 5
+        }
+      ],
+      "mean_pairwise_flip_rate": 0.07960199004975126
+    },
+    {
+      "group": "M4",
+      "endpoint": 100,
+      "n_tasks": 134,
+      "repeat_ids": [
+        0,
+        1,
+        2
+      ],
+      "repeat_wins": [
+        113,
+        116,
+        112
+      ],
+      "repeat_sr": [
+        0.8432835820895522,
+        0.8656716417910447,
+        0.835820895522388
+      ],
+      "mean_sr": 0.8482587064676617,
+      "between_run_sample_sd": 0.015534820891538285,
+      "pass_power_3": 0.7985074626865671,
+      "pass_at_3": 0.8880597014925373,
+      "all_three_success_tasks": 107,
+      "any_success_tasks": 119,
+      "any_disagreement_tasks": 12,
+      "pairwise_flips": [
+        {
+          "repeats": [
+            0,
+            1
+          ],
+          "flips": 7,
+          "rate": 0.05223880597014925,
+          "loss_to_win": 5,
+          "win_to_loss": 2
+        },
+        {
+          "repeats": [
+            0,
+            2
+          ],
+          "flips": 7,
+          "rate": 0.05223880597014925,
+          "loss_to_win": 3,
+          "win_to_loss": 4
+        },
+        {
+          "repeats": [
+            1,
+            2
+          ],
+          "flips": 10,
+          "rate": 0.07462686567164178,
+          "loss_to_win": 3,
+          "win_to_loss": 7
+        }
+      ],
+      "mean_pairwise_flip_rate": 0.05970149253731343
+    },
+    {
+      "group": "M4-V",
+      "endpoint": 100,
+      "n_tasks": 134,
+      "repeat_ids": [
+        0,
+        1,
+        2
+      ],
+      "repeat_wins": [
+        120,
+        123,
+        120
+      ],
+      "repeat_sr": [
+        0.8955223880597015,
+        0.917910447761194,
+        0.8955223880597015
+      ],
+      "mean_sr": 0.9029850746268657,
+      "between_run_sample_sd": 0.012925752295290102,
+      "pass_power_3": 0.8805970149253731,
+      "pass_at_3": 0.9328358208955224,
+      "all_three_success_tasks": 118,
+      "any_success_tasks": 125,
+      "any_disagreement_tasks": 7,
+      "pairwise_flips": [
+        {
+          "repeats": [
+            0,
+            1
+          ],
+          "flips": 5,
+          "rate": 0.03731343283582089,
+          "loss_to_win": 4,
+          "win_to_loss": 1
+        },
+        {
+          "repeats": [
+            0,
+            2
+          ],
+          "flips": 2,
+          "rate": 0.014925373134328358,
+          "loss_to_win": 1,
+          "win_to_loss": 1
+        },
+        {
+          "repeats": [
+            1,
+            2
+          ],
+          "flips": 7,
+          "rate": 0.05223880597014925,
+          "loss_to_win": 2,
+          "win_to_loss": 5
+        }
+      ],
+      "mean_pairwise_flip_rate": 0.03482587064676617
+    }
+  ],
+  "stability_SR30": [
+    {
+      "group": "M2",
+      "endpoint": 30,
+      "n_tasks": 134,
+      "repeat_ids": [
+        0,
+        1,
+        2
+      ],
+      "repeat_wins": [
+        105,
+        103,
+        103
+      ],
+      "repeat_sr": [
+        0.7835820895522388,
+        0.7686567164179104,
+        0.7686567164179104
+      ],
+      "mean_sr": 0.7736318407960199,
+      "between_run_sample_sd": 0.008617168196860111,
+      "pass_power_3": 0.6567164179104478,
+      "pass_at_3": 0.8656716417910447,
+      "all_three_success_tasks": 88,
+      "any_success_tasks": 116,
+      "any_disagreement_tasks": 28,
+      "pairwise_flips": [
+        {
+          "repeats": [
+            0,
+            1
+          ],
+          "flips": 22,
+          "rate": 0.16417910447761194,
+          "loss_to_win": 10,
+          "win_to_loss": 12
+        },
+        {
+          "repeats": [
+            0,
+            2
+          ],
+          "flips": 18,
+          "rate": 0.13432835820895522,
+          "loss_to_win": 8,
+          "win_to_loss": 10
+        },
+        {
+          "repeats": [
+            1,
+            2
+          ],
+          "flips": 16,
+          "rate": 0.11940298507462686,
+          "loss_to_win": 8,
+          "win_to_loss": 8
+        }
+      ],
+      "mean_pairwise_flip_rate": 0.13930348258706468
+    },
+    {
+      "group": "M4",
+      "endpoint": 30,
+      "n_tasks": 134,
+      "repeat_ids": [
+        0,
+        1,
+        2
+      ],
+      "repeat_wins": [
+        86,
+        89,
+        88
+      ],
+      "repeat_sr": [
+        0.6417910447761194,
+        0.664179104477612,
+        0.6567164179104478
+      ],
+      "mean_sr": 0.6542288557213931,
+      "between_run_sample_sd": 0.011399442027253367,
+      "pass_power_3": 0.5447761194029851,
+      "pass_at_3": 0.746268656716418,
+      "all_three_success_tasks": 73,
+      "any_success_tasks": 100,
+      "any_disagreement_tasks": 27,
+      "pairwise_flips": [
+        {
+          "repeats": [
+            0,
+            1
+          ],
+          "flips": 21,
+          "rate": 0.15671641791044777,
+          "loss_to_win": 12,
+          "win_to_loss": 9
+        },
+        {
+          "repeats": [
+            0,
+            2
+          ],
+          "flips": 16,
+          "rate": 0.11940298507462686,
+          "loss_to_win": 9,
+          "win_to_loss": 7
+        },
+        {
+          "repeats": [
+            1,
+            2
+          ],
+          "flips": 17,
+          "rate": 0.12686567164179105,
+          "loss_to_win": 8,
+          "win_to_loss": 9
+        }
+      ],
+      "mean_pairwise_flip_rate": 0.13432835820895525
+    },
+    {
+      "group": "M4-V",
+      "endpoint": 30,
+      "n_tasks": 134,
+      "repeat_ids": [
+        0,
+        1,
+        2
+      ],
+      "repeat_wins": [
+        103,
+        106,
+        102
+      ],
+      "repeat_sr": [
+        0.7686567164179104,
+        0.7910447761194029,
+        0.7611940298507462
+      ],
+      "mean_sr": 0.7736318407960199,
+      "between_run_sample_sd": 0.015534820891538285,
+      "pass_power_3": 0.7014925373134329,
+      "pass_at_3": 0.8208955223880597,
+      "all_three_success_tasks": 94,
+      "any_success_tasks": 110,
+      "any_disagreement_tasks": 16,
+      "pairwise_flips": [
+        {
+          "repeats": [
+            0,
+            1
+          ],
+          "flips": 11,
+          "rate": 0.08208955223880597,
+          "loss_to_win": 7,
+          "win_to_loss": 4
+        },
+        {
+          "repeats": [
+            0,
+            2
+          ],
+          "flips": 11,
+          "rate": 0.08208955223880597,
+          "loss_to_win": 5,
+          "win_to_loss": 6
+        },
+        {
+          "repeats": [
+            1,
+            2
+          ],
+          "flips": 10,
+          "rate": 0.07462686567164178,
+          "loss_to_win": 3,
+          "win_to_loss": 7
+        }
+      ],
+      "mean_pairwise_flip_rate": 0.07960199004975124
+    }
+  ],
+  "descriptive": [
+    {
+      "group": "M1",
+      "budget_tokens": 1700,
+      "split": "all_available",
+      "n_tasks": 274,
+      "actual_splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.014571896350364964,
+      "total_cost_nominal": 3.9926996,
+      "total_cost_actual": 3.7883091999999996,
+      "mean_cost_nominal_ci95": [
+        0.012925345109489051,
+        0.016315670200729927
+      ],
+      "mean_steps": 29.87226277372263,
+      "median_success_steps": 14.0,
+      "prompt_tokens": 11171698,
+      "completion_tokens": 879180,
+      "SR20": 0.5802919708029197,
+      "wins20": 159,
+      "SR20_wilson95": [
+        0.5211420429336904,
+        0.6372216519114176
+      ],
+      "cost_per_success20_nominal": 0.02511131823899371,
+      "cost_per_success20_ci95": [
+        0.020688354372833284,
+        0.030599823922912002
+      ],
+      "SR30": 0.7007299270072993,
+      "wins30": 192,
+      "SR30_wilson95": [
+        0.6440367606663244,
+        0.7518724764464453
+      ],
+      "cost_per_success30_nominal": 0.020795310416666667,
+      "cost_per_success30_ci95": [
+        0.01732166515155503,
+        0.024924369229539247
+      ],
+      "SR100": 0.8978102189781022,
+      "wins100": 246,
+      "SR100_wilson95": [
+        0.8562718368424493,
+        0.9283482876174032
+      ],
+      "cost_per_success100_nominal": 0.01623048617886179,
+      "cost_per_success100_ci95": [
+        0.013965514196118554,
+        0.01875779421360759
+      ]
+    },
+    {
+      "group": "M1",
+      "budget_tokens": 1700,
+      "split": "valid_seen",
+      "n_tasks": 140,
+      "actual_splits": [
+        "valid_seen"
+      ],
+      "mean_cost_nominal": 0.01405736,
+      "total_cost_nominal": 1.9680304,
+      "total_cost_actual": 1.9238904,
+      "mean_cost_nominal_ci95": [
+        0.011793019000000002,
+        0.016490377178571426
+      ],
+      "mean_steps": 27.992857142857144,
+      "median_success_steps": 14.0,
+      "prompt_tokens": 5524632,
+      "completion_tokens": 431552,
+      "SR20": 0.5714285714285714,
+      "wins20": 80,
+      "SR20_wilson95": [
+        0.48862640706004823,
+        0.6504155643157498
+      ],
+      "cost_per_success20_nominal": 0.024600379999999998,
+      "cost_per_success20_ci95": [
+        0.018659859034090908,
+        0.03231722129084967
+      ],
+      "SR30": 0.7357142857142858,
+      "wins30": 103,
+      "SR30_wilson95": [
+        0.6570842796372344,
+        0.8017542259028997
+      ],
+      "cost_per_success30_nominal": 0.01910709126213592,
+      "cost_per_success30_ci95": [
+        0.014860296012987015,
+        0.024300665029920208
+      ],
+      "SR100": 0.9071428571428571,
+      "wins100": 127,
+      "SR100_wilson95": [
+        0.8476094094916335,
+        0.9449298273504159
+      ],
+      "cost_per_success100_nominal": 0.015496302362204725,
+      "cost_per_success100_ci95": [
+        0.012512738568521031,
+        0.019003655113954413
+      ]
+    },
+    {
+      "group": "M1",
+      "budget_tokens": 1700,
+      "split": "valid_unseen",
+      "n_tasks": 134,
+      "actual_splits": [
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.015109471641791045,
+      "total_cost_nominal": 2.0246692,
+      "total_cost_actual": 1.8644188,
+      "mean_cost_nominal_ci95": [
+        0.012751899291044777,
+        0.01760674276119403
+      ],
+      "mean_steps": 31.83582089552239,
+      "median_success_steps": 14.0,
+      "prompt_tokens": 5647066,
+      "completion_tokens": 447628,
+      "SR20": 0.5895522388059702,
+      "wins20": 79,
+      "SR20_wilson95": [
+        0.5048987520124907,
+        0.6692143211175573
+      ],
+      "cost_per_success20_nominal": 0.02562872405063291,
+      "cost_per_success20_ci95": [
+        0.01939316424146797,
+        0.033843324226387736
+      ],
+      "SR30": 0.664179104477612,
+      "wins30": 89,
+      "SR30_wilson95": [
+        0.5806295433582594,
+        0.7385777573801618
+      ],
+      "cost_per_success30_nominal": 0.02274909213483146,
+      "cost_per_success30_ci95": [
+        0.017425521961984537,
+        0.029637740596518983
+      ],
+      "SR100": 0.8880597014925373,
+      "wins100": 119,
+      "SR100_wilson95": [
+        0.8235107040316352,
+        0.9309792795319056
+      ],
+      "cost_per_success100_nominal": 0.017014026890756304,
+      "cost_per_success100_ci95": [
+        0.0137813515621875,
+        0.020739705140506125
+      ]
+    },
+    {
+      "group": "M2",
+      "budget_tokens": 1700,
+      "split": "all_available",
+      "n_tasks": 274,
+      "actual_splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.018301956934306567,
+      "total_cost_nominal": 5.0147362,
+      "total_cost_actual": 3.9397870000000004,
+      "mean_cost_nominal_ci95": [
+        0.015971173941605833,
+        0.020794918485401458
+      ],
+      "mean_steps": 27.240875912408757,
+      "median_success_steps": 14.0,
+      "prompt_tokens": 16428951,
+      "completion_tokens": 864473,
+      "SR20": 0.5912408759124088,
+      "wins20": 162,
+      "SR20_wilson95": [
+        0.5321605930998694,
+        0.6477981510422988
+      ],
+      "cost_per_success20_nominal": 0.03095516172839506,
+      "cost_per_success20_ci95": [
+        0.0251933011718775,
+        0.03799561129814839
+      ],
+      "SR30": 0.7445255474452555,
+      "wins30": 204,
+      "SR30_wilson95": [
+        0.6897516129431466,
+        0.7925378213578637
+      ],
+      "cost_per_success30_nominal": 0.02458204019607843,
+      "cost_per_success30_ci95": [
+        0.020328577319544336,
+        0.029572475296362633
+      ],
+      "SR100": 0.9051094890510949,
+      "wins100": 248,
+      "SR100_wilson95": [
+        0.8645964781430006,
+        0.9344203458482255
+      ],
+      "cost_per_success100_nominal": 0.020220710483870967,
+      "cost_per_success100_ci95": [
+        0.017139415765625,
+        0.023752409445355196
+      ]
+    },
+    {
+      "group": "M2",
+      "budget_tokens": 1700,
+      "split": "valid_seen",
+      "n_tasks": 140,
+      "actual_splits": [
+        "valid_seen"
+      ],
+      "mean_cost_nominal": 0.020144897142857148,
+      "total_cost_nominal": 2.8202856000000005,
+      "total_cost_actual": 2.5647320000000002,
+      "mean_cost_nominal_ci95": [
+        0.01667044871428571,
+        0.023769865071428566
+      ],
+      "mean_steps": 29.264285714285716,
+      "median_success_steps": 13.5,
+      "prompt_tokens": 9308628,
+      "completion_tokens": 479280,
+      "SR20": 0.5714285714285714,
+      "wins20": 80,
+      "SR20_wilson95": [
+        0.48862640706004823,
+        0.6504155643157498
+      ],
+      "cost_per_success20_nominal": 0.035253570000000005,
+      "cost_per_success20_ci95": [
+        0.026309605001959245,
+        0.04650740217514675
+      ],
+      "SR30": 0.7071428571428572,
+      "wins30": 99,
+      "SR30_wilson95": [
+        0.6270371426444321,
+        0.7761845743453826
+      ],
+      "cost_per_success30_nominal": 0.028487733333333338,
+      "cost_per_success30_ci95": [
+        0.021728730620115527,
+        0.03688147567032967
+      ],
+      "SR100": 0.9,
+      "wins100": 126,
+      "SR100_wilson95": [
+        0.8391410969490967,
+        0.939493942755373
+      ],
+      "cost_per_success100_nominal": 0.02238321904761905,
+      "cost_per_success100_ci95": [
+        0.017809856824786325,
+        0.02767903386686714
+      ]
+    },
+    {
+      "group": "M2",
+      "budget_tokens": 1700,
+      "split": "valid_unseen",
+      "n_tasks": 134,
+      "actual_splits": [
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.016376497014925374,
+      "total_cost_nominal": 2.1944506,
+      "total_cost_actual": 1.375055,
+      "mean_cost_nominal_ci95": [
+        0.013173222611940299,
+        0.019715138731343278
+      ],
+      "mean_steps": 25.12686567164179,
+      "median_success_steps": 14.0,
+      "prompt_tokens": 7120323,
+      "completion_tokens": 385193,
+      "SR20": 0.6119402985074627,
+      "wins20": 82,
+      "SR20_wilson95": [
+        0.5274100524412393,
+        0.6902312889713205
+      ],
+      "cost_per_success20_nominal": 0.02676159268292683,
+      "cost_per_success20_ci95": [
+        0.01968416111413043,
+        0.03583893457808217
+      ],
+      "SR30": 0.7835820895522388,
+      "wins30": 105,
+      "SR30_wilson95": [
+        0.706480321324741,
+        0.8448777435870773
+      ],
+      "cost_per_success30_nominal": 0.020899529523809524,
+      "cost_per_success30_ci95": [
+        0.01567404486486487,
+        0.027230338593749997
+      ],
+      "SR100": 0.9104477611940298,
+      "wins100": 122,
+      "SR100_wilson95": [
+        0.8499882232922155,
+        0.9480300285538373
+      ],
+      "cost_per_success100_nominal": 0.0179873,
+      "cost_per_success100_ci95": [
+        0.01386019168284197,
+        0.02267620354128856
+      ]
+    },
+    {
+      "group": "M2",
+      "budget_tokens": 376,
+      "split": "all_available",
+      "n_tasks": 274,
+      "actual_splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.014650716058394162,
+      "total_cost_nominal": 4.0142962,
+      "total_cost_actual": 3.2548760000000003,
+      "mean_cost_nominal_ci95": [
+        0.013013192846715328,
+        0.016364998868613142
+      ],
+      "mean_steps": 29.204379562043794,
+      "median_success_steps": 14.0,
+      "prompt_tokens": 11309971,
+      "completion_tokens": 876151,
+      "SR20": 0.5620437956204379,
+      "wins20": 154,
+      "SR20_wilson95": [
+        0.5028418746432076,
+        0.6195300713734665
+      ],
+      "cost_per_success20_nominal": 0.026066858441558444,
+      "cost_per_success20_ci95": [
+        0.021538958636149134,
+        0.03158883386132975
+      ],
+      "SR30": 0.6934306569343066,
+      "wins30": 190,
+      "SR30_wilson95": [
+        0.6364758467063315,
+        0.7450366908750649
+      ],
+      "cost_per_success30_nominal": 0.021127874736842106,
+      "cost_per_success30_ci95": [
+        0.017722934588977834,
+        0.02524792282405624
+      ],
+      "SR100": 0.8905109489051095,
+      "wins100": 244,
+      "SR100_wilson95": [
+        0.8480009143929628,
+        0.9222225105355164
+      ],
+      "cost_per_success100_nominal": 0.01645203360655738,
+      "cost_per_success100_ci95": [
+        0.014144386556978904,
+        0.019040194944519258
+      ]
+    },
+    {
+      "group": "M2",
+      "budget_tokens": 376,
+      "split": "valid_seen",
+      "n_tasks": 140,
+      "actual_splits": [
+        "valid_seen"
+      ],
+      "mean_cost_nominal": 0.01406571,
+      "total_cost_nominal": 1.9691994,
+      "total_cost_actual": 1.5786012,
+      "mean_cost_nominal_ci95": [
+        0.011919526714285712,
+        0.016407102357142857
+      ],
+      "mean_steps": 27.65714285714286,
+      "median_success_steps": 14.0,
+      "prompt_tokens": 5588877,
+      "completion_tokens": 425712,
+      "SR20": 0.5571428571428572,
+      "wins20": 78,
+      "SR20_wilson95": [
+        0.4744276571463636,
+        0.6368059199542749
+      ],
+      "cost_per_success20_nominal": 0.02524614615384615,
+      "cost_per_success20_ci95": [
+        0.01933824914534668,
+        0.03301880037313432
+      ],
+      "SR30": 0.7,
+      "wins30": 98,
+      "SR30_wilson95": [
+        0.619579928534682,
+        0.7697375913175527
+      ],
+      "cost_per_success30_nominal": 0.020093871428571428,
+      "cost_per_success30_ci95": [
+        0.01563857080938106,
+        0.02567731205788397
+      ],
+      "SR100": 0.9071428571428571,
+      "wins100": 127,
+      "SR100_wilson95": [
+        0.8476094094916335,
+        0.9449298273504159
+      ],
+      "cost_per_success100_nominal": 0.015505507086614172,
+      "cost_per_success100_ci95": [
+        0.01263472493385346,
+        0.0189776925860317
+      ]
+    },
+    {
+      "group": "M2",
+      "budget_tokens": 376,
+      "split": "valid_unseen",
+      "n_tasks": 134,
+      "actual_splits": [
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.015261916417910448,
+      "total_cost_nominal": 2.0450968,
+      "total_cost_actual": 1.6762748000000003,
+      "mean_cost_nominal_ci95": [
+        0.012786986791044777,
+        0.017807269104477615
+      ],
+      "mean_steps": 30.82089552238806,
+      "median_success_steps": 14.0,
+      "prompt_tokens": 5721094,
+      "completion_tokens": 450439,
+      "SR20": 0.5671641791044776,
+      "wins20": 76,
+      "SR20_wilson95": [
+        0.48255815341109776,
+        0.648026651436438
+      ],
+      "cost_per_success20_nominal": 0.02690916842105263,
+      "cost_per_success20_ci95": [
+        0.020332316040317253,
+        0.0353391073827292
+      ],
+      "SR30": 0.6865671641791045,
+      "wins30": 92,
+      "SR30_wilson95": [
+        0.6037522655426389,
+        0.7589833034782941
+      ],
+      "cost_per_success30_nominal": 0.02222931304347826,
+      "cost_per_success30_ci95": [
+        0.017035637227722774,
+        0.028602479233362024
+      ],
+      "SR100": 0.8731343283582089,
+      "wins100": 117,
+      "SR100_wilson95": [
+        0.8062097442091152,
+        0.919261393832751
+      ],
+      "cost_per_success100_nominal": 0.01747945982905983,
+      "cost_per_success100_ci95": [
+        0.01392302622311828,
+        0.02152354267936118
+      ]
+    },
+    {
+      "group": "M2",
+      "budget_tokens": null,
+      "split": "all_available",
+      "n_tasks": 274,
+      "actual_splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.028128913868613138,
+      "total_cost_nominal": 7.7073224,
+      "total_cost_actual": 6.085615000000001,
+      "mean_cost_nominal_ci95": [
+        0.023060928886861315,
+        0.033505902791970806
+      ],
+      "mean_steps": 27.748175182481752,
+      "median_success_steps": 13.0,
+      "prompt_tokens": 29336252,
+      "completion_tokens": 920036,
+      "SR20": 0.5912408759124088,
+      "wins20": 162,
+      "SR20_wilson95": [
+        0.5321605930998694,
+        0.6477981510422988
+      ],
+      "cost_per_success20_nominal": 0.04757606419753086,
+      "cost_per_success20_ci95": [
+        0.03683798379644922,
+        0.06068318005911331
+      ],
+      "SR30": 0.7445255474452555,
+      "wins30": 204,
+      "SR30_wilson95": [
+        0.6897516129431466,
+        0.7925378213578637
+      ],
+      "cost_per_success30_nominal": 0.037780992156862744,
+      "cost_per_success30_ci95": [
+        0.029473584886072712,
+        0.047583142358974345
+      ],
+      "SR100": 0.8759124087591241,
+      "wins100": 240,
+      "SR100_wilson95": [
+        0.8316027659470258,
+        0.9098272599187065
+      ],
+      "cost_per_success100_nominal": 0.03211384333333333,
+      "cost_per_success100_ci95": [
+        0.025370648522998876,
+        0.03987863172313194
+      ]
+    },
+    {
+      "group": "M2",
+      "budget_tokens": null,
+      "split": "valid_seen",
+      "n_tasks": 140,
+      "actual_splits": [
+        "valid_seen"
+      ],
+      "mean_cost_nominal": 0.029203647142857145,
+      "total_cost_nominal": 4.0885106,
+      "total_cost_actual": 2.8748262,
+      "mean_cost_nominal_ci95": [
+        0.02241442892857143,
+        0.03659506499999999
+      ],
+      "mean_steps": 28.978571428571428,
+      "median_success_steps": 13.0,
+      "prompt_tokens": 15593353,
+      "completion_tokens": 484920,
+      "SR20": 0.5714285714285714,
+      "wins20": 80,
+      "SR20_wilson95": [
+        0.48862640706004823,
+        0.6504155643157498
+      ],
+      "cost_per_success20_nominal": 0.051106382500000005,
+      "cost_per_success20_ci95": [
+        0.03583694702298851,
+        0.07070076301818176
+      ],
+      "SR30": 0.7071428571428572,
+      "wins30": 99,
+      "SR30_wilson95": [
+        0.6270371426444321,
+        0.7761845743453826
+      ],
+      "cost_per_success30_nominal": 0.04129808686868687,
+      "cost_per_success30_ci95": [
+        0.029535450075383534,
+        0.055703309365942026
+      ],
+      "SR100": 0.8785714285714286,
+      "wins100": 123,
+      "SR100_wilson95": [
+        0.8141350629217808,
+        0.9227873853699492
+      ],
+      "cost_per_success100_nominal": 0.03323992357723577,
+      "cost_per_success100_ci95": [
+        0.02436759127906976,
+        0.04400492632183906
+      ]
+    },
+    {
+      "group": "M2",
+      "budget_tokens": null,
+      "split": "valid_unseen",
+      "n_tasks": 134,
+      "actual_splits": [
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.027006058208955224,
+      "total_cost_nominal": 3.6188118,
+      "total_cost_actual": 3.2107888,
+      "mean_cost_nominal_ci95": [
+        0.019347120149253733,
+        0.035342947873134335
+      ],
+      "mean_steps": 26.46268656716418,
+      "median_success_steps": 13.0,
+      "prompt_tokens": 13742899,
+      "completion_tokens": 435116,
+      "SR20": 0.6119402985074627,
+      "wins20": 82,
+      "SR20_wilson95": [
+        0.5274100524412393,
+        0.6902312889713205
+      ],
+      "cost_per_success20_nominal": 0.04413185121951219,
+      "cost_per_success20_ci95": [
+        0.02942595895292208,
+        0.06293633481115732
+      ],
+      "SR30": 0.7835820895522388,
+      "wins30": 105,
+      "SR30_wilson95": [
+        0.706480321324741,
+        0.8448777435870773
+      ],
+      "cost_per_success30_nominal": 0.034464874285714285,
+      "cost_per_success30_ci95": [
+        0.02323198948482933,
+        0.04839378242424242
+      ],
+      "SR100": 0.8731343283582089,
+      "wins100": 117,
+      "SR100_wilson95": [
+        0.8062097442091152,
+        0.919261393832751
+      ],
+      "cost_per_success100_nominal": 0.030930015384615386,
+      "cost_per_success100_ci95": [
+        0.021027242454432205,
+        0.042927252727272734
+      ]
+    },
+    {
+      "group": "M3",
+      "budget_tokens": 1700,
+      "split": "all_available",
+      "n_tasks": 274,
+      "actual_splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.07459084744525547,
+      "total_cost_nominal": 20.4378922,
+      "total_cost_actual": 20.4158094,
+      "mean_cost_nominal_ci95": [
+        0.06302807722627737,
+        0.0871693189416058
+      ],
+      "mean_steps": 28.613138686131386,
+      "median_success_steps": 13.0,
+      "prompt_tokens": 24655661,
+      "completion_tokens": 7753380,
+      "SR20": 0.5985401459854015,
+      "wins20": 164,
+      "SR20_wilson95": [
+        0.5395225117487786,
+        0.6548329319247629
+      ],
+      "cost_per_success20_nominal": 0.12462129390243902,
+      "cost_per_success20_ci95": [
+        0.10006696285928146,
+        0.15487767865253868
+      ],
+      "SR30": 0.7226277372262774,
+      "wins30": 198,
+      "SR30_wilson95": [
+        0.6668170269486446,
+        0.7722823087582453
+      ],
+      "cost_per_success30_nominal": 0.10322167777777778,
+      "cost_per_success30_ci95": [
+        0.08294444158015288,
+        0.1277229845968953
+      ],
+      "SR100": 0.8978102189781022,
+      "wins100": 246,
+      "SR100_wilson95": [
+        0.8562718368424493,
+        0.9283482876174032
+      ],
+      "cost_per_success100_nominal": 0.08308086260162602,
+      "cost_per_success100_ci95": [
+        0.0683300304740758,
+        0.10021355574786325
+      ]
+    },
+    {
+      "group": "M3",
+      "budget_tokens": 1700,
+      "split": "valid_seen",
+      "n_tasks": 140,
+      "actual_splits": [
+        "valid_seen"
+      ],
+      "mean_cost_nominal": 0.06300449142857144,
+      "total_cost_nominal": 8.820628800000001,
+      "total_cost_actual": 8.820628800000001,
+      "mean_cost_nominal_ci95": [
+        0.04785406567857143,
+        0.07938371842857142
+      ],
+      "mean_steps": 25.15714285714286,
+      "median_success_steps": 12.0,
+      "prompt_tokens": 10894894,
+      "completion_tokens": 3320825,
+      "SR20": 0.6714285714285714,
+      "wins20": 94,
+      "SR20_wilson95": [
+        0.5899564466174406,
+        0.7437442846844747
+      ],
+      "cost_per_success20_nominal": 0.09383647659574469,
+      "cost_per_success20_ci95": [
+        0.06668219962558276,
+        0.12664351468582377
+      ],
+      "SR30": 0.7928571428571428,
+      "wins30": 111,
+      "SR30_wilson95": [
+        0.7183483042801226,
+        0.8517237783606497
+      ],
+      "cost_per_success30_nominal": 0.07946512432432434,
+      "cost_per_success30_ci95": [
+        0.057172921773683834,
+        0.10640644287878791
+      ],
+      "SR100": 0.9142857142857143,
+      "wins100": 128,
+      "SR100_wilson95": [
+        0.8561546785666259,
+        0.9502887554130033
+      ],
+      "cost_per_success100_nominal": 0.06891116250000001,
+      "cost_per_success100_ci95": [
+        0.05045456016123642,
+        0.0907350405284553
+      ]
+    },
+    {
+      "group": "M3",
+      "budget_tokens": 1700,
+      "split": "valid_unseen",
+      "n_tasks": 134,
+      "actual_splits": [
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.08669599552238805,
+      "total_cost_nominal": 11.617263399999999,
+      "total_cost_actual": 11.5951806,
+      "mean_cost_nominal_ci95": [
+        0.06881252794776119,
+        0.10588508884328358
+      ],
+      "mean_steps": 32.223880597014926,
+      "median_success_steps": 13.0,
+      "prompt_tokens": 13760767,
+      "completion_tokens": 4432555,
+      "SR20": 0.5223880597014925,
+      "wins20": 70,
+      "SR20_wilson95": [
+        0.43837594818912184,
+        0.6051523200933899
+      ],
+      "cost_per_success20_nominal": 0.1659609057142857,
+      "cost_per_success20_ci95": [
+        0.1203050842532468,
+        0.22697003536507934
+      ],
+      "SR30": 0.6492537313432836,
+      "wins30": 87,
+      "SR30_wilson95": [
+        0.5653217462985639,
+        0.7248667089181825
+      ],
+      "cost_per_success30_nominal": 0.1335317632183908,
+      "cost_per_success30_ci95": [
+        0.09765685187047103,
+        0.17999103200632705
+      ],
+      "SR100": 0.8805970149253731,
+      "wins100": 118,
+      "SR100_wilson95": [
+        0.8148288801717577,
+        0.9251516806309458
+      ],
+      "cost_per_success100_nominal": 0.0984513847457627,
+      "cost_per_success100_ci95": [
+        0.07502131206243902,
+        0.12635964760634547
+      ]
+    },
+    {
+      "group": "M3",
+      "budget_tokens": 376,
+      "split": "all_available",
+      "n_tasks": 134,
+      "actual_splits": [
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.04291730298507463,
+      "total_cost_nominal": 5.7509186,
+      "total_cost_actual": 5.712364800000001,
+      "mean_cost_nominal_ci95": [
+        0.03456846664179105,
+        0.051610999626865675
+      ],
+      "mean_steps": 30.84328358208955,
+      "median_success_steps": 12.0,
+      "prompt_tokens": 8757013,
+      "completion_tokens": 1999758,
+      "SR20": 0.5522388059701493,
+      "wins20": 74,
+      "SR20_wilson95": [
+        0.467757456128161,
+        0.6338085031977003
+      ],
+      "cost_per_success20_nominal": 0.07771511621621623,
+      "cost_per_success20_ci95": [
+        0.056146754663182356,
+        0.10595064757575758
+      ],
+      "SR30": 0.7238805970149254,
+      "wins30": 97,
+      "SR30_wilson95": [
+        0.6427464230451554,
+        0.7925362597799643
+      ],
+      "cost_per_success30_nominal": 0.059287820618556704,
+      "cost_per_success30_ci95": [
+        0.043860780166666676,
+        0.07845006759273773
+      ],
+      "SR100": 0.835820895522388,
+      "wins100": 112,
+      "SR100_wilson95": [
+        0.7639172373661328,
+        0.8890067868715467
+      ],
+      "cost_per_success100_nominal": 0.051347487500000004,
+      "cost_per_success100_ci95": [
+        0.0389343296009887,
+        0.06609338003283838
+      ]
+    },
+    {
+      "group": "M3",
+      "budget_tokens": 376,
+      "split": "valid_unseen",
+      "n_tasks": 134,
+      "actual_splits": [
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.04291730298507463,
+      "total_cost_nominal": 5.7509186,
+      "total_cost_actual": 5.712364800000001,
+      "mean_cost_nominal_ci95": [
+        0.03456846664179105,
+        0.051610999626865675
+      ],
+      "mean_steps": 30.84328358208955,
+      "median_success_steps": 12.0,
+      "prompt_tokens": 8757013,
+      "completion_tokens": 1999758,
+      "SR20": 0.5522388059701493,
+      "wins20": 74,
+      "SR20_wilson95": [
+        0.467757456128161,
+        0.6338085031977003
+      ],
+      "cost_per_success20_nominal": 0.07771511621621623,
+      "cost_per_success20_ci95": [
+        0.056146754663182356,
+        0.10595064757575758
+      ],
+      "SR30": 0.7238805970149254,
+      "wins30": 97,
+      "SR30_wilson95": [
+        0.6427464230451554,
+        0.7925362597799643
+      ],
+      "cost_per_success30_nominal": 0.059287820618556704,
+      "cost_per_success30_ci95": [
+        0.043860780166666676,
+        0.07845006759273773
+      ],
+      "SR100": 0.835820895522388,
+      "wins100": 112,
+      "SR100_wilson95": [
+        0.7639172373661328,
+        0.8890067868715467
+      ],
+      "cost_per_success100_nominal": 0.051347487500000004,
+      "cost_per_success100_ci95": [
+        0.0389343296009887,
+        0.06609338003283838
+      ]
+    },
+    {
+      "group": "M3",
+      "budget_tokens": null,
+      "split": "all_available",
+      "n_tasks": 134,
+      "actual_splits": [
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.07170042985074628,
+      "total_cost_nominal": 9.6078576,
+      "total_cost_actual": 9.5639894,
+      "mean_cost_nominal_ci95": [
+        0.05498093380597015,
+        0.08964017645522387
+      ],
+      "mean_steps": 32.97761194029851,
+      "median_success_steps": 15.5,
+      "prompt_tokens": 12412428,
+      "completion_tokens": 3562686,
+      "SR20": 0.5522388059701493,
+      "wins20": 74,
+      "SR20_wilson95": [
+        0.467757456128161,
+        0.6338085031977003
+      ],
+      "cost_per_success20_nominal": 0.12983591351351353,
+      "cost_per_success20_ci95": [
+        0.09080079518576292,
+        0.18157450653467846
+      ],
+      "SR30": 0.6567164179104478,
+      "wins30": 88,
+      "SR30_wilson95": [
+        0.5729651372644814,
+        0.7317327407131023
+      ],
+      "cost_per_success30_nominal": 0.1091802,
+      "cost_per_success30_ci95": [
+        0.07707258253041237,
+        0.1499755754936709
+      ],
+      "SR100": 0.8507462686567164,
+      "wins100": 114,
+      "SR100_wilson95": [
+        0.7806868625803948,
+        0.9012560071789596
+      ],
+      "cost_per_success100_nominal": 0.08427945263157896,
+      "cost_per_success100_ci95": [
+        0.061297256609381484,
+        0.11196216216488276
+      ]
+    },
+    {
+      "group": "M3",
+      "budget_tokens": null,
+      "split": "valid_unseen",
+      "n_tasks": 134,
+      "actual_splits": [
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.07170042985074628,
+      "total_cost_nominal": 9.6078576,
+      "total_cost_actual": 9.5639894,
+      "mean_cost_nominal_ci95": [
+        0.05498093380597015,
+        0.08964017645522387
+      ],
+      "mean_steps": 32.97761194029851,
+      "median_success_steps": 15.5,
+      "prompt_tokens": 12412428,
+      "completion_tokens": 3562686,
+      "SR20": 0.5522388059701493,
+      "wins20": 74,
+      "SR20_wilson95": [
+        0.467757456128161,
+        0.6338085031977003
+      ],
+      "cost_per_success20_nominal": 0.12983591351351353,
+      "cost_per_success20_ci95": [
+        0.09080079518576292,
+        0.18157450653467846
+      ],
+      "SR30": 0.6567164179104478,
+      "wins30": 88,
+      "SR30_wilson95": [
+        0.5729651372644814,
+        0.7317327407131023
+      ],
+      "cost_per_success30_nominal": 0.1091802,
+      "cost_per_success30_ci95": [
+        0.07707258253041237,
+        0.1499755754936709
+      ],
+      "SR100": 0.8507462686567164,
+      "wins100": 114,
+      "SR100_wilson95": [
+        0.7806868625803948,
+        0.9012560071789596
+      ],
+      "cost_per_success100_nominal": 0.08427945263157896,
+      "cost_per_success100_ci95": [
+        0.061297256609381484,
+        0.11196216216488276
+      ]
+    },
+    {
+      "group": "M4",
+      "budget_tokens": 1700,
+      "split": "all_available",
+      "n_tasks": 274,
+      "actual_splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.05532307153284672,
+      "total_cost_nominal": 15.1585216,
+      "total_cost_actual": 14.411088000000001,
+      "mean_cost_nominal_ci95": [
+        0.04922728178832117,
+        0.06168143085766425
+      ],
+      "mean_steps": 33.82116788321168,
+      "median_success_steps": 15.0,
+      "prompt_tokens": 47067868,
+      "completion_tokens": 2872474,
+      "SR20": 0.5401459854014599,
+      "wins20": 148,
+      "SR20_wilson95": [
+        0.4809859314307659,
+        0.598195915991788
+      ],
+      "cost_per_success20_nominal": 0.10242244324324325,
+      "cost_per_success20_ci95": [
+        0.0841374824945084,
+        0.12508675449078138
+      ],
+      "SR30": 0.635036496350365,
+      "wins30": 174,
+      "SR30_wilson95": [
+        0.5765312353200008,
+        0.6898077060104079
+      ],
+      "cost_per_success30_nominal": 0.08711794022988506,
+      "cost_per_success30_ci95": [
+        0.07219159977005803,
+        0.1053238286269007
+      ],
+      "SR100": 0.8540145985401459,
+      "wins100": 234,
+      "SR100_wilson95": [
+        0.8073143926503966,
+        0.8909255346212152
+      ],
+      "cost_per_success100_nominal": 0.06478000683760683,
+      "cost_per_success100_ci95": [
+        0.05559032895667363,
+        0.07522300151449841
+      ]
+    },
+    {
+      "group": "M4",
+      "budget_tokens": 1700,
+      "split": "valid_seen",
+      "n_tasks": 140,
+      "actual_splits": [
+        "valid_seen"
+      ],
+      "mean_cost_nominal": 0.05460918571428572,
+      "total_cost_nominal": 7.6452860000000005,
+      "total_cost_actual": 6.9806662,
+      "mean_cost_nominal_ci95": [
+        0.04620683585714286,
+        0.0634479712142857
+      ],
+      "mean_steps": 33.69285714285714,
+      "median_success_steps": 15.0,
+      "prompt_tokens": 23961530,
+      "completion_tokens": 1426490,
+      "SR20": 0.55,
+      "wins20": 77,
+      "SR20_wilson95": [
+        0.4673531431737411,
+        0.6299762367893177
+      ],
+      "cost_per_success20_nominal": 0.09928942857142858,
+      "cost_per_success20_ci95": [
+        0.07507071126436783,
+        0.131894975659204
+      ],
+      "SR30": 0.6285714285714286,
+      "wins30": 88,
+      "SR30_wilson95": [
+        0.546100629606141,
+        0.7041749188702957
+      ],
+      "cost_per_success30_nominal": 0.08687825,
+      "cost_per_success30_ci95": [
+        0.06631365987113402,
+        0.11357534080182925
+      ],
+      "SR100": 0.8642857142857143,
+      "wins100": 121,
+      "SR100_wilson95": [
+        0.7977487912094622,
+        0.9113652628071084
+      ],
+      "cost_per_success100_nominal": 0.06318418181818182,
+      "cost_per_success100_ci95": [
+        0.05108744634366924,
+        0.0777816106849265
+      ]
+    },
+    {
+      "group": "M4",
+      "budget_tokens": 1700,
+      "split": "valid_unseen",
+      "n_tasks": 134,
+      "actual_splits": [
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.056068922388059717,
+      "total_cost_nominal": 7.513235600000002,
+      "total_cost_actual": 7.430421800000001,
+      "mean_cost_nominal_ci95": [
+        0.047049564440298515,
+        0.06535348929104477
+      ],
+      "mean_steps": 33.95522388059702,
+      "median_success_steps": 15.0,
+      "prompt_tokens": 23106338,
+      "completion_tokens": 1445984,
+      "SR20": 0.5298507462686567,
+      "wins20": 71,
+      "SR20_wilson95": [
+        0.44569401154818994,
+        0.6123436794951593
+      ],
+      "cost_per_success20_nominal": 0.10582021971830988,
+      "cost_per_success20_ci95": [
+        0.07921226822643784,
+        0.1409818384359606
+      ],
+      "SR30": 0.6417910447761194,
+      "wins30": 86,
+      "SR30_wilson95": [
+        0.5576990646910756,
+        0.7179799677648335
+      ],
+      "cost_per_success30_nominal": 0.0873632046511628,
+      "cost_per_success30_ci95": [
+        0.06610078221052633,
+        0.11389431399537696
+      ],
+      "SR100": 0.8432835820895522,
+      "wins100": 113,
+      "SR100_wilson95": [
+        0.7722793728643128,
+        0.895154074134204
+      ],
+      "cost_per_success100_nominal": 0.06648881061946904,
+      "cost_per_success100_ci95": [
+        0.052961402101187584,
+        0.08241342850467291
+      ]
+    },
+    {
+      "group": "M4",
+      "budget_tokens": 376,
+      "split": "all_available",
+      "n_tasks": 274,
+      "actual_splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.0639864598540146,
+      "total_cost_nominal": 17.532290000000003,
+      "total_cost_actual": 14.621949200000001,
+      "mean_cost_nominal_ci95": [
+        0.05732930541970803,
+        0.07104965607664233
+      ],
+      "mean_steps": 42.47810218978102,
+      "median_success_steps": 10.0,
+      "prompt_tokens": 54015380,
+      "completion_tokens": 3364607,
+      "SR20": 0.5291970802919708,
+      "wins20": 145,
+      "SR20_wilson95": [
+        0.47010015268377525,
+        0.5874866454417184
+      ],
+      "cost_per_success20_nominal": 0.12091234482758623,
+      "cost_per_success20_ci95": [
+        0.09876726168055557,
+        0.1490480711683947
+      ],
+      "SR30": 0.5875912408759124,
+      "wins30": 161,
+      "SR30_wilson95": [
+        0.528484512265397,
+        0.6442758821110842
+      ],
+      "cost_per_success30_nominal": 0.10889621118012424,
+      "cost_per_success30_ci95": [
+        0.08959590677121651,
+        0.1327299801712329
+      ],
+      "SR100": 0.6934306569343066,
+      "wins100": 190,
+      "SR100_wilson95": [
+        0.6364758467063315,
+        0.7450366908750649
+      ],
+      "cost_per_success100_nominal": 0.0922752105263158,
+      "cost_per_success100_ci95": [
+        0.07761184229064041,
+        0.11059989293483784
+      ]
+    },
+    {
+      "group": "M4",
+      "budget_tokens": 376,
+      "split": "valid_seen",
+      "n_tasks": 140,
+      "actual_splits": [
+        "valid_seen"
+      ],
+      "mean_cost_nominal": 0.06098178857142858,
+      "total_cost_nominal": 8.5374504,
+      "total_cost_actual": 6.992890200000001,
+      "mean_cost_nominal_ci95": [
+        0.051917302500000005,
+        0.07016519774999999
+      ],
+      "mean_steps": 40.97142857142857,
+      "median_success_steps": 10.0,
+      "prompt_tokens": 26562862,
+      "completion_tokens": 1612439,
+      "SR20": 0.5142857142857142,
+      "wins20": 72,
+      "SR20_wilson95": [
+        0.43222650494005116,
+        0.5955818893351084
+      ],
+      "cost_per_success20_nominal": 0.1185757,
+      "cost_per_success20_ci95": [
+        0.08869841852911646,
+        0.15921603327035283
+      ],
+      "SR30": 0.5928571428571429,
+      "wins30": 83,
+      "SR30_wilson95": [
+        0.5100502812317813,
+        0.6707042815567563
+      ],
+      "cost_per_success30_nominal": 0.1028608481927711,
+      "cost_per_success30_ci95": [
+        0.07834206320142623,
+        0.1345611285135135
+      ],
+      "SR100": 0.7214285714285714,
+      "wins100": 101,
+      "SR100_wilson95": [
+        0.6420160868875002,
+        0.7890140243774739
+      ],
+      "cost_per_success100_nominal": 0.08452921188118813,
+      "cost_per_success100_ci95": [
+        0.0660440831843873,
+        0.10721059811904765
+      ]
+    },
+    {
+      "group": "M4",
+      "budget_tokens": 376,
+      "split": "valid_unseen",
+      "n_tasks": 134,
+      "actual_splits": [
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.06712566865671642,
+      "total_cost_nominal": 8.9948396,
+      "total_cost_actual": 7.629059,
+      "mean_cost_nominal_ci95": [
+        0.05689269794776119,
+        0.0777106021641791
+      ],
+      "mean_steps": 44.05223880597015,
+      "median_success_steps": 10.0,
+      "prompt_tokens": 27452518,
+      "completion_tokens": 1752168,
+      "SR20": 0.5447761194029851,
+      "wins20": 73,
+      "SR20_wilson95": [
+        0.46038470594828046,
+        0.6266718306167436
+      ],
+      "cost_per_success20_nominal": 0.12321698082191782,
+      "cost_per_success20_ci95": [
+        0.09200137004537717,
+        0.1657328167318879
+      ],
+      "SR30": 0.582089552238806,
+      "wins30": 78,
+      "SR30_wilson95": [
+        0.49743311776773846,
+        0.6621705326014722
+      ],
+      "cost_per_success30_nominal": 0.11531845641025641,
+      "cost_per_success30_ci95": [
+        0.08642534584657109,
+        0.1542120899023266
+      ],
+      "SR100": 0.664179104477612,
+      "wins100": 89,
+      "SR100_wilson95": [
+        0.5806295433582594,
+        0.7385777573801618
+      ],
+      "cost_per_success100_nominal": 0.10106561348314608,
+      "cost_per_success100_ci95": [
+        0.07720413412956093,
+        0.1321643129113924
+      ]
+    },
+    {
+      "group": "M4",
+      "budget_tokens": null,
+      "split": "all_available",
+      "n_tasks": 274,
+      "actual_splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.05538683138686132,
+      "total_cost_nominal": 15.1759918,
+      "total_cost_actual": 0.7425826000000002,
+      "mean_cost_nominal_ci95": [
+        0.0493165798540146,
+        0.0617773533029197
+      ],
+      "mean_steps": 33.9014598540146,
+      "median_success_steps": 15.0,
+      "prompt_tokens": 47337079,
+      "completion_tokens": 2854288,
+      "SR20": 0.5401459854014599,
+      "wins20": 148,
+      "SR20_wilson95": [
+        0.4809859314307659,
+        0.598195915991788
+      ],
+      "cost_per_success20_nominal": 0.10254048513513514,
+      "cost_per_success20_ci95": [
+        0.08437069608558091,
+        0.1252542666773897
+      ],
+      "SR30": 0.635036496350365,
+      "wins30": 174,
+      "SR30_wilson95": [
+        0.5765312353200008,
+        0.6898077060104079
+      ],
+      "cost_per_success30_nominal": 0.08721834367816092,
+      "cost_per_success30_ci95": [
+        0.07219239839473685,
+        0.10536326849717581
+      ],
+      "SR100": 0.8540145985401459,
+      "wins100": 234,
+      "SR100_wilson95": [
+        0.8073143926503966,
+        0.8909255346212152
+      ],
+      "cost_per_success100_nominal": 0.06485466581196582,
+      "cost_per_success100_ci95": [
+        0.05561560223360656,
+        0.07522687272718369
+      ]
+    },
+    {
+      "group": "M4",
+      "budget_tokens": null,
+      "split": "valid_seen",
+      "n_tasks": 140,
+      "actual_splits": [
+        "valid_seen"
+      ],
+      "mean_cost_nominal": 0.05436219857142857,
+      "total_cost_nominal": 7.6107078,
+      "total_cost_actual": 0.32259080000000007,
+      "mean_cost_nominal_ci95": [
+        0.045951161071428576,
+        0.0632293477142857
+      ],
+      "mean_steps": 33.58571428571429,
+      "median_success_steps": 15.0,
+      "prompt_tokens": 23867259,
+      "completion_tokens": 1418628,
+      "SR20": 0.55,
+      "wins20": 77,
+      "SR20_wilson95": [
+        0.4673531431737411,
+        0.6299762367893177
+      ],
+      "cost_per_success20_nominal": 0.09884036103896104,
+      "cost_per_success20_ci95": [
+        0.07447136770904102,
+        0.131189679121118
+      ],
+      "SR30": 0.6285714285714286,
+      "wins30": 88,
+      "SR30_wilson95": [
+        0.546100629606141,
+        0.7041749188702957
+      ],
+      "cost_per_success30_nominal": 0.0864853159090909,
+      "cost_per_success30_ci95": [
+        0.06587637108195876,
+        0.11287726923884077
+      ],
+      "SR100": 0.8571428571428571,
+      "wins100": 120,
+      "SR100_wilson95": [
+        0.7896297693801174,
+        0.9055800874988732
+      ],
+      "cost_per_success100_nominal": 0.063422565,
+      "cost_per_success100_ci95": [
+        0.05116925843113362,
+        0.07829824305110836
+      ]
+    },
+    {
+      "group": "M4",
+      "budget_tokens": null,
+      "split": "valid_unseen",
+      "n_tasks": 134,
+      "actual_splits": [
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.0564573432835821,
+      "total_cost_nominal": 7.565284000000002,
+      "total_cost_actual": 0.41999180000000014,
+      "mean_cost_nominal_ci95": [
+        0.047507818059701494,
+        0.06566887582089552
+      ],
+      "mean_steps": 34.23134328358209,
+      "median_success_steps": 15.0,
+      "prompt_tokens": 23469820,
+      "completion_tokens": 1435660,
+      "SR20": 0.5298507462686567,
+      "wins20": 71,
+      "SR20_wilson95": [
+        0.44569401154818994,
+        0.6123436794951593
+      ],
+      "cost_per_success20_nominal": 0.10655329577464791,
+      "cost_per_success20_ci95": [
+        0.07991063709092312,
+        0.1418207792102524
+      ],
+      "SR30": 0.6417910447761194,
+      "wins30": 86,
+      "SR30_wilson95": [
+        0.5576990646910756,
+        0.7179799677648335
+      ],
+      "cost_per_success30_nominal": 0.08796841860465118,
+      "cost_per_success30_ci95": [
+        0.06692339526089415,
+        0.11453089422297298
+      ],
+      "SR100": 0.8507462686567164,
+      "wins100": 114,
+      "SR100_wilson95": [
+        0.7806868625803948,
+        0.9012560071789596
+      ],
+      "cost_per_success100_nominal": 0.06636214035087722,
+      "cost_per_success100_ci95": [
+        0.053114754919354856,
+        0.0818899447883598
+      ]
+    },
+    {
+      "group": "M4-SC",
+      "budget_tokens": 1700,
+      "split": "all_available",
+      "n_tasks": 274,
+      "actual_splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.09531907372262775,
+      "total_cost_nominal": 26.117426200000004,
+      "total_cost_actual": 22.739877800000002,
+      "mean_cost_nominal_ci95": [
+        0.08454716259124087,
+        0.10668155100364964
+      ],
+      "mean_steps": 32.72992700729927,
+      "median_success_steps": 16.0,
+      "prompt_tokens": 78942941,
+      "completion_tokens": 5164419,
+      "SR20": 0.5328467153284672,
+      "wins20": 146,
+      "SR20_wilson95": [
+        0.4737256350710994,
+        0.5910595128200812
+      ],
+      "cost_per_success20_nominal": 0.17888648082191783,
+      "cost_per_success20_ci95": [
+        0.14594148965607887,
+        0.220238650976602
+      ],
+      "SR30": 0.6678832116788321,
+      "wins30": 183,
+      "SR30_wilson95": [
+        0.610134403856724,
+        0.7209896853648652
+      ],
+      "cost_per_success30_nominal": 0.14271817595628417,
+      "cost_per_success30_ci95": [
+        0.11831819637229513,
+        0.17278296133772816
+      ],
+      "SR100": 0.8576642335766423,
+      "wins100": 235,
+      "SR100_wilson95": [
+        0.8113393021670916,
+        0.8940989748702071
+      ],
+      "cost_per_success100_nominal": 0.11113798382978725,
+      "cost_per_success100_ci95": [
+        0.09497601695575486,
+        0.129832429672973
+      ]
+    },
+    {
+      "group": "M4-SC",
+      "budget_tokens": 1700,
+      "split": "valid_seen",
+      "n_tasks": 140,
+      "actual_splits": [
+        "valid_seen"
+      ],
+      "mean_cost_nominal": 0.09425513,
+      "total_cost_nominal": 13.1957182,
+      "total_cost_actual": 11.3879452,
+      "mean_cost_nominal_ci95": [
+        0.07899998575000002,
+        0.11031015717857143
+      ],
+      "mean_steps": 32.714285714285715,
+      "median_success_steps": 15.5,
+      "prompt_tokens": 40499361,
+      "completion_tokens": 2547923,
+      "SR20": 0.55,
+      "wins20": 77,
+      "SR20_wilson95": [
+        0.4673531431737411,
+        0.6299762367893177
+      ],
+      "cost_per_success20_nominal": 0.17137296363636365,
+      "cost_per_success20_ci95": [
+        0.12769296105840383,
+        0.22967980589062503
+      ],
+      "SR30": 0.65,
+      "wins30": 91,
+      "SR30_wilson95": [
+        0.56794467494597,
+        0.7240434649432061
+      ],
+      "cost_per_success30_nominal": 0.14500789230769232,
+      "cost_per_success30_ci95": [
+        0.10992012005588235,
+        0.19047363353658536
+      ],
+      "SR100": 0.8571428571428571,
+      "wins100": 120,
+      "SR100_wilson95": [
+        0.7896297693801174,
+        0.9055800874988732
+      ],
+      "cost_per_success100_nominal": 0.10996431833333334,
+      "cost_per_success100_ci95": [
+        0.08731352825036337,
+        0.1376190343890977
+      ]
+    },
+    {
+      "group": "M4-SC",
+      "budget_tokens": 1700,
+      "split": "valid_unseen",
+      "n_tasks": 134,
+      "actual_splits": [
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.0964306567164179,
+      "total_cost_nominal": 12.921707999999999,
+      "total_cost_actual": 11.3519326,
+      "mean_cost_nominal_ci95": [
+        0.08092673742537314,
+        0.11258157708955223
+      ],
+      "mean_steps": 32.74626865671642,
+      "median_success_steps": 17.0,
+      "prompt_tokens": 38443580,
+      "completion_tokens": 2616496,
+      "SR20": 0.5149253731343284,
+      "wins20": 69,
+      "SR20_wilson95": [
+        0.431076014846751,
+        0.5979428306749237
+      ],
+      "cost_per_success20_nominal": 0.18727113043478258,
+      "cost_per_success20_ci95": [
+        0.14060144999999996,
+        0.2525441905737704
+      ],
+      "SR30": 0.6865671641791045,
+      "wins30": 92,
+      "SR30_wilson95": [
+        0.6037522655426389,
+        0.7589833034782941
+      ],
+      "cost_per_success30_nominal": 0.14045334782608696,
+      "cost_per_success30_ci95": [
+        0.10784170180147062,
+        0.18215733782955865
+      ],
+      "SR100": 0.8582089552238806,
+      "wins100": 115,
+      "SR100_wilson95": [
+        0.7891423611607532,
+        0.9073099313594385
+      ],
+      "cost_per_success100_nominal": 0.11236267826086956,
+      "cost_per_success100_ci95": [
+        0.08954969249898388,
+        0.13933640223241595
+      ]
+    },
+    {
+      "group": "M4-V",
+      "budget_tokens": 1700,
+      "split": "all_available",
+      "n_tasks": 274,
+      "actual_splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.04799739270072993,
+      "total_cost_nominal": 13.151285600000001,
+      "total_cost_actual": 11.536917200000001,
+      "mean_cost_nominal_ci95": [
+        0.0423788810218978,
+        0.05389742666058394
+      ],
+      "mean_steps": 26.6021897810219,
+      "median_success_steps": 12.0,
+      "prompt_tokens": 35642828,
+      "completion_tokens": 3011360,
+      "SR20": 0.6058394160583942,
+      "wins20": 166,
+      "SR20_wilson95": [
+        0.546897533177077,
+        0.6618546100278379
+      ],
+      "cost_per_success20_nominal": 0.07922461204819278,
+      "cost_per_success20_ci95": [
+        0.06498066519553075,
+        0.09631918243310669
+      ],
+      "SR30": 0.7445255474452555,
+      "wins30": 204,
+      "SR30_wilson95": [
+        0.6897516129431466,
+        0.7925378213578637
+      ],
+      "cost_per_success30_nominal": 0.06446708627450981,
+      "cost_per_success30_ci95": [
+        0.053980211507399574,
+        0.07693958912099151
+      ],
+      "SR100": 0.9014598540145985,
+      "wins100": 247,
+      "SR100_wilson95": [
+        0.8604271286336853,
+        0.9313913455918539
+      ],
+      "cost_per_success100_nominal": 0.05324407125506073,
+      "cost_per_success100_ci95": [
+        0.045639009367413635,
+        0.061794880048440866
+      ]
+    },
+    {
+      "group": "M4-V",
+      "budget_tokens": 1700,
+      "split": "valid_seen",
+      "n_tasks": 140,
+      "actual_splits": [
+        "valid_seen"
+      ],
+      "mean_cost_nominal": 0.049567007142857146,
+      "total_cost_nominal": 6.939381000000001,
+      "total_cost_actual": 5.888503399999999,
+      "mean_cost_nominal_ci95": [
+        0.041277080142857143,
+        0.05836044646428571
+      ],
+      "mean_steps": 27.164285714285715,
+      "median_success_steps": 11.0,
+      "prompt_tokens": 18939405,
+      "completion_tokens": 1575750,
+      "SR20": 0.5928571428571429,
+      "wins20": 83,
+      "SR20_wilson95": [
+        0.5100502812317813,
+        0.6707042815567563
+      ],
+      "cost_per_success20_nominal": 0.08360700000000001,
+      "cost_per_success20_ci95": [
+        0.06264746378648232,
+        0.11155670288043477
+      ],
+      "SR30": 0.7214285714285714,
+      "wins30": 101,
+      "SR30_wilson95": [
+        0.6420160868875002,
+        0.7890140243774739
+      ],
+      "cost_per_success30_nominal": 0.06870674257425743,
+      "cost_per_success30_ci95": [
+        0.052769109775229354,
+        0.08864622646739129
+      ],
+      "SR100": 0.9071428571428571,
+      "wins100": 127,
+      "SR100_wilson95": [
+        0.8476094094916335,
+        0.9449298273504159
+      ],
+      "cost_per_success100_nominal": 0.054640795275590556,
+      "cost_per_success100_ci95": [
+        0.04378811569230769,
+        0.0670112596318306
+      ]
+    },
+    {
+      "group": "M4-V",
+      "budget_tokens": 1700,
+      "split": "valid_unseen",
+      "n_tasks": 134,
+      "actual_splits": [
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.04635749701492538,
+      "total_cost_nominal": 6.2119046,
+      "total_cost_actual": 5.6484138,
+      "mean_cost_nominal_ci95": [
+        0.03849550929104478,
+        0.054642896268656725
+      ],
+      "mean_steps": 26.01492537313433,
+      "median_success_steps": 13.0,
+      "prompt_tokens": 16703423,
+      "completion_tokens": 1435610,
+      "SR20": 0.6194029850746269,
+      "wins20": 83,
+      "SR20_wilson95": [
+        0.5349525371679076,
+        0.6971982270054897
+      ],
+      "cost_per_success20_nominal": 0.07484222409638555,
+      "cost_per_success20_ci95": [
+        0.05647987745244566,
+        0.09868505711109261
+      ],
+      "SR30": 0.7686567164179104,
+      "wins30": 103,
+      "SR30_wilson95": [
+        0.6903757962971081,
+        0.8319634230930356
+      ],
+      "cost_per_success30_nominal": 0.060309753398058254,
+      "cost_per_success30_ci95": [
+        0.046762763804907494,
+        0.07717463898003948
+      ],
+      "SR100": 0.8955223880597015,
+      "wins100": 120,
+      "SR100_wilson95": [
+        0.832260353196565,
+        0.9367390531278134
+      ],
+      "cost_per_success100_nominal": 0.05176587166666667,
+      "cost_per_success100_ci95": [
+        0.041227680275278095,
+        0.06417125737335978
+      ]
+    },
+    {
+      "group": "M5",
+      "budget_tokens": 1700,
+      "split": "all_available",
+      "n_tasks": 274,
+      "actual_splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.019608166423357668,
+      "total_cost_nominal": 5.372637600000001,
+      "total_cost_actual": 4.954045000000001,
+      "mean_cost_nominal_ci95": [
+        0.01733818144160584,
+        0.022050770091240877
+      ],
+      "mean_steps": 30.66058394160584,
+      "median_success_steps": 15.0,
+      "prompt_tokens": 16228268,
+      "completion_tokens": 1063492,
+      "SR20": 0.5291970802919708,
+      "wins20": 145,
+      "SR20_wilson95": [
+        0.47010015268377525,
+        0.5874866454417184
+      ],
+      "cost_per_success20_nominal": 0.03705267310344828,
+      "cost_per_success20_ci95": [
+        0.030155614090413948,
+        0.04573299078680954
+      ],
+      "SR30": 0.6605839416058394,
+      "wins30": 181,
+      "SR30_wilson95": [
+        0.6026419392667658,
+        0.7140854504234501
+      ],
+      "cost_per_success30_nominal": 0.02968308066298343,
+      "cost_per_success30_ci95": [
+        0.02454768325793521,
+        0.03589789958476764
+      ],
+      "SR100": 0.9014598540145985,
+      "wins100": 247,
+      "SR100_wilson95": [
+        0.8604271286336853,
+        0.9313913455918539
+      ],
+      "cost_per_success100_nominal": 0.021751569230769235,
+      "cost_per_success100_ci95": [
+        0.018715743880296218,
+        0.025268552166141458
+      ]
+    },
+    {
+      "group": "M5",
+      "budget_tokens": 1700,
+      "split": "valid_seen",
+      "n_tasks": 140,
+      "actual_splits": [
+        "valid_seen"
+      ],
+      "mean_cost_nominal": 0.02047231142857143,
+      "total_cost_nominal": 2.8661236,
+      "total_cost_actual": 2.7523626,
+      "mean_cost_nominal_ci95": [
+        0.01710579303571429,
+        0.023958622642857145
+      ],
+      "mean_steps": 31.557142857142857,
+      "median_success_steps": 15.0,
+      "prompt_tokens": 8686198,
+      "completion_tokens": 564442,
+      "SR20": 0.5142857142857142,
+      "wins20": 72,
+      "SR20_wilson95": [
+        0.43222650494005116,
+        0.5955818893351084
+      ],
+      "cost_per_success20_nominal": 0.03980727222222222,
+      "cost_per_success20_ci95": [
+        0.029624395792682928,
+        0.05356612172131148
+      ],
+      "SR30": 0.6357142857142857,
+      "wins30": 89,
+      "SR30_wilson95": [
+        0.553363753555321,
+        0.7108159920586955
+      ],
+      "cost_per_success30_nominal": 0.03220363595505618,
+      "cost_per_success30_ci95": [
+        0.024399409680303033,
+        0.042109759478114475
+      ],
+      "SR100": 0.9071428571428571,
+      "wins100": 127,
+      "SR100_wilson95": [
+        0.8476094094916335,
+        0.9449298273504159
+      ],
+      "cost_per_success100_nominal": 0.022567902362204722,
+      "cost_per_success100_ci95": [
+        0.018226499219696973,
+        0.02761389192779101
+      ]
+    },
+    {
+      "group": "M5",
+      "budget_tokens": 1700,
+      "split": "valid_unseen",
+      "n_tasks": 134,
+      "actual_splits": [
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.018705328358208956,
+      "total_cost_nominal": 2.506514,
+      "total_cost_actual": 2.2016824,
+      "mean_cost_nominal_ci95": [
+        0.015583223582089554,
+        0.02192962276119403
+      ],
+      "mean_steps": 29.723880597014926,
+      "median_success_steps": 15.0,
+      "prompt_tokens": 7542070,
+      "completion_tokens": 499050,
+      "SR20": 0.5447761194029851,
+      "wins20": 73,
+      "SR20_wilson95": [
+        0.46038470594828046,
+        0.6266718306167436
+      ],
+      "cost_per_success20_nominal": 0.03433580821917808,
+      "cost_per_success20_ci95": [
+        0.025678376829268303,
+        0.045591425689149576
+      ],
+      "SR30": 0.6865671641791045,
+      "wins30": 92,
+      "SR30_wilson95": [
+        0.6037522655426389,
+        0.7589833034782941
+      ],
+      "cost_per_success30_nominal": 0.027244717391304348,
+      "cost_per_success30_ci95": [
+        0.020834015804931456,
+        0.035172919024390244
+      ],
+      "SR100": 0.8955223880597015,
+      "wins100": 120,
+      "SR100_wilson95": [
+        0.832260353196565,
+        0.9367390531278134
+      ],
+      "cost_per_success100_nominal": 0.020887616666666668,
+      "cost_per_success100_ci95": [
+        0.016679133171428568,
+        0.02567768794889398
+      ]
+    },
+    {
+      "group": "M5-V",
+      "budget_tokens": 1700,
+      "split": "all_available",
+      "n_tasks": 274,
+      "actual_splits": [
+        "valid_seen",
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.022443832846715327,
+      "total_cost_nominal": 6.1496102,
+      "total_cost_actual": 5.433532,
+      "mean_cost_nominal_ci95": [
+        0.01972533505474453,
+        0.025327121897810216
+      ],
+      "mean_steps": 26.208029197080293,
+      "median_success_steps": 12.0,
+      "prompt_tokens": 13757431,
+      "completion_tokens": 1699062,
+      "SR20": 0.5912408759124088,
+      "wins20": 162,
+      "SR20_wilson95": [
+        0.5321605930998694,
+        0.6477981510422988
+      ],
+      "cost_per_success20_nominal": 0.03796055679012345,
+      "cost_per_success20_ci95": [
+        0.031070636775731453,
+        0.04646046038952032
+      ],
+      "SR30": 0.7481751824817519,
+      "wins30": 205,
+      "SR30_wilson95": [
+        0.6935898780540843,
+        0.7958979060126128
+      ],
+      "cost_per_success30_nominal": 0.029998098536585364,
+      "cost_per_success30_ci95": [
+        0.025027853517085464,
+        0.03589678618352909
+      ],
+      "SR100": 0.9051094890510949,
+      "wins100": 248,
+      "SR100_wilson95": [
+        0.8645964781430006,
+        0.9344203458482255
+      ],
+      "cost_per_success100_nominal": 0.024796815322580643,
+      "cost_per_success100_ci95": [
+        0.02117845077412562,
+        0.028931329016149678
+      ]
+    },
+    {
+      "group": "M5-V",
+      "budget_tokens": 1700,
+      "split": "valid_seen",
+      "n_tasks": 140,
+      "actual_splits": [
+        "valid_seen"
+      ],
+      "mean_cost_nominal": 0.02437053142857143,
+      "total_cost_nominal": 3.4118744,
+      "total_cost_actual": 3.1865075999999997,
+      "mean_cost_nominal_ci95": [
+        0.020327057214285713,
+        0.02859205510714286
+      ],
+      "mean_steps": 27.742857142857144,
+      "median_success_steps": 11.5,
+      "prompt_tokens": 7754132,
+      "completion_tokens": 930524,
+      "SR20": 0.5785714285714286,
+      "wins20": 81,
+      "SR20_wilson95": [
+        0.4957508244346758,
+        0.6571953440787024
+      ],
+      "cost_per_success20_nominal": 0.04212190617283951,
+      "cost_per_success20_ci95": [
+        0.03173603740141557,
+        0.05547367886303327
+      ],
+      "SR30": 0.7071428571428572,
+      "wins30": 99,
+      "SR30_wilson95": [
+        0.6270371426444321,
+        0.7761845743453826
+      ],
+      "cost_per_success30_nominal": 0.034463377777777776,
+      "cost_per_success30_ci95": [
+        0.026628206704107003,
+        0.04431290636781608
+      ],
+      "SR100": 0.9,
+      "wins100": 126,
+      "SR100_wilson95": [
+        0.8391410969490967,
+        0.939493942755373
+      ],
+      "cost_per_success100_nominal": 0.02707836825396825,
+      "cost_per_success100_ci95": [
+        0.021734834238696422,
+        0.03339766918699187
+      ]
+    },
+    {
+      "group": "M5-V",
+      "budget_tokens": 1700,
+      "split": "valid_unseen",
+      "n_tasks": 134,
+      "actual_splits": [
+        "valid_unseen"
+      ],
+      "mean_cost_nominal": 0.020430864179104478,
+      "total_cost_nominal": 2.7377358,
+      "total_cost_actual": 2.2470244,
+      "mean_cost_nominal_ci95": [
+        0.016867719925373132,
+        0.02426328873134329
+      ],
+      "mean_steps": 24.604477611940297,
+      "median_success_steps": 14.0,
+      "prompt_tokens": 6003299,
+      "completion_tokens": 768538,
+      "SR20": 0.6044776119402985,
+      "wins20": 81,
+      "SR20_wilson95": [
+        0.5198870516142258,
+        0.6832448670374967
+      ],
+      "cost_per_success20_nominal": 0.033799207407407404,
+      "cost_per_success20_ci95": [
+        0.025266476119565222,
+        0.04485174969166668
+      ],
+      "SR30": 0.7910447761194029,
+      "wins30": 106,
+      "SR30_wilson95": [
+        0.7145796362366593,
+        0.8512878514359962
+      ],
+      "cost_per_success30_nominal": 0.025827696226415092,
+      "cost_per_success30_ci95": [
+        0.019922261487671882,
+        0.032986952899159656
+      ],
+      "SR100": 0.9104477611940298,
+      "wins100": 122,
+      "SR100_wilson95": [
+        0.8499882232922155,
+        0.9480300285538373
+      ],
+      "cost_per_success100_nominal": 0.02244045737704918,
+      "cost_per_success100_ci95": [
+        0.017764194167604046,
+        0.02790111333742103
+      ]
+    }
+  ],
+  "policy": "Primary: r0 only, six fixed hypotheses, SR@30, Holm .05. Secondary: exploratory effect/CI only. Repeat trials used only for stability. Nominal usage cost for comparisons; actual cash separate."
+}
