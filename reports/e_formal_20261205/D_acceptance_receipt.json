@@ -1,0 +1,83 @@
+{
+  "schema_version": "e-D-formal-receipt-v1",
+  "date": "2026-12-05",
+  "acceptance": {
+    "status": "passed",
+    "D_commit": "8adf3ef269b5f526ec86bf9cf39b3c80ef4873ce",
+    "archive_sha256": "157e53b424a60f4bcf061d96e69409f6115003b7f85f4268adf8d50fd6e4f765",
+    "package_payload_hashes": 36,
+    "source_logs_hash_checked": 1090,
+    "raw_counter_steps": 30316,
+    "paired_tables_checked": 9,
+    "endpoints_per_table": 3,
+    "R2_corrections_reproduced": 117,
+    "R2_unknown_prefix_supplements_reproduced": 53,
+    "R4_refutations_replayed": 2,
+    "SC_changed": 916,
+    "SC_vote_steps": 8968,
+    "selected_cases": [
+      {
+        "rule": "R4",
+        "step": 13,
+        "verdict": "refuted",
+        "reason_code": "real_progress_omitted_from_memory",
+        "replayed_steps": 100
+      },
+      {
+        "rule": "R4",
+        "step": 14,
+        "verdict": "refuted",
+        "reason_code": "real_progress_omitted_from_memory",
+        "replayed_steps": 100
+      }
+    ],
+    "necessary_action_labels_created": 0,
+    "necessary_action_false_penalty_rate": null,
+    "api_requests": 0,
+    "limits": "All D source hashes and raw counters, pair tables and specific prefixes checked; two refuted cases independently replayed. Full 1090-game semantic replay was performed by D, not repeated by E."
+  },
+  "vote_and_visibility": {
+    "status": "passed",
+    "api_requests": 0,
+    "SC": {
+      "steps": 8968,
+      "unanimous": 4367,
+      "majority_not_unanimous": 3279,
+      "no_majority": 1322,
+      "changed": 916,
+      "failed_samples": 5,
+      "illegal_to_legal": 62,
+      "legal_to_illegal": 41,
+      "final_illegal": 389,
+      "majority_illegal": 279
+    },
+    "V_scored_steps": 21345,
+    "V_step_projections_and_R1_R5_projections_all_matched": true,
+    "M5V_seen_r0_soft_changed_broad": {
+      "steps": 566,
+      "changed": 154,
+      "unchanged": 412,
+      "unknown": 0,
+      "decision_coverage": 1.0,
+      "rate_among_judgeable": 0.27208480565371024,
+      "lower_bound": 0.27208480565371024,
+      "upper_bound": 0.27208480565371024
+    },
+    "M5V_seen_r0_soft_changed_budget": {
+      "steps": 566,
+      "changed": 85,
+      "unchanged": 481,
+      "unknown": 0,
+      "decision_coverage": 1.0,
+      "rate_among_judgeable": 0.1501766784452297,
+      "lower_bound": 0.1501766784452297,
+      "upper_bound": 0.1501766784452297
+    },
+    "limits": "Recomputed fixed-pool projections using frozen helpers and recorded visibility declarations, not a new online restricted-view rollout or full rerender."
+  },
+  "D_unit_tests": 21,
+  "E_related_tests": 94,
+  "D_delivery_status": "received and independently crosschecked; not pending resubmission",
+  "formal_necessary_action_false_penalty_rate": null,
+  "decision": "Use D findings with explicit unknown/exposure/denominator limits. No model rerun, no additional necessity annotations requested by this acceptance."
+}
