@@ -1,0 +1,596 @@
+{
+  "schema_version": "c-m3-assessment-summary-v1",
+  "sample_count": 30,
+  "total_questions": 90,
+  "counts": {
+    "correct": 47,
+    "incorrect": 2,
+    "not_stated": 41,
+    "unevaluable": 0
+  },
+  "accuracy_numerator": 47,
+  "accuracy_denominator": 49,
+  "accuracy": 0.9591836734693877,
+  "answered_fraction_numerator": 49,
+  "answered_fraction_denominator": 90,
+  "answered_fraction": 0.5444444444444444,
+  "by_question": {
+    "holding": {
+      "total_questions": 30,
+      "counts": {
+        "correct": 28,
+        "incorrect": 0,
+        "not_stated": 2,
+        "unevaluable": 0
+      },
+      "accuracy_numerator": 28,
+      "accuracy_denominator": 28,
+      "accuracy": 1.0,
+      "answered_fraction_numerator": 28,
+      "answered_fraction_denominator": 30,
+      "answered_fraction": 0.9333333333333333
+    },
+    "target_location": {
+      "total_questions": 30,
+      "counts": {
+        "correct": 11,
+        "incorrect": 1,
+        "not_stated": 18,
+        "unevaluable": 0
+      },
+      "accuracy_numerator": 11,
+      "accuracy_denominator": 12,
+      "accuracy": 0.9166666666666666,
+      "answered_fraction_numerator": 12,
+      "answered_fraction_denominator": 30,
+      "answered_fraction": 0.4
+    },
+    "target_state": {
+      "total_questions": 30,
+      "counts": {
+        "correct": 8,
+        "incorrect": 1,
+        "not_stated": 21,
+        "unevaluable": 0
+      },
+      "accuracy_numerator": 8,
+      "accuracy_denominator": 9,
+      "accuracy": 0.8888888888888888,
+      "answered_fraction_numerator": 9,
+      "answered_fraction_denominator": 30,
+      "answered_fraction": 0.3
+    }
+  },
+  "by_split": {
+    "valid_seen": {
+      "sample_count": 15,
+      "total_questions": 45,
+      "counts": {
+        "correct": 25,
+        "incorrect": 1,
+        "not_stated": 19,
+        "unevaluable": 0
+      },
+      "accuracy_numerator": 25,
+      "accuracy_denominator": 26,
+      "accuracy": 0.9615384615384616,
+      "answered_fraction_numerator": 26,
+      "answered_fraction_denominator": 45,
+      "answered_fraction": 0.5777777777777777,
+      "by_question": {
+        "holding": {
+          "total_questions": 15,
+          "counts": {
+            "correct": 14,
+            "incorrect": 0,
+            "not_stated": 1,
+            "unevaluable": 0
+          },
+          "accuracy_numerator": 14,
+          "accuracy_denominator": 14,
+          "accuracy": 1.0,
+          "answered_fraction_numerator": 14,
+          "answered_fraction_denominator": 15,
+          "answered_fraction": 0.9333333333333333
+        },
+        "target_location": {
+          "total_questions": 15,
+          "counts": {
+            "correct": 6,
+            "incorrect": 0,
+            "not_stated": 9,
+            "unevaluable": 0
+          },
+          "accuracy_numerator": 6,
+          "accuracy_denominator": 6,
+          "accuracy": 1.0,
+          "answered_fraction_numerator": 6,
+          "answered_fraction_denominator": 15,
+          "answered_fraction": 0.4
+        },
+        "target_state": {
+          "total_questions": 15,
+          "counts": {
+            "correct": 5,
+            "incorrect": 1,
+            "not_stated": 9,
+            "unevaluable": 0
+          },
+          "accuracy_numerator": 5,
+          "accuracy_denominator": 6,
+          "accuracy": 0.8333333333333334,
+          "answered_fraction_numerator": 6,
+          "answered_fraction_denominator": 15,
+          "answered_fraction": 0.4
+        }
+      }
+    },
+    "valid_unseen": {
+      "sample_count": 15,
+      "total_questions": 45,
+      "counts": {
+        "correct": 22,
+        "incorrect": 1,
+        "not_stated": 22,
+        "unevaluable": 0
+      },
+      "accuracy_numerator": 22,
+      "accuracy_denominator": 23,
+      "accuracy": 0.9565217391304348,
+      "answered_fraction_numerator": 23,
+      "answered_fraction_denominator": 45,
+      "answered_fraction": 0.5111111111111111,
+      "by_question": {
+        "holding": {
+          "total_questions": 15,
+          "counts": {
+            "correct": 14,
+            "incorrect": 0,
+            "not_stated": 1,
+            "unevaluable": 0
+          },
+          "accuracy_numerator": 14,
+          "accuracy_denominator": 14,
+          "accuracy": 1.0,
+          "answered_fraction_numerator": 14,
+          "answered_fraction_denominator": 15,
+          "answered_fraction": 0.9333333333333333
+        },
+        "target_location": {
+          "total_questions": 15,
+          "counts": {
+            "correct": 5,
+            "incorrect": 1,
+            "not_stated": 9,
+            "unevaluable": 0
+          },
+          "accuracy_numerator": 5,
+          "accuracy_denominator": 6,
+          "accuracy": 0.8333333333333334,
+          "answered_fraction_numerator": 6,
+          "answered_fraction_denominator": 15,
+          "answered_fraction": 0.4
+        },
+        "target_state": {
+          "total_questions": 15,
+          "counts": {
+            "correct": 3,
+            "incorrect": 0,
+            "not_stated": 12,
+            "unevaluable": 0
+          },
+          "accuracy_numerator": 3,
+          "accuracy_denominator": 3,
+          "accuracy": 1.0,
+          "answered_fraction_numerator": 3,
+          "answered_fraction_denominator": 15,
+          "answered_fraction": 0.2
+        }
+      }
+    }
+  },
+  "packets": [
+    {
+      "split": "valid_seen",
+      "sample_count": 15,
+      "manifest_sha256": "e38d3c23ea5f2875257dadf0ed121fefc857fc475de34c3a925e51dfeeda242e",
+      "materials_sha256": "e8795890ef7a5d0ee5a81b89682569951ecece65e389c3bed4f71c83e8d322f7"
+    },
+    {
+      "split": "valid_unseen",
+      "sample_count": 15,
+      "manifest_sha256": "de1ab4db0c8a571f6bbef2acd8850e1874c7f9c1fb3f519e0a3b1648dee85060",
+      "materials_sha256": "65bb46eceb2d57c0d590294faac4a168a4f4b0329cff3bcf7beab4ab72e2cd55"
+    }
+  ],
+  "initial_placeholders": {
+    "definition": "step=1 且摘要去除首尾空白后等于 (none)",
+    "sample_count": 2,
+    "total_questions": 6,
+    "counts": {
+      "correct": 0,
+      "incorrect": 0,
+      "not_stated": 6,
+      "unevaluable": 0
+    },
+    "accuracy_numerator": 0,
+    "accuracy_denominator": 0,
+    "accuracy": null,
+    "answered_fraction_numerator": 0,
+    "answered_fraction_denominator": 6,
+    "answered_fraction": 0.0,
+    "by_question": {
+      "holding": {
+        "total_questions": 2,
+        "counts": {
+          "correct": 0,
+          "incorrect": 0,
+          "not_stated": 2,
+          "unevaluable": 0
+        },
+        "accuracy_numerator": 0,
+        "accuracy_denominator": 0,
+        "accuracy": null,
+        "answered_fraction_numerator": 0,
+        "answered_fraction_denominator": 2,
+        "answered_fraction": 0.0
+      },
+      "target_location": {
+        "total_questions": 2,
+        "counts": {
+          "correct": 0,
+          "incorrect": 0,
+          "not_stated": 2,
+          "unevaluable": 0
+        },
+        "accuracy_numerator": 0,
+        "accuracy_denominator": 0,
+        "accuracy": null,
+        "answered_fraction_numerator": 0,
+        "answered_fraction_denominator": 2,
+        "answered_fraction": 0.0
+      },
+      "target_state": {
+        "total_questions": 2,
+        "counts": {
+          "correct": 0,
+          "incorrect": 0,
+          "not_stated": 2,
+          "unevaluable": 0
+        },
+        "accuracy_numerator": 0,
+        "accuracy_denominator": 0,
+        "accuracy": null,
+        "answered_fraction_numerator": 0,
+        "answered_fraction_denominator": 2,
+        "answered_fraction": 0.0
+      }
+    },
+    "by_split": {
+      "valid_seen": {
+        "sample_count": 1,
+        "total_questions": 3,
+        "counts": {
+          "correct": 0,
+          "incorrect": 0,
+          "not_stated": 3,
+          "unevaluable": 0
+        },
+        "accuracy_numerator": 0,
+        "accuracy_denominator": 0,
+        "accuracy": null,
+        "answered_fraction_numerator": 0,
+        "answered_fraction_denominator": 3,
+        "answered_fraction": 0.0,
+        "by_question": {
+          "holding": {
+            "total_questions": 1,
+            "counts": {
+              "correct": 0,
+              "incorrect": 0,
+              "not_stated": 1,
+              "unevaluable": 0
+            },
+            "accuracy_numerator": 0,
+            "accuracy_denominator": 0,
+            "accuracy": null,
+            "answered_fraction_numerator": 0,
+            "answered_fraction_denominator": 1,
+            "answered_fraction": 0.0
+          },
+          "target_location": {
+            "total_questions": 1,
+            "counts": {
+              "correct": 0,
+              "incorrect": 0,
+              "not_stated": 1,
+              "unevaluable": 0
+            },
+            "accuracy_numerator": 0,
+            "accuracy_denominator": 0,
+            "accuracy": null,
+            "answered_fraction_numerator": 0,
+            "answered_fraction_denominator": 1,
+            "answered_fraction": 0.0
+          },
+          "target_state": {
+            "total_questions": 1,
+            "counts": {
+              "correct": 0,
+              "incorrect": 0,
+              "not_stated": 1,
+              "unevaluable": 0
+            },
+            "accuracy_numerator": 0,
+            "accuracy_denominator": 0,
+            "accuracy": null,
+            "answered_fraction_numerator": 0,
+            "answered_fraction_denominator": 1,
+            "answered_fraction": 0.0
+          }
+        }
+      },
+      "valid_unseen": {
+        "sample_count": 1,
+        "total_questions": 3,
+        "counts": {
+          "correct": 0,
+          "incorrect": 0,
+          "not_stated": 3,
+          "unevaluable": 0
+        },
+        "accuracy_numerator": 0,
+        "accuracy_denominator": 0,
+        "accuracy": null,
+        "answered_fraction_numerator": 0,
+        "answered_fraction_denominator": 3,
+        "answered_fraction": 0.0,
+        "by_question": {
+          "holding": {
+            "total_questions": 1,
+            "counts": {
+              "correct": 0,
+              "incorrect": 0,
+              "not_stated": 1,
+              "unevaluable": 0
+            },
+            "accuracy_numerator": 0,
+            "accuracy_denominator": 0,
+            "accuracy": null,
+            "answered_fraction_numerator": 0,
+            "answered_fraction_denominator": 1,
+            "answered_fraction": 0.0
+          },
+          "target_location": {
+            "total_questions": 1,
+            "counts": {
+              "correct": 0,
+              "incorrect": 0,
+              "not_stated": 1,
+              "unevaluable": 0
+            },
+            "accuracy_numerator": 0,
+            "accuracy_denominator": 0,
+            "accuracy": null,
+            "answered_fraction_numerator": 0,
+            "answered_fraction_denominator": 1,
+            "answered_fraction": 0.0
+          },
+          "target_state": {
+            "total_questions": 1,
+            "counts": {
+              "correct": 0,
+              "incorrect": 0,
+              "not_stated": 1,
+              "unevaluable": 0
+            },
+            "accuracy_numerator": 0,
+            "accuracy_denominator": 0,
+            "accuracy": null,
+            "answered_fraction_numerator": 0,
+            "answered_fraction_denominator": 1,
+            "answered_fraction": 0.0
+          }
+        }
+      }
+    }
+  },
+  "sensitivity_without_initial_placeholders": {
+    "sample_count": 28,
+    "total_questions": 84,
+    "counts": {
+      "correct": 47,
+      "incorrect": 2,
+      "not_stated": 35,
+      "unevaluable": 0
+    },
+    "accuracy_numerator": 47,
+    "accuracy_denominator": 49,
+    "accuracy": 0.9591836734693877,
+    "answered_fraction_numerator": 49,
+    "answered_fraction_denominator": 84,
+    "answered_fraction": 0.5833333333333334,
+    "by_question": {
+      "holding": {
+        "total_questions": 28,
+        "counts": {
+          "correct": 28,
+          "incorrect": 0,
+          "not_stated": 0,
+          "unevaluable": 0
+        },
+        "accuracy_numerator": 28,
+        "accuracy_denominator": 28,
+        "accuracy": 1.0,
+        "answered_fraction_numerator": 28,
+        "answered_fraction_denominator": 28,
+        "answered_fraction": 1.0
+      },
+      "target_location": {
+        "total_questions": 28,
+        "counts": {
+          "correct": 11,
+          "incorrect": 1,
+          "not_stated": 16,
+          "unevaluable": 0
+        },
+        "accuracy_numerator": 11,
+        "accuracy_denominator": 12,
+        "accuracy": 0.9166666666666666,
+        "answered_fraction_numerator": 12,
+        "answered_fraction_denominator": 28,
+        "answered_fraction": 0.42857142857142855
+      },
+      "target_state": {
+        "total_questions": 28,
+        "counts": {
+          "correct": 8,
+          "incorrect": 1,
+          "not_stated": 19,
+          "unevaluable": 0
+        },
+        "accuracy_numerator": 8,
+        "accuracy_denominator": 9,
+        "accuracy": 0.8888888888888888,
+        "answered_fraction_numerator": 9,
+        "answered_fraction_denominator": 28,
+        "answered_fraction": 0.32142857142857145
+      }
+    },
+    "by_split": {
+      "valid_seen": {
+        "sample_count": 14,
+        "total_questions": 42,
+        "counts": {
+          "correct": 25,
+          "incorrect": 1,
+          "not_stated": 16,
+          "unevaluable": 0
+        },
+        "accuracy_numerator": 25,
+        "accuracy_denominator": 26,
+        "accuracy": 0.9615384615384616,
+        "answered_fraction_numerator": 26,
+        "answered_fraction_denominator": 42,
+        "answered_fraction": 0.6190476190476191,
+        "by_question": {
+          "holding": {
+            "total_questions": 14,
+            "counts": {
+              "correct": 14,
+              "incorrect": 0,
+              "not_stated": 0,
+              "unevaluable": 0
+            },
+            "accuracy_numerator": 14,
+            "accuracy_denominator": 14,
+            "accuracy": 1.0,
+            "answered_fraction_numerator": 14,
+            "answered_fraction_denominator": 14,
+            "answered_fraction": 1.0
+          },
+          "target_location": {
+            "total_questions": 14,
+            "counts": {
+              "correct": 6,
+              "incorrect": 0,
+              "not_stated": 8,
+              "unevaluable": 0
+            },
+            "accuracy_numerator": 6,
+            "accuracy_denominator": 6,
+            "accuracy": 1.0,
+            "answered_fraction_numerator": 6,
+            "answered_fraction_denominator": 14,
+            "answered_fraction": 0.42857142857142855
+          },
+          "target_state": {
+            "total_questions": 14,
+            "counts": {
+              "correct": 5,
+              "incorrect": 1,
+              "not_stated": 8,
+              "unevaluable": 0
+            },
+            "accuracy_numerator": 5,
+            "accuracy_denominator": 6,
+            "accuracy": 0.8333333333333334,
+            "answered_fraction_numerator": 6,
+            "answered_fraction_denominator": 14,
+            "answered_fraction": 0.42857142857142855
+          }
+        }
+      },
+      "valid_unseen": {
+        "sample_count": 14,
+        "total_questions": 42,
+        "counts": {
+          "correct": 22,
+          "incorrect": 1,
+          "not_stated": 19,
+          "unevaluable": 0
+        },
+        "accuracy_numerator": 22,
+        "accuracy_denominator": 23,
+        "accuracy": 0.9565217391304348,
+        "answered_fraction_numerator": 23,
+        "answered_fraction_denominator": 42,
+        "answered_fraction": 0.5476190476190477,
+        "by_question": {
+          "holding": {
+            "total_questions": 14,
+            "counts": {
+              "correct": 14,
+              "incorrect": 0,
+              "not_stated": 0,
+              "unevaluable": 0
+            },
+            "accuracy_numerator": 14,
+            "accuracy_denominator": 14,
+            "accuracy": 1.0,
+            "answered_fraction_numerator": 14,
+            "answered_fraction_denominator": 14,
+            "answered_fraction": 1.0
+          },
+          "target_location": {
+            "total_questions": 14,
+            "counts": {
+              "correct": 5,
+              "incorrect": 1,
+              "not_stated": 8,
+              "unevaluable": 0
+            },
+            "accuracy_numerator": 5,
+            "accuracy_denominator": 6,
+            "accuracy": 0.8333333333333334,
+            "answered_fraction_numerator": 6,
+            "answered_fraction_denominator": 14,
+            "answered_fraction": 0.42857142857142855
+          },
+          "target_state": {
+            "total_questions": 14,
+            "counts": {
+              "correct": 3,
+              "incorrect": 0,
+              "not_stated": 11,
+              "unevaluable": 0
+            },
+            "accuracy_numerator": 3,
+            "accuracy_denominator": 3,
+            "accuracy": 1.0,
+            "answered_fraction_numerator": 3,
+            "answered_fraction_denominator": 14,
+            "answered_fraction": 0.21428571428571427
+          }
+        }
+      }
+    }
+  },
+  "interpretation": [
+    "accuracy = correct / (correct + incorrect)，零分母为 null。",
+    "answered_fraction = (correct + incorrect) / 全部问题数，同时保留 not_stated 和 unevaluable。",
+    "not_stated 可能是目标尚未发现或摘要未写明，不等于漏记率。",
+    "初始占位摘要单列；敏感性结果只排除原样本中的初始占位，不重抽，也不把初始化空白归因于漏记。",
+    "局步样本只作描述性抽查，不作为相互独立的任务成功率试验。"
+  ]
+}

@@ -202,3 +202,32 @@ HF_HUB_OFFLINE=1 python scripts/run_cd_experiment.py \
 - **Member C (Jiashao He):** Structured memory schema (`memory-v1`), LLM/rule memory modules (`M4`/`M5`), and memory accuracy evaluation.
 - **Member D (Haonan Wu):** Verifier rules (`verifier-v3` `R1`–`R5`), trajectory replay, `in_view` visibility audit, and formal verifier/SC audits.
 - **Member E (Zhongtian Zhang):** Pre-registered statistical evaluation (`P1a`–`P5`, Holm correction, `pass^3`), run audit tooling, and formal tables/figures.
+
+
+---
+
+## C：正式记忆评测与论文交付
+
+本轮补齐 C 对冻结正式轨迹的离线记忆评分和论文材料；不改变已冻结的在线 Agent、模型、提示或预算。本轮范围与验收结果见 [C 正式交付说明](docs/C_formal_delivery_20261208.md)，方法与完整记忆格式见 [结构化记忆方法和附录 B](docs/C_formal_methods_appendix_20261208.md)，研究解释见 [RQ2 与表 3](docs/C_formal_RQ2_20261208.md)。
+
+新增离线入口 `scripts/score_c_formal.py` 复用原 `c-memory-metrics-v2`，对 2454 局结构化日志逐局精确回放，保存可校验的恢复记录，并按组、档位、划分与重复轮次分别汇总。原始日志、逐步事实和含任务身份的结果应保存在仓库外的私有目录。
+
+```bash
+export ALFWORLD_DATA="$HOME/alfworld_data"
+PYTHON_DOTENV_DISABLED=1 HF_HUB_OFFLINE=1 \
+  .venv/bin/python scripts/score_c_formal.py \
+  --run-dir "$RUN_DIR" --data-dir "$ALFWORLD_DATA" \
+  --out "$HOME/.cache/c_formal_scored" --workers 6
+```
+
+正式矩阵未运行 NL 或原定两项记忆消融。已有模板和开发验证不能替代正式对照结果；详见附录 B.4。历史 C 文档中的“待冻结”“B13 待接入”等状态只代表对应日期，当前正式来源以本文顶部冻结发布和本轮交付为准。
+
+
+C 本轮已完成2454局离线评分及30样本/90题评阅内容。结果与范围见 [交付清单](docs/C_formal_delivery_20261208.md)、[公开分项结果](reports/c_formal_20261208/README.md)、[给E的字段映射](docs/C_to_E_formal_results_20261208.md)。公开结果仅含条件聚合；完整逐局材料单独交付。
+
+~~~bash
+.venv/bin/python scripts/report_c_formal.py \
+  --scored-dir "$HOME/.cache/c_formal_scored" --out /new/c_formal_public
+~~~
+
+发布前完整离线回归1466项测试及84子测试通过，零跳过；均为零模型API。固定30样本中的两条初始占位另给敏感性统计；未写明信息不直接解释为漏记。
