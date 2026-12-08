@@ -1,0 +1,1070 @@
+[
+  {
+    "reason": "highest_partial_progress_failed_example",
+    "run_key": "Formal-M2-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:look_at_obj_in_light-Box-None-DeskLamp-205/trial_T20190907_074425_330493:r0",
+    "config_id": "Formal-M2-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+    "group": "M2",
+    "phase": "must",
+    "split": "valid_seen",
+    "repeat_id": 0,
+    "task_id": "look_at_obj_in_light-Box-None-DeskLamp-205/trial_T20190907_074425_330493",
+    "task_type": "look_at_obj_in_light",
+    "gamefile": "json_2.1.1/valid_seen/look_at_obj_in_light-Box-None-DeskLamp-205/trial_T20190907_074425_330493/game.tw-pddl",
+    "steps": 100,
+    "won": false,
+    "schema_version": "task-progress-facts-v1",
+    "episode_id": "ep_0058",
+    "budget_tokens": 1700,
+    "max_steps": 100,
+    "source_member": "formal_4360_s100_20261202-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/Formal-M2-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/look_at_obj_in_light-Box-None-DeskLamp-205__trial_T20190907_074425_330493_r0.jsonl",
+    "source_log_sha256": "2c1b6bd492dbc81dde51a597a05baf7f606b2b5cd0a5f53f038179be57b3766c",
+    "gamefile_sha256": "ae2a20da2e4a473b8a8e2893e7ee2a06a1f955737b2d8f010970d940ca823fd8",
+    "scorer_fingerprint": "cf925212d42b6f39afb1cbe5b676d8eb1b02bee7578ab22ddf6c88df186fd4e6",
+    "task_spec": {
+      "task_type": "look_at_obj_in_light",
+      "object_type": "box",
+      "receptacle_type": null,
+      "lamp_type": "desklamp"
+    },
+    "denominator": 3,
+    "initial": {
+      "step": 0,
+      "numerator": 0,
+      "denominator": 3,
+      "progress_rate": 0.0,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "box 1",
+          "milestones": {
+            "find": false,
+            "take": false,
+            "inspect_light": false
+          },
+          "completed": 0,
+          "first_seen": null,
+          "first_taken": null
+        }
+      ],
+      "destination": null
+    },
+    "at30": {
+      "step": 30,
+      "numerator": 2,
+      "denominator": 3,
+      "progress_rate": 0.6666666666666666,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "box 1",
+          "milestones": {
+            "find": true,
+            "take": true,
+            "inspect_light": false
+          },
+          "completed": 2,
+          "first_seen": {
+            "step": 5,
+            "source": "positive_public_listing"
+          },
+          "first_taken": {
+            "step": 8,
+            "source": "verified_pickup_transition"
+          }
+        }
+      ],
+      "destination": null,
+      "command": "examine sidetable 3",
+      "won": false,
+      "is_invalid_action": false
+    },
+    "final": {
+      "step": 100,
+      "numerator": 2,
+      "denominator": 3,
+      "progress_rate": 0.6666666666666666,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "box 1",
+          "milestones": {
+            "find": true,
+            "take": true,
+            "inspect_light": false
+          },
+          "completed": 2,
+          "first_seen": {
+            "step": 5,
+            "source": "positive_public_listing"
+          },
+          "first_taken": {
+            "step": 8,
+            "source": "verified_pickup_transition"
+          }
+        }
+      ],
+      "destination": null,
+      "command": "examine sidetable 3",
+      "won": false,
+      "is_invalid_action": false
+    },
+    "at30_carried_success": false,
+    "progress_decrease_steps": 0,
+    "goal_checks": 100,
+    "replay_matched": true,
+    "model_api_requests": 0
+  },
+  {
+    "reason": "highest_partial_progress_failed_example",
+    "run_key": "Formal-M4-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_and_place_simple-SprayBottle-None-Cabinet-413/trial_T20190907_114931_692464:r0",
+    "config_id": "Formal-M4-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+    "group": "M4",
+    "phase": "must",
+    "split": "valid_seen",
+    "repeat_id": 0,
+    "task_id": "pick_and_place_simple-SprayBottle-None-Cabinet-413/trial_T20190907_114931_692464",
+    "task_type": "pick_and_place_simple",
+    "gamefile": "json_2.1.1/valid_seen/pick_and_place_simple-SprayBottle-None-Cabinet-413/trial_T20190907_114931_692464/game.tw-pddl",
+    "steps": 100,
+    "won": false,
+    "schema_version": "task-progress-facts-v1",
+    "episode_id": "ep_0639",
+    "budget_tokens": 1700,
+    "max_steps": 100,
+    "source_member": "formal_4360_s100_20261202-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/Formal-M4-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/pick_and_place_simple-SprayBottle-None-Cabinet-413__trial_T20190907_114931_692464_r0.jsonl",
+    "source_log_sha256": "d994f0c1c4f4e61871932d53c9c7e9bf24d97f2ecf8bbcd336ba127153a35eb8",
+    "gamefile_sha256": "e6b00102e73d63549e7320b6b420ce54738304e7abdd73f4e465ea56e988efe0",
+    "scorer_fingerprint": "cf925212d42b6f39afb1cbe5b676d8eb1b02bee7578ab22ddf6c88df186fd4e6",
+    "task_spec": {
+      "task_type": "pick_and_place_simple",
+      "object_type": "spraybottle",
+      "receptacle_type": "cabinet",
+      "lamp_type": null
+    },
+    "denominator": 3,
+    "initial": {
+      "step": 0,
+      "numerator": 0,
+      "denominator": 3,
+      "progress_rate": 0.0,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "spraybottle 1",
+          "milestones": {
+            "find": false,
+            "take": false,
+            "place": false
+          },
+          "completed": 0,
+          "first_seen": null,
+          "first_taken": null
+        }
+      ],
+      "destination": null
+    },
+    "at30": {
+      "step": 30,
+      "numerator": 0,
+      "denominator": 3,
+      "progress_rate": 0.0,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "spraybottle 1",
+          "milestones": {
+            "find": false,
+            "take": false,
+            "place": false
+          },
+          "completed": 0,
+          "first_seen": null,
+          "first_taken": null
+        }
+      ],
+      "destination": null,
+      "command": "inventory",
+      "won": false,
+      "is_invalid_action": false
+    },
+    "final": {
+      "step": 100,
+      "numerator": 0,
+      "denominator": 3,
+      "progress_rate": 0.0,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "spraybottle 1",
+          "milestones": {
+            "find": false,
+            "take": false,
+            "place": false
+          },
+          "completed": 0,
+          "first_seen": null,
+          "first_taken": null
+        }
+      ],
+      "destination": null,
+      "command": "take soapbottle 1 from cabinet 4",
+      "won": false,
+      "is_invalid_action": false
+    },
+    "at30_carried_success": false,
+    "progress_decrease_steps": 0,
+    "goal_checks": 100,
+    "replay_matched": true,
+    "model_api_requests": 0
+  },
+  {
+    "reason": "highest_partial_progress_failed_example",
+    "run_key": "Formal-M3-wide-valid_unseen-s100-wide-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424/trial_T20190907_074045_109439:r0",
+    "config_id": "Formal-M3-wide-valid_unseen-s100-wide-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+    "group": "M3",
+    "phase": "must",
+    "split": "valid_unseen",
+    "repeat_id": 0,
+    "task_id": "pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424/trial_T20190907_074045_109439",
+    "task_type": "pick_clean_then_place_in_recep",
+    "gamefile": "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424/trial_T20190907_074045_109439/game.tw-pddl",
+    "steps": 100,
+    "won": false,
+    "schema_version": "task-progress-facts-v1",
+    "episode_id": "ep_3104",
+    "budget_tokens": null,
+    "max_steps": 100,
+    "source_member": "formal_4360_s100_20261202-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/Formal-M3-wide-valid_unseen-s100-wide-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424__trial_T20190907_074045_109439_r0.jsonl",
+    "source_log_sha256": "dd0f6db11fe40873943fde4ff9a1f492abc1b117179123995d9051fa585743e6",
+    "gamefile_sha256": "51a39ff8afaea97a108c72c2b2105b6cfde9978db8bf08dbfc4212fb0042936a",
+    "scorer_fingerprint": "cf925212d42b6f39afb1cbe5b676d8eb1b02bee7578ab22ddf6c88df186fd4e6",
+    "task_spec": {
+      "task_type": "pick_clean_then_place_in_recep",
+      "object_type": "soapbar",
+      "receptacle_type": "countertop",
+      "lamp_type": null
+    },
+    "denominator": 4,
+    "initial": {
+      "step": 0,
+      "numerator": 0,
+      "denominator": 4,
+      "progress_rate": 0.0,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "soapbar 1",
+          "milestones": {
+            "find": false,
+            "take": false,
+            "clean": false,
+            "place": false
+          },
+          "completed": 0,
+          "first_seen": null,
+          "first_taken": null
+        }
+      ],
+      "destination": null
+    },
+    "at30": {
+      "step": 30,
+      "numerator": 3,
+      "denominator": 4,
+      "progress_rate": 0.75,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "soapbar 1",
+          "milestones": {
+            "find": true,
+            "take": true,
+            "clean": false,
+            "place": true
+          },
+          "completed": 3,
+          "first_seen": {
+            "step": 20,
+            "source": "positive_public_listing"
+          },
+          "first_taken": {
+            "step": 22,
+            "source": "verified_pickup_transition"
+          }
+        }
+      ],
+      "destination": null,
+      "command": "inventory",
+      "won": false,
+      "is_invalid_action": false
+    },
+    "final": {
+      "step": 100,
+      "numerator": 3,
+      "denominator": 4,
+      "progress_rate": 0.75,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "soapbar 1",
+          "milestones": {
+            "find": true,
+            "take": true,
+            "clean": false,
+            "place": true
+          },
+          "completed": 3,
+          "first_seen": {
+            "step": 20,
+            "source": "positive_public_listing"
+          },
+          "first_taken": {
+            "step": 22,
+            "source": "verified_pickup_transition"
+          }
+        }
+      ],
+      "destination": null,
+      "command": "inventory",
+      "won": false,
+      "is_invalid_action": false
+    },
+    "at30_carried_success": false,
+    "progress_decrease_steps": 0,
+    "goal_checks": 100,
+    "replay_matched": true,
+    "model_api_requests": 0
+  },
+  {
+    "reason": "highest_partial_progress_failed_example",
+    "run_key": "Formal-M3-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_cool_then_place_in_recep-Tomato-None-CounterTop-12/trial_T20190909_063754_216554:r0",
+    "config_id": "Formal-M3-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+    "group": "M3",
+    "phase": "must",
+    "split": "valid_seen",
+    "repeat_id": 0,
+    "task_id": "pick_cool_then_place_in_recep-Tomato-None-CounterTop-12/trial_T20190909_063754_216554",
+    "task_type": "pick_cool_then_place_in_recep",
+    "gamefile": "json_2.1.1/valid_seen/pick_cool_then_place_in_recep-Tomato-None-CounterTop-12/trial_T20190909_063754_216554/game.tw-pddl",
+    "steps": 100,
+    "won": false,
+    "schema_version": "task-progress-facts-v1",
+    "episode_id": "ep_2644",
+    "budget_tokens": 1700,
+    "max_steps": 100,
+    "source_member": "formal_4360_s100_20261202-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/Formal-M3-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/pick_cool_then_place_in_recep-Tomato-None-CounterTop-12__trial_T20190909_063754_216554_r0.jsonl",
+    "source_log_sha256": "dce457241c041d74db8fcd672392dfaa0987208c7360192c77a51771a8c9bd7b",
+    "gamefile_sha256": "9f61e87a307c51613888e43c1c3c6a7fcb8fdf26b2c43eccdf55c3e7ef3c2412",
+    "scorer_fingerprint": "cf925212d42b6f39afb1cbe5b676d8eb1b02bee7578ab22ddf6c88df186fd4e6",
+    "task_spec": {
+      "task_type": "pick_cool_then_place_in_recep",
+      "object_type": "tomato",
+      "receptacle_type": "countertop",
+      "lamp_type": null
+    },
+    "denominator": 4,
+    "initial": {
+      "step": 0,
+      "numerator": 0,
+      "denominator": 4,
+      "progress_rate": 0.0,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "tomato 2",
+          "milestones": {
+            "find": false,
+            "take": false,
+            "cool": false,
+            "place": false
+          },
+          "completed": 0,
+          "first_seen": null,
+          "first_taken": null
+        }
+      ],
+      "destination": null
+    },
+    "at30": {
+      "step": 30,
+      "numerator": 0,
+      "denominator": 4,
+      "progress_rate": 0.0,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "tomato 2",
+          "milestones": {
+            "find": false,
+            "take": false,
+            "cool": false,
+            "place": false
+          },
+          "completed": 0,
+          "first_seen": null,
+          "first_taken": null
+        }
+      ],
+      "destination": null,
+      "command": "go to cabinet 11",
+      "won": false,
+      "is_invalid_action": false
+    },
+    "final": {
+      "step": 100,
+      "numerator": 3,
+      "denominator": 4,
+      "progress_rate": 0.75,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "tomato 2",
+          "milestones": {
+            "find": true,
+            "take": true,
+            "cool": false,
+            "place": true
+          },
+          "completed": 3,
+          "first_seen": {
+            "step": 46,
+            "source": "positive_public_listing"
+          },
+          "first_taken": {
+            "step": 47,
+            "source": "verified_pickup_transition"
+          }
+        }
+      ],
+      "destination": null,
+      "command": "look",
+      "won": false,
+      "is_invalid_action": false
+    },
+    "at30_carried_success": false,
+    "progress_decrease_steps": 0,
+    "goal_checks": 100,
+    "replay_matched": true,
+    "model_api_requests": 0
+  },
+  {
+    "reason": "highest_partial_progress_failed_example",
+    "run_key": "Formal-M2-wide-valid_unseen-s100-wide-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_heat_then_place_in_recep-Apple-None-Fridge-10/trial_T20190906_182259_116320:r0",
+    "config_id": "Formal-M2-wide-valid_unseen-s100-wide-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+    "group": "M2",
+    "phase": "must",
+    "split": "valid_unseen",
+    "repeat_id": 0,
+    "task_id": "pick_heat_then_place_in_recep-Apple-None-Fridge-10/trial_T20190906_182259_116320",
+    "task_type": "pick_heat_then_place_in_recep",
+    "gamefile": "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Apple-None-Fridge-10/trial_T20190906_182259_116320/game.tw-pddl",
+    "steps": 100,
+    "won": false,
+    "schema_version": "task-progress-facts-v1",
+    "episode_id": "ep_1818",
+    "budget_tokens": null,
+    "max_steps": 100,
+    "source_member": "formal_4360_s100_20261202-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/Formal-M2-wide-valid_unseen-s100-wide-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/pick_heat_then_place_in_recep-Apple-None-Fridge-10__trial_T20190906_182259_116320_r0.jsonl",
+    "source_log_sha256": "f7ea790d8a06106bda208c61325b0a9ffcdbab54fd007a545992492fc44ce72f",
+    "gamefile_sha256": "628da36dec02d2c0634da12af9aa8f733e1dd23a32c4ae288cb2685f38e7c8fc",
+    "scorer_fingerprint": "cf925212d42b6f39afb1cbe5b676d8eb1b02bee7578ab22ddf6c88df186fd4e6",
+    "task_spec": {
+      "task_type": "pick_heat_then_place_in_recep",
+      "object_type": "apple",
+      "receptacle_type": "fridge",
+      "lamp_type": null
+    },
+    "denominator": 4,
+    "initial": {
+      "step": 0,
+      "numerator": 0,
+      "denominator": 4,
+      "progress_rate": 0.0,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "apple 1",
+          "milestones": {
+            "find": false,
+            "take": false,
+            "heat": false,
+            "place": false
+          },
+          "completed": 0,
+          "first_seen": null,
+          "first_taken": null
+        }
+      ],
+      "destination": null
+    },
+    "at30": {
+      "step": 30,
+      "numerator": 2,
+      "denominator": 4,
+      "progress_rate": 0.5,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "apple 1",
+          "milestones": {
+            "find": true,
+            "take": true,
+            "heat": false,
+            "place": false
+          },
+          "completed": 2,
+          "first_seen": {
+            "step": 18,
+            "source": "positive_public_listing"
+          },
+          "first_taken": {
+            "step": 19,
+            "source": "verified_pickup_transition"
+          }
+        }
+      ],
+      "destination": null,
+      "command": "go to fridge 1",
+      "won": false,
+      "is_invalid_action": false
+    },
+    "final": {
+      "step": 100,
+      "numerator": 3,
+      "denominator": 4,
+      "progress_rate": 0.75,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "apple 1",
+          "milestones": {
+            "find": true,
+            "take": true,
+            "heat": false,
+            "place": true
+          },
+          "completed": 3,
+          "first_seen": {
+            "step": 18,
+            "source": "positive_public_listing"
+          },
+          "first_taken": {
+            "step": 19,
+            "source": "verified_pickup_transition"
+          }
+        }
+      ],
+      "destination": null,
+      "command": "close fridge 1",
+      "won": false,
+      "is_invalid_action": false
+    },
+    "at30_carried_success": false,
+    "progress_decrease_steps": 0,
+    "goal_checks": 100,
+    "replay_matched": true,
+    "model_api_requests": 0
+  },
+  {
+    "reason": "highest_partial_progress_failed_example",
+    "run_key": "Formal-M4-tight-valid_unseen-s100-b376-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_two_obj_and_place-KeyChain-None-Safe-219/trial_T20190909_012027_782483:r0",
+    "config_id": "Formal-M4-tight-valid_unseen-s100-b376-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+    "group": "M4",
+    "phase": "must",
+    "split": "valid_unseen",
+    "repeat_id": 0,
+    "task_id": "pick_two_obj_and_place-KeyChain-None-Safe-219/trial_T20190909_012027_782483",
+    "task_type": "pick_two_obj_and_place",
+    "gamefile": "json_2.1.1/valid_unseen/pick_two_obj_and_place-KeyChain-None-Safe-219/trial_T20190909_012027_782483/game.tw-pddl",
+    "steps": 100,
+    "won": false,
+    "schema_version": "task-progress-facts-v1",
+    "episode_id": "ep_3139",
+    "budget_tokens": 376,
+    "max_steps": 100,
+    "source_member": "formal_4360_s100_20261202-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/Formal-M4-tight-valid_unseen-s100-b376-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/pick_two_obj_and_place-KeyChain-None-Safe-219__trial_T20190909_012027_782483_r0.jsonl",
+    "source_log_sha256": "d03ab203e71c937c4f6b5c0210dec7360992511a5115e943142742f69e19b793",
+    "gamefile_sha256": "b3d2ce0a6c54ee8af379b9bd58aef58170fb4ff16098601d961289bd916f6d55",
+    "scorer_fingerprint": "cf925212d42b6f39afb1cbe5b676d8eb1b02bee7578ab22ddf6c88df186fd4e6",
+    "task_spec": {
+      "task_type": "pick_two_obj_and_place",
+      "object_type": "keychain",
+      "receptacle_type": "safe",
+      "lamp_type": null
+    },
+    "denominator": 6,
+    "initial": {
+      "step": 0,
+      "numerator": 0,
+      "denominator": 6,
+      "progress_rate": 0.0,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "keychain 1",
+          "milestones": {
+            "find": false,
+            "take": false,
+            "place": false
+          },
+          "completed": 0,
+          "first_seen": null,
+          "first_taken": null
+        },
+        {
+          "object": "keychain 2",
+          "milestones": {
+            "find": false,
+            "take": false,
+            "place": false
+          },
+          "completed": 0,
+          "first_seen": null,
+          "first_taken": null
+        }
+      ],
+      "destination": null
+    },
+    "at30": {
+      "step": 30,
+      "numerator": 2,
+      "denominator": 6,
+      "progress_rate": 0.3333333333333333,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "keychain 3",
+          "milestones": {
+            "find": true,
+            "take": true,
+            "place": false
+          },
+          "completed": 2,
+          "first_seen": {
+            "step": 28,
+            "source": "positive_public_listing"
+          },
+          "first_taken": {
+            "step": 29,
+            "source": "verified_pickup_transition"
+          }
+        },
+        {
+          "object": "keychain 1",
+          "milestones": {
+            "find": false,
+            "take": false,
+            "place": false
+          },
+          "completed": 0,
+          "first_seen": null,
+          "first_taken": null
+        }
+      ],
+      "destination": null,
+      "command": "go to safe 1",
+      "won": false,
+      "is_invalid_action": false
+    },
+    "final": {
+      "step": 100,
+      "numerator": 5,
+      "denominator": 6,
+      "progress_rate": 0.8333333333333334,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "keychain 3",
+          "milestones": {
+            "find": true,
+            "take": true,
+            "place": true
+          },
+          "completed": 3,
+          "first_seen": {
+            "step": 28,
+            "source": "positive_public_listing"
+          },
+          "first_taken": {
+            "step": 29,
+            "source": "verified_pickup_transition"
+          }
+        },
+        {
+          "object": "keychain 2",
+          "milestones": {
+            "find": true,
+            "take": true,
+            "place": false
+          },
+          "completed": 2,
+          "first_seen": {
+            "step": 99,
+            "source": "positive_public_listing"
+          },
+          "first_taken": {
+            "step": 100,
+            "source": "verified_pickup_transition"
+          }
+        }
+      ],
+      "destination": "safe 1",
+      "command": "take keychain 2 from dresser 1",
+      "won": false,
+      "is_invalid_action": false
+    },
+    "at30_carried_success": false,
+    "progress_decrease_steps": 0,
+    "goal_checks": 100,
+    "replay_matched": true,
+    "model_api_requests": 0
+  },
+  {
+    "reason": "progress_regression_example",
+    "run_key": "Formal-M2-tight-valid_seen-s100-b376-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_cool_then_place_in_recep-Apple-None-Microwave-5/trial_T20190908_150807_823817:r0",
+    "config_id": "Formal-M2-tight-valid_seen-s100-b376-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+    "group": "M2",
+    "phase": "must",
+    "split": "valid_seen",
+    "repeat_id": 0,
+    "task_id": "pick_cool_then_place_in_recep-Apple-None-Microwave-5/trial_T20190908_150807_823817",
+    "task_type": "pick_cool_then_place_in_recep",
+    "gamefile": "json_2.1.1/valid_seen/pick_cool_then_place_in_recep-Apple-None-Microwave-5/trial_T20190908_150807_823817/game.tw-pddl",
+    "steps": 60,
+    "won": true,
+    "schema_version": "task-progress-facts-v1",
+    "episode_id": "ep_1578",
+    "budget_tokens": 376,
+    "max_steps": 100,
+    "source_member": "formal_4360_s100_20261202-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/Formal-M2-tight-valid_seen-s100-b376-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/pick_cool_then_place_in_recep-Apple-None-Microwave-5__trial_T20190908_150807_823817_r0.jsonl",
+    "source_log_sha256": "0b5a6f487772921a1749be467feb023fb4cf8aea0f13e597fa2a8a73610c8ab3",
+    "gamefile_sha256": "8f1e161555065ee0bc77db67d5f809b0377a8fb2c3972cd3833d03dd0b21f818",
+    "scorer_fingerprint": "cf925212d42b6f39afb1cbe5b676d8eb1b02bee7578ab22ddf6c88df186fd4e6",
+    "task_spec": {
+      "task_type": "pick_cool_then_place_in_recep",
+      "object_type": "apple",
+      "receptacle_type": "microwave",
+      "lamp_type": null
+    },
+    "denominator": 4,
+    "initial": {
+      "step": 0,
+      "numerator": 0,
+      "denominator": 4,
+      "progress_rate": 0.0,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "apple 1",
+          "milestones": {
+            "find": false,
+            "take": false,
+            "cool": false,
+            "place": false
+          },
+          "completed": 0,
+          "first_seen": null,
+          "first_taken": null
+        }
+      ],
+      "destination": null
+    },
+    "at30": {
+      "step": 30,
+      "numerator": 3,
+      "denominator": 4,
+      "progress_rate": 0.75,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "apple 1",
+          "milestones": {
+            "find": true,
+            "take": true,
+            "cool": false,
+            "place": true
+          },
+          "completed": 3,
+          "first_seen": {
+            "step": 16,
+            "source": "positive_public_listing"
+          },
+          "first_taken": {
+            "step": 17,
+            "source": "verified_pickup_transition"
+          }
+        }
+      ],
+      "destination": null,
+      "command": "examine microwave 1",
+      "won": false,
+      "is_invalid_action": false
+    },
+    "final": {
+      "step": 60,
+      "numerator": 4,
+      "denominator": 4,
+      "progress_rate": 1.0,
+      "goal_satisfied": true,
+      "assignment": [
+        {
+          "object": "apple 1",
+          "milestones": {
+            "find": true,
+            "take": true,
+            "cool": true,
+            "place": true
+          },
+          "completed": 4,
+          "first_seen": {
+            "step": 16,
+            "source": "positive_public_listing"
+          },
+          "first_taken": {
+            "step": 17,
+            "source": "verified_pickup_transition"
+          }
+        }
+      ],
+      "destination": null,
+      "command": "move apple 1 to microwave 1",
+      "won": true,
+      "is_invalid_action": false
+    },
+    "at30_carried_success": false,
+    "progress_decrease_steps": 3,
+    "goal_checks": 60,
+    "replay_matched": true,
+    "model_api_requests": 0
+  },
+  {
+    "reason": "progress_regression_example",
+    "run_key": "Formal-M2-tight-valid_unseen-s100-b376-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424/trial_T20190907_074045_109439:r0",
+    "config_id": "Formal-M2-tight-valid_unseen-s100-b376-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+    "group": "M2",
+    "phase": "must",
+    "split": "valid_unseen",
+    "repeat_id": 0,
+    "task_id": "pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424/trial_T20190907_074045_109439",
+    "task_type": "pick_clean_then_place_in_recep",
+    "gamefile": "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424/trial_T20190907_074045_109439/game.tw-pddl",
+    "steps": 21,
+    "won": true,
+    "schema_version": "task-progress-facts-v1",
+    "episode_id": "ep_1589",
+    "budget_tokens": 376,
+    "max_steps": 100,
+    "source_member": "formal_4360_s100_20261202-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/Formal-M2-tight-valid_unseen-s100-b376-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424__trial_T20190907_074045_109439_r0.jsonl",
+    "source_log_sha256": "c6b7e7abe73b4bc14fc4117168b629b61f09f7a29ddc65c862cedca8929c84ad",
+    "gamefile_sha256": "51a39ff8afaea97a108c72c2b2105b6cfde9978db8bf08dbfc4212fb0042936a",
+    "scorer_fingerprint": "cf925212d42b6f39afb1cbe5b676d8eb1b02bee7578ab22ddf6c88df186fd4e6",
+    "task_spec": {
+      "task_type": "pick_clean_then_place_in_recep",
+      "object_type": "soapbar",
+      "receptacle_type": "countertop",
+      "lamp_type": null
+    },
+    "denominator": 4,
+    "initial": {
+      "step": 0,
+      "numerator": 0,
+      "denominator": 4,
+      "progress_rate": 0.0,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "soapbar 1",
+          "milestones": {
+            "find": false,
+            "take": false,
+            "clean": false,
+            "place": false
+          },
+          "completed": 0,
+          "first_seen": null,
+          "first_taken": null
+        }
+      ],
+      "destination": null
+    },
+    "at30": {
+      "step": 21,
+      "numerator": 4,
+      "denominator": 4,
+      "progress_rate": 1.0,
+      "goal_satisfied": true,
+      "assignment": [
+        {
+          "object": "soapbar 1",
+          "milestones": {
+            "find": true,
+            "take": true,
+            "clean": true,
+            "place": true
+          },
+          "completed": 4,
+          "first_seen": {
+            "step": 11,
+            "source": "positive_public_listing"
+          },
+          "first_taken": {
+            "step": 12,
+            "source": "verified_pickup_transition"
+          }
+        }
+      ],
+      "destination": null,
+      "command": "move soapbar 1 to countertop 1",
+      "won": true,
+      "is_invalid_action": false
+    },
+    "final": {
+      "step": 21,
+      "numerator": 4,
+      "denominator": 4,
+      "progress_rate": 1.0,
+      "goal_satisfied": true,
+      "assignment": [
+        {
+          "object": "soapbar 1",
+          "milestones": {
+            "find": true,
+            "take": true,
+            "clean": true,
+            "place": true
+          },
+          "completed": 4,
+          "first_seen": {
+            "step": 11,
+            "source": "positive_public_listing"
+          },
+          "first_taken": {
+            "step": 12,
+            "source": "verified_pickup_transition"
+          }
+        }
+      ],
+      "destination": null,
+      "command": "move soapbar 1 to countertop 1",
+      "won": true,
+      "is_invalid_action": false
+    },
+    "at30_carried_success": true,
+    "progress_decrease_steps": 1,
+    "goal_checks": 21,
+    "replay_matched": true,
+    "model_api_requests": 0
+  },
+  {
+    "reason": "progress_regression_example",
+    "run_key": "Formal-M2-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2:pick_cool_then_place_in_recep-Tomato-None-CounterTop-12/trial_T20190909_063844_274181:r0",
+    "config_id": "Formal-M2-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2",
+    "group": "M2",
+    "phase": "must",
+    "split": "valid_seen",
+    "repeat_id": 0,
+    "task_id": "pick_cool_then_place_in_recep-Tomato-None-CounterTop-12/trial_T20190909_063844_274181",
+    "task_type": "pick_cool_then_place_in_recep",
+    "gamefile": "json_2.1.1/valid_seen/pick_cool_then_place_in_recep-Tomato-None-CounterTop-12/trial_T20190909_063844_274181/game.tw-pddl",
+    "steps": 99,
+    "won": true,
+    "schema_version": "task-progress-facts-v1",
+    "episode_id": "ep_1659",
+    "budget_tokens": 1700,
+    "max_steps": 100,
+    "source_member": "formal_4360_s100_20261202-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/Formal-M2-mid-valid_seen-s100-b1700-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2/pick_cool_then_place_in_recep-Tomato-None-CounterTop-12__trial_T20190909_063844_274181_r0.jsonl",
+    "source_log_sha256": "90d5f862778a7e5d22e69b7ebec22533ed07a01ec62daebb8820bdb73f05dad7",
+    "gamefile_sha256": "3f97d0b88351bfe1f5078e4a384b34bd67ac273c6a08214c37d005351b274287",
+    "scorer_fingerprint": "cf925212d42b6f39afb1cbe5b676d8eb1b02bee7578ab22ddf6c88df186fd4e6",
+    "task_spec": {
+      "task_type": "pick_cool_then_place_in_recep",
+      "object_type": "tomato",
+      "receptacle_type": "countertop",
+      "lamp_type": null
+    },
+    "denominator": 4,
+    "initial": {
+      "step": 0,
+      "numerator": 0,
+      "denominator": 4,
+      "progress_rate": 0.0,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "tomato 1",
+          "milestones": {
+            "find": false,
+            "take": false,
+            "cool": false,
+            "place": false
+          },
+          "completed": 0,
+          "first_seen": null,
+          "first_taken": null
+        }
+      ],
+      "destination": null
+    },
+    "at30": {
+      "step": 30,
+      "numerator": 0,
+      "denominator": 4,
+      "progress_rate": 0.0,
+      "goal_satisfied": false,
+      "assignment": [
+        {
+          "object": "tomato 1",
+          "milestones": {
+            "find": false,
+            "take": false,
+            "cool": false,
+            "place": false
+          },
+          "completed": 0,
+          "first_seen": null,
+          "first_taken": null
+        }
+      ],
+      "destination": null,
+      "command": "open cabinet 11",
+      "won": false,
+      "is_invalid_action": false
+    },
+    "final": {
+      "step": 99,
+      "numerator": 4,
+      "denominator": 4,
+      "progress_rate": 1.0,
+      "goal_satisfied": true,
+      "assignment": [
+        {
+          "object": "tomato 1",
+          "milestones": {
+            "find": true,
+            "take": true,
+            "cool": true,
+            "place": true
+          },
+          "completed": 4,
+          "first_seen": {
+            "step": 47,
+            "source": "positive_public_listing"
+          },
+          "first_taken": {
+            "step": 48,
+            "source": "verified_pickup_transition"
+          }
+        }
+      ],
+      "destination": null,
+      "command": "move tomato 1 to countertop 1",
+      "won": true,
+      "is_invalid_action": false
+    },
+    "at30_carried_success": false,
+    "progress_decrease_steps": 4,
+    "goal_checks": 99,
+    "replay_matched": true,
+    "model_api_requests": 0
+  }
+]

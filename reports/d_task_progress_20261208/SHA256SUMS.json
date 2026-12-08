@@ -1,0 +1,33 @@
+{
+  "hash_algorithm": "SHA256",
+  "files": {
+    ".gitattributes": "15ab273dfcfaa18c7dedf8dbc710dca690fb44663dff9a65a94ec66dd0d928d5",
+    "data/aggregate_validation.json": "750fdd39bc4644312742b5c312c3c5dd6436ed7972fd067c30e23d00fe564145",
+    "data/selected_progress_cases.json": "e31d9496b268ed48cbbc94fd47901d9ae8183ff7203b09057640ad2fddc282e0",
+    "data/summary.json": "c1b245bcbb4f6b166e378c0a9a7a9cc13a70ec46ce1af006cfb44e71347417c8",
+    "data/table1_progress_mid_r0.json": "f0bc841de75894c1061a274a982565ff6fce7cc9254d03d33a2e012d5d3cce1a",
+    "handoff/D_task_progress_E_handoff_20261208.zip": "522e01ffef26014df4add006241d8dac28d6a3ade8c9dafff2afe45fbccc55fc",
+    "handoff/D_task_progress_E_handoff_20261208.zip.sha256": "a0429720b4891817a838ad23ce4635e7bfd11a2d0eb6916d78b4af30221da48c",
+    "handoff_build_receipt.json": "01111c0e34eab174ec4225cb16bf62141ce69e2797e8fc8832266d33c5e67a8b",
+    "README.md": "c16807ac43dd14ca955781a616d8252ed74b29eb4c64aa19cedd3abd5585a193",
+    "validation/case_evidence_review.json": "29ac985705af7074953c73ece7694fe59b5e8ccb7f88e60a34df3ad6a26e37d3",
+    "validation/game_goal_manifest.json": "b7b59cf209bca27c050931b45f17c34dfba513336b99dd65d545c622d43db864",
+    "validation/github_delivery_checks.json": "a08052d10c48afa14d46cb54805535207a5367dbd276def8807a2de84e4f83ed",
+    "validation/github_privacy_scan.json": "c54444e1098b77a17e3d0e9eb2edb694f2a37bef448aab14f9a6c28eb0aad2e8",
+    "validation/github_progress_tests.log": "a4104e7cdb8fadf9d1429da6966934e3b5ad1fe30c54abc2fc9de390ec42684d",
+    "validation/independent_validation.json": "d3bb7a31245dae3023be7fdf151c778d59a913cc5f72cb060d98de1f25fa8ce1",
+    "validation/packaged_exports_validation.json": "d3bb7a31245dae3023be7fdf151c778d59a913cc5f72cb060d98de1f25fa8ce1",
+    "validation/pdf_review.json": "aaef0ed44b240e28d3adf42ec0e7a717f929eaef7860ecfc6716a6b0e6e8aaa8",
+    "validation/pilot_run_receipt.json": "cc5de2cdd8ac777c2a848ac3e89d8758094a5878363f968d42fba68c3c38bf88",
+    "validation/preflight.json": "0874eedd30873d8014b0349cb74e08f0f73851289069b72ce160f54b0aa56d37",
+    "validation/preparation_receipt.json": "89bf1ae01381ff3c2faa9c74b163bf036d6fd254ba064a6b1064167cbf057c4d",
+    "validation/privacy_scan.json": "768ab8fe7cfb8b1ea44f218f9a85ed59c532daecfcd0d5e1cde5265426ed211b",
+    "validation/run_receipt.json": "b74a95fc4450b48d1e03c2bcbc7edda403b0953cc8f6985da83cdb6fa729f3fe",
+    "validation/source_provenance.json": "05dc4ee40b0d310018b25343a1a4d517598e30d8791c34aa422792543c068de0",
+    "validation/tests.log": "a4104e7cdb8fadf9d1429da6966934e3b5ad1fe30c54abc2fc9de390ec42684d",
+    "validation/tests_receipt.json": "083eb5e5ea558a0d8fab897fd9f429a3eade671891ca6059d0e6f0627ab37b92"
+  },
+  "excludes": [
+    "SHA256SUMS.json"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "scanned_files": 32,
+  "checks": [
+    "credential_token",
+    "bearer_credential",
+    "personal_home_path",
+    "personal_identity"
+  ],
+  "disallowed_json_keys": [
+    "access_token",
+    "api_key",
+    "authorization",
+    "llm_thought",
+    "reasoning_content",
+    "request_headers"
+  ],
+  "findings": [],
+  "scope": "All delivered textual payloads, decompressed JSONL and extracted PDF text; no secret file copied.",
+  "retained_identifiers": "public benchmark task IDs, episode IDs, relative archive members and hashes only"
+}

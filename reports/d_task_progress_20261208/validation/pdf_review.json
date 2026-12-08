@@ -1,0 +1,13 @@
+{
+  "pdf_sha256": "a832119f35bc1b77a54ae133ccba0a2b7db65d6a02c6837ef7173d951450fe87",
+  "pages": 3,
+  "render_engine": "Poppler pdftoppm",
+  "render_dpi": 100,
+  "visual_inspection": "all three final rendered pages inspected: legible Chinese, no clipping or overlap",
+  "renders_sha256": {
+    "page-1.png": "c625406adfbf2a3759628c83aab6ffa1891575edd12af787f68ca5f59d12bc70",
+    "page-2.png": "dd3da66c7af3f4a5a2ee02511b18252b3071094e077a42436c698e631e0f0ada",
+    "page-3.png": "037f32ebb8506f14ff983a1d63e7c0c5d456aa86f08256fd51bb4e3a72cbfeb5"
+  },
+  "text_extraction_checks": "passed"
+}

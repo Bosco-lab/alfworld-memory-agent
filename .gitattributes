@@ -16,3 +16,13 @@ configs/verifier_final_v3_r2.json text eol=lf
 scripts/audit_in_view.py text eol=lf
 # E figure SVG hashes match the downloadable artifacts on every platform.
 reports/e_formal_20261205/*.svg text eol=lf
+
+# D task-progress code hashes must remain stable across Windows and Ubuntu.
+scripts/prepare_formal_progress.py text eol=lf
+scripts/score_formal_progress.py text eol=lf
+scripts/summarize_formal_progress.py text eol=lf
+scripts/verify_progress_exports.py text eol=lf
+configs/task_progress_v1.json text eol=lf
+tests/test_task_progress.py text eol=lf
+tests/test_progress_tables.py text eol=lf
+docs/D_task_progress_v1.md text eol=lf
