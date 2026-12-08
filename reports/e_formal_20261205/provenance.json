@@ -4,5 +4,7 @@
     "run_meta.json": "ef89ab0e234b0bc9cb9d662ea21af906813bd07fddd5d2b919f2a1193ae11cc9"
   },
   "api_requests": 0,
-  "note": "Aggregate output only; raw trajectories remain private. Progress/repeated-search await facts-based scoring. No unrun ablations inferred."
+  "behavior_sha256": "6a0882556cf29a36e11bc4ab906e8b54df98e02b8763b2fd144b26b4a1eb91d9",
+  "progress_sha256": "bc49d2890ceeb04cd423b0845fce04d631209116a72692f4054fa09c68a43c92",
+  "note": "Aggregate output only; raw trajectories remain private. Behavior and progress use separately supplied matching accepted exports. Progress is post-hoc; C formal memory scores remain separate. No unrun ablations inferred."
 }

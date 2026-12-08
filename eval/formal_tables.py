@@ -24,7 +24,7 @@ def csv_rows(path, rows):
         writer.writerows({k: json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v for k, v in row.items()} for row in rows)
 
 
-def generate(rows, out, behavior=None):
+def generate(rows, out, behavior=None, progress=None):
     if out.exists():
         raise ValueError('Output directory already exists')
     result = analyze(rows); out.mkdir(parents=True)
@@ -40,6 +40,21 @@ def generate(rows, out, behavior=None):
             schema_version=behavior['schema_version'],episodes=behavior['episodes'],
             input_receipt=behavior['input_receipt'],scope=behavior['scope'],
             progress_rate='pending_D_progress_result',memory_first_error='pending_C_formal_memory_scoring'),indent=2)+'\n',encoding='utf8')
+    if progress is not None:
+        from eval.progress_tables import add_progress
+        main_output=add_progress(main_output,progress)
+        all_output=add_progress(all_output,progress)
+        (out/'progress_coverage.json').write_text(json.dumps(dict(
+            schema_version=progress['schema_version'],metric_version=progress['metric_version'],
+            episodes=progress['episodes'],steps=progress['steps'],
+            summary_sha256=progress['summary_sha256'],metric_is_post_hoc=True,
+            window='recorded episode termination; max_steps=100',
+            at30='separate descriptive endpoint; early success carried forward',
+            receipt='E accepted D exports; no new physical replay by E'),indent=2)+'\n',encoding='utf8')
+        if behavior is not None:
+            coverage=json.loads((out/'behavior_coverage.json').read_text(encoding='utf8'))
+            coverage['progress_rate']='accepted_D_task_progress_facts_v1'
+            (out/'behavior_coverage.json').write_text(json.dumps(coverage,indent=2)+'\n',encoding='utf8')
     csv_rows(out/'table1_main_mid_r0.csv',main_output)
     csv_rows(out/'table1_all_conditions_r0.csv',all_output)
     csv_rows(out/'table2_primary_SR30.csv', [dict(r, planning_MDE_pp=15 if r['comparison']=='P1b' else 10.5,
@@ -80,6 +95,7 @@ def main():
     parser.add_argument('summary',type=Path);parser.add_argument('--metadata',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--behavior',type=Path,help='Complete matching E aggregate.json; adds search/loop columns only')
+    parser.add_argument('--progress',type=Path,help='E-accepted D progress JSON; adds post-hoc progress fields')
     args=parser.parse_args()
     rows,issues=read_jsonl(args.summary)
     if issues or validate(rows,'summary'):
@@ -93,10 +109,18 @@ def main():
         validate_provenance(behavior,hashlib.sha256(args.summary.read_bytes()).hexdigest())
         for group in behavior['groups']:
             group['budget_tokens']=jobs[group['config_id']]['budget_tokens']
-    generate(rows,args.out,behavior=behavior)
+    progress=json.loads(args.progress.read_text(encoding='utf8')) if args.progress else None
+    if progress is not None:
+        from eval.progress_tables import validate_provenance
+        validate_provenance(progress,hashlib.sha256(args.summary.read_bytes()).hexdigest())
+        if progress['metadata_sha256']!=hashlib.sha256(args.metadata.read_bytes()).hexdigest():
+            parser.error('Progress metadata hash mismatch')
+    generate(rows,args.out,behavior=behavior,progress=progress)
     hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (args.summary,args.metadata)}
     (args.out/'provenance.json').write_text(json.dumps(dict(input_sha256=hashes,api_requests=0,
-        note='Aggregate output only; raw trajectories remain private. Behavior columns use supplied matching E replay output; D progress and C memory scores remain separate. No unrun ablations inferred.'),indent=2)+'\n',encoding='utf8')
+        behavior_sha256=hashlib.sha256(args.behavior.read_bytes()).hexdigest() if args.behavior else None,
+        progress_sha256=hashlib.sha256(args.progress.read_bytes()).hexdigest() if args.progress else None,
+        note='Aggregate output only; raw trajectories remain private. Behavior and progress use separately supplied matching accepted exports. Progress is post-hoc; C formal memory scores remain separate. No unrun ablations inferred.'),indent=2)+'\n',encoding='utf8')
     print('Formal aggregate tables and plots generated; no model calls')
 
 

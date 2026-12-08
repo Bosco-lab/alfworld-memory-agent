@@ -1,0 +1,11 @@
+{
+  "schema_version": "e-d-progress-import-v1",
+  "metric_version": "task-progress-facts-v1",
+  "episodes": 4360,
+  "steps": 132344,
+  "summary_sha256": "16f182a604a364a1cafad6e7bfb38acecf1509fc1ab63920a7cc3d44656de05c",
+  "metric_is_post_hoc": true,
+  "window": "recorded episode termination; max_steps=100",
+  "at30": "separate descriptive endpoint; early success carried forward",
+  "receipt": "E accepted D exports; no new physical replay by E"
+}

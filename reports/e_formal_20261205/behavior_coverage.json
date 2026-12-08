@@ -13,6 +13,6 @@
     "worker_optimization": "Deep-copied pure parse trees only; no facts, state, feedback or transitions cached"
   },
   "scope": "Full recorded <=100-step episodes. Each go/open is an action opportunity, not a deduplicated visit count. r0 and repeats remain separate.",
-  "progress_rate": "pending_D_progress_result",
+  "progress_rate": "accepted_D_task_progress_facts_v1",
   "memory_first_error": "pending_C_formal_memory_scoring"
 }
