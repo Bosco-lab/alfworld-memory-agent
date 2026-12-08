@@ -1,0 +1,5 @@
+# Memory and context: three references for the discussion
+
+- [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172). In retrieval and multi-document QA, moving relevant material within a long context changed accuracy. This motivates testing wide history rather than assuming more tokens are always helpful. Our experiment varies the history representation and budget, not the location of a controlled fact.
+- [Rozanov & Rei, StateAct](https://aclanthology.org/2025.realm-1.27/). StateAct combines goal reminders with explicit state tracking and reports improvements over ReAct on ALFWorld and other environments. Our shared plan removes an asymmetry in goal reminders; M4's deficit relative to M2 concerns this particular updater and decision policy, not explicit state tracking in general.
+- [Shinn et al., Reflexion](https://arxiv.org/abs/2303.11366). Reflexion stores verbal feedback to guide subsequent trials. M3 instead summarizes observations within the current episode. Formal repeats measure variability; they are not opportunities to carry reflections into the next attempt.
