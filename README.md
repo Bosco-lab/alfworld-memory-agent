@@ -1,8 +1,8 @@
-# Structured Memory and Verifier-Guided Planning in ALFWorld
+# When Does Structured Memory Help? An ALFWorld Study of State and Action Selection
 
 Implementation, frozen configurations, and reproducible analysis for the HKU DASE7506 Final Research Project studying structured state memory (`M1`–`M5`) and verifier-guided action selection (`M4-V`, `M5-V`, `M4-SC`) in text-only ALFWorld.
 
-- **Frozen formal release tag:** [`formal-freeze-v3-r2-20261203`](https://github.com/Bosco-lab/alfworld-memory-agent/releases/tag/formal-freeze-v3-r2-20261203) (commit `9302dd0`)
+- **Frozen formal release tag:** [`formal-freeze-v3-r2-20261203`](https://github.com/Bosco-lab/alfworld-memory-agent/releases/tag/formal-freeze-v3-r2-20261203) (commit `9302dd0`; pins the online execution snapshot — run Section 3 offline verification from the default `main` branch)
 - **Formal matrix:** 4,360 episodes (132,344 steps) across `valid_seen` (140 tasks) and `valid_unseen` (134 tasks), `T_max = 100`
 - **Model snapshot:** `qwen3.5-flash-2026-02-23` via OpenAI-compatible Alibaba Cloud Bailian API (`enable_thinking=False`)
 - **Model checkpoints:** None. This project performs no weight fine-tuning; all runnable artifacts are source code, pinned configs, task manifests, frozen verifier profiles (`configs/verifier_final_v3_r2.json`), and archived trajectories in GitHub Releases.
@@ -14,17 +14,15 @@ Implementation, frozen configurations, and reproducible analysis for the HKU DAS
 Primary endpoint: `SR@30` (win within 30 steps) on `repeat_id = 0` across all 274 paired tasks (`valid_seen` + `valid_unseen`), with two-sided exact paired tests and Holm-Bonferroni correction ($\alpha = 0.05$):
 
 | ID    | Comparison (budget)      | Baseline `SR@30` | Treatment `SR@30` | Diff (pp) | Holm $p$ | Significant |
-|:----- |:------------------------ | --------------:| ---------------:| ---------:| --------:|:-----------:|
-| `P1a` | `M4 - M2` (wide)         | 74.45%         | 63.50%          | -10.95    | 0.00113  | Yes         |
-| `P1b` | `(M4 - M2) tight - wide` | --             | --              | +0.36     | 1.00000  | No          |
-| `P2`  | `M5 - M4` (mid)          | 63.50%         | 66.06%          | +2.55     | 0.49558  | No          |
-| `P3`  | `M4 - M3` (mid)          | 72.26%         | 63.50%          | -8.76     | 0.01675  | Yes         |
-| `P4`  | `M4-V - M4` (mid)        | 63.50%         | 74.45%          | +10.95    | 8.30e-6  | Yes         |
-| `P5`  | `M4-V - M4-SC` (mid)     | 66.79%         | 74.45%          | +7.66     | 0.00301  | Yes         |
+|:----- |:------------------------ | ----------------:| -----------------:| ---------:| --------:|:-----------:|
+| `P1a` | `M4 - M2` (wide)         | 74.45%           | 63.50%            | -10.95    | 0.00113  | Yes         |
+| `P1b` | `(M4 - M2) tight - wide` | --               | --                | +0.36     | 1.00000  | No          |
+| `P2`  | `M5 - M4` (mid)          | 63.50%           | 66.06%            | +2.55     | 0.49558  | No          |
+| `P3`  | `M4 - M3` (mid)          | 72.26%           | 63.50%            | -8.76     | 0.01675  | Yes         |
+| `P4`  | `M4-V - M4` (mid)        | 63.50%           | 74.45%            | +10.95    | 8.30e-6  | Yes         |
+| `P5`  | `M4-V - M4-SC` (mid)     | 66.79%           | 74.45%            | +7.66     | 0.00301  | Yes         |
 
-Pre-computed reference outputs are committed under `reports/e_formal_20261205/`, `reports/a_counterfactual_v3_r2_20261205/`, `reports/a_report_and_figures_20261205/`, and `reports/d_formal_audit_20261205/`.
-
-Post-hoc task-progress results for all 4,360 episodes, including Table 1 join data and a complete E handoff bundle, are available in [`reports/d_task_progress_20261208/`](reports/d_task_progress_20261208/README.md). This auxiliary milestone metric is reported separately from the primary SR@30 endpoint.
+Pre-computed reference outputs for all paper results are committed under `reports/` (`e_formal_20261205/` for Tables 2, 3, 8 & Figs. 2–3; `c_formal_20261208/` & `e_memory_20261208/` for Tables 4–5 & M3 summary; `a_counterfactual_v3_r2_20261205/` & `d_formal_audit_20261205/` for Table 6 & audits; `e_progress_20261208/` for Table 7; `e_behavior_20261205/` for Sec. 5 behavior CSVs).
 
 ---
 
@@ -115,24 +113,26 @@ curl -L -o work/formal_data/formal_4360_v3_r2_logs_and_audit_20261205.tar.gz \
 curl -L -o work/formal_data/SHA256SUMS.txt \
   https://github.com/Bosco-lab/alfworld-memory-agent/releases/download/formal-freeze-v3-r2-20261203/SHA256SUMS.txt
 
-(cd work/formal_data && grep formal_4360_v3_r2_logs_and_audit_20261205.tar.gz SHA256SUMS.txt | sha256sum -c -)
+(cd work/formal_data && awk '/formal_4360_v3_r2_logs_and_audit_20261205\.tar\.gz/ {print $1 "  " $2}' SHA256SUMS.txt | sha256sum -c -)
 tar -xzf work/formal_data/formal_4360_v3_r2_logs_and_audit_20261205.tar.gz -C work/formal_data
 
 RUN_DIR="work/formal_data/formal_4360_s100_20261202-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2"
 ```
 
-### Step 3.3: Reproduce paired statistical tables and plots (Tables 1, 2, 6; primary/budget/cost figures)
+### Step 3.3: Reproduce paired statistical tables and plots (Paper Tables 2, 3, 8; Paper Figures 2, 3)
 
 ```bash
 # Output directory must not already exist
 python -m eval.formal_tables "$RUN_DIR/summary.jsonl" \
   --metadata "$RUN_DIR/run_meta.json" \
+  --behavior reports/e_behavior_20261205/aggregate.json \
+  --progress reports/e_progress_20261208/accepted_progress.json \
   --out work/repro_formal_stats
 ```
 
-Verify outputs in `work/repro_formal_stats/` (`table1_main_mid_r0.csv`, `table2_primary_SR30.csv`, `table6_stability_SR100.csv`, `budget_effects.csv`, `primary_SR30.png`, `cost_success.png`, `budget_effects.png`) against `reports/e_formal_20261205/`.
+Verify outputs in `work/repro_formal_stats/` (`table1_main_mid_r0.csv` -> Paper Table 2, `table2_primary_SR30.csv` -> Paper Table 3, `table6_stability_SR100.csv` -> Paper Table 8, `budget_effects.png` -> Paper Figure 2, `cost_success.png` -> Paper Figure 3) against `reports/e_formal_20261205/`.
 
-### Step 3.4: Reproduce offline counterfactual verifier analysis (`M4-V` and `M5-V`)
+### Step 3.4: Reproduce offline counterfactual verifier analysis (Paper Table 6; `M4-V` and `M5-V`)
 
 ```bash
 HF_HUB_OFFLINE=1 python analysis/counterfactual.py \
@@ -149,9 +149,7 @@ Expected key figures (matching `reports/a_counterfactual_v3_r2_20261205/counterf
 - `M4-V` (542 episodes, 14,169 scored rounds): selection flip rate `1.40%` (`199/14,169`), false penalties `40/11,905` (`0.34%`), missed penalties `463/12,328` (`3.76%`).
 - `M5-V` (274 episodes, 7,187 scored rounds): `100%` PDDL replay match (`274/274`), `0.00%` flip rate, `0.00%` false/missed penalties.
 
-### Step 3.5: Reproduce formal verifier premise and self-consistency audits
-
-Full step-by-step replay commands (using a separate frozen checkout at tag `formal-freeze-v3-r2-20261203`) are documented in `docs/D_formal_audit_20261205.md`; reference outputs are in `reports/d_formal_audit_20261205/`.
+Additional verifier-premise and self-consistency audit replay instructions are documented in `docs/D_formal_audit_20261205.md` (reference outputs in `reports/d_formal_audit_20261205/`).
 
 ---
 
@@ -165,7 +163,7 @@ Full re-execution of the 4,360-episode matrix requires an Alibaba Cloud Bailian 
 cp .env.example .env
 # Edit .env and set:
 #   DASHSCOPE_API_KEY=<your-api-key>
-#   LLM_KEY_ALIAS=<your-alias>
+#   LLM_KEY_ALIAS=<your-alias>   # custom label recorded in run logs/metadata to identify which API key was used
 #   LLM_MODEL=qwen3.5-flash-2026-02-23
 ```
 
@@ -199,8 +197,8 @@ HF_HUB_OFFLINE=1 python scripts/run_cd_experiment.py \
 
 ## Team Contributions
 
-- **Member A (Jingchun Zhao):** ALFWorld slot environment (`agent/env.py`), episode loop (`agent/loop.py`), batch runner (`runner/run.py`), formal 4,360-episode execution, offline counterfactual analysis (`analysis/counterfactual.py`), and report figures/sections.
-- **Member B (Weitao Meng):** LLM API client, prompt engineering (`p3`), context budget calibration, candidate generator, and billing reconciliation.
-- **Member C (Jiashao He):** Structured memory schema (`memory-v1`), LLM/rule memory modules (`M4`/`M5`), and memory accuracy evaluation.
-- **Member D (Haonan Wu):** Verifier rules (`verifier-v3` `R1`–`R5`), trajectory replay, `in_view` visibility audit, and formal verifier/SC audits.
-- **Member E (Zhongtian Zhang):** Pre-registered statistical evaluation (`P1a`–`P5`, Holm correction, `pass^3`), run audit tooling, and formal tables/figures.
+- **Meng Weitao (3036746155)**: LLM API client, prompt engineering (`p3`), context budget calibration, candidate generator, and billing reconciliation.
+- **Zhao Jingchun (3036708440)**: ALFWorld slot environment (`agent/env.py`), episode loop (`agent/loop.py`), batch runner (`runner/run.py`), formal 4,360-episode execution, offline counterfactual analysis (`analysis/counterfactual.py`), and report figures/sections.
+- **Wu Haonan (3036843288)**: Verifier rules (`verifier-v3` `R1`–`R5`), trajectory replay, `in_view` visibility audit, and formal verifier/SC audits.
+- **Zhang Zhongtian (3036707587)**: Pre-registered statistical evaluation (`P1a`–`P5`, Holm correction, `pass^3`), run audit tooling, behavioral diagnostics, and formal tables/figures.
+- **He Jiashao (3036707288)**: Structured memory schema (`memory-v1`), task plan, LLM/rule memory modules (`M4`/`M5`), and formal memory accuracy evaluation.
