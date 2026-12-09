@@ -1,0 +1,36 @@
+test_duplicate_episode_ids_rejected (test_progress_tables.AggregateTests.test_duplicate_episode_ids_rejected) ... ok
+test_duplicate_tasks_rejected (test_progress_tables.AggregateTests.test_duplicate_tasks_rejected) ... ok
+test_empty_failure_subset_is_null (test_progress_tables.AggregateTests.test_empty_failure_subset_is_null) ... ok
+test_invalid_fraction_rejected (test_progress_tables.AggregateTests.test_invalid_fraction_rejected) ... ok
+test_macro_is_not_micro (test_progress_tables.AggregateTests.test_macro_is_not_micro) ... ok
+test_missing_rows_reduce_coverage_not_score (test_progress_tables.AggregateTests.test_missing_rows_reduce_coverage_not_score) ... ok
+test_repeats_and_other_budgets_not_in_main (test_progress_tables.AggregateTests.test_repeats_and_other_budgets_not_in_main) ... ok
+test_thirty_step_failure_set_differs_from_final (test_progress_tables.AggregateTests.test_thirty_step_failure_set_differs_from_final) ... ok
+test_dirty_placement_is_partial_not_success (test_task_progress.ProgressTests.test_dirty_placement_is_partial_not_success) ... ok
+test_exact_type_pen_is_not_pencil (test_task_progress.ProgressTests.test_exact_type_pen_is_not_pencil) ... ok
+test_failed_pickup_does_not_create_progress (test_task_progress.ProgressTests.test_failed_pickup_does_not_create_progress) ... ok
+test_feedback_without_physical_pickup_is_not_taken (test_task_progress.ProgressTests.test_feedback_without_physical_pickup_is_not_taken) ... ok
+test_goal_mismatch_is_rejected (test_task_progress.ProgressTests.test_goal_mismatch_is_rejected) ... ok
+test_goal_parser_ignores_comment_and_initial_decoys (test_task_progress.ProgressTests.test_goal_parser_ignores_comment_and_initial_decoys) ... ok
+test_hidden_targets_do_not_count_as_discovered (test_task_progress.ProgressTests.test_hidden_targets_do_not_count_as_discovered) ... ok
+test_light_elsewhere_is_not_inspection (test_task_progress.ProgressTests.test_light_elsewhere_is_not_inspection) ... ok
+test_light_requires_target_in_hand (test_task_progress.ProgressTests.test_light_requires_target_in_hand) ... ok
+test_missing_truth_is_error_not_zero (test_task_progress.ProgressTests.test_missing_truth_is_error_not_zero) ... ok
+test_one_object_cannot_fill_two_slots (test_task_progress.ProgressTests.test_one_object_cannot_fill_two_slots) ... ok
+test_pickup_keeps_history_after_placement (test_task_progress.ProgressTests.test_pickup_keeps_history_after_placement) ... ok
+test_positive_listing_counts_discovery (test_task_progress.ProgressTests.test_positive_listing_counts_discovery) ... ok
+test_processed_other_object_cannot_complete_held_object (test_task_progress.ProgressTests.test_processed_other_object_cannot_complete_held_object) ... ok
+test_public_admissible_take_counts_discovery (test_task_progress.ProgressTests.test_public_admissible_take_counts_discovery) ... ok
+test_retrieving_placed_object_revokes_placement (test_task_progress.ProgressTests.test_retrieving_placed_object_revokes_placement) ... ok
+test_snapshot_does_not_read_future_state (test_task_progress.ProgressTests.test_snapshot_does_not_read_future_state) ... ok
+test_task_instruction_not_discovery (test_task_progress.ProgressTests.test_task_instruction_not_discovery) ... ok
+test_temperature_reversal_revokes_processing (test_task_progress.ProgressTests.test_temperature_reversal_revokes_processing) ... ok
+test_two_objects_need_same_container_instance (test_task_progress.ProgressTests.test_two_objects_need_same_container_instance) ... ok
+test_two_objects_same_container_completes (test_task_progress.ProgressTests.test_two_objects_same_container_completes) ... ok
+test_unverified_or_skipped_step_is_rejected (test_task_progress.ProgressTests.test_unverified_or_skipped_step_is_rejected) ... ok
+test_wrong_lamp_type_does_not_complete (test_task_progress.ProgressTests.test_wrong_lamp_type_does_not_complete) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.003s
+
+OK

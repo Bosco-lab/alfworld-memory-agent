@@ -1,0 +1,16 @@
+{
+  "episodes": 4360,
+  "steps": 132344,
+  "unique_episode_ids": 4360,
+  "won_from_source": 3795,
+  "won_by_30": 3046,
+  "all_snapshot_numerators_recomputed": true,
+  "all_goal_won_checks_matched": true,
+  "scope_counts": {
+    "main_mid_r0": 2192,
+    "must_r0_all_budgets": 3556,
+    "repeat_should": 804,
+    "all_formal": 4360
+  },
+  "model_api_requests": 0
+}

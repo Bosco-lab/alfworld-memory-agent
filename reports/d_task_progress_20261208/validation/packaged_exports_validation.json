@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "verification": "standalone export arithmetic and aggregate check; no scorer imports",
+  "episodes": 4360,
+  "steps": 132344,
+  "original_core_sha256": "523cfdab097dc1b460dd34e6b2ce6e48c240bae4f52eb81c452ef4097af446c2",
+  "original_source_summary_checked": true,
+  "per_step_assignments_and_windows_checked": true,
+  "all_aggregates_recomputed": true,
+  "table1_episodes": 2192,
+  "table1_groups": 8,
+  "model_api_requests": 0,
+  "file_sha256": {
+    "aggregate_validation.json": "750fdd39bc4644312742b5c312c3c5dd6436ed7972fd067c30e23d00fe564145",
+    "episode_progress.jsonl.gz": "8fa5064d6e4b2f9a3b94e77635df6a4257bb00cc9df370622f7ece1bf65231f6",
+    "selected_progress_cases.json": "e31d9496b268ed48cbbc94fd47901d9ae8183ff7203b09057640ad2fddc282e0",
+    "step_progress.jsonl.gz": "ebba72dfb268a298d5727d1f2643d95888833f06be9aa3a2ab006cc3fcd99cc4",
+    "summary.json": "c1b245bcbb4f6b166e378c0a9a7a9cc13a70ec46ce1af006cfb44e71347417c8",
+    "table1_progress_mid_r0.json": "f0bc841de75894c1061a274a982565ff6fce7cc9254d03d33a2e012d5d3cce1a"
+  },
+  "verifier_source_sha256": "f6be7358d1156b9da9dc79feac853fe193075858f6ad9b738793d22d9db0b919"
+}

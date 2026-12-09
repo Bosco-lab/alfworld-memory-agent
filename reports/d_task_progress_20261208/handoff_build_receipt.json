@@ -1,0 +1,11 @@
+{
+  "archive": "D_task_progress_E_handoff_20261208.zip",
+  "bytes": 2094730,
+  "sha256": "522e01ffef26014df4add006241d8dac28d6a3ade8c9dafff2afe45fbccc55fc",
+  "payload_files": 33,
+  "zip_crc": "passed",
+  "all_zipped_payload_hashes_match": true,
+  "privacy_scan": "passed",
+  "pdf_visual_review": "3/3 passed",
+  "model_api_requests": 0
+}

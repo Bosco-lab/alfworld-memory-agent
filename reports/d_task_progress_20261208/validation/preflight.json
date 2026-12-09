@@ -1,0 +1,29 @@
+{
+  "schema_version": "task-progress-facts-v1",
+  "profile_sha256": "59c0ef6cd9f447517fdc49356367b8711eeb321d5bf60eaa4970f5a2dd223ab8",
+  "frozen_sources_verified": 51,
+  "source_sha256": {
+    "analysis/task_progress.py": "90bd9d1bcfcab1d1a445f9bf74ed5be775a1cd15996a0b9430da6daa3693ee0f",
+    "scripts/score_formal_progress.py": "e868fa5e0dc1a3c32cce2464dc1bbe1881e4060d4944bbc0687ddb3cb075458c",
+    "configs/task_progress_v1.json": "b9fcfb07e053945c285c2510d47abcd2323451b0c62a0ced5cebd484bc1dc769"
+  },
+  "scorer_fingerprint": "cf925212d42b6f39afb1cbe5b676d8eb1b02bee7578ab22ddf6c88df186fd4e6",
+  "input_index_sha256": "50b7508b0dbdb622c4c181381ae520e26b1b070e4d8dfb57d478b949a1c4bafe",
+  "supported_games": 274,
+  "task_types": {
+    "look_at_obj_in_light": 31,
+    "pick_and_place_simple": 59,
+    "pick_clean_then_place_in_recep": 58,
+    "pick_cool_then_place_in_recep": 46,
+    "pick_heat_then_place_in_recep": 39,
+    "pick_two_obj_and_place": 41
+  },
+  "milestone_denominators": {
+    "3": 90,
+    "4": 143,
+    "6": 41
+  },
+  "expected_episodes": 4360,
+  "expected_steps": 132344,
+  "model_api_requests": 0
+}

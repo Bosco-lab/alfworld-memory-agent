@@ -24,6 +24,8 @@ Primary endpoint: `SR@30` (win within 30 steps) on `repeat_id = 0` across all 27
 
 Pre-computed reference outputs are committed under `reports/e_formal_20261205/`, `reports/a_counterfactual_v3_r2_20261205/`, `reports/a_report_and_figures_20261205/`, and `reports/d_formal_audit_20261205/`.
 
+Post-hoc task-progress results for all 4,360 episodes, including Table 1 join data and a complete E handoff bundle, are available in [`reports/d_task_progress_20261208/`](reports/d_task_progress_20261208/README.md). This auxiliary milestone metric is reported separately from the primary SR@30 endpoint.
+
 ---
 
 ## Repository Layout

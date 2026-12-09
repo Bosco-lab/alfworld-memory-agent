@@ -1,0 +1,1565 @@
+[
+  {
+    "episode_id": "ep_0058",
+    "reason": "highest_partial_progress_failed_example",
+    "group": "M2",
+    "task_type": "look_at_obj_in_light",
+    "budget_tokens": 1700,
+    "repeat_id": 0,
+    "task_id": "look_at_obj_in_light-Box-None-DeskLamp-205/trial_T20190907_074425_330493",
+    "source_log_sha256": "2c1b6bd492dbc81dde51a597a05baf7f606b2b5cd0a5f53f038179be57b3766c",
+    "changes_and_final": [
+      {
+        "step": 5,
+        "before": 0,
+        "after": 1,
+        "denominator": 3,
+        "command": "go to diningtable 1",
+        "feedback": "You arrive at diningtable 1. On the diningtable 1, you see a box 1, a laptop 2, and a statue 3.",
+        "assignment": [
+          {
+            "object": "box 1",
+            "milestones": {
+              "find": true,
+              "take": false,
+              "inspect_light": false
+            },
+            "completed": 1,
+            "first_seen": {
+              "step": 5,
+              "source": "positive_public_listing"
+            },
+            "first_taken": null
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 8,
+        "before": 1,
+        "after": 2,
+        "denominator": 3,
+        "command": "take box 1 from diningtable 1",
+        "feedback": "You pick up the box 1 from the diningtable 1.",
+        "assignment": [
+          {
+            "object": "box 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "inspect_light": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 5,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 8,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 100,
+        "before": 2,
+        "after": 2,
+        "denominator": 3,
+        "command": "examine sidetable 3",
+        "feedback": "On the sidetable 3, you see a box 1, a desklamp 1, and a houseplant 1.",
+        "assignment": [
+          {
+            "object": "box 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "inspect_light": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 5,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 8,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      }
+    ],
+    "selection_note": "Illustrative deterministic examples, not a random sample."
+  },
+  {
+    "episode_id": "ep_0639",
+    "reason": "highest_partial_progress_failed_example",
+    "group": "M4",
+    "task_type": "pick_and_place_simple",
+    "budget_tokens": 1700,
+    "repeat_id": 0,
+    "task_id": "pick_and_place_simple-SprayBottle-None-Cabinet-413/trial_T20190907_114931_692464",
+    "source_log_sha256": "d994f0c1c4f4e61871932d53c9c7e9bf24d97f2ecf8bbcd336ba127153a35eb8",
+    "changes_and_final": [
+      {
+        "step": 100,
+        "before": 0,
+        "after": 0,
+        "denominator": 3,
+        "command": "take soapbottle 1 from cabinet 4",
+        "feedback": "You pick up the soapbottle 1 from the cabinet 4.",
+        "assignment": [
+          {
+            "object": "spraybottle 1",
+            "milestones": {
+              "find": false,
+              "take": false,
+              "place": false
+            },
+            "completed": 0,
+            "first_seen": null,
+            "first_taken": null
+          }
+        ],
+        "won": false
+      }
+    ],
+    "selection_note": "Illustrative deterministic examples, not a random sample."
+  },
+  {
+    "episode_id": "ep_3104",
+    "reason": "highest_partial_progress_failed_example",
+    "group": "M3",
+    "task_type": "pick_clean_then_place_in_recep",
+    "budget_tokens": null,
+    "repeat_id": 0,
+    "task_id": "pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424/trial_T20190907_074045_109439",
+    "source_log_sha256": "dd0f6db11fe40873943fde4ff9a1f492abc1b117179123995d9051fa585743e6",
+    "changes_and_final": [
+      {
+        "step": 20,
+        "before": 0,
+        "after": 1,
+        "denominator": 4,
+        "command": "go to countertop 1",
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 2, a soapbar 1, a soapbottle 1, and a toiletpaper 1.",
+        "assignment": [
+          {
+            "object": "soapbar 1",
+            "milestones": {
+              "find": true,
+              "take": false,
+              "clean": false,
+              "place": false
+            },
+            "completed": 1,
+            "first_seen": {
+              "step": 20,
+              "source": "positive_public_listing"
+            },
+            "first_taken": null
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 22,
+        "before": 1,
+        "after": 2,
+        "denominator": 4,
+        "command": "take soapbar 1 from countertop 1",
+        "feedback": "You pick up the soapbar 1 from the countertop 1.",
+        "assignment": [
+          {
+            "object": "soapbar 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "clean": false,
+              "place": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 20,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 22,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 23,
+        "before": 2,
+        "after": 3,
+        "denominator": 4,
+        "command": "move soapbar 1 to countertop 1",
+        "feedback": "You move the soapbar 1 to the countertop 1.",
+        "assignment": [
+          {
+            "object": "soapbar 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "clean": false,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 20,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 22,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 100,
+        "before": 3,
+        "after": 3,
+        "denominator": 4,
+        "command": "inventory",
+        "feedback": "You are not carrying anything.",
+        "assignment": [
+          {
+            "object": "soapbar 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "clean": false,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 20,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 22,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      }
+    ],
+    "selection_note": "Illustrative deterministic examples, not a random sample."
+  },
+  {
+    "episode_id": "ep_2644",
+    "reason": "highest_partial_progress_failed_example",
+    "group": "M3",
+    "task_type": "pick_cool_then_place_in_recep",
+    "budget_tokens": 1700,
+    "repeat_id": 0,
+    "task_id": "pick_cool_then_place_in_recep-Tomato-None-CounterTop-12/trial_T20190909_063754_216554",
+    "source_log_sha256": "dce457241c041d74db8fcd672392dfaa0987208c7360192c77a51771a8c9bd7b",
+    "changes_and_final": [
+      {
+        "step": 46,
+        "before": 0,
+        "after": 1,
+        "denominator": 4,
+        "command": "go to garbagecan 1",
+        "feedback": "You arrive at garbagecan 1. On the garbagecan 1, you see a egg 1, and a tomato 2.",
+        "assignment": [
+          {
+            "object": "tomato 2",
+            "milestones": {
+              "find": true,
+              "take": false,
+              "cool": false,
+              "place": false
+            },
+            "completed": 1,
+            "first_seen": {
+              "step": 46,
+              "source": "positive_public_listing"
+            },
+            "first_taken": null
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 47,
+        "before": 1,
+        "after": 2,
+        "denominator": 4,
+        "command": "take tomato 2 from garbagecan 1",
+        "feedback": "You pick up the tomato 2 from the garbagecan 1.",
+        "assignment": [
+          {
+            "object": "tomato 2",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 46,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 47,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 52,
+        "before": 2,
+        "after": 3,
+        "denominator": 4,
+        "command": "move tomato 2 to countertop 1",
+        "feedback": "You move the tomato 2 to the countertop 1.",
+        "assignment": [
+          {
+            "object": "tomato 2",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 46,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 47,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 100,
+        "before": 3,
+        "after": 3,
+        "denominator": 4,
+        "command": "look",
+        "feedback": "You are facing the countertop 1. Next to it, you see nothing.",
+        "assignment": [
+          {
+            "object": "tomato 2",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 46,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 47,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      }
+    ],
+    "selection_note": "Illustrative deterministic examples, not a random sample."
+  },
+  {
+    "episode_id": "ep_1818",
+    "reason": "highest_partial_progress_failed_example",
+    "group": "M2",
+    "task_type": "pick_heat_then_place_in_recep",
+    "budget_tokens": null,
+    "repeat_id": 0,
+    "task_id": "pick_heat_then_place_in_recep-Apple-None-Fridge-10/trial_T20190906_182259_116320",
+    "source_log_sha256": "f7ea790d8a06106bda208c61325b0a9ffcdbab54fd007a545992492fc44ce72f",
+    "changes_and_final": [
+      {
+        "step": 18,
+        "before": 0,
+        "after": 1,
+        "denominator": 4,
+        "command": "go to garbagecan 1",
+        "feedback": "You arrive at garbagecan 1. On the garbagecan 1, you see a apple 2, a apple 1, a egg 2, a egg 1, a potato 2, and a potato 1.",
+        "assignment": [
+          {
+            "object": "apple 1",
+            "milestones": {
+              "find": true,
+              "take": false,
+              "heat": false,
+              "place": false
+            },
+            "completed": 1,
+            "first_seen": {
+              "step": 18,
+              "source": "positive_public_listing"
+            },
+            "first_taken": null
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 19,
+        "before": 1,
+        "after": 2,
+        "denominator": 4,
+        "command": "take apple 1 from garbagecan 1",
+        "feedback": "You pick up the apple 1 from the garbagecan 1.",
+        "assignment": [
+          {
+            "object": "apple 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "heat": false,
+              "place": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 18,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 19,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 32,
+        "before": 2,
+        "after": 3,
+        "denominator": 4,
+        "command": "move apple 1 to fridge 1",
+        "feedback": "You move the apple 1 to the fridge 1.",
+        "assignment": [
+          {
+            "object": "apple 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "heat": false,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 18,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 19,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 100,
+        "before": 3,
+        "after": 3,
+        "denominator": 4,
+        "command": "close fridge 1",
+        "feedback": "You close the fridge 1.",
+        "assignment": [
+          {
+            "object": "apple 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "heat": false,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 18,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 19,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      }
+    ],
+    "selection_note": "Illustrative deterministic examples, not a random sample."
+  },
+  {
+    "episode_id": "ep_3139",
+    "reason": "highest_partial_progress_failed_example",
+    "group": "M4",
+    "task_type": "pick_two_obj_and_place",
+    "budget_tokens": 376,
+    "repeat_id": 0,
+    "task_id": "pick_two_obj_and_place-KeyChain-None-Safe-219/trial_T20190909_012027_782483",
+    "source_log_sha256": "d03ab203e71c937c4f6b5c0210dec7360992511a5115e943142742f69e19b793",
+    "changes_and_final": [
+      {
+        "step": 28,
+        "before": 0,
+        "after": 1,
+        "denominator": 6,
+        "command": "open drawer 4",
+        "feedback": "You open the drawer 4. The drawer 4 is open. In it, you see a keychain 3, and a watch 2.",
+        "assignment": [
+          {
+            "object": "keychain 3",
+            "milestones": {
+              "find": true,
+              "take": false,
+              "place": false
+            },
+            "completed": 1,
+            "first_seen": {
+              "step": 28,
+              "source": "positive_public_listing"
+            },
+            "first_taken": null
+          },
+          {
+            "object": "keychain 1",
+            "milestones": {
+              "find": false,
+              "take": false,
+              "place": false
+            },
+            "completed": 0,
+            "first_seen": null,
+            "first_taken": null
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 29,
+        "before": 1,
+        "after": 2,
+        "denominator": 6,
+        "command": "take keychain 3 from drawer 4",
+        "feedback": "You pick up the keychain 3 from the drawer 4.",
+        "assignment": [
+          {
+            "object": "keychain 3",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "place": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 28,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 29,
+              "source": "verified_pickup_transition"
+            }
+          },
+          {
+            "object": "keychain 1",
+            "milestones": {
+              "find": false,
+              "take": false,
+              "place": false
+            },
+            "completed": 0,
+            "first_seen": null,
+            "first_taken": null
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 32,
+        "before": 2,
+        "after": 3,
+        "denominator": 6,
+        "command": "move keychain 3 to safe 1",
+        "feedback": "You move the keychain 3 to the safe 1.",
+        "assignment": [
+          {
+            "object": "keychain 3",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 28,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 29,
+              "source": "verified_pickup_transition"
+            }
+          },
+          {
+            "object": "keychain 1",
+            "milestones": {
+              "find": false,
+              "take": false,
+              "place": false
+            },
+            "completed": 0,
+            "first_seen": null,
+            "first_taken": null
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 99,
+        "before": 3,
+        "after": 4,
+        "denominator": 6,
+        "command": "go to dresser 1",
+        "feedback": "You arrive at dresser 1. On the dresser 1, you see a box 1, a creditcard 1, a keychain 2, a keychain 1, a laptop 1, a statue 1, and a tissuebox 2.",
+        "assignment": [
+          {
+            "object": "keychain 3",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 28,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 29,
+              "source": "verified_pickup_transition"
+            }
+          },
+          {
+            "object": "keychain 1",
+            "milestones": {
+              "find": true,
+              "take": false,
+              "place": false
+            },
+            "completed": 1,
+            "first_seen": {
+              "step": 99,
+              "source": "positive_public_listing"
+            },
+            "first_taken": null
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 100,
+        "before": 4,
+        "after": 5,
+        "denominator": 6,
+        "command": "take keychain 2 from dresser 1",
+        "feedback": "You pick up the keychain 2 from the dresser 1.",
+        "assignment": [
+          {
+            "object": "keychain 3",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 28,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 29,
+              "source": "verified_pickup_transition"
+            }
+          },
+          {
+            "object": "keychain 2",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "place": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 99,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 100,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      }
+    ],
+    "selection_note": "Illustrative deterministic examples, not a random sample."
+  },
+  {
+    "episode_id": "ep_1578",
+    "reason": "progress_regression_example",
+    "group": "M2",
+    "task_type": "pick_cool_then_place_in_recep",
+    "budget_tokens": 376,
+    "repeat_id": 0,
+    "task_id": "pick_cool_then_place_in_recep-Apple-None-Microwave-5/trial_T20190908_150807_823817",
+    "source_log_sha256": "0b5a6f487772921a1749be467feb023fb4cf8aea0f13e597fa2a8a73610c8ab3",
+    "changes_and_final": [
+      {
+        "step": 16,
+        "before": 0,
+        "after": 1,
+        "denominator": 4,
+        "command": "go to countertop 2",
+        "feedback": "You arrive at countertop 2. On the countertop 2, you see a apple 1, a bread 1, a butterknife 3, a butterknife 2, a butterknife 1, a pan 2, a spatula 1, a tomato 2, and a tomato 1.",
+        "assignment": [
+          {
+            "object": "apple 1",
+            "milestones": {
+              "find": true,
+              "take": false,
+              "cool": false,
+              "place": false
+            },
+            "completed": 1,
+            "first_seen": {
+              "step": 16,
+              "source": "positive_public_listing"
+            },
+            "first_taken": null
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 17,
+        "before": 1,
+        "after": 2,
+        "denominator": 4,
+        "command": "take apple 1 from countertop 2",
+        "feedback": "You pick up the apple 1 from the countertop 2.",
+        "assignment": [
+          {
+            "object": "apple 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 16,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 17,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 24,
+        "before": 2,
+        "after": 3,
+        "denominator": 4,
+        "command": "move apple 1 to microwave 1",
+        "feedback": "You move the apple 1 to the microwave 1.",
+        "assignment": [
+          {
+            "object": "apple 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 16,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 17,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 52,
+        "before": 3,
+        "after": 2,
+        "denominator": 4,
+        "command": "take apple 1 from microwave 1",
+        "feedback": "You pick up the apple 1 from the microwave 1.",
+        "assignment": [
+          {
+            "object": "apple 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 16,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 17,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 53,
+        "before": 2,
+        "after": 3,
+        "denominator": 4,
+        "command": "move apple 1 to microwave 1",
+        "feedback": "You move the apple 1 to the microwave 1.",
+        "assignment": [
+          {
+            "object": "apple 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 16,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 17,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 54,
+        "before": 3,
+        "after": 2,
+        "denominator": 4,
+        "command": "take apple 1 from microwave 1",
+        "feedback": "You pick up the apple 1 from the microwave 1.",
+        "assignment": [
+          {
+            "object": "apple 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 16,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 17,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 55,
+        "before": 2,
+        "after": 3,
+        "denominator": 4,
+        "command": "move apple 1 to microwave 1",
+        "feedback": "You move the apple 1 to the microwave 1.",
+        "assignment": [
+          {
+            "object": "apple 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 16,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 17,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 56,
+        "before": 3,
+        "after": 2,
+        "denominator": 4,
+        "command": "take apple 1 from microwave 1",
+        "feedback": "You pick up the apple 1 from the microwave 1.",
+        "assignment": [
+          {
+            "object": "apple 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 16,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 17,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 58,
+        "before": 2,
+        "after": 3,
+        "denominator": 4,
+        "command": "cool apple 1 with fridge 1",
+        "feedback": "You cool the apple 1 using the fridge 1.",
+        "assignment": [
+          {
+            "object": "apple 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": true,
+              "place": false
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 16,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 17,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 60,
+        "before": 3,
+        "after": 4,
+        "denominator": 4,
+        "command": "move apple 1 to microwave 1",
+        "feedback": "You move the apple 1 to the microwave 1.",
+        "assignment": [
+          {
+            "object": "apple 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": true,
+              "place": true
+            },
+            "completed": 4,
+            "first_seen": {
+              "step": 16,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 17,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": true
+      }
+    ],
+    "selection_note": "Illustrative deterministic examples, not a random sample."
+  },
+  {
+    "episode_id": "ep_1589",
+    "reason": "progress_regression_example",
+    "group": "M2",
+    "task_type": "pick_clean_then_place_in_recep",
+    "budget_tokens": 376,
+    "repeat_id": 0,
+    "task_id": "pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424/trial_T20190907_074045_109439",
+    "source_log_sha256": "c6b7e7abe73b4bc14fc4117168b629b61f09f7a29ddc65c862cedca8929c84ad",
+    "changes_and_final": [
+      {
+        "step": 11,
+        "before": 0,
+        "after": 1,
+        "denominator": 4,
+        "command": "go to countertop 1",
+        "feedback": "You arrive at countertop 1. On the countertop 1, you see a candle 2, a soapbar 1, a soapbottle 1, and a toiletpaper 1.",
+        "assignment": [
+          {
+            "object": "soapbar 1",
+            "milestones": {
+              "find": true,
+              "take": false,
+              "clean": false,
+              "place": false
+            },
+            "completed": 1,
+            "first_seen": {
+              "step": 11,
+              "source": "positive_public_listing"
+            },
+            "first_taken": null
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 12,
+        "before": 1,
+        "after": 2,
+        "denominator": 4,
+        "command": "take soapbar 1 from countertop 1",
+        "feedback": "You pick up the soapbar 1 from the countertop 1.",
+        "assignment": [
+          {
+            "object": "soapbar 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "clean": false,
+              "place": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 11,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 12,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 13,
+        "before": 2,
+        "after": 3,
+        "denominator": 4,
+        "command": "move soapbar 1 to countertop 1",
+        "feedback": "You move the soapbar 1 to the countertop 1.",
+        "assignment": [
+          {
+            "object": "soapbar 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "clean": false,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 11,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 12,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 16,
+        "before": 3,
+        "after": 2,
+        "denominator": 4,
+        "command": "take soapbar 1 from countertop 1",
+        "feedback": "You pick up the soapbar 1 from the countertop 1.",
+        "assignment": [
+          {
+            "object": "soapbar 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "clean": false,
+              "place": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 11,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 12,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 18,
+        "before": 2,
+        "after": 3,
+        "denominator": 4,
+        "command": "clean soapbar 1 with sinkbasin 1",
+        "feedback": "You clean the soapbar 1 using the sinkbasin 1.",
+        "assignment": [
+          {
+            "object": "soapbar 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "clean": true,
+              "place": false
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 11,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 12,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 21,
+        "before": 3,
+        "after": 4,
+        "denominator": 4,
+        "command": "move soapbar 1 to countertop 1",
+        "feedback": "You move the soapbar 1 to the countertop 1.",
+        "assignment": [
+          {
+            "object": "soapbar 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "clean": true,
+              "place": true
+            },
+            "completed": 4,
+            "first_seen": {
+              "step": 11,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 12,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": true
+      }
+    ],
+    "selection_note": "Illustrative deterministic examples, not a random sample."
+  },
+  {
+    "episode_id": "ep_1659",
+    "reason": "progress_regression_example",
+    "group": "M2",
+    "task_type": "pick_cool_then_place_in_recep",
+    "budget_tokens": 1700,
+    "repeat_id": 0,
+    "task_id": "pick_cool_then_place_in_recep-Tomato-None-CounterTop-12/trial_T20190909_063844_274181",
+    "source_log_sha256": "90d5f862778a7e5d22e69b7ebec22533ed07a01ec62daebb8820bdb73f05dad7",
+    "changes_and_final": [
+      {
+        "step": 47,
+        "before": 0,
+        "after": 1,
+        "denominator": 4,
+        "command": "go to countertop 2",
+        "feedback": "You arrive at countertop 2. On the countertop 2, you see a bread 1, a potato 2, a spoon 1, and a tomato 1.",
+        "assignment": [
+          {
+            "object": "tomato 1",
+            "milestones": {
+              "find": true,
+              "take": false,
+              "cool": false,
+              "place": false
+            },
+            "completed": 1,
+            "first_seen": {
+              "step": 47,
+              "source": "positive_public_listing"
+            },
+            "first_taken": null
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 48,
+        "before": 1,
+        "after": 2,
+        "denominator": 4,
+        "command": "take tomato 1 from countertop 2",
+        "feedback": "You pick up the tomato 1 from the countertop 2.",
+        "assignment": [
+          {
+            "object": "tomato 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 47,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 48,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 51,
+        "before": 2,
+        "after": 3,
+        "denominator": 4,
+        "command": "move tomato 1 to countertop 2",
+        "feedback": "You move the tomato 1 to the countertop 2.",
+        "assignment": [
+          {
+            "object": "tomato 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 47,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 48,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 52,
+        "before": 3,
+        "after": 2,
+        "denominator": 4,
+        "command": "take tomato 1 from countertop 2",
+        "feedback": "You pick up the tomato 1 from the countertop 2.",
+        "assignment": [
+          {
+            "object": "tomato 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 47,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 48,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 53,
+        "before": 2,
+        "after": 3,
+        "denominator": 4,
+        "command": "move tomato 1 to countertop 2",
+        "feedback": "You move the tomato 1 to the countertop 2.",
+        "assignment": [
+          {
+            "object": "tomato 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 47,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 48,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 58,
+        "before": 3,
+        "after": 2,
+        "denominator": 4,
+        "command": "take tomato 1 from countertop 2",
+        "feedback": "You pick up the tomato 1 from the countertop 2.",
+        "assignment": [
+          {
+            "object": "tomato 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 47,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 48,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 59,
+        "before": 2,
+        "after": 3,
+        "denominator": 4,
+        "command": "move tomato 1 to countertop 2",
+        "feedback": "You move the tomato 1 to the countertop 2.",
+        "assignment": [
+          {
+            "object": "tomato 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 47,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 48,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 62,
+        "before": 3,
+        "after": 2,
+        "denominator": 4,
+        "command": "take tomato 1 from countertop 2",
+        "feedback": "You pick up the tomato 1 from the countertop 2.",
+        "assignment": [
+          {
+            "object": "tomato 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 47,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 48,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 63,
+        "before": 2,
+        "after": 3,
+        "denominator": 4,
+        "command": "move tomato 1 to countertop 2",
+        "feedback": "You move the tomato 1 to the countertop 2.",
+        "assignment": [
+          {
+            "object": "tomato 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": true
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 47,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 48,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 92,
+        "before": 3,
+        "after": 2,
+        "denominator": 4,
+        "command": "take tomato 1 from countertop 2",
+        "feedback": "You pick up the tomato 1 from the countertop 2.",
+        "assignment": [
+          {
+            "object": "tomato 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": false,
+              "place": false
+            },
+            "completed": 2,
+            "first_seen": {
+              "step": 47,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 48,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 96,
+        "before": 2,
+        "after": 3,
+        "denominator": 4,
+        "command": "cool tomato 1 with fridge 1",
+        "feedback": "You cool the tomato 1 using the fridge 1.",
+        "assignment": [
+          {
+            "object": "tomato 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": true,
+              "place": false
+            },
+            "completed": 3,
+            "first_seen": {
+              "step": 47,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 48,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": false
+      },
+      {
+        "step": 99,
+        "before": 3,
+        "after": 4,
+        "denominator": 4,
+        "command": "move tomato 1 to countertop 1",
+        "feedback": "You move the tomato 1 to the countertop 1.",
+        "assignment": [
+          {
+            "object": "tomato 1",
+            "milestones": {
+              "find": true,
+              "take": true,
+              "cool": true,
+              "place": true
+            },
+            "completed": 4,
+            "first_seen": {
+              "step": 47,
+              "source": "positive_public_listing"
+            },
+            "first_taken": {
+              "step": 48,
+              "source": "verified_pickup_transition"
+            }
+          }
+        ],
+        "won": true
+      }
+    ],
+    "selection_note": "Illustrative deterministic examples, not a random sample."
+  }
+]

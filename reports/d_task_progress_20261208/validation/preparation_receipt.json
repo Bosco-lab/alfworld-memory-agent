@@ -1,0 +1,23 @@
+{
+  "source_archive_sha256": "9c6effee8016ac3384aca457e82b695dcdbd5a507e855ce3f781aa3af4d2cd4e",
+  "core_archive_sha256": "523cfdab097dc1b460dd34e6b2ce6e48c240bae4f52eb81c452ef4097af446c2",
+  "index_sha256": "50b7508b0dbdb622c4c181381ae520e26b1b070e4d8dfb57d478b949a1c4bafe",
+  "episodes": 4360,
+  "steps": 132344,
+  "by_group": {
+    "M1": 274,
+    "M2": 1090,
+    "M3": 542,
+    "M4": 1090,
+    "M5": 274,
+    "M4-V": 542,
+    "M5-V": 274,
+    "M4-SC": 274
+  },
+  "by_phase": {
+    "must": 3556,
+    "should": 804
+  },
+  "main_mid_r0": 2192,
+  "model_api_requests": 0
+}

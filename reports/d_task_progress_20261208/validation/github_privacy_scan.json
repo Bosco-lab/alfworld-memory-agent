@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "text_files_scanned": 35,
+  "findings": [],
+  "checks": [
+    "credential_token",
+    "bearer_credential",
+    "personal_home_path",
+    "personal_identity"
+  ],
+  "original_bundle_sha256_verified": "522e01ffef26014df4add006241d8dac28d6a3ade8c9dafff2afe45fbccc55fc",
+  "bundle_content_scan": "validation/privacy_scan.json in the unchanged handoff snapshot",
+  "model_api_requests": 0
+}
