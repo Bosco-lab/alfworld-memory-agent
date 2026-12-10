@@ -22,7 +22,7 @@ Primary endpoint: `SR@30` (win within 30 steps) on `repeat_id = 0` across all 27
 | `P4`  | `M4-V - M4` (mid)        | 63.50%           | 74.45%            | +10.95    | 8.30e-6  | Yes         |
 | `P5`  | `M4-V - M4-SC` (mid)     | 66.79%           | 74.45%            | +7.66     | 0.00301  | Yes         |
 
-Pre-computed reference outputs for all paper results are committed under `reports/` (`e_formal_20261205/` for Tables 2, 3, 8 & Figs. 2–3; `c_formal_20261208/` & `e_memory_20261208/` for Tables 4–5 & M3 summary; `a_counterfactual_v3_r2_20261205/` & `d_formal_audit_20261205/` for Table 6 & audits; `e_progress_20261208/` for Table 7; `e_behavior_20261205/` for Sec. 5 behavior CSVs).
+Pre-computed reference outputs for all paper results are committed under `reports/` (`e_formal_20261205/` for Tables II, III, IX & Figs. 2, 4; `c_formal_20261208/` & `e_memory_20261208/` for Tables IV–V & M3 summary; `d_formal_audit_20261205/` & `a_counterfactual_v3_r2_20261205/` for Tables VI–VII & audits; `e_progress_20261208/` for Table VIII; `e_behavior_20261205/` for Sec. V behavior CSVs).
 
 ---
 
@@ -119,7 +119,7 @@ tar -xzf work/formal_data/formal_4360_v3_r2_logs_and_audit_20261205.tar.gz -C wo
 RUN_DIR="work/formal_data/formal_4360_s100_20261202-p3-memory-p3-memory-render-v1-verifier-v3-freeze-r2"
 ```
 
-### Step 3.3: Reproduce paired statistical tables and plots (Paper Tables 2, 3, 8; Paper Figures 2, 3)
+### Step 3.3: Reproduce paired statistical tables and plots (Paper Tables II, III, IX; Paper Figures 2, 4)
 
 ```bash
 # Output directory must not already exist
@@ -130,7 +130,7 @@ python -m eval.formal_tables "$RUN_DIR/summary.jsonl" \
   --out work/repro_formal_stats
 ```
 
-Verify outputs in `work/repro_formal_stats/` (`table1_main_mid_r0.csv` -> Paper Table 2, `table2_primary_SR30.csv` -> Paper Table 3, `table6_stability_SR100.csv` -> Paper Table IX, `budget_effects.png` -> Paper Figure 2, `cost_success.png` -> Paper Figure 4) against `reports/e_formal_20261205/`.
+Verify outputs in `work/repro_formal_stats/` (`table1_main_mid_r0.csv` -> Paper Table II, `table2_primary_SR30.csv` -> Paper Table III, `table6_stability_SR100.csv` -> Paper Table IX, `budget_effects.png` -> Paper Figure 2, `cost_success.png` -> Paper Figure 4) against `reports/e_formal_20261205/`.
 
 ### Step 3.4: Reproduce offline counterfactual verifier analysis (Paper Table VII; `M4-V` and `M5-V`)
 
