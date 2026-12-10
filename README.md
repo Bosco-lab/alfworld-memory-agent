@@ -130,9 +130,9 @@ python -m eval.formal_tables "$RUN_DIR/summary.jsonl" \
   --out work/repro_formal_stats
 ```
 
-Verify outputs in `work/repro_formal_stats/` (`table1_main_mid_r0.csv` -> Paper Table 2, `table2_primary_SR30.csv` -> Paper Table 3, `table6_stability_SR100.csv` -> Paper Table 8, `budget_effects.png` -> Paper Figure 2, `cost_success.png` -> Paper Figure 3) against `reports/e_formal_20261205/`.
+Verify outputs in `work/repro_formal_stats/` (`table1_main_mid_r0.csv` -> Paper Table 2, `table2_primary_SR30.csv` -> Paper Table 3, `table6_stability_SR100.csv` -> Paper Table IX, `budget_effects.png` -> Paper Figure 2, `cost_success.png` -> Paper Figure 4) against `reports/e_formal_20261205/`.
 
-### Step 3.4: Reproduce offline counterfactual verifier analysis (Paper Table 6; `M4-V` and `M5-V`)
+### Step 3.4: Reproduce offline counterfactual verifier analysis (Paper Table VII; `M4-V` and `M5-V`)
 
 ```bash
 HF_HUB_OFFLINE=1 python analysis/counterfactual.py \
